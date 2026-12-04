@@ -67,7 +67,7 @@ jobs:
             git config user.name "MeteoPiura bot"
             git config user.email "bot@meteopiura.local"
             git add data/data.json
-            git commit -m "Actualizar datos $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "[CF-Pages-Skip] Actualizar datos $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git pull --rebase --autostash origin main
             git push origin HEAD:main
           else
