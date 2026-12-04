@@ -1,10 +1,10 @@
 {
-  "generated_at_peru": "2026-12-04 04:55",
-  "updated": "4 Dec 2026, 04:55 en Perú",
+  "generated_at_peru": "2026-12-04 05:01",
+  "updated": "4 Dec 2026, 05:01 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
-      "d7": 56.2,
+      "d7": 53.2,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Piura, Piura",
@@ -37,7 +37,7 @@
     },
     "negritos": {
       "d30": 37.8,
-      "d7": 13.4,
+      "d7": 12.0,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "La Brea, Talara",
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.73,
-      "hum": 94.2,
-      "dew": 23.76,
+      "t": 24.7,
+      "hum": 94.5,
+      "dew": 23.79,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:20"
+      "time": "04:50"
     },
     "paita": {
       "name": "Paita",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.21,
-      "hum": 85.91,
-      "dew": 24.68,
+      "t": 27.34,
+      "hum": 85.11,
+      "dew": 24.65,
       "wind": 18.03,
       "rain": 0.0,
-      "time": "04:20"
+      "time": "04:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -173,9 +173,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 27,
-      "dew": 24,
-      "obs": "2026-12-04T09:00:00.000Z",
-      "wind": "170° a 6 kt",
+      "dew": 23,
+      "obs": "2026-12-04T10:00:00.000Z",
+      "wind": "160° a 2 kt",
       "q": "Q1008"
     },
     {
@@ -185,9 +185,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-04T09:00:00.000Z",
-      "wind": "140° a 5 kt",
-      "q": "Q1008"
+      "obs": "2026-12-04T10:00:00.000Z",
+      "wind": "160° a 6 kt",
+      "q": "Q1009"
     }
   ],
   "forecast": [
@@ -240,12 +240,12 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
+    "radar_fast_gif": "sin cambios"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -584,5 +584,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-04T09:52:36+00:00",
-  "radar_png_updated": "2026-12-04T09:55:11+00:00"
+  "radar_png_updated": "2026-12-04T10:01:11+00:00"
 }
