@@ -225,13 +225,13 @@ footer a{color:#fff;font-weight:700}
     <div class="river-grid" id="canalRivers"></div>
     <p class="source">Fuente: GORE Piura, datosh, 3 dic 2026.</p>
   </div>
-  <div class="card" data-dept="lamb">
+  <div class="card" data-dept="lamb" style="display:none">
     <h2>🌊 Ríos Lambayeque</h2>
     <p>El Chancay-Lambayeque y el río La Leche, con datos por hora de PHISIS (SENAMHI). Motupe, Olmos y Zaña no tienen estación pública en PHISIS, por eso no aparecen. Puchaca mide nivel en metros, no caudal.</p>
     <div class="river-grid" id="lambRivers"></div>
     <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Cirato: 4 dic 2026, 03:00. Puchaca: 3 dic 2026, 06:00 (con retraso).</p>
   </div>
-  <div class="card" data-dept="tumb">
+  <div class="card" data-dept="tumb" style="display:none">
     <h2>🌊 Ríos Tumbes</h2>
     <p>El río Tumbes, con datos por hora de PHISIS (SENAMHI). El río Zarumilla no tiene estación pública en PHISIS. Cabo Inga no está transmitiendo hoy.</p>
     <div class="river-grid" id="tumbRivers"></div>
@@ -957,7 +957,7 @@ function fetchForecastZone(zone){
     if(zone===FORECAST_ZONE) statusEl.textContent = "Sin dato nuevo para " + z.name + " (Open-Meteo no respondió o llegó a su límite diario): se muestra el último dato guardado.";
   });
 }
-function renderAll(){ renderRain(); renderTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); }
+function renderAll(){ renderRain(); renderTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); showDept(document.getElementById("riverDept").value); }
 function showView(v){
   document.querySelectorAll(".view").forEach(s=>s.classList.remove("active"));
   document.getElementById("view-"+v).classList.add("active");
