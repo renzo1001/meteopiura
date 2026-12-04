@@ -295,6 +295,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <h2>🌧️ Lluvia y radar — estaciones UDEP</h2>
     <p>Lo que ha llovido en cada estación. 1 mm = 1 litro de agua por cada metro cuadrado.</p>
     <p class="small">Datos: <span class="rain-updated">foto del 3 dic 2026, 17:30–18:00 en Perú</span>. Al abrir la página se intenta actualizar en vivo desde la UDEP.</p>
+    <p class="share-row"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
     <div class="grid" id="rainGrid"></div>
     <p class="source">Fuente: UDEP / ECRMM, api/latest y api/historical (lluvia). Paita no tiene pluviómetro: se muestra “sin dato”, no un cero falso.</p>
   </div>
@@ -428,17 +429,18 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
       <p style="margin:0">La Sala Situacional Diaria del CDC-MINSA se actualiza de lunes a viernes, excepto feriados, con corte a las 8:00 a. m. Los datos que ves aquí son del último reporte publicado: <b>3 dic 2026, 8:00 a. m.</b> (comprobados a la 1:45 a. m. del 4 dic en el interactivo). Las cifras son provisionales y pueden cambiar.</p>
     </div>
     <p>Casos acumulados en 2026, confirmados + probables. Se actualiza cada día laborable con la Sala Situacional del CDC-MINSA.</p>
+    <p class="share-row"><a id="shareWaDengue" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
     <div class="dengue-grid" id="dengueGrid"></div>
   </div>
 
   <div class="card">
     <h2>🦟 Dengue por departamento</h2>
-    <p id="dengueDeptIntro">Casos de los últimos 2 meses (SE 41–48 · 11 oct–3 dic 2026), confirmados + probables, ordenados de mayor a menor.</p>
+    <p id="dengueDeptIntro">Casos de los últimos 15 días (SE 47–48 · 22 nov–3 dic 2026), confirmados + probables, ordenados de mayor a menor.</p>
     <p><label><b>Periodo:</b> <select id="dengueWindow" onchange="changeDengueWindow(this.value)">
       <option value="week">Última semana (SE 47 · 22–28 nov)</option>
-      <option value="fortnight">Últimos 15 días (SE 47–48 · 22 nov–3 dic)</option>
+      <option value="fortnight" selected>Últimos 15 días (SE 47–48 · 22 nov–3 dic)</option>
       <option value="month">Último mes (SE 45–48 · 8 nov–3 dic)</option>
-      <option value="months2" selected>Últimos 2 meses (SE 41–48 · 11 oct–3 dic)</option>
+      <option value="months2">Últimos 2 meses (SE 41–48 · 11 oct–3 dic)</option>
       <option value="year">Último año (acumulado 2026)</option>
     </select></label></p>
     <table class="stack">
@@ -486,6 +488,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
       <option value="bayovar">Bayóvar (Sechura, Sechura)</option>
     </select>
     <p id="forecastNow">Ahora en <span id="nowZoneName">Piura</span>, según UDEP: <b><span id="nowPiura">30,7 °C</span></b><span id="nowZoneTime"></span>. Los modelos no siempre están de acuerdo en la lluvia: se muestran los dos, no se esconde la diferencia.</p>
+    <p class="share-row"><a id="shareWaPronostico" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
     <table class="stack">
       <thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
       <tbody id="forecastBody"></tbody>
@@ -778,6 +781,7 @@ function renderRain(){
       <div><b>${s.h6>0?"🌧️":"☁️"}</b><span>${s.h6>0?"ha llovido":"sin lluvia reciente"}</span></div>
     </div>`}
     </div>`).join("");
+  updateShareLluvia();
 }
 function renderTemp(){
   document.getElementById("tempGrid").innerHTML = STATION_ORDER.filter(k=>DATA.temp[k]).map(k=>DATA.temp[k]).map(s=>`
@@ -1065,7 +1069,7 @@ const DENGUE_WINDOWS = {
   months2:  {label:"Últimos 2 meses (SE 41–48 · 11 oct–3 dic)", idx:[0,1,2,3,4,5,6,7], intro:"Casos de los últimos 2 meses (SE 41–48 · 11 oct–3 dic 2026), confirmados + probables, ordenados de mayor a menor."},
   year:     {label:"Último año (acumulado 2026)", idx:null, intro:"Casos acumulados en 2026, confirmados + probables, ordenados de mayor a menor. Reporte del 3 dic 2026, corte 8:00 a. m."}
 };
-let dengueWindow = "months2";
+let dengueWindow = "fortnight";
 function dengueCasesFor(name, w){
   const dg = DATA.dengue;
   if(w==="year"){
@@ -1088,6 +1092,7 @@ function renderDengueDept(){
     return `<tr${isPiura?' class="dept-piura"':""}><td data-label="#">${i+1}</td><td data-label="Departamento">${r.name}${isPiura?`<span class="dept-tag">Piura · ${piuraRank}.º</span>`:""}</td><td data-label="Casos">${fmtInt(r.cases)}</td></tr>`;
   }).join("") + `<tr><td data-label="#"></td><td data-label="Departamento"><b>Total Perú</b></td><td data-label="Casos"><b>${fmtInt(total)}</b></td></tr>`;
   renderDengueMap(rows);
+  updateShareDengue();
 }
 function dengueColor(v){
   if(!v) return "#eef2f7";
@@ -1151,6 +1156,7 @@ function renderForecast(){
       <td data-label="Máx/mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx/mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`).join("");
   }
   renderAmbiand();
+  updateSharePronostico();
 }
 function ambiandMax(r){
   /* Valor mayor del rango: "<2" vale 2, "10–20" vale 20, ">120" vale 121
@@ -1245,6 +1251,42 @@ function updateShare(){
   const fecha=new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date());
   const msg="MeteoPiura (no oficial) — "+fecha+" (hora Perú). "+label+": "+txt+" https://meteopiura.pages.dev";
   const a=document.getElementById("shareWa"); if(a) a.href="https://wa.me/?text="+encodeURIComponent(msg);
+}
+function fechaHoraPeru(){
+  return new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date());
+}
+function setWa(id, msg){
+  const a=document.getElementById(id); if(a) a.href="https://wa.me/?text="+encodeURIComponent(msg);
+}
+function updateShareLluvia(){
+  if(!DATA.rain) return;
+  const p=DATA.rain.piura;
+  const cands=STATION_ORDER.filter(k=>DATA.rain[k] && !DATA.rain[k].nodata && DATA.rain[k].h24!==null && DATA.rain[k].h24!==undefined);
+  let mayor="";
+  if(cands.length){
+    const m=cands.map(k=>DATA.rain[k]).reduce((a,b)=>(b.h24||0)>(a.h24||0)?b:a);
+    if((m.h24||0)>0) mayor=" La mayor en 24 h: "+m.name+", "+fmt(m.h24)+".";
+  }
+  const piuraTxt = !p ? "sin dato" : (p.nodata ? "sin dato" : fmt(p.h24)+" en 24 h ("+fmt(p.d7)+" en 7 días)");
+  setWa("shareWaLluvia","MeteoPiura (no oficial) — "+fechaHoraPeru()+" (hora Perú). Lluvia en Piura: UDEP Piura "+piuraTxt+"."+mayor+" https://meteopiura.pages.dev");
+}
+function updateShareDengue(){
+  const dg=DATA.dengue; if(!dg || !dg.t) return;
+  setWa("shareWaDengue","MeteoPiura (no oficial) — "+fechaHoraPeru()+" (hora Perú). Dengue: Piura "+fmtInt(dg.t.piura)+" casos acumulados en 2026 (último reporte "+(dg.t.fecha||"sin fecha")+"); Perú "+fmtInt(dg.t.total)+". https://meteopiura.pages.dev");
+}
+function updateSharePronostico(){
+  const rows=DATA.forecasts && DATA.forecasts[FORECAST_ZONE];
+  const z=FORECAST_ZONES[FORECAST_ZONE]; if(!z) return;
+  const mm=v=>(v===null||v===undefined)?"sin dato":v.toLocaleString("es-PE",{maximumFractionDigits:1})+" mm";
+  let txt;
+  if(rows && rows.length){
+    const f=rows[1]||rows[0];
+    const cuando=rows[1] ? "mañana ("+fmtDay(f.day)+")" : "hoy ("+fmtDay(f.day)+")";
+    txt="Pronóstico para "+z.name+", "+cuando+": ECMWF "+mm(f.ecmwf)+", GFS "+mm(f.gfs)+".";
+  } else {
+    txt="Pronóstico para "+z.name+": sin pronóstico guardado para esta zona todavía.";
+  }
+  setWa("shareWaPronostico","MeteoPiura (no oficial) — "+fechaHoraPeru()+" (hora Perú). "+txt+" https://meteopiura.pages.dev");
 }
 function showRadar(which){
   document.getElementById("radarFast").style.display = which==="fast"?"block":"none";
