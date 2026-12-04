@@ -370,7 +370,7 @@ footer a{color:#fff;font-weight:700}
     </ol>
     <h3>Método</h3>
     <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
-    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca). El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas; si un umbral queda fuera del rango del gráfico, aparece como aviso en la parte de arriba. Cuando el amarillo está a menos de 2,5 veces el caudal máximo del día, el eje empieza en 0 y lo incluye; si no, el eje se acerca al rango de los datos para que se vea la evolución. Los puntos del Chira y los canales solo tienen el dato diario del GORE, sin datos por hora, por eso muestran el valor diario sin gráfico.</p>
+    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es el promedio del día + 20 %. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los puntos del Chira y los canales solo tienen el dato diario del GORE, sin datos por hora, por eso muestran el valor diario sin gráfico.</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (3 dic frente a 2 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
     <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
@@ -587,9 +587,10 @@ function chartHTML(r){
   // Gráfico de tendencia de las últimas 24 h (datos por hora de PHISIS).
   // series: [["3 dic, 04:00", 300.12], ["3 dic, 05:00", null], ...] en orden
   // cronológico (null = hueco sin dato: la línea se corta ahí).
-  // Eje X: tiempo, ventana de 24 h, con la hora local. Eje Y: caudal, con
-  // las líneas de alerta amarilla y roja. El área azul es el nivel del agua;
-  // las líneas de umbral van POR ENCIMA del área.
+  // Eje X: tiempo, ventana de 24 h, con la hora local. Eje Y: caudal, de 0
+  // hasta el umbral rojo + 500 m³/s (o el promedio diario + 20 % si no hay
+  // umbral rojo), con las líneas de alerta amarilla y roja. El área azul es
+  // el nivel del agua; las líneas de umbral van POR ENCIMA del área.
   const s = r.series;
   if(!s) return "";
   const pts = s.map(p=>({t:p[0], v:p[1]})).filter(p=>p.v!==null&&p.v!==undefined);
@@ -598,25 +599,20 @@ function chartHTML(r){
   const isM = u==="m";
   const fmtY = v => isM ? v.toFixed(2) : Math.round(v).toLocaleString("es-PE");
   const vals = pts.map(p=>p.v);
-  const dmin = Math.min.apply(null, vals), dmax = Math.max.apply(null, vals);
   const tcol = {y:"#EAB308", o:"#F97316", r:"#DC2626"};
   const tname = {y:"Amarillo", o:"Naranja", r:"Rojo"};
   const yellow = (r.lines||[]).find(l=>l.k==="y");
   const red = (r.lines||[]).find(l=>l.k==="r");
-  // Dominio Y: si el amarillo está a menos de 2,5× el máximo, el eje empieza
-  // en 0 y lo incluye; si no, se acerca al rango de los datos (como el
-  // barómetro de referencia) y los umbrales lejanos quedan como aviso arriba.
-  let y0, y1;
-  if(yellow && yellow.v <= dmax*2.5){
-    y0 = 0; y1 = Math.max(dmax*1.15, yellow.v*1.1);
-    if(red && red.v <= y1) y1 = Math.max(y1, red.v*1.05);
-  } else {
-    const pad = (dmax-dmin)*0.12 || dmax*0.05 || 1;
-    y0 = Math.max(0, dmin-pad); y1 = dmax+pad;
-  }
-  const step = niceStep((y1-y0)/4);
-  y0 = Math.floor(y0/step)*step; y1 = Math.ceil(y1/step)*step;
-  if(y1<=y0) y1 = y0+step;
+  // Eje Y: el tope es el umbral rojo + 500 m³/s (caudal) o el rojo + 20 %
+  // (nivel, en metros, donde +500 no tiene sentido). Sin umbral rojo, el
+  // tope es +20 % sobre el promedio de las últimas 24 h. El eje empieza en 0.
+  const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
+  const y0 = 0;
+  let y1;
+  if(red){ y1 = isM ? red.v*1.2 : red.v + 500; }
+  else { y1 = avg*1.2; }
+  if(!(y1>0)) y1 = 1;
+  const step = niceStep(y1/4);
   const W = 320, H = 170, ML = 46, MR = 8, MT = 14, MB = 24;
   const PW = W-ML-MR, PH = H-MT-MB;
   const X = i => ML + i*(PW/(s.length-1));
