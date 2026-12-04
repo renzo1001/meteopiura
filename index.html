@@ -805,8 +805,10 @@ function fmtPeru(iso){ if(!iso) return ""; try{ return new Intl.DateTimeFormat("
 function metarHumidity(t, dew){ if(t===null||t===undefined||dew===null||dew===undefined) return null; const es = x => Math.exp((17.625*x)/(243.04+x)); return Math.round(100*es(dew)/es(t)); }
 /* Viento del METAR ("220° a 9 kt") a km/h. Sin nudos en el texto, sin dato. */
 function metarWindKmh(windStr){ if(!windStr) return null; const m = String(windStr).match(/(\d+(?:[.,]\d+)?)\s*kt/); if(!m) return null; return Math.round(parseFloat(m[1].replace(",","."))*1.852); }
-/* El METAR no da mm/h: solo si llueve o no en ese momento. */
-function metarRaining(m){ return /lluvia|garúa|tormenta/i.test(m.label||"") || ["🌧️","🌦️","⛈️"].includes(m.emoji); }
+/* El METAR no da mm/h: solo si llueve o no en ese momento.
+   Ojo: la etiqueta dice "Sin lluvia" cuando no llueve, y "lluvia"
+   aparece dentro de "Sin lluvia": hay que descartarla primero. */
+function metarRaining(m){ if(/sin lluvia/i.test(m.label||"")) return false; return /lluvia|garúa|tormenta/i.test(m.label||"") || ["🌧️","🌦️","⛈️"].includes(m.emoji); }
 function renderAirportTemp(){
   const order = {SPHI:0, SPME:1};
   const list = (DATA.metar||[]).filter(m=>m.code==="SPHI"||m.code==="SPME").sort((a,b)=>order[a.code]-order[b.code]);
