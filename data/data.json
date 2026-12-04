@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 10:49",
-  "updated": "4 Dec 2026, 10:49 en Perú",
+  "generated_at_peru": "2026-12-04 11:01",
+  "updated": "4 Dec 2026, 11:01 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 31.74,
-      "hum": 76.8,
-      "dew": 27.2,
+      "t": 31.38,
+      "hum": 74.7,
+      "dew": 26.38,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "10:20"
+      "time": "10:50"
     },
     "paita": {
       "name": "Paita",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.07,
-      "hum": 88.5,
-      "dew": 27.99,
-      "wind": 3.61,
+      "t": 29.19,
+      "hum": 84.1,
+      "dew": 26.26,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 30.06,
-      "hum": 73.42,
-      "dew": 24.81,
-      "wind": 12.02,
+      "t": 30.17,
+      "hum": 76.11,
+      "dew": 25.52,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "10:20"
+      "time": "10:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,19 +141,19 @@
       "label": "Nublado · Sin lluvia",
       "t": 31,
       "dew": 23,
-      "obs": "2026-12-04T15:00:00.000Z",
-      "wind": "290° a 2 kt",
+      "obs": "2026-12-04T16:00:00.000Z",
+      "wind": "80° a 2 kt",
       "q": "Q1011"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
-      "t": 29,
-      "dew": 25,
-      "obs": "2026-12-04T15:00:00.000Z",
-      "wind": "330° a 3 kt",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 30,
+      "dew": 24,
+      "obs": "2026-12-04T16:00:00.000Z",
+      "wind": "20° a 4 kt",
       "q": "Q1011"
     },
     {
@@ -163,19 +163,19 @@
       "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 24,
-      "obs": "2026-12-04T15:00:00.000Z",
-      "wind": "210° a 3 kt",
+      "obs": "2026-12-04T16:00:00.000Z",
+      "wind": "320° a 5 kt",
       "q": "Q1011"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 31,
-      "dew": 22,
-      "obs": "2026-12-04T15:00:00.000Z",
-      "wind": "180° a 5 kt",
+      "dew": 23,
+      "obs": "2026-12-04T16:00:00.000Z",
+      "wind": "200° a 8 kt",
       "q": "Q1010"
     },
     {
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T15:43:28+00:00",
-  "radar_png_updated": "2026-12-04T15:49:15+00:00"
+  "radar_gif_updated": "2026-12-04T15:58:43+00:00",
+  "radar_png_updated": "2026-12-04T16:01:15+00:00"
 }
