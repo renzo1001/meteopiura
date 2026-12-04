@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 05:31",
-  "updated": "4 Dec 2026, 05:31 en Perú",
+  "generated_at_peru": "2026-12-04 05:46",
+  "updated": "4 Dec 2026, 05:46 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.07,
-      "hum": 91.8,
-      "dew": 24.67,
+      "t": 25.84,
+      "hum": 92.57,
+      "dew": 24.57,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "05:00"
+      "time": "05:30"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,23 +84,23 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.6,
-      "hum": 92.1,
-      "dew": 26.24,
+      "t": 27.55,
+      "hum": 92.3,
+      "dew": 26.23,
       "wind": null,
       "rain": null,
-      "time": "05:00",
+      "time": "05:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.06,
-      "hum": 93.1,
-      "dew": 23.9,
+      "t": 25.19,
+      "hum": 93.3,
+      "dew": 24.06,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "05:10"
+      "time": "05:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.53,
-      "hum": 96.76,
-      "dew": 16.03,
+      "t": 16.44,
+      "hum": 96.92,
+      "dew": 15.97,
       "wind": 0.0,
-      "rain": 0.4,
-      "time": "05:00"
+      "rain": 0.0,
+      "time": "05:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -240,7 +240,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T10:23:06+00:00",
-  "radar_png_updated": "2026-12-04T10:31:11+00:00"
+  "radar_gif_updated": "2026-12-04T10:38:23+00:00",
+  "radar_png_updated": "2026-12-04T10:47:41+00:00"
 }
