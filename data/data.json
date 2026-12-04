@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 06:46",
-  "updated": "4 Dec 2026, 06:46 en Perú",
+  "generated_at_peru": "2026-12-04 07:01",
+  "updated": "4 Dec 2026, 07:01 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -12,7 +12,7 @@
     },
     "chavez": {
       "d30": 513.8,
-      "d7": 128.6,
+      "d7": 128.4,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -37,7 +37,7 @@
     },
     "negritos": {
       "d30": 38.2,
-      "d7": 12.0,
+      "d7": 11.6,
       "h24": 0.4,
       "h6": 0.4,
       "loc": "La Brea, Talara",
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.65,
-      "hum": 95.2,
-      "dew": 23.87,
+      "t": 25.09,
+      "hum": 95.4,
+      "dew": 24.33,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "06:20"
+      "time": "06:50"
     },
     "paita": {
       "name": "Paita",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.74,
-      "hum": 88.08,
-      "dew": 24.63,
-      "wind": 12.02,
+      "t": 27.27,
+      "hum": 85.48,
+      "dew": 24.65,
+      "wind": 15.63,
       "rain": 0.4,
-      "time": "06:20"
+      "time": "06:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,19 +141,19 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 24,
-      "obs": "2026-12-04T11:00:00.000Z",
-      "wind": "VRB° a 2 kt",
+      "obs": "2026-12-04T12:00:00.000Z",
+      "wind": "VRB° a 1 kt",
       "q": "Q1010"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 27,
-      "dew": 26,
-      "obs": "2026-12-04T03:00:00.000Z",
-      "wind": "160° a 3 kt",
+      "emoji": "☁️",
+      "label": "Nublado · VCSH",
+      "t": 26,
+      "dew": 25,
+      "obs": "2026-12-04T12:00:00.000Z",
+      "wind": "40° a 3 kt",
       "q": "Q1010"
     },
     {
@@ -162,10 +162,10 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 26,
-      "dew": 24,
-      "obs": "2026-12-04T11:00:00.000Z",
-      "wind": "120° a 8 kt",
-      "q": "Q1009"
+      "dew": 25,
+      "obs": "2026-12-04T12:00:00.000Z",
+      "wind": "120° a 5 kt",
+      "q": "Q1010"
     },
     {
       "city": "Chiclayo",
@@ -173,10 +173,10 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 27,
-      "dew": 23,
-      "obs": "2026-12-04T11:00:00.000Z",
-      "wind": "200° a 5 kt",
-      "q": "Q1009"
+      "dew": 24,
+      "obs": "2026-12-04T12:00:00.000Z",
+      "wind": "190° a 7 kt",
+      "q": "Q1010"
     },
     {
       "city": "Trujillo",
@@ -185,9 +185,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-04T11:00:00.000Z",
-      "wind": "130° a 4 kt",
-      "q": "Q1009"
+      "obs": "2026-12-04T12:00:00.000Z",
+      "wind": "140° a 4 kt",
+      "q": "Q1010"
     }
   ],
   "forecast": [
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T11:39:23+00:00",
-  "radar_png_updated": "2026-12-04T11:46:12+00:00"
+  "radar_gif_updated": "2026-12-04T11:54:38+00:00",
+  "radar_png_updated": "2026-12-04T12:01:12+00:00"
 }
