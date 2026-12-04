@@ -25,6 +25,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          # Historial completo: hace falta para el 'git pull --rebase'
+          # de los pasos de guardado cuando main se ha movido mientras tanto.
+          fetch-depth: 0
 
       - name: Decidir si hace falta sincronizar
         id: guard
