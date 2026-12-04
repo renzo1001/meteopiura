@@ -1,102 +1,102 @@
 [
- {
-  "nombre": "Piura · Tambogrande",
-  "zona": "piura",
-  "valor": 253.38,
-  "hora": "2026-12-04T10:00:00-05:00",
-  "maxHoras": 12,
-  "umbrales": [
-   500,
-   700,
-   1200
-  ],
-  "unidad": "m³/s"
- },
- {
-  "nombre": "Piura · Ñacara",
-  "zona": "piura",
-  "valor": 383.88,
-  "hora": "2026-12-04T12:00:00-05:00",
-  "maxHoras": 12,
-  "umbrales": [
-   500,
-   800,
-   1100
-  ],
-  "unidad": "m³/s"
- },
- {
-  "nombre": "Piura · Pte. Sánchez Cerro",
-  "zona": "piura",
-  "valor": 371.85,
-  "hora": "2026-12-04T13:00:00-05:00",
-  "maxHoras": 12,
-  "umbrales": [
-   900,
-   1300,
-   1900
-  ],
-  "unidad": "m³/s"
- },
- {
-  "nombre": "Chira · Pte. Simón Rodríguez",
-  "zona": "piura",
-  "valor": 483.38,
-  "hora": "2026-12-04T13:00:00-05:00",
-  "maxHoras": 12,
-  "umbrales": [
-   600,
-   1000,
-   1300
-  ],
-  "unidad": "m³/s"
- },
- {
-  "nombre": "Chira · Sullana",
-  "zona": "piura",
-  "valor": 736.25,
-  "hora": "2026-12-04T07:00:00-05:00",
-  "maxHoras": 30,
-  "umbrales": null,
-  "unidad": "m³/s"
- },
- {
-  "nombre": "Lambayeque · Cirato",
-  "zona": "lamb",
-  "valor": 82.06,
-  "hora": "2026-12-04T14:00:00-05:00",
-  "maxHoras": 12,
-  "umbrales": [
-   173.21,
-   249.29,
-   283.04
-  ],
-  "unidad": "m³/s"
- },
- {
-  "nombre": "Lambayeque · Puchaca",
-  "zona": "lamb",
-  "valor": 2.81,
-  "hora": "2026-12-04T10:00:00-05:00",
-  "maxHoras": 12,
-  "umbrales": [
-   2.72,
-   3.3,
-   3.7
-  ],
-  "unidad": "m"
- },
- {
-  "nombre": "Tumbes · El Tigre",
-  "zona": "tumb",
-  "valor": 1181.35,
-  "hora": "2026-12-04T13:00:00-05:00",
-  "maxHoras": 12,
-  "umbrales": [
-   600,
-   800,
-   1000
-  ],
-  "unidad": "m³/s"
- }
+  {
+    "nombre": "Piura · Tambogrande",
+    "zona": "piura",
+    "valor": 253.38,
+    "hora": "2026-12-04T10:00:00-05:00",
+    "maxHoras": 12,
+    "umbrales": [
+      500,
+      700,
+      1200
+    ],
+    "unidad": "m³/s"
+  },
+  {
+    "nombre": "Piura · Ñacara",
+    "zona": "piura",
+    "valor": 264.0,
+    "hora": "2026-12-04T16:00:00-05:00",
+    "maxHoras": 12,
+    "umbrales": [
+      500,
+      800,
+      1100
+    ],
+    "unidad": "m³/s"
+  },
+  {
+    "nombre": "Piura · Pte. Sánchez Cerro",
+    "zona": "piura",
+    "valor": 422.77,
+    "hora": "2026-12-04T17:00:00-05:00",
+    "maxHoras": 12,
+    "umbrales": [
+      900,
+      1300,
+      1900
+    ],
+    "unidad": "m³/s"
+  },
+  {
+    "nombre": "Chira · Pte. Simón Rodríguez",
+    "zona": "piura",
+    "valor": 444.25,
+    "hora": "2026-12-04T17:00:00-05:00",
+    "maxHoras": 12,
+    "umbrales": [
+      600,
+      1000,
+      1300
+    ],
+    "unidad": "m³/s"
+  },
+  {
+    "nombre": "Chira · Sullana",
+    "zona": "piura",
+    "valor": 736.25,
+    "hora": "2026-12-04T07:00:00-05:00",
+    "maxHoras": 30,
+    "umbrales": null,
+    "unidad": "m³/s"
+  },
+  {
+    "nombre": "Lambayeque · Cirato",
+    "zona": "lamb",
+    "valor": 82.06,
+    "hora": "2026-12-04T16:00:00-05:00",
+    "maxHoras": 12,
+    "umbrales": [
+      173.21,
+      249.29,
+      283.04
+    ],
+    "unidad": "m³/s"
+  },
+  {
+    "nombre": "Lambayeque · Puchaca",
+    "zona": "lamb",
+    "valor": 2.81,
+    "hora": "2026-12-04T10:00:00-05:00",
+    "maxHoras": 12,
+    "umbrales": [
+      2.72,
+      3.3,
+      3.7
+    ],
+    "unidad": "m"
+  },
+  {
+    "nombre": "Tumbes · El Tigre",
+    "zona": "tumb",
+    "valor": 900.3,
+    "hora": "2026-12-04T16:00:00-05:00",
+    "maxHoras": 12,
+    "umbrales": [
+      600,
+      800,
+      1000
+    ],
+    "unidad": "m³/s"
+  }
 ]
