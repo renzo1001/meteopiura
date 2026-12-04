@@ -1,10 +1,10 @@
 {
-  "generated_at_peru": "2026-12-04 01:46",
-  "updated": "4 Dec 2026, 01:46 en Perú",
+  "generated_at_peru": "2026-12-04 02:20",
+  "updated": "4 Dec 2026, 02:20 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
-      "d7": 71.4,
+      "d7": 69.0,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Piura, Piura",
@@ -12,7 +12,7 @@
     },
     "chavez": {
       "d30": 513.8,
-      "d7": 141.8,
+      "d7": 134.6,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -45,7 +45,7 @@
     },
     "huancabamba": {
       "d30": 77.2,
-      "d7": 32.8,
+      "d7": 32.4,
       "h24": 1.0,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
@@ -64,63 +64,63 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.82,
-      "hum": 89.06,
-      "dew": 24.9,
-      "wind": 1.2,
+      "t": 26.74,
+      "hum": 89.36,
+      "dew": 24.87,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "01:30"
+      "time": "02:00"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.31,
-      "hum": 91.9,
-      "dew": 23.93,
+      "t": 25.21,
+      "hum": 92.4,
+      "dew": 23.92,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "01:20"
+      "time": "01:50"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.45,
-      "hum": 94.6,
-      "dew": 25.55,
+      "t": 27.14,
+      "hum": 94.2,
+      "dew": 26.16,
       "wind": null,
       "rain": null,
-      "time": "01:30",
+      "time": "02:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.38,
-      "hum": 90.9,
-      "dew": 23.82,
-      "wind": 2.4,
+      "t": 25.28,
+      "hum": 91.4,
+      "dew": 23.81,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "01:20"
+      "time": "02:10"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.45,
-      "hum": 87.19,
-      "dew": 25.16,
-      "wind": 20.44,
+      "t": 27.72,
+      "hum": 84.98,
+      "dew": 25.0,
+      "wind": 18.03,
       "rain": 0.0,
-      "time": "01:20"
+      "time": "01:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.21,
-      "hum": 93.17,
-      "dew": 16.12,
-      "wind": 1.2,
+      "t": 17.19,
+      "hum": 93.0,
+      "dew": 16.07,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "01:30"
+      "time": "02:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -141,8 +141,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "wind": "160° a 5 kt",
-      "q": "Q1010"
+      "obs": "2026-12-04T07:00:00.000Z",
+      "wind": "160° a 6 kt",
+      "q": "Q1009"
     },
     {
       "city": "Tumbes",
@@ -151,6 +152,7 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 27,
       "dew": 26,
+      "obs": "2026-12-04T03:00:00.000Z",
       "wind": "160° a 3 kt",
       "q": "Q1010"
     },
@@ -161,6 +163,7 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 28,
       "dew": 25,
+      "obs": "2026-12-04T01:00:00.000Z",
       "wind": "190° a 11 kt",
       "q": "Q1009"
     },
@@ -171,17 +174,19 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "wind": "160° a 5 kt",
+      "obs": "2026-12-04T07:00:00.000Z",
+      "wind": "170° a 4 kt",
       "q": "Q1009"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "🌫️",
-      "label": "Neblina · BR",
-      "t": 27,
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 26,
       "dew": 25,
-      "wind": "140° a 7 kt",
+      "obs": "2026-12-04T07:00:00.000Z",
+      "wind": "140° a 6 kt",
       "q": "Q1009"
     }
   ],
@@ -235,7 +240,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok"
   },
