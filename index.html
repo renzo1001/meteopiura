@@ -83,6 +83,7 @@ nav.tabs button.active{background:#e8eefc;font-weight:700}
   nav.tabs button.active{background:var(--navy);color:#fff}
   .tabbar-wrap{max-width:980px;margin:0 auto}
 }
+.card a{overflow-wrap:anywhere}
 .radar img{width:100%;height:auto;border-radius:10px;display:block}
 .radar-btns{display:flex;gap:8px;margin-bottom:8px}
 .radar-btns button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 12px;cursor:pointer}
@@ -209,10 +210,10 @@ footer a{color:#fff;font-weight:700}
 
 <!-- ============ RÍOS HOY ============ -->
 <section class="view" id="view-rios">
-  <div class="alert-ok"><b>Hoy: sin alerta en los ríos.</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo. Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</div>
+  <div class="alert-ok"><b>Hoy: sin alerta en los ríos de Piura.</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo. En Lambayeque, el río La Leche está justo en su umbral amarillo (2,72 m en Puchaca). Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</div>
   <div class="card">
     <h2>🌊 Río Piura — caudal en m³/s</h2>
-    <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Todos los baldes tienen el mismo tamaño: la altura del agua se lee frente a la escala escrita debajo de cada balde.</p>
+    <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Todos los baldes tienen el mismo tamaño, pero cada uno usa su propia escala según el umbral rojo de su punto: la altura del agua se lee frente a la escala escrita debajo de cada balde.</p>
     <p class="small">Dato del informe del jueves 3 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
     <div class="river-grid" id="piuraRivers"></div>
     <p class="source">Fuente: GORE Piura, datosh.</p>
@@ -228,6 +229,12 @@ footer a{color:#fff;font-weight:700}
     <p>Canales que sacan agua del río para riego y para las ciudades. Son caudales pequeños comparados con el río, por eso su balde usa otra escala (0–60 m³/s).</p>
     <div class="river-grid" id="canalRivers"></div>
     <p class="source">Fuente: GORE Piura, datosh, 3 dic 2026.</p>
+  </div>
+  <div class="card">
+    <h2>🌊 Ríos Lambayeque</h2>
+    <p>El Chancay-Lambayeque y el río La Leche, con datos por hora de PHISIS (SENAMHI). Motupe, Olmos y Zaña no tienen estación pública en PHISIS, por eso no aparecen. Puchaca mide nivel en metros, no caudal.</p>
+    <div class="river-grid" id="lambRivers"></div>
+    <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Cirato: 4 dic 2026, 01:00. Puchaca: 3 dic 2026, 06:00 (con retraso).</p>
   </div>
   <div class="card">
     <h2>🏞️ Presa Poechos — agua guardada</h2>
@@ -350,6 +357,7 @@ footer a{color:#fff;font-weight:700}
       <li><b>UDEP / ECRMM — estaciones meteorológicas.</b> Temperatura, humedad, rocío, viento y lluvia de 7 estaciones. <a href="https://ecrmm.udep.edu.pe/Meteorologico/estaciones.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Meteorologico/estaciones.html</a> · API: <a href="https://ecrmm.udep.edu.pe/api/latest" target="_blank" rel="noopener">api/latest</a></li>
       <li><b>UDEP / ECRMM — radar de lluvia.</b> Mapa de lluvia estimada, cada pocos minutos, ~70 km alrededor de Piura. <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Radar/lluvia.html</a></li>
       <li><b>GORE Piura — datosh.</b> Informe diario (imagen/mapa) de ríos Piura y Chira y de la presa Poechos. <a href="https://servicios.regionpiura.gob.pe/datosh" target="_blank" rel="noopener">servicios.regionpiura.gob.pe/datosh</a></li>
+      <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora de las estaciones de Lambayeque (Cirato, Puchaca). Motupe, Olmos y Zaña no tienen estación pública en PHISIS. <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=monitoreo-hidrologico</a></li>
       <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia en ese momento). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
       <li><b>Open-Meteo — ECMWF IFS y GFS.</b> Pronóstico por punto Piura ciudad. <a href="https://open-meteo.com/" target="_blank" rel="noopener">open-meteo.com</a></li>
       <li><b>Ambiand — Ambiental Andina.</b> Pronóstico diario en imagen, con tabla de montos máximos por ciudad. <a href="https://x.com/AmbiandPeru" target="_blank" rel="noopener">x.com/AmbiandPeru</a></li>
@@ -360,7 +368,7 @@ footer a{color:#fff;font-weight:700}
     </ol>
     <h3>Método</h3>
     <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
-    <p><b>Baldes de río:</b> todos los baldes tienen el mismo tamaño. La altura del agua es el caudal de ese día frente a la escala escrita debajo de cada balde (0–3.600 m³/s en el Piura, 0–1.900 en el Chira, 0–60 en los canales). Las líneas son sólidas, cada una de un color distinto: amarillo, naranja, rojo, y gris oscuro para el desborde de 2017. Solo se dibujan líneas donde hay un umbral verificado.</p>
+    <p><b>Baldes de río:</b> todos los baldes tienen el mismo tamaño, pero cada uno usa la escala de su propio punto: 1,5 veces su umbral rojo. Tambogrande 0–1.800, Ñacara 0–1.650, Sánchez Cerro 0–3.600 (para que entre el desborde de 2017, 3.468), La Ardilla 0–2.700, Cirato 0–450 m³/s y Puchaca 0–6 m (nivel, no caudal). Los puntos sin umbral rojo verificado conservan la escala de su grupo (0–1.900 en el Chira, 0–60 en los canales). Las líneas son sólidas, cada una de un color distinto: amarillo, naranja, rojo, y gris oscuro para el desborde de 2017. Solo se dibujan líneas donde hay un umbral verificado.</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (3 dic frente a 2 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
     <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
@@ -466,13 +474,13 @@ const SNAPSHOT = {
      GORE: se actualiza con cada informe diario; null si no se publica. */
   aliviadero: 929.16,
   rivers: [
-    {group:"piura", name:"E.H. Tambogrande", value:324.13, prev:301.10, scale:3600, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:700,k:"o",l:"Naranja 700"},{v:1200,k:"r",l:"Rojo 1.200"}], explain:"Mide el río Piura aguas arriba, antes de la ciudad. Avisa con tiempo si viene una crecida."},
-    {group:"piura", name:"E.H. Ñacara", value:194.58, prev:160.90, scale:3600, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:800,k:"o",l:"Naranja 800"},{v:1100,k:"r",l:"Rojo 1.100"}], explain:"Mide el Piura entre Tambogrande y la ciudad. Confirma si la crecida sigue subiendo."},
+    {group:"piura", name:"E.H. Tambogrande", value:324.13, prev:301.10, scale:1800, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:700,k:"o",l:"Naranja 700"},{v:1200,k:"r",l:"Rojo 1.200"}], explain:"Mide el río Piura aguas arriba, antes de la ciudad. Avisa con tiempo si viene una crecida."},
+    {group:"piura", name:"E.H. Ñacara", value:194.58, prev:160.90, scale:1650, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:800,k:"o",l:"Naranja 800"},{v:1100,k:"r",l:"Rojo 1.100"}], explain:"Mide el Piura entre Tambogrande y la ciudad. Confirma si la crecida sigue subiendo."},
     {group:"piura", name:"Pte. Sánchez Cerro", value:385.08, prev:379.00, scale:3600, lines:[{v:900,k:"y",l:"Amarillo 900"},{v:1300,k:"o",l:"Naranja 1.300"},{v:1900,k:"r",l:"Rojo 1.900"},{v:3468,k:"d",l:"Desborde 2017: 3.468"}], explain:"Punto clave en Piura ciudad. Si el caudal sube mucho, se cierran los puentes."},
     {group:"chira", name:"E.H. Pte. Internacional", value:130.75, prev:159.00, scale:1900, lines:[], explain:"Caudal del Chira que entra desde Ecuador. Es el primer aviso de lo que viene río abajo."},
     {group:"chira", name:"Paraje Grande", value:180.70, prev:103.50, scale:1900, lines:[], explain:"Mide el Chira aguas arriba, en la zona de Lancones."},
     {group:"chira", name:"Ciruelo", value:162.82, prev:216.80, scale:1900, lines:[], explain:"Mide el Chira antes de llegar a la presa Poechos."},
-    {group:"chira", name:"E.H. La Ardilla", value:510.10, prev:858.80, scale:1900, lines:[{v:704,k:"y",l:"Amarillo 704"},{v:1083,k:"o",l:"Naranja 1.083"},{v:1798,k:"r",l:"Rojo 1.798"}], explain:"Mide el Chira ANTES de la presa Poechos. No es el mismo punto que el Río Chira de Sullana: río abajo la presa suelta agua y el caudal cambia."},
+    {group:"chira", name:"E.H. La Ardilla", value:510.10, prev:858.80, scale:2700, lines:[{v:704,k:"y",l:"Amarillo 704"},{v:1083,k:"o",l:"Naranja 1.083"},{v:1798,k:"r",l:"Rojo 1.798"}], explain:"Mide el Chira ANTES de la presa Poechos. No es el mismo punto que el Río Chira de Sullana: río abajo la presa suelta agua y el caudal cambia."},
     {group:"chira", name:"Entrada a Poechos", value:801.47, prev:null, scale:1900, lines:[], explain:"Agua que entra al reservorio Poechos. Si entra mucha, la presa guarda o suelta agua."},
     {group:"chira", name:"Río Chira (Sullana)", value:1002.50, prev:880.00, scale:1900, lines:[], explain:"Mide el Chira DESPUÉS de la presa Poechos, en Sullana. Es el que puede inundar campos y pueblos."},
     {group:"chira", name:"Check 29+900", value:48.20, prev:48.20, scale:1900, lines:[], explain:"Punto de control del Chira: mide cuánta agua pasa por ese tramo del río."},
@@ -480,7 +488,9 @@ const SNAPSHOT = {
     {group:"canal", name:"Canal Derivación", value:50.00, prev:50.00, scale:60, lines:[], explain:"Canal que deriva agua del Chira hacia Sullana y los cultivos."},
     {group:"canal", name:"Canal Norte", value:5.00, prev:5.00, scale:60, lines:[], explain:"Canal que lleva agua hacia el norte, a los cultivos."},
     {group:"canal", name:"Miguel Checa", value:0.03, prev:0.03, scale:60, lines:[], explain:"Canal pequeño que lleva agua del Chira a los cultivos."},
-    {group:"canal", name:"Huaypirá", value:0.05, prev:0.05, scale:60, lines:[], explain:"Canal pequeño de riego."}
+    {group:"canal", name:"Huaypirá", value:0.05, prev:0.05, scale:60, lines:[], explain:"Canal pequeño de riego."},
+    {group:"lamb", name:"E.H. Cirato (Chancay)", value:101.07, prev:null, scale:450, lines:[{v:173.21,k:"y",l:"Amarillo 173,21"},{v:249.29,k:"o",l:"Naranja 249,29"},{v:283.04,k:"r",l:"Rojo 283,04"}], explain:"Mide el caudal del Chancay-Lambayeque en su cuenca alta (Cajamarca), aguas arriba de Lambayeque.", src:"phisis", date:"4 dic 2026, 01:00, PHISIS / SENAMHI."},
+    {group:"lamb", name:"E.H. Puchaca (La Leche)", value:2.72, prev:null, scale:6, unit:"m", lines:[{v:2.72,k:"y",l:"Amarillo 2,72 m"},{v:3.30,k:"o",l:"Naranja 3,30 m"},{v:3.70,k:"r",l:"Rojo 3,70 m"}], explain:"Mide el NIVEL del río La Leche en Puchaca, en metros, no el caudal. Llegó al rojo (3,70 m) el 2 dic a las 18:00.", src:"phisis", date:"3 dic 2026, 06:00, PHISIS / SENAMHI."}
   ],
   forecast: [
     {day:"Jue 3 dic", ecmwf:7.4, gfs:0.3, emax:31.7, emin:25.4, gmax:32.6, gmin:26.7},
@@ -554,11 +564,12 @@ function renderMetar(){
 }
 const fmtFlow = v => v.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
 function trendHTML(r){
-  if(r.prev===null||r.prev===undefined) return `<p class="flow-trend nodata">Tendencia 24 h: sin dato el día anterior (el informe GORE es diario)</p>`;
+  const u = r.unit||"m³/s";
+  if(r.prev===null||r.prev===undefined) return `<p class="flow-trend nodata">Tendencia 24 h: sin dato el día anterior${r.src==="phisis"?" (PHISIS publica por hora)":" (el informe GORE es diario)"}</p>`;
   const d = r.value - r.prev, p = r.prev ? d/r.prev*100 : 0;
-  if(d===0) return `<p class="flow-trend flat">Tendencia 24 h: → igual que ayer (0 m³/s)</p>`;
+  if(d===0) return `<p class="flow-trend flat">Tendencia 24 h: → igual que ayer (0 ${u})</p>`;
   const arrow = d>0 ? "↑ creció" : "↓ bajó", cls = d>0 ? "up" : "down";
-  return `<p class="flow-trend ${cls}">Tendencia 24 h: ${arrow} ${fmtFlow(Math.abs(d))} m³/s (${p>0?"+":""}${p.toFixed(1)}% vs 2 dic)</p>`;
+  return `<p class="flow-trend ${cls}">Tendencia 24 h: ${arrow} ${fmtFlow(Math.abs(d))} ${u} (${p>0?"+":""}${p.toFixed(1)}% vs 2 dic)</p>`;
 }
 function flowCard(r){
   const pct = Math.max(1.5, Math.min(100, r.value/r.scale*100));
@@ -580,19 +591,20 @@ function flowCard(r){
     }
   }
   return `<div class="flow-card"><h3>${r.name}</h3>
-  <p class="flow-big">${fmtFlow(r.value)} <small>m³/s</small></p>
+  <p class="flow-big">${fmtFlow(r.value)} <small>${r.unit||"m³/s"}</small></p>
   <div class="flow-bucket"><div class="fill" style="height:${pct.toFixed(1)}%"></div>${lines}</div>
-  <p class="flow-scale">Escala del balde: 0 – ${r.scale.toLocaleString("es-PE")} m³/s</p>
+  <p class="flow-scale">Escala del balde: 0 – ${r.scale.toLocaleString("es-PE")} ${r.unit||"m³/s"}</p>
   ${legend}${status}
   <p class="flow-explain">${r.explain}${dynamic}</p>
   ${trendHTML(r)}
-  <p class="flow-date">Dato: 3 dic 2026, informe diario GORE (hora no publicada).</p></div>`;
+  <p class="flow-date">Dato: ${r.date||"3 dic 2026, informe diario GORE (hora no publicada)."}</p></div>`;
 }
 function renderRivers(){
   const g = grp => DATA.rivers.filter(r=>r.group===grp).map(flowCard).join("");
   document.getElementById("piuraRivers").innerHTML = g("piura");
   document.getElementById("chiraRivers").innerHTML = g("chira");
   document.getElementById("canalRivers").innerHTML = g("canal");
+  document.getElementById("lambRivers").innerHTML = g("lamb");
 }
 const fmtInt = v => (v===null||v===undefined) ? "sin dato" : v.toLocaleString("es-PE");
 function dengueChange(a,b,label,vs){
