@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 09:01",
-  "updated": "4 Dec 2026, 09:01 en Perú",
+  "generated_at_peru": "2026-12-04 09:16",
+  "updated": "4 Dec 2026, 09:16 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -47,7 +47,7 @@
       "d30": 97.6,
       "d7": 52.4,
       "h24": 21.4,
-      "h6": 6.4,
+      "h6": 4.6,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 28.22,
-      "hum": 84.29,
-      "dew": 25.35,
+      "t": 29.46,
+      "hum": 78.6,
+      "dew": 25.38,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,23 +84,23 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.34,
-      "hum": 89.1,
-      "dew": 26.41,
+      "t": 28.47,
+      "hum": 88.4,
+      "dew": 26.4,
       "wind": null,
       "rain": null,
-      "time": "08:30",
+      "time": "09:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.43,
-      "hum": 93.3,
-      "dew": 25.29,
-      "wind": 0.0,
+      "t": 27.01,
+      "hum": 93.1,
+      "dew": 25.84,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 19.3,
-      "hum": 88.65,
-      "dew": 17.4,
-      "wind": 1.2,
+      "t": 19.81,
+      "hum": 84.48,
+      "dew": 17.14,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -181,12 +181,12 @@
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 27,
+      "emoji": "☀️",
+      "label": "Soleado · Sin lluvia",
+      "t": 28,
       "dew": 25,
-      "obs": "2026-12-04T13:00:00.000Z",
-      "wind": "160° a 6 kt",
+      "obs": "2026-12-04T14:00:00.000Z",
+      "wind": "160° a 7 kt",
       "q": "Q1010"
     }
   ],
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T13:56:41+00:00",
-  "radar_png_updated": "2026-12-04T14:01:13+00:00"
+  "radar_gif_updated": "2026-12-04T14:11:56+00:00",
+  "radar_png_updated": "2026-12-04T14:16:14+00:00"
 }
