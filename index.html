@@ -318,7 +318,7 @@ footer a{color:#fff;font-weight:700}
       <option value="huancabamba">Huancabamba (Huancabamba, Huancabamba)</option>
       <option value="bayovar">Bayóvar (Sechura, Sechura)</option>
     </select>
-    <p>Ahora en Piura, según UDEP: <b><span id="nowPiura">30,7 °C</span></b>. Los modelos no siempre están de acuerdo en la lluvia: se muestran los dos, no se esconde la diferencia.</p>
+    <p id="forecastNow">Ahora en <span id="nowZoneName">Piura</span>, según UDEP: <b><span id="nowPiura">30,7 °C</span></b><span id="nowZoneTime"></span>. Los modelos no siempre están de acuerdo en la lluvia: se muestran los dos, no se esconde la diferencia.</p>
     <table class="stack">
       <thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
       <tbody id="forecastBody"></tbody>
@@ -606,7 +606,6 @@ function renderTemp(){
     <p><span class="big">${s.t.toLocaleString("es-PE")} °C</span><br><span class="small">último dato: ${s.time} en Perú</span></p>
     <p>Humedad ${s.hum}% · Punto de rocío ${s.dew} °C<br>Viento ${s.wind===null?"sin dato":s.wind+" km/h"} · Lluvia actual ${s.rain===null?"sin dato":s.rain+" mm/h"}${s.note?"<br>"+s.note:""}</p>
     </div>`).join("");
-  const p = DATA.temp.piura; if(p) document.getElementById("nowPiura").textContent = p.t.toLocaleString("es-PE")+" °C";
 }
 function fmtPeru(iso){ if(!iso) return ""; try{ return new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date(iso)); }catch(e){ return ""; } }
 function renderMetar(){
@@ -873,6 +872,10 @@ function renderForecast(){
   const z = FORECAST_ZONES[FORECAST_ZONE];
   const rows = DATA.forecasts[FORECAST_ZONE];
   document.getElementById("forecastTitle").textContent = "🔮 Pronóstico para " + z.name + " (" + z.loc + ")";
+  const now = DATA.temp[FORECAST_ZONE];
+  document.getElementById("nowZoneName").textContent = FORECAST_ZONE==="piura" ? "Piura" : z.name;
+  document.getElementById("nowPiura").textContent = now ? now.t.toLocaleString("es-PE")+" °C" : "sin dato";
+  document.getElementById("nowZoneTime").textContent = now && now.time ? " (último dato: " + now.time + " en Perú)" : "";
   const src = document.getElementById("forecastSource");
   src.textContent = "Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Pronóstico por punto " + z.name + " (" + z.lat + ", " + z.lon + ")" + (z.exact ? " — coordenada de la estación" : " — punto de la ciudad, aproximado") + ", celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.";
   if(!rows || !rows.length){
