@@ -35,6 +35,17 @@ STATIONS = {
 }
 # La API de la UDEP devuelve las estaciones con estas claves.
 UDEP_KEYS = ["piura", "chavez", "paita", "morropon", "negritos", "huancabamba", "bayovar"]
+# Zonas del pronóstico Open-Meteo, en el orden fijo de Renzo.
+# Piura y Chávez con coordenada exacta; las demás, punto de la ciudad (aprox.).
+FORECAST_ZONES = {
+    "piura":       (-5.19, -80.63),
+    "chavez":      (-5.137359, -80.305831),
+    "paita":       (-5.01, -80.97),
+    "morropon":    (-5.25, -80.00),
+    "negritos":    (-4.654428, -81.3056025),
+    "huancabamba": (-5.4220777, -79.5174150),
+    "bayovar":     (-5.8211101, -81.0382015),
+}
 METAR_IDS = ["SPUR", "SPME", "SPYL", "SPHI", "SPRU"]
 METAR_CITY = {"SPUR": "Piura", "SPME": "Tumbes", "SPYL": "Talara", "SPHI": "Chiclayo", "SPRU": "Trujillo"}
 
@@ -202,32 +213,44 @@ def main():
     else:
         status["udep_rain"] = "sin dato nuevo"
 
-    # ---- 3) Open-Meteo: pronóstico ECMWF + GFS, 3 días ----
-    try:
-        url = ("https://api.open-meteo.com/v1/forecast?latitude=-5.19&longitude=-80.63"
-               "&daily=precipitation_sum,temperature_2m_max,temperature_2m_min"
-               "&models=ecmwf_ifs,gfs_seamless&timezone=America%2FLima&forecast_days=3")
-        fc = fetch_json(url, timeout=30)
-        daily = fc.get("daily", {})
-        days = daily.get("time", [])
-        forecast = []
-        for i, day in enumerate(days):
-            forecast.append({
-                "day": day,
-                "ecmwf": daily.get("precipitation_sum_ecmwf_ifs", [None] * len(days))[i],
-                "gfs": daily.get("precipitation_sum_gfs_seamless", [None] * len(days))[i],
-                "emax": daily.get("temperature_2m_max_ecmwf_ifs", [None] * len(days))[i],
-                "emin": daily.get("temperature_2m_min_ecmwf_ifs", [None] * len(days))[i],
-                "gmax": daily.get("temperature_2m_max_gfs_seamless", [None] * len(days))[i],
-                "gmin": daily.get("temperature_2m_min_gfs_seamless", [None] * len(days))[i],
-            })
-        if forecast:
-            out["forecast"] = forecast
-            status["openmeteo"] = "ok"
-        else:
-            status["openmeteo"] = "sin dato nuevo"
-    except Exception as e:  # noqa: BLE001
-        status["openmeteo"] = f"sin dato nuevo: {e}"
+    # ---- 3) Open-Meteo: pronóstico ECMWF + GFS, 5 días, 7 zonas ----
+    # Se conserva el pronóstico anterior de cada zona si su llamada falla
+    # (por ejemplo, límite diario de Open-Meteo): nunca se inventa.
+    prev_forecasts = prev.get("forecasts") or {}
+    if prev.get("forecast") and "piura" not in prev_forecasts:
+        prev_forecasts["piura"] = prev["forecast"]
+    forecasts = dict(prev_forecasts)
+    fc_ok = []
+    for key in UDEP_KEYS:
+        lat, lon = FORECAST_ZONES[key]
+        try:
+            url = (f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
+                   "&daily=precipitation_sum,temperature_2m_max,temperature_2m_min"
+                   "&models=ecmwf_ifs,gfs_seamless&timezone=America%2FLima&forecast_days=5")
+            fc = fetch_json(url, timeout=30)
+            daily = fc.get("daily", {})
+            days = daily.get("time", [])
+            zone_fc = []
+            for i, day in enumerate(days):
+                zone_fc.append({
+                    "day": day,
+                    "ecmwf": daily.get("precipitation_sum_ecmwf_ifs", [None] * len(days))[i],
+                    "gfs": daily.get("precipitation_sum_gfs_seamless", [None] * len(days))[i],
+                    "emax": daily.get("temperature_2m_max_ecmwf_ifs", [None] * len(days))[i],
+                    "emin": daily.get("temperature_2m_min_ecmwf_ifs", [None] * len(days))[i],
+                    "gmax": daily.get("temperature_2m_max_gfs_seamless", [None] * len(days))[i],
+                    "gmin": daily.get("temperature_2m_min_gfs_seamless", [None] * len(days))[i],
+                })
+            if zone_fc:
+                forecasts[key] = zone_fc
+                fc_ok.append(key)
+        except Exception:  # noqa: BLE001 - se conserva el último bueno de esa zona
+            continue
+    out["forecasts"] = forecasts
+    if forecasts.get("piura"):
+        out["forecast"] = forecasts["piura"]  # compatibilidad: Piura por defecto
+    status["openmeteo"] = (f"ok ({len(fc_ok)} de {len(UDEP_KEYS)} zonas)"
+                           if fc_ok else "sin dato nuevo")
 
     # ---- 4) METAR: aeropuertos ----
     try:
@@ -262,6 +285,12 @@ def main():
         status["metar"] = f"sin dato nuevo: {e}"
 
     out["status"] = status
+    # Orden fijo de estaciones (Renzo): el dict heredado del data.json anterior
+    # puede venir en orden alfabético y Python conserva ese orden al actualizar
+    # claves existentes; por eso la web salía con Bayóvar primero.
+    for _k in ("rain", "temp"):
+        if isinstance(out.get(_k), dict):
+            out[_k] = {k: out[_k][k] for k in UDEP_KEYS if k in out[_k]}
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
