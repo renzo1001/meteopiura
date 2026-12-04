@@ -357,7 +357,7 @@ def main():
                                          cwd=ROOT, check=True, timeout=60)
                             subprocess.run(["git", "-c", "user.name=MeteoPiura bot",
                                           "-c", "user.email=bot@meteopiura.local",
-                                          "commit", "-m", "Actualizar animación rápida del radar"],
+                                          "commit", "-m", "[CF-Pages-Skip] Actualizar animación rápida del radar"],
                                          cwd=ROOT, check=True, timeout=60)
                             subprocess.run(["git", "push"], cwd=ROOT, check=True, timeout=120)
                             status["radar_fast_gif"] += " y publicado"
