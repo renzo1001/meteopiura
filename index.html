@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MeteoPiura — Piura hoy: lluvia, ríos y pronóstico en un vistazo</title>
 <meta name="description" content="Lluvia, temperatura, ríos y pronóstico en Piura, con datos de la UDEP, GORE Piura, METAR y Open-Meteo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MeteoPiura — Piura hoy: lluvia, ríos y pronóstico en un vistazo">
+<meta property="og:description" content="Lluvia, temperatura, ríos y pronóstico en Piura, con datos de la UDEP, GORE Piura, METAR y Open-Meteo.">
+<meta property="og:url" content="https://meteopiura.pages.dev/">
+<meta property="og:image" content="https://meteopiura.pages.dev/assets/og-meteopiura.png">
+<meta property="og:image:alt" content="MeteoPiura — lluvia, ríos y pronóstico en Piura">
 <style>
 *{box-sizing:border-box}
 :root{--navy:#14264A;--blue:#2B5FC7;--beige:#F4EDE1;--terra:#C65D2E;--green:#2E7D32;--amber:#E6A200;--red:#C62828;--ink:#1c2333;--muted:#5a6478;--card:#fff;--line:#e3ddd0}
@@ -183,6 +189,10 @@ main{padding-top:14px;overflow-x:clip}
 .alert-ok.lv-y{background:#fef9d7;border-left-color:#eab308}.alert-ok.lv-y b{color:#713f12}
 .alert-ok.lv-o{background:#ffedd5;border-left-color:#f97316}.alert-ok.lv-o b{color:#9a3412}
 .alert-ok.lv-r{background:#fee2e2;border-left-color:#dc2626}.alert-ok.lv-r b{color:#991b1b}
+.share-row{margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.share-row a{display:inline-block;padding:9px 14px;border-radius:99px;font-weight:700;font-size:.92rem;text-decoration:none;color:#fff}
+.share-row a.wa{background:#25D366}
+.share-row a.fb{background:#1877F2}
 .flow-card{border-radius:18px;border:1px solid var(--line);border-top:6px solid #94a3b8;background:#fbfdff;padding:14px;min-width:0}
 .river-grid>*{min-width:0}
 .flow-card.s-g{border-top-color:#22a559}.flow-card.s-y{border-top-color:#eab308;background:#fffdf0}.flow-card.s-o{border-top-color:#f97316;background:#fff8f1}.flow-card.s-r{border-top-color:#dc2626;background:#fff5f5}
@@ -333,7 +343,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
 <!-- ============ RÍOS HOY ============ -->
 <section class="view" id="view-rios">
   <p><label><b>Departamento:</b> <select id="riverDept" onchange="showDept(this.value)"><option value="piura" selected>Piura</option><option value="lamb">Lambayeque</option><option value="tumb">Tumbes</option></select></label></p>
-  <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez bajó por debajo del umbral amarillo (547,17 m³/s, 4 dic 11:00).</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo.</p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche está justo en su umbral amarillo (2,72 m en Puchaca).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes en El Tigre está por encima del umbral rojo (1.411,15 m³/s, 4 dic 11:00) y en Cabo Inga también (1.030,59 m³/s, 4 dic 10:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p></div>
+  <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez bajó por debajo del umbral amarillo (547,17 m³/s, 4 dic 11:00).</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo.</p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche está justo en su umbral amarillo (2,72 m en Puchaca).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes en El Tigre está por encima del umbral rojo (1.411,15 m³/s, 4 dic 11:00) y en Cabo Inga también (1.030,59 m³/s, 4 dic 10:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p></div>
   <div class="card" data-dept="piura">
     <h2>🌊 Río Piura — caudal en m³/s</h2>
     <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. El número grande es la última hora de PHISIS (SENAMHI), con su fecha y hora; el dato diario del GORE queda como etiqueta debajo. En la ciudad, la estación de PHISIS se llama Puente Eguiguren, no Sánchez Cerro.</p>
@@ -1225,6 +1235,16 @@ function showView(v){
 function showDept(d){
   document.querySelectorAll("#view-rios .card[data-dept]").forEach(c=>{ c.style.display = c.dataset.dept===d ? "" : "none"; });
   document.querySelectorAll("#view-rios .alert-dept").forEach(p=>{ p.style.display = p.dataset.dept===d ? "" : "none"; });
+  updateShare();
+}
+function updateShare(){
+  const sel=document.getElementById("riverDept");
+  const label=sel?sel.options[sel.selectedIndex].text:"Piura";
+  const vis=[...document.querySelectorAll("#view-rios .alert-dept")].find(p=>p.style.display!=="none");
+  const txt=vis?vis.textContent.replace(/\s+/g," ").trim():"";
+  const fecha=new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date());
+  const msg="MeteoPiura (no oficial) — "+fecha+" (hora Perú). "+label+": "+txt+" https://meteopiura.pages.dev";
+  const a=document.getElementById("shareWa"); if(a) a.href="https://wa.me/?text="+encodeURIComponent(msg);
 }
 function showRadar(which){
   document.getElementById("radarFast").style.display = which==="fast"?"block":"none";
