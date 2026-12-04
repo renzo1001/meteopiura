@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 07:16",
-  "updated": "4 Dec 2026, 07:16 en Perú",
+  "generated_at_peru": "2026-12-04 07:31",
+  "updated": "4 Dec 2026, 07:31 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.09,
-      "hum": 95.4,
-      "dew": 24.33,
+      "t": 25.84,
+      "hum": 94.9,
+      "dew": 24.99,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "06:50"
+      "time": "07:20"
     },
     "paita": {
       "name": "Paita",
@@ -245,7 +245,7 @@
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "sin cambios"
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T12:09:53+00:00",
-  "radar_png_updated": "2026-12-04T12:16:12+00:00"
+  "radar_gif_updated": "2026-12-04T12:25:08+00:00",
+  "radar_png_updated": "2026-12-04T12:31:13+00:00"
 }
