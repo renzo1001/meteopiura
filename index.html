@@ -95,13 +95,12 @@ footer a{color:#fff;font-weight:700}
 .dengue-big{font-size:2rem;font-weight:800;color:var(--navy);line-height:1.05;margin:8px 0 0}
 .dengue-piura{font-size:1.4rem;font-weight:800;color:var(--terra);line-height:1.1;margin:6px 0 0}
 .dengue-detail{font-size:.9rem;margin:8px 0 0}
-.dengue-change{font-size:1rem;font-weight:700;border-radius:8px;padding:8px 10px;margin:6px 0}
-.dengue-change.up{color:#92400e;background:#fef3c7}
-.dengue-change.down{color:#166534;background:#dcfce7}
-.dengue-change.flat{color:#475569;background:#f1f5f9}
-.dengue-change.nodata{color:var(--muted);background:#f7f3ea;font-weight:400}
 .dengue-update{background:#eef2fb;border:2px solid var(--navy);border-radius:10px;padding:10px 12px;font-size:.95rem;margin-bottom:10px}
 .dengue-update h3{margin:0 0 4px;color:var(--navy)}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0;font-size:.85rem}
+.map-chip{display:inline-flex;align-items:center;gap:5px}
+.map-chip i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #cbd5e1}
+#dengueMap svg path{cursor:pointer}
 .dept-piura{background:#fbe9dd !important}
 .dept-piura td{font-weight:800;color:var(--navy)}
 .dept-tag{display:inline-block;background:var(--terra);color:#fff;font-size:.75rem;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
@@ -267,18 +266,29 @@ footer a{color:#fff;font-weight:700}
 
   <div class="card">
     <h2>🦟 Dengue por departamento</h2>
-    <p>Casos acumulados en 2026, confirmados + probables, ordenados de mayor a menor. Reporte del 3 dic 2026, corte 8:00 a. m.</p>
+    <p id="dengueDeptIntro">Casos de los últimos 2 meses (SE 41–48 · 11 oct–3 dic 2026), confirmados + probables, ordenados de mayor a menor.</p>
+    <p><label><b>Periodo:</b> <select id="dengueWindow" onchange="changeDengueWindow(this.value)">
+      <option value="week">Última semana (SE 47 · 22–28 nov)</option>
+      <option value="fortnight">Últimos 15 días (SE 47–48 · 22 nov–3 dic)</option>
+      <option value="month">Último mes (SE 45–48 · 8 nov–3 dic)</option>
+      <option value="months2" selected>Últimos 2 meses (SE 41–48 · 11 oct–3 dic)</option>
+      <option value="year">Último año (acumulado 2026)</option>
+    </select></label></p>
     <table class="stack">
       <thead><tr><th>#</th><th>Departamento</th><th>Casos</th></tr></thead>
       <tbody id="dengueDeptTable"></tbody>
     </table>
-    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m., 3 dic 2026, vía interactivo EnLínea.pe. Lima 15.289 incluye DIRIS Lima Norte 7.327, Lima Sur 3.492, Lima Centro 2.668, Lima Este 974 y Lima Región 828. Huancavelica y Tacna figuran con 0 casos en el mapa del CDC; no aparecen en la tabla del interactivo, que solo lista jurisdicciones con casos.</p>
+    <h3>🗺️ Mapa del Perú por casos</h3>
+    <p class="small">Toca un departamento para ver sus casos en el periodo elegido.</p>
+    <div id="dengueMap"><p class="small">Cargando mapa…</p></div>
+    <p id="dengueMapDetail" class="small"></p>
+    <div id="dengueMapLegend" class="map-legend"></div>
+    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m., 3 dic 2026, vía interactivo EnLínea.pe. Lima 15.289 incluye DIRIS Lima Norte 7.327, Lima Sur 3.492, Lima Centro 2.668, Lima Este 974 y Lima Región 828. Huancavelica y Tacna figuran con 0 casos en el mapa del CDC; no aparecen en la tabla del interactivo, que solo lista jurisdicciones con casos. La SE 48 va parcial (corte 3 dic 08:00) y las últimas semanas pueden subir con notificaciones tardías.</p>
   </div>
 
   <div class="card">
     <h2>¿Cómo cambió de ayer a hoy?</h2>
     <p>Comparación del último reporte (t) con el del día anterior (t-1). El cambio diario incluye casos notificados tarde, así que el total puede subir aunque ese día no haya habido tantos casos nuevos.</p>
-    <div id="dengueChange"></div>
     <table class="stack">
       <thead><tr><th>Lugar</th><th>Hoy (t)</th><th>Ayer (t-1)</th><th>Cambio</th></tr></thead>
       <tbody id="dengueTable"></tbody>
@@ -370,7 +380,7 @@ footer a{color:#fff;font-weight:700}
     </ol>
     <h3>Método</h3>
     <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
-    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es el promedio del día + 20 %. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los puntos del Chira y los canales solo tienen el dato diario del GORE, sin datos por hora, por eso muestran el valor diario sin gráfico.</p>
+    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es el promedio del día + 20 %. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora.</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (3 dic frente a 2 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
     <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
@@ -444,8 +454,8 @@ const SNAPSHOT = {
      Este bloque NO se actualiza solo con scripts/sync.py: es manual, un
      reporte por día laborable. */
   dengue: {
-    t:  {fecha:"3 dic 2026", total:140594, confirmados:96032, probables:44562, fallecidosConf:164, fallecidosInv:40, piura:23133, libertad:28742, lambayeque:24145},
-    t1: {fecha:"2 dic 2026", total:135883, confirmados:93050, probables:null, fallecidosConf:143, fallecidosInv:null, piura:22538, libertad:27946, lambayeque:23106},
+    t:  {fecha:"3 dic 2026", total:140594, confirmados:96032, probables:44562, fallecidosConf:164, fallecidosInv:40, piura:23133, libertad:28742, lambayeque:24145, tumbes:3571, lima:15289, limaMetro:14461},
+    t1: {fecha:"2 dic 2026", total:135883, confirmados:93050, probables:null, fallecidosConf:143, fallecidosInv:null, piura:22538, libertad:27946, lambayeque:23106, tumbes:null, lima:null, limaMetro:13240},
     t2: {fecha:"1 dic 2026", total:130461, confirmados:null, probables:null, fallecidosConf:133, fallecidosInv:null, piura:null, libertad:null, lambayeque:null},
     /* Lista completa de departamentos, casos acumulados 2026 (confirmados +
        probables), reporte del 3 dic 2026, corte 8:00 a. m., CDC-MINSA Sala
@@ -467,7 +477,43 @@ const SNAPSHOT = {
       {name:"Apurímac", cases:13}, {name:"Arequipa", cases:9},
       {name:"Moquegua", cases:2}, {name:"Huancavelica", cases:0},
       {name:"Tacna", cases:0}
-    ]
+    ],
+    /* Casos por semana epidemiológica SE 41–48 de 2026 (confirmados +
+       probables), extraídos de la tabla semanal por departamento del
+       interactivo EnLínea.pe (datos CDC-MINSA, corte 3 dic 2026 08:00).
+       Cada lista tiene 8 valores en orden SE 41, 42, 43, 44, 45, 46, 47, 48.
+       "Lima" suma sus 4 DIRIS + Lima Región por semana. La SE 48 va parcial
+       (corte 3 dic 08:00) y las últimas semanas pueden subir con
+       notificaciones tardías. Ventanas del desplegable: semana = SE 47
+       (última completa); 15 días = SE 47+48; mes = SE 45–48; 2 meses =
+       SE 41–48; año = acumulados de "departamentos". */
+    weekly: {
+      "Amazonas":[73,68,67,75,87,114,107,4],
+      "Áncash":[198,292,427,696,679,870,1055,210],
+      "Apurímac":[0,0,0,0,0,1,2,1],
+      "Arequipa":[0,0,0,0,0,4,5,0],
+      "Ayacucho":[3,3,2,1,2,1,2,1],
+      "Cajamarca":[34,24,35,81,66,166,251,53],
+      "Callao":[16,20,29,56,93,95,143,40],
+      "Cusco":[39,32,48,58,52,81,151,30],
+      "Huancavelica":[0,0,0,0,0,0,0,0],
+      "Huánuco":[74,113,114,168,227,231,257,44],
+      "Ica":[15,16,29,48,77,145,219,38],
+      "Junín":[65,98,94,131,126,136,191,25],
+      "La Libertad":[1664,2085,2368,2636,2842,2841,1622,160],
+      "Lambayeque":[1497,1818,1930,2497,2747,2395,1482,204],
+      "Lima":[333,435,616,1200,1583,2129,2567,447],
+      "Loreto":[149,195,209,299,419,667,610,109],
+      "Madre de Dios":[124,143,166,283,382,172,64,4],
+      "Moquegua":[0,0,0,0,0,0,2,0],
+      "Pasco":[105,101,92,100,61,86,61,7],
+      "Piura":[860,1018,1302,2058,2503,2575,1769,247],
+      "Puno":[0,0,0,1,1,8,3,1],
+      "San Martín":[296,319,332,402,426,620,559,101],
+      "Tacna":[0,0,0,0,0,0,0,0],
+      "Tumbes":[148,145,151,267,362,459,217,38],
+      "Ucayali":[145,175,227,314,357,414,352,35]
+    }
   },
   /* Caudales GORE datosh, 3 dic 2026 (mapa). "prev" es el caudal de las 07h
      del informe oficial del 2 dic 2026 (PDF datos_hidrometeorologicos_2026-12-02,
@@ -584,14 +630,17 @@ function niceStep(raw){
   return (n<1.5?1:n<3.5?2:n<7.5?5:10)*p;
 }
 function chartHTML(r){
-  // Gráfico de tendencia de las últimas 24 h (datos por hora de PHISIS).
-  // series: [["3 dic, 04:00", 300.12], ["3 dic, 05:00", null], ...] en orden
-  // cronológico (null = hueco sin dato: la línea se corta ahí).
-  // Eje X: tiempo, ventana de 24 h, con la hora local. Eje Y: caudal, de 0
-  // hasta el umbral rojo + 500 m³/s (o el promedio diario + 20 % si no hay
-  // umbral rojo), con las líneas de alerta amarilla y roja. El área azul es
-  // el nivel del agua; las líneas de umbral van POR ENCIMA del área.
-  const s = r.series;
+  // Gráfico de tendencia: datos por hora de PHISIS (ventana 24 h) o datos
+  // diarios del GORE (ventana 7 días, campo `daily`).
+  // series/daily: [["3 dic, 04:00", 300.12], ["3 dic, 05:00", null], ...] o
+  // [["27 nov", 300.12], ...] en orden cronológico (null = hueco sin dato:
+  // la línea se corta ahí).
+  // Eje X: tiempo (hora local o días). Eje Y: caudal, de 0 hasta el umbral
+  // rojo + 500 m³/s (o el promedio + 20 % si no hay umbral rojo), con las
+  // líneas de alerta amarilla y roja. El área azul es el nivel del agua;
+  // las líneas de umbral van POR ENCIMA del área.
+  const s = r.series || r.daily;
+  const isDaily = !r.series && !!r.daily;
   if(!s) return "";
   const pts = s.map(p=>({t:p[0], v:p[1]})).filter(p=>p.v!==null&&p.v!==undefined);
   if(pts.length < 2) return "";
@@ -621,7 +670,7 @@ function chartHTML(r){
   for(let v=y0; v<=y1+1e-9; v+=step){
     grid += `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#e5e7eb" stroke-width="1"/><text x="${ML-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#5b6b82">${fmtY(v)}</text>`;
   }
-  const ticks = [0, Math.round((s.length-1)/4), Math.round((s.length-1)/2), Math.round(3*(s.length-1)/4), s.length-1];
+  const ticks = isDaily ? s.map((_,i)=>i) : [0, Math.round((s.length-1)/4), Math.round((s.length-1)/2), Math.round(3*(s.length-1)/4), s.length-1];
   let xticks = "";
   ticks.forEach(i=>{
     const hour = s[i][0].split(", ")[1] || s[i][0];
@@ -651,7 +700,8 @@ function chartHTML(r){
     }
   });
   const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución del caudal en las últimas 24 horas">${grid}${xticks}${shapes}${tlines}</svg><p class="chart-labels"><span>${s[0][0]}</span><span>Últimas 24 h · mín ${fmtFlow(min)} · máx ${fmtFlow(max)} ${u}</span><span>${s[s.length-1][0]}</span></p></div>`;
+  const windowLabel = isDaily ? "Últimos 7 días" : "Últimas 24 h";
+  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución del caudal en ${isDaily ? "los últimos 7 días" : "las últimas 24 horas"}">${grid}${xticks}${shapes}${tlines}</svg><p class="chart-labels"><span>${s[0][0]}</span><span>${windowLabel} · mín ${fmtFlow(min)} · máx ${fmtFlow(max)} ${u}</span><span>${s[s.length-1][0]}</span></p></div>`;
 }
 function flowCard(r){
   const u = r.unit||"m³/s";
@@ -713,14 +763,6 @@ function renderRivers(){
   document.getElementById("tumbRivers").innerHTML = g("tumb");
 }
 const fmtInt = v => (v===null||v===undefined) ? "sin dato" : v.toLocaleString("es-PE");
-function dengueChange(a,b,label,vs){
-  vs = vs || "vs ayer";
-  if(a===null||a===undefined||b===null||b===undefined) return `<p class="dengue-change nodata">${label}: sin dato verificado para comparar.</p>`;
-  const d=a-b, p=b?d/b*100:0;
-  if(d===0) return `<p class="dengue-change flat">${label}: → igual que ayer (${fmtInt(a)} casos).</p>`;
-  const arrow=d>0?"↑ creció":"↓ bajó", cls=d>0?"up":"down";
-  return `<p class="dengue-change ${cls}">${label}: ${arrow} ${fmtInt(Math.abs(d))} casos (${p>0?"+":""}${p.toFixed(1)}% ${vs}).</p>`;
-}
 function dengueCard(d,label){
   const fallec = (d.fallecidosInv===null||d.fallecidosInv===undefined)
     ? `${fmtInt(d.fallecidosConf)} confirmados`
@@ -735,11 +777,10 @@ function renderDengue(){
   const dg = DATA.dengue; if(!dg) return;
   const days = [["Hoy (t)",dg.t],["Ayer (t-1)",dg.t1],["Hace 2 días (t-2)",dg.t2]];
   document.getElementById("dengueGrid").innerHTML = days.map(([l,d])=>dengueCard(d,l)).join("");
-  document.getElementById("dengueChange").innerHTML =
-    dengueChange(dg.t.total,dg.t1.total,"Perú") +
-    dengueChange(dg.t.piura,dg.t1.piura,"Piura") +
-    dengueChange(dg.t1.total,dg.t2.total,"Perú, del 1 al 2 dic","vs el 1 dic");
-  const rows = [["Perú",dg.t.total,dg.t1.total],["Piura",dg.t.piura,dg.t1.piura],["La Libertad",dg.t.libertad,dg.t1.libertad],["Lambayeque",dg.t.lambayeque,dg.t1.lambayeque]];
+  // "Lima Metropolitana (DIRIS)" son las 4 DIRIS de Lima ciudad (sin Lima
+  // Región): 14.461 el 3 dic y 13.240 el 2 dic (CDC, vía RPP). Tumbes el 2 dic
+  // no está publicado: queda "sin dato" hasta la próxima rotación.
+  const rows = [["Perú",dg.t.total,dg.t1.total],["Piura",dg.t.piura,dg.t1.piura],["La Libertad",dg.t.libertad,dg.t1.libertad],["Lambayeque",dg.t.lambayeque,dg.t1.lambayeque],["Lima Metropolitana (DIRIS)",dg.t.limaMetro,dg.t1.limaMetro],["Tumbes",dg.t.tumbes,dg.t1.tumbes]];
   document.getElementById("dengueTable").innerHTML = rows.map(([name,a,b])=>{
     let ch = "sin dato";
     if(a!==null&&a!==undefined&&b!==null&&b!==undefined){
@@ -748,13 +789,76 @@ function renderDengue(){
     }
     return `<tr><td data-label="Lugar"><b>${name}</b></td><td data-label="Hoy (t)">${fmtInt(a)}</td><td data-label="Ayer (t-1)">${fmtInt(b)}</td><td data-label="Cambio">${ch}</td></tr>`;
   }).join("");
-  const deptEl = document.getElementById("dengueDeptTable");
-  if(deptEl && dg.departamentos){
-    deptEl.innerHTML = dg.departamentos.map((d,i)=>{
-      const isPiura = d.name==="Piura";
-      return `<tr${isPiura?' class="dept-piura"':""}><td data-label="#">${i+1}</td><td data-label="Departamento">${d.name}${isPiura?'<span class="dept-tag">Piura · 3.º</span>':""}</td><td data-label="Casos">${fmtInt(d.cases)}</td></tr>`;
-    }).join("") + `<tr><td data-label="#"></td><td data-label="Departamento"><b>Total Perú</b></td><td data-label="Casos"><b>${fmtInt(dg.departamentos.reduce((s,d)=>s+d.cases,0))}</b></td></tr>`;
+  renderDengueDept();
+}
+/* Lista y mapa de dengue por periodo. Ventanas en semanas epidemiológicas
+   (así publica el CDC): semana = SE 47 (última completa); 15 días =
+   SE 47+48; mes = SE 45–48; 2 meses = SE 41–48; año = acumulados 2026. */
+const DENGUE_WINDOWS = {
+  week:     {label:"Última semana (SE 47 · 22–28 nov)", idx:[6], intro:"Casos de la última semana completa (SE 47 · 22–28 nov 2026), confirmados + probables, ordenados de mayor a menor."},
+  fortnight: {label:"Últimos 15 días (SE 47–48 · 22 nov–3 dic)", idx:[6,7], intro:"Casos de los últimos 15 días (SE 47–48 · 22 nov–3 dic 2026), confirmados + probables, ordenados de mayor a menor."},
+  month:    {label:"Último mes (SE 45–48 · 8 nov–3 dic)", idx:[4,5,6,7], intro:"Casos del último mes (SE 45–48 · 8 nov–3 dic 2026), confirmados + probables, ordenados de mayor a menor."},
+  months2:  {label:"Últimos 2 meses (SE 41–48 · 11 oct–3 dic)", idx:[0,1,2,3,4,5,6,7], intro:"Casos de los últimos 2 meses (SE 41–48 · 11 oct–3 dic 2026), confirmados + probables, ordenados de mayor a menor."},
+  year:     {label:"Último año (acumulado 2026)", idx:null, intro:"Casos acumulados en 2026, confirmados + probables, ordenados de mayor a menor. Reporte del 3 dic 2026, corte 8:00 a. m."}
+};
+let dengueWindow = "months2";
+function dengueCasesFor(name, w){
+  const dg = DATA.dengue;
+  if(w==="year"){
+    const d = dg.departamentos.find(x=>x.name===name);
+    return d ? d.cases : 0;
   }
+  const arr = dg.weekly[name]; if(!arr) return 0;
+  return DENGUE_WINDOWS[w].idx.reduce((s,i)=>s+(arr[i]||0),0);
+}
+function changeDengueWindow(w){ dengueWindow = w; renderDengueDept(); }
+function renderDengueDept(){
+  const dg = DATA.dengue; if(!dg) return;
+  const w = dengueWindow;
+  const rows = dg.departamentos.map(d=>({name:d.name, cases:dengueCasesFor(d.name,w)})).sort((a,b)=>b.cases-a.cases);
+  const total = rows.reduce((s,r)=>s+r.cases,0);
+  const piuraRank = rows.findIndex(r=>r.name==="Piura")+1;
+  document.getElementById("dengueDeptIntro").textContent = DENGUE_WINDOWS[w].intro;
+  document.getElementById("dengueDeptTable").innerHTML = rows.map((r,i)=>{
+    const isPiura = r.name==="Piura";
+    return `<tr${isPiura?' class="dept-piura"':""}><td data-label="#">${i+1}</td><td data-label="Departamento">${r.name}${isPiura?`<span class="dept-tag">Piura · ${piuraRank}.º</span>`:""}</td><td data-label="Casos">${fmtInt(r.cases)}</td></tr>`;
+  }).join("") + `<tr><td data-label="#"></td><td data-label="Departamento"><b>Total Perú</b></td><td data-label="Casos"><b>${fmtInt(total)}</b></td></tr>`;
+  renderDengueMap(rows);
+}
+function dengueColor(v){
+  if(!v) return "#eef2f7";
+  if(v<100) return "#fde9c8";
+  if(v<500) return "#f6c88f";
+  if(v<2000) return "#e89a5f";
+  if(v<10000) return "#c65a35";
+  return "#8f2f1d";
+}
+const normName = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
+let peruGeo = null;
+function renderDengueMap(rows){
+  const el = document.getElementById("dengueMap"); if(!el) return;
+  const byName = {}; rows.forEach(r=>byName[normName(r.name)]=r.cases);
+  const draw = ()=>{
+    if(!peruGeo) return;
+    const W=300, H=420, k=21.86, lon0=-81.86, lat0=0.20;
+    const X = lon => (lon-lon0)*0.987*k;
+    const Y = lat => (lat0-lat)*k+2;
+    const paths = peruGeo.features.map(f=>{
+      const cases = byName[normName(f.properties.NOMBDEP)]||0;
+      const geoms = f.geometry.type==="MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates];
+      const d = geoms.map(poly=>poly.map(ring=>"M"+ring.map(pt=>X(pt[0]).toFixed(1)+","+Y(pt[1]).toFixed(1)).join(" L")+" Z").join(" ")).join(" ");
+      const disp = (DATA.dengue.departamentos.find(x=>normName(x.name)===normName(f.properties.NOMBDEP))||{}).name || f.properties.NOMBDEP;
+      return `<path d="${d}" fill="${dengueColor(cases)}" stroke="#ffffff" stroke-width="0.8" onclick="dengueMapPick('${disp.replace(/'/g,"")}')"><title>${disp}: ${cases.toLocaleString("es-PE")} casos</title></path>`;
+    }).join("");
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto" role="img" aria-label="Mapa del Perú con casos de dengue por departamento">${paths}</svg>`;
+    document.getElementById("dengueMapLegend").innerHTML = [["#eef2f7","0 casos"],["#fde9c8","1–99"],["#f6c88f","100–499"],["#e89a5f","500–1.999"],["#c65a35","2.000–9.999"],["#8f2f1d","10.000 o más"]].map(([c,l])=>`<span class="map-chip"><i style="background:${c}"></i>${l}</span>`).join("");
+  };
+  if(peruGeo){ draw(); return; }
+  fetch("data/peru_departamentos.geojson").then(r=>r.json()).then(g=>{ peruGeo=g; draw(); }).catch(()=>{ el.innerHTML = `<p class="small">Mapa no disponible en este momento.</p>`; });
+}
+function dengueMapPick(name){
+  const cases = dengueCasesFor(name, dengueWindow);
+  document.getElementById("dengueMapDetail").innerHTML = `<b>${name}:</b> ${cases.toLocaleString("es-PE")} casos · ${DENGUE_WINDOWS[dengueWindow].label}.`;
 }
 function fmtDay(d){
   if(!d) return "sin dato";
