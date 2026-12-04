@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-03 22:16",
-  "updated": "3 Dec 2026, 22:16 en Perú",
+  "generated_at_peru": "2026-12-03 22:31",
+  "updated": "3 Dec 2026, 22:31 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.38,
-      "hum": 87.8,
-      "dew": 23.24,
+      "t": 25.06,
+      "hum": 88.6,
+      "dew": 23.08,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "21:50"
+      "time": "22:20"
     },
     "paita": {
       "name": "Paita",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.82,
-      "hum": 86.9,
-      "dew": 24.48,
-      "wind": 3.61,
+      "t": 26.43,
+      "hum": 87.7,
+      "dew": 24.25,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "21:50"
+      "time": "22:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.67,
-      "hum": 83.51,
-      "dew": 25.63,
-      "wind": 20.44,
+      "t": 28.54,
+      "hum": 85.61,
+      "dew": 25.92,
+      "wind": 24.05,
       "rain": 0.0,
-      "time": "21:50"
+      "time": "22:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -236,7 +236,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
-    "openmeteo": "ok (3 de 7 zonas)",
+    "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok"
   },
   "sources": {
