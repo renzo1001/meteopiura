@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 05:46",
-  "updated": "4 Dec 2026, 05:46 en Perú",
+  "generated_at_peru": "2026-12-04 06:06",
+  "updated": "4 Dec 2026, 06:06 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -12,7 +12,7 @@
     },
     "chavez": {
       "d30": 513.8,
-      "d7": 129.6,
+      "d7": 128.6,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -37,17 +37,17 @@
     },
     "negritos": {
       "d30": 37.8,
-      "d7": 12.0,
+      "d7": 11.6,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 95.4,
-      "d7": 50.2,
-      "h24": 19.2,
-      "h6": 18.2,
+      "d30": 95.8,
+      "d7": 50.6,
+      "h24": 19.6,
+      "h6": 18.6,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.56,
-      "hum": 94.7,
-      "dew": 23.68,
+      "t": 24.63,
+      "hum": 95.0,
+      "dew": 23.81,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "05:20"
+      "time": "05:50"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.55,
-      "hum": 92.3,
-      "dew": 26.23,
+      "t": 27.31,
+      "hum": 93.8,
+      "dew": 26.26,
       "wind": null,
       "rain": null,
-      "time": "05:30",
+      "time": "06:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.23,
-      "hum": 85.71,
-      "dew": 24.66,
-      "wind": 13.23,
+      "t": 26.72,
+      "hum": 89.02,
+      "dew": 24.79,
+      "wind": 14.43,
       "rain": 0.0,
-      "time": "05:20"
+      "time": "05:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,9 +141,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 24,
-      "obs": "2026-12-04T10:00:00.000Z",
+      "obs": "2026-12-04T11:00:00.000Z",
       "wind": "VRB° a 2 kt",
-      "q": "Q1009"
+      "q": "Q1010"
     },
     {
       "city": "Tumbes",
@@ -159,12 +159,12 @@
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 28,
-      "dew": 25,
-      "obs": "2026-12-04T01:00:00.000Z",
-      "wind": "190° a 11 kt",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 26,
+      "dew": 24,
+      "obs": "2026-12-04T11:00:00.000Z",
+      "wind": "120° a 8 kt",
       "q": "Q1009"
     },
     {
@@ -174,9 +174,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 23,
-      "obs": "2026-12-04T10:00:00.000Z",
-      "wind": "160° a 2 kt",
-      "q": "Q1008"
+      "obs": "2026-12-04T11:00:00.000Z",
+      "wind": "200° a 5 kt",
+      "q": "Q1009"
     },
     {
       "city": "Trujillo",
@@ -185,8 +185,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-04T10:00:00.000Z",
-      "wind": "160° a 6 kt",
+      "obs": "2026-12-04T11:00:00.000Z",
+      "wind": "130° a 4 kt",
       "q": "Q1009"
     }
   ],
@@ -240,7 +240,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T10:38:23+00:00",
-  "radar_png_updated": "2026-12-04T10:47:41+00:00"
+  "radar_gif_updated": "2026-12-04T10:53:38+00:00",
+  "radar_png_updated": "2026-12-04T11:05:42+00:00"
 }
