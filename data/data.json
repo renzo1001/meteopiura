@@ -1,10 +1,10 @@
 {
-  "generated_at_peru": "2026-12-03 21:46",
-  "updated": "3 Dec 2026, 21:46 en Perú",
+  "generated_at_peru": "2026-12-03 22:01",
+  "updated": "3 Dec 2026, 22:01 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
-      "d7": 72.6,
+      "d7": 72.4,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Piura, Piura",
@@ -37,7 +37,7 @@
     },
     "negritos": {
       "d30": 37.8,
-      "d7": 14.2,
+      "d7": 13.8,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "La Brea, Talara",
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.72,
-      "hum": 86.3,
-      "dew": 23.29,
+      "t": 25.38,
+      "hum": 87.8,
+      "dew": 23.24,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "21:20"
+      "time": "21:50"
     },
     "paita": {
       "name": "Paita",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 27.46,
-      "hum": 86.3,
-      "dew": 24.99,
-      "wind": 0.0,
+      "t": 26.82,
+      "hum": 86.9,
+      "dew": 24.48,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "21:20"
+      "time": "21:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.65,
-      "hum": 83.72,
-      "dew": 25.65,
-      "wind": 18.03,
+      "t": 28.67,
+      "hum": 83.51,
+      "dew": 25.63,
+      "wind": 20.44,
       "rain": 0.0,
-      "time": "21:20"
+      "time": "21:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -151,8 +151,8 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 27,
       "dew": 26,
-      "wind": "70° a 3 kt",
-      "q": "Q1009"
+      "wind": "160° a 3 kt",
+      "q": "Q1010"
     },
     {
       "city": "Talara",
@@ -167,11 +167,11 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 28,
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 27,
       "dew": 24,
-      "wind": "160° a 9 kt",
+      "wind": "160° a 8 kt",
       "q": "Q1010"
     },
     {
@@ -180,8 +180,8 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 27,
-      "dew": 26,
-      "wind": "160° a 7 kt",
+      "dew": 25,
+      "wind": "150° a 8 kt",
       "q": "Q1010"
     }
   ],
