@@ -185,7 +185,7 @@ footer a{color:#fff;font-weight:700}
     <div class="metar-grid" id="metarGrid"></div>
     <h3>¿Cómo se lee?</h3>
     <p>☀️ soleado · 🌤️ parcialmente nublado · ☁️ nublado · 🌧️ lluvia · 🌦️ garúa · ⛈️ tormenta · 🌫️ neblina</p>
-    <p class="source">Fuente: NOAA Aviation Weather Center, METAR. Observación del 3 dic 2026, 21:00 UTC (16:00 en Piura). Sin lluvia reportada esa hora en estos aeropuertos. Tumbes es SPME; SPTU es Puerto Maldonado y no va en esta lista.</p>
+    <p class="source">Fuente: NOAA Aviation Weather Center, METAR. Cada aeropuerto muestra su última observación en hora local de Perú. Tumbes es SPME; SPTU es Puerto Maldonado y no va en esta lista.</p>
   </div>
 </section>
 
@@ -405,11 +405,11 @@ const SNAPSHOT = {
     bayovar:    {name:"Bayóvar", loc:"Sechura, Sechura", t:27.51, hum:84.43, dew:24.68, wind:6.01, rain:0.0, time:"14:50"}
   },
   metar: [
-    {city:"Piura", code:"SPUR", emoji:"☁️", label:"Nublado · Sin lluvia", t:32, dew:24, wind:"220° a 9 kt", q:"Q1007"},
-    {city:"Tumbes", code:"SPME", emoji:"☁️", label:"Nublado · Sin lluvia", t:30, dew:25, wind:"320° a 7 kt", q:"Q1006"},
-    {city:"Talara", code:"SPYL", emoji:"🌤️", label:"Parcialmente nublado · Sin lluvia", t:31, dew:24, wind:"200° a 14 kt", q:"Q1007"},
-    {city:"Chiclayo", code:"SPHI", emoji:"☀️", label:"Soleado · Sin lluvia", t:31, dew:23, wind:"190° a 16 kt", q:"Q1007"},
-    {city:"Trujillo", code:"SPRU", emoji:"☁️", label:"Nublado · Sin lluvia", t:28, dew:25, wind:"160° a 9 kt", q:"Q1008"}
+    {city:"Piura", code:"SPUR", emoji:"☁️", label:"Nublado · Sin lluvia", t:32, dew:24, wind:"220° a 9 kt", q:"Q1007", obs:"2026-12-03T21:00:00.000Z"},
+    {city:"Tumbes", code:"SPME", emoji:"☁️", label:"Nublado · Sin lluvia", t:30, dew:25, wind:"320° a 7 kt", q:"Q1006", obs:"2026-12-03T21:00:00.000Z"},
+    {city:"Talara", code:"SPYL", emoji:"🌤️", label:"Parcialmente nublado · Sin lluvia", t:31, dew:24, wind:"200° a 14 kt", q:"Q1007", obs:"2026-12-03T21:00:00.000Z"},
+    {city:"Chiclayo", code:"SPHI", emoji:"☀️", label:"Soleado · Sin lluvia", t:31, dew:23, wind:"190° a 16 kt", q:"Q1007", obs:"2026-12-03T21:00:00.000Z"},
+    {city:"Trujillo", code:"SPRU", emoji:"☁️", label:"Nublado · Sin lluvia", t:28, dew:25, wind:"160° a 9 kt", q:"Q1008", obs:"2026-12-03T21:00:00.000Z"}
   ],
   /* ===== DENGUE — Sala Situacional Diaria, CDC-MINSA, corte 8:00 a. m. =====
      Casos acumulados en 2026 (confirmados + probables). "t" es el último
@@ -537,10 +537,11 @@ function renderTemp(){
     </div>`).join("");
   const p = DATA.temp.piura; if(p) document.getElementById("nowPiura").textContent = p.t.toLocaleString("es-PE")+" °C";
 }
+function fmtPeru(iso){ if(!iso) return ""; try{ return new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date(iso)); }catch(e){ return ""; } }
 function renderMetar(){
   document.getElementById("metarGrid").innerHTML = DATA.metar.map(m=>`
     <div class="card station" style="margin:0"><span class="emoji-big">${m.emoji}</span>
-    <h3>${m.city} (${m.code})</h3><p><b>${m.label}</b><br>${m.t} °C · Rocío ${m.dew} °C · Viento ${m.wind} · ${m.q}</p></div>`).join("");
+    <h3>${m.city} (${m.code})</h3><p><b>${m.label}</b><br>${m.t} °C · Rocío ${m.dew} °C · Viento ${m.wind} · ${m.q}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p></div>`).join("");
 }
 const fmtFlow = v => v.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
 function trendHTML(r){
