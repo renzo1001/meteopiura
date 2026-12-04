@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MeteoPiura — Piura hoy: lluvia, ríos y pronóstico en un vistazo</title>
-<meta name="description" content="Lluvia, temperatura, ríos y pronóstico en Piura, con datos de la UDEP, GORE Piura, METAR y Open-Meteo. Para consulta familiar.">
+<meta name="description" content="Lluvia, temperatura, ríos y pronóstico en Piura, con datos de la UDEP, GORE Piura, METAR y Open-Meteo. Para consulta.">
 <style>
 *{box-sizing:border-box}
 :root{--navy:#14264A;--blue:#2B5FC7;--beige:#F4EDE1;--terra:#C65D2E;--green:#2E7D32;--amber:#E6A200;--red:#C62828;--ink:#1c2333;--muted:#5a6478;--card:#fff;--line:#e3ddd0}
@@ -86,6 +86,7 @@ footer a{color:#fff;font-weight:700}
   <button data-view="rios" onclick="showView('rios')">🌊 Ríos hoy</button>
   <button data-view="pronostico" onclick="showView('pronostico')">🔮 Pronóstico</button>
   <button data-view="fuentes" onclick="showView('fuentes')">📚 Fuentes y método</button>
+  <button data-view="legal" onclick="showView('legal')">⚖️ Aviso legal</button>
 </nav></div>
 <main>
 
@@ -219,9 +220,16 @@ footer a{color:#fff;font-weight:700}
     <p>1 mm de lluvia = 1 litro de agua por cada metro cuadrado. 1 m³/s = 1.000 litros por segundo pasando por ese punto. msnm = metros sobre el nivel del mar (altura del agua en la presa). MMC = millones de metros cúbicos.</p>
     <h3>Ubicaciones de las estaciones UDEP</h3>
     <p>UDEP Piura (Piura, Piura) · Chávez (Chulucanas, Morropón): carretera Piura–Chulucanas km 35, cerca de Recreo, -5,137359, -80,305831, CP 20300 · Paita (Paita, Paita) · Morropón (Morropón, Morropón) · Negritos (La Brea, Talara) · Huancabamba (Huancabamba, Huancabamba) · Bayóvar (Sechura, Sechura).</p>
-    <p class="source">Esta web es solo para consulta familiar. Ante una emergencia, sigue las indicaciones de SENAMHI, INDECI y COER Piura.</p>
+    <p class="source">Esta web es solo para consulta. Ante una emergencia, sigue las indicaciones de SENAMHI, INDECI y COER Piura.</p>
   </div>
 </section>
+  <!-- ============ AVISO LEGAL ============ -->
+  <section class="view" id="view-legal">
+      <div class="card">
+          <h2>⚖️ Aviso legal</h2>
+        <p>MeteoPiura es una web informativa y no oficial. No pertenece a SENAMHI, INDECI, UDEP, GORE Piura, NOAA ni Ambiand. Los datos pertenecen a sus fuentes y se muestran con su crédito y su enlace; no se presentan como propios. Los datos pueden tener retrasos o errores y no sustituyen los avisos oficiales: ante una emergencia, sigue siempre las indicaciones de SENAMHI, INDECI y COER Piura. Esta web no recoge datos personales, no usa cookies de seguimiento y no muestra publicidad.</p>
+      </div>
+  </section>
 </main>
 <footer>
   <p><b>Contacto</b><br>Renzo García Farfán<br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg> Instagram: <a href="https://www.instagram.com/renzo.phd/" target="_blank" rel="noopener">@renzo.phd</a><br><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">in</text></svg> LinkedIn: <a href="https://www.linkedin.com/in/renzogarciafarfan/" target="_blank" rel="noopener">Renzo García Farfán</a></p>
