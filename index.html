@@ -174,6 +174,8 @@ main{padding-top:14px;overflow-x:clip}
 /* Temperatura */
 #tempGrid .station{border-left:6px solid var(--t,#f59e0b)}
 #tempGrid .big{font-size:2.6rem;color:var(--tx,#14264A)}
+#airportTempGrid .station{border-left:6px solid #2B5FC7}
+#airportTempGrid .big{font-size:2.6rem;color:var(--tx,#14264A)}
 .thermo{height:8px;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#4ade80 35%,#facc15 60%,#fb923c 75%,#ef4444);position:relative;margin:2px 0 12px}
 .thermo i{position:absolute;top:-4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:4px solid #14264A}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
@@ -338,6 +340,13 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <p class="small">Datos: <span class="temp-updated">foto del 3 dic 2026, 17:30–18:00 en Perú</span>. Al abrir la página se intenta actualizar en vivo desde la UDEP.</p>
     <div class="grid" id="tempGrid"></div>
     <p class="source">Fuente: UDEP / ECRMM, api/latest. El viento es en km/h. Chávez: carretera Piura–Chulucanas, km 35, cerca de Recreo, CP 20300.</p>
+  </div>
+
+  <div class="card">
+    <h2>✈️ Temperatura hoy — aeropuertos de Chiclayo y Tumbes</h2>
+    <p>Temperatura medida en el aeropuerto, no estimada por un modelo. La humedad se calcula con la temperatura y el punto de rocío; el viento viene en nudos en el METAR y se pasa a km/h.</p>
+    <div class="grid" id="airportTempGrid"></div>
+    <p class="source">Fuente: NOAA Aviation Weather Center, METAR (observación horaria). La lluvia en el aeropuerto solo se indica como llueve o no llueve: el METAR no da milímetros por hora.</p>
   </div>
 </section>
 
@@ -791,8 +800,28 @@ function renderTemp(){
     </div>`).join("");
 }
 function fmtPeru(iso){ if(!iso) return ""; try{ return new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date(iso)); }catch(e){ return ""; } }
+/* Humedad relativa (%) a partir de temperatura y punto de rocío (fórmula de Magnus).
+   El METAR no trae humedad: se calcula, no se inventa. */
+function metarHumidity(t, dew){ if(t===null||t===undefined||dew===null||dew===undefined) return null; const es = x => Math.exp((17.625*x)/(243.04+x)); return Math.round(100*es(dew)/es(t)); }
+/* Viento del METAR ("220° a 9 kt") a km/h. Sin nudos en el texto, sin dato. */
+function metarWindKmh(windStr){ if(!windStr) return null; const m = String(windStr).match(/(\d+(?:[.,]\d+)?)\s*kt/); if(!m) return null; return Math.round(parseFloat(m[1].replace(",","."))*1.852); }
+/* El METAR no da mm/h: solo si llueve o no en ese momento. */
+function metarRaining(m){ return /lluvia|garúa|tormenta/i.test(m.label||"") || ["🌧️","🌦️","⛈️"].includes(m.emoji); }
+function renderAirportTemp(){
+  const order = {SPHI:0, SPME:1};
+  const list = (DATA.metar||[]).filter(m=>m.code==="SPHI"||m.code==="SPME").sort((a,b)=>order[a.code]-order[b.code]);
+  document.getElementById("airportTempGrid").innerHTML = list.map(m=>{
+    const hum = metarHumidity(m.t, m.dew);
+    const wind = metarWindKmh(m.wind);
+    return `
+    <div class="card station" style="margin:0"><h3>📍 ${m.city} (${m.code}) — aeropuerto</h3>
+    <p><span class="big">${m.t} °C</span><br><span class="small">último dato: ${m.obs?fmtPeru(m.obs):"sin dato"} en Perú</span></p>
+    <p>Humedad ${hum===null?"sin dato":hum+"%"} · Punto de rocío ${m.dew} °C<br>Viento ${wind===null?"sin dato":wind+" km/h"} · Lluvia actual ${metarRaining(m)?"llueve ahora":"sin lluvia"}</p>
+    </div>`;
+  }).join("");
+}
 function renderMetar(){
-  document.getElementById("metarGrid").innerHTML = DATA.metar.map(m=>`
+  document.getElementById("metarGrid").innerHTML = DATA.metar.filter(m=>m.code!=="SPRU").map(m=>`
     <div class="card station" style="margin:0"><span class="emoji-big">${m.emoji}</span>
     <h3>${m.city} (${m.code})</h3><p><b>${m.label}</b><br>${m.t} °C · Rocío ${m.dew} °C · Viento ${m.wind} · ${m.q}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p></div>`).join("");
 }
@@ -1231,7 +1260,7 @@ function fetchForecastZone(zone){
     if(zone===FORECAST_ZONE) statusEl.textContent = "Sin dato nuevo para " + z.name + " (Open-Meteo no respondió o llegó a su límite diario): se muestra el último dato guardado.";
   });
 }
-function renderAll(){ renderRain(); renderTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); showDept(document.getElementById("riverDept").value); }
+function renderAll(){ renderRain(); renderTemp(); renderAirportTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); showDept(document.getElementById("riverDept").value); }
 function showView(v){
   document.querySelectorAll(".view").forEach(s=>s.classList.remove("active"));
   document.getElementById("view-"+v).classList.add("active");
