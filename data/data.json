@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 14:16",
-  "updated": "4 dic 2026, 14:16 en Perú",
+  "generated_at_peru": "2026-12-04 14:31",
+  "updated": "4 dic 2026, 14:31 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 32.69,
-      "hum": 65.8,
-      "dew": 25.48,
+      "t": 29.31,
+      "hum": 78.6,
+      "dew": 25.24,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "13:50"
+      "time": "14:20"
     },
     "paita": {
       "name": "Paita",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.19,
-      "hum": 72.5,
-      "dew": 24.73,
-      "wind": 3.61,
+      "t": 28.05,
+      "hum": 76.9,
+      "dew": 23.64,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "13:50"
+      "time": "14:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.95,
-      "hum": 77.07,
-      "dew": 25.53,
-      "wind": 8.42,
+      "t": 30.15,
+      "hum": 76.27,
+      "dew": 25.54,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "13:50"
+      "time": "14:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -245,7 +245,7 @@
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
+    "radar_fast_gif": "sin cambios"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -584,5 +584,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-04T19:17:11+00:00",
-  "radar_png_updated": "2026-12-04T19:16:17+00:00"
+  "radar_png_updated": "2026-12-04T19:31:17+00:00"
 }
