@@ -488,9 +488,8 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
 <!-- ============ PRONÓSTICO ============ -->
 <section class="view" id="view-pronostico">
   <div class="card">
-    <h2 id="forecastTitle">🔮 Pronóstico para UDEP Piura (Piura, Piura)</h2>
-    <p>Elige la zona del pronóstico:</p>
-    <select id="forecastZone" class="zone-select" onchange="changeForecastZone(this.value)" aria-label="Zona del pronóstico">
+    <h2>🔮 Pronósticos por ciudad</h2>
+    <p><label><b>Ciudad:</b> <select id="forecastZone" class="zone-select" onchange="changeForecastZone(this.value)" aria-label="Ciudad del pronóstico">
       <option value="piura" selected>UDEP Piura (Piura, Piura)</option>
       <option value="chavez">Chávez (Chulucanas, Morropón)</option>
       <option value="paita">Paita (Paita, Paita)</option>
@@ -1170,7 +1169,6 @@ function fmtVal(v, unit){ return (v===null||v===undefined) ? "sin dato" : v + " 
 function renderForecast(){
   const z = FORECAST_ZONES[FORECAST_ZONE];
   const rows = DATA.forecasts[FORECAST_ZONE];
-  document.getElementById("forecastTitle").textContent = "🔮 Pronóstico para " + z.name + " (" + z.loc + ")";
   const now = DATA.temp[FORECAST_ZONE];
   document.getElementById("nowZoneName").textContent = FORECAST_ZONE==="piura" ? "Piura" : z.name;
   document.getElementById("nowPiura").textContent = now ? now.t.toLocaleString("es-PE")+" °C" : "sin dato";
