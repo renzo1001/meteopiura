@@ -68,5 +68,5 @@ Renzo García Farfán · Instagram
 [@renzo.phd](https://www.instagram.com/renzo.phd/) · LinkedIn
 [Renzo García Farfán](https://www.linkedin.com/in/renzogarciafarfan/)
 
-Gestionado automáticamente por Muse AI: los datos se actualizan solos
+Diseñada y gestionada automáticamente por Muse AI y Claude: los datos se actualizan solos
 cada 15 minutos.
