@@ -83,7 +83,6 @@ nav.tabs button.active{background:#e8eefc;font-weight:700}
 }
 .card a{overflow-wrap:anywhere}
 .chart-wrap{margin-top:8px}
-.chart-labels{display:flex;justify-content:space-between;gap:6px;font-size:.75rem;color:#5b6b82;margin:2px 0 0}
 .radar img{width:100%;height:auto;border-radius:10px;display:block}
 .radar-btns{display:flex;gap:8px;margin-bottom:8px}
 .radar-btns button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 12px;cursor:pointer}
@@ -918,10 +917,8 @@ function chartHTML(r){
       tlines += `<text x="${W-MR-2}" y="${MT-2}" text-anchor="end" font-size="9" font-weight="600" fill="${tcol[k]}">↑ ${label}</text>`;
     }
   });
-  const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-  const windowLabel = isDaily ? "Últimos 7 días" : "Últimas 24 h";
   const what = u==="MMC" ? "del volumen guardado" : (isM ? "del nivel" : "del caudal");
-  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución ${what} en ${isDaily ? "los últimos 7 días" : "las últimas 24 horas"}">${grid}${xticks}${shapes}${tlines}</svg><p class="chart-labels"><span>${s[0][0]}</span><span>${windowLabel} · mín ${fmtFlow(min)} · máx ${fmtFlow(max)} ${u}</span><span>${s[s.length-1][0]}</span></p></div>`;
+  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución ${what} en ${isDaily ? "los últimos 7 días" : "las últimas 24 horas"}">${grid}${xticks}${shapes}${tlines}</svg></div>`;
 }
 function flowCard(r){
   const u = r.unit||"m³/s";
@@ -1010,9 +1007,7 @@ function poechosVolumeChart(){
     `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(v)+11).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">${label}</text>`).join("");
   const last = s[s.length-1];
   const today = `<text x="${X(s.length-1).toFixed(1)}" y="${(Y(SED+last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${last[1].toLocaleString("es-PE")} MMC</text>`;
-  const vals = s.map(p=>p[1]);
-  const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en Poechos en los últimos 7 días, con el sedimento en el fondo y las líneas de capacidad">${grid}${xticks}${sed}${water}${lines}${today}</svg><p class="chart-labels"><span>${s[0][0]}</span><span>Últimos 7 días · agua guardada: mín ${fmtFlow(min)} · máx ${fmtFlow(max)} MMC</span><span>${s[s.length-1][0]}</span></p></div>`;
+  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en Poechos en los últimos 7 días, con el sedimento en el fondo y las líneas de capacidad">${grid}${xticks}${sed}${water}${lines}${today}</svg></div>`;
 }
 function reservoirChart(daily, cap, name){
   // Gráfico de volumen de un reservorio (San Lorenzo, Tinajones): área azul
@@ -1042,8 +1037,7 @@ function reservoirChart(daily, cap, name){
   const capLine = `<line x1="${ML}" y1="${Y(cap).toFixed(1)}" x2="${W-MR}" y2="${Y(cap).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(cap)+11).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">Capacidad útil ${cap.toLocaleString("es-PE")} MMC</text>`;
   const last = daily[daily.length-1];
   const today = `<text x="${X(daily.length-1).toFixed(1)}" y="${(Y(last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${last[1].toLocaleString("es-PE")} MMC</text>`;
-  const min = Math.min.apply(null, vals), max = maxVal;
-  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en ${name} en los últimos 7 días, con la línea de capacidad útil">${grid}${xticks}${water}${capLine}${today}</svg><p class="chart-labels"><span>${daily[0][0]}</span><span>Últimos 7 días · agua guardada: mín ${fmtFlow(min)} · máx ${fmtFlow(max)} MMC</span><span>${daily[daily.length-1][0]}</span></p></div>`;
+  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en ${name} en los últimos 7 días, con la línea de capacidad útil">${grid}${xticks}${water}${capLine}${today}</svg></div>`;
 }
 function renderRivers(){
   const g = grp => DATA.rivers.filter(r=>r.group===grp).map(flowCard).join("");
