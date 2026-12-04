@@ -393,7 +393,7 @@ footer a{color:#fff;font-weight:700}
     </ol>
     <h3>Método</h3>
     <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
-    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es el promedio del día + 20 %. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE).</p>
+    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es un 20 % más que el mayor entre el promedio y el último dato disponible. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE).</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (3 dic frente a 2 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
     <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
@@ -657,7 +657,8 @@ function chartHTML(r){
   // [["27 nov", 300.12], ...] en orden cronológico (null = hueco sin dato:
   // la línea se corta ahí).
   // Eje X: tiempo (hora local o días). Eje Y: caudal, de 0 hasta el umbral
-  // rojo + 500 m³/s (o el promedio + 20 % si no hay umbral rojo), con las
+  // rojo + 500 m³/s (o un 20 % más que el mayor entre el promedio y el
+  // último dato, si no hay umbral rojo), con las
   // líneas de alerta amarilla y roja. El área azul es el nivel del agua;
   // las líneas de umbral van POR ENCIMA del área.
   const s = r.series || r.daily;
@@ -675,14 +676,15 @@ function chartHTML(r){
   const red = (r.lines||[]).find(l=>l.k==="r");
   // Eje Y: el tope es el umbral rojo + 500 m³/s (caudal) o el rojo + 20 %
   // (nivel, en metros, donde +500 no tiene sentido). Sin umbral rojo, el
-  // tope es +20 % sobre el promedio de las últimas 24 h. El eje empieza en 0.
+  // tope es +20 % sobre el mayor entre el promedio de la serie y el último
+  // dato disponible. El eje empieza en 0.
   // El dato nunca se corta: si algún valor supera el tope de la regla, el
   // eje se estira un poco por encima del máximo.
   const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
   const y0 = 0;
   let y1;
   if(red){ y1 = isM ? red.v*1.2 : red.v + 500; }
-  else { y1 = avg*1.2; }
+  else { y1 = Math.max(avg, vals[vals.length-1])*1.2; }
   if(!(y1>0)) y1 = 1;
   const maxVal = Math.max.apply(null, vals);
   if(maxVal > y1) y1 = maxVal*1.05;
