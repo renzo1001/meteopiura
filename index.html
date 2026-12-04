@@ -180,6 +180,13 @@ footer a{color:#fff;font-weight:700}
   </div>
 
   <div class="card">
+    <h2>🛰️ Satélite — nubes sobre Piura y el norte</h2>
+    <p>Vista de satélite de Windy (modelo ECMWF), con Piura en el centro y Tumbes, Chiclayo, Trujillo y Cajamarca en el mismo mapa. La imagen es del momento: usa la línea de tiempo de abajo para ver las últimas 24 horas o avanzar 1 hora. Para ver el pronóstico de nubes y lluvia, cambia la capa a «Nubes» o «Lluvia, truenos» en el menú del mapa.</p>
+    <iframe style="width:100%;height:450px;border:0;border-radius:10px" title="Satélite Windy sobre Piura" src="https://embed.windy.com/embed2.html?lat=-5.800&amp;lon=-79.900&amp;detailLat=-5.194&amp;detailLon=-80.633&amp;width=1000&amp;height=500&amp;zoom=7&amp;level=surface&amp;overlay=satellite&amp;product=ecmwf&amp;menu=&amp;message=&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;metricWind=default&amp;metricTemp=default&amp;radarRange=-1" loading="lazy"></iframe>
+    <p class="source">Fuente: Windy.com, satélite ECMWF. <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">Abrir en Windy →</a> · A este zoom la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
+  </div>
+
+  <div class="card">
     <h2>✈️ ¿Llueve en el aeropuerto?</h2>
     <p>El METAR dice si llueve en ese momento en el aeropuerto, pero no sustituye al pluviómetro para los milímetros.</p>
     <div class="metar-grid" id="metarGrid"></div>
@@ -346,6 +353,7 @@ footer a{color:#fff;font-weight:700}
       <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia en ese momento). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
       <li><b>Open-Meteo — ECMWF IFS y GFS.</b> Pronóstico por punto Piura ciudad. <a href="https://open-meteo.com/" target="_blank" rel="noopener">open-meteo.com</a></li>
       <li><b>Ambiand — Ambiental Andina.</b> Pronóstico diario en imagen, con tabla de montos máximos por ciudad. <a href="https://x.com/AmbiandPeru" target="_blank" rel="noopener">x.com/AmbiandPeru</a></li>
+      <li><b>Windy.com — satélite.</b> Vista de satélite (ECMWF) con Piura en el centro, incrustada gratis con el configurador oficial de Windy. La imagen es del momento y la línea de tiempo permite ver las últimas 24 horas y 1 hora adelante; el pronóstico se ve cambiando la capa a «Nubes» o «Lluvia, truenos». <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">windy.com</a></li>
       <li><b>SENAMHI.</b> Alertas oficiales de lluvia y ríos. <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">senamhi.gob.pe</a></li>
       <li><b>INDECI / COER Piura.</b> Alertas y umbrales de emergencia. Las alertas oficiales son de ellos, no de esta web.</li>
       <li><b>CDC-MINSA — Sala Situacional Diaria de Dengue.</b> Casos acumulados de dengue (confirmados + probables) por departamento, provincia y distrito, actualizada cada día laborable con corte a las 8:00 a. m. Los datos de las semanas recientes son provisionales.</li>
@@ -355,6 +363,7 @@ footer a{color:#fff;font-weight:700}
     <p><b>Baldes de río:</b> todos los baldes tienen el mismo tamaño. La altura del agua es el caudal de ese día frente a la escala escrita debajo de cada balde (0–3.600 m³/s en el Piura, 0–1.900 en el Chira, 0–60 en los canales). Las líneas son sólidas, cada una de un color distinto: amarillo, naranja, rojo, y gris oscuro para el desborde de 2017. Solo se dibujan líneas donde hay un umbral verificado.</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (3 dic frente a 2 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
+    <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
     <p><b>Animación rápida del radar:</b> el GIF original de 3 h de la UDEP (91 imágenes, 1 por segundo) se aceleró a ~140 ms por imagen, unas 7 veces más rápido. Si el archivo acelerado no está disponible, se muestra el GIF original.</p>
     <p><b>“¿Quién acertó más?”:</b> se compara el total de lluvia del análisis de cada modelo con el total del pluviómetro UDEP Piura en el mismo periodo.</p>
     <h3>Glosario</h3>
@@ -380,7 +389,7 @@ footer a{color:#fff;font-weight:700}
 </main>
 <footer>
   <p><b>Contacto y sugerencias</b><br>Renzo García Farfán<br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg> Instagram: <a href="https://www.instagram.com/renzo.phd/" target="_blank" rel="noopener">@renzo.phd</a><br><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">in</text></svg> LinkedIn: <a href="https://www.linkedin.com/in/renzogarciafarfan/" target="_blank" rel="noopener">Renzo García Farfán</a><br><svg width="16" height="16" viewBox="0 0 24 24" fill="#24292f" style="vertical-align:-3px"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> Código de esta web en GitHub: <a href="https://github.com/renzo1001/meteopiura" target="_blank" rel="noopener">renzo1001/meteopiura</a></p>
-  <p class="small" style="color:#cdd6ea">MeteoPiura · Datos de UDEP, GORE Piura, NOAA, Open-Meteo y Ambiand. · Gestionado automáticamente por Muse AI.</p>
+  <p class="small" style="color:#cdd6ea">MeteoPiura · Datos de UDEP, GORE Piura, NOAA, Open-Meteo, Ambiand y Windy. · Gestionado automáticamente por Muse AI.</p>
 </footer>
 <script>
 /* ===== Datos foto 3 dic 2026 (se usan si data/data.json no existe) ===== */
