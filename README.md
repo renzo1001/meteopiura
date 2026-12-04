@@ -107,7 +107,9 @@ y el enlace al pie sigue funcionando. Para añadirlo: crea la carpeta
 
 ## Contacto
 
-Renzo García · Instagram [@renzo.phd](https://www.instagram.com/renzo.phd/)
+Renzo García Farfán · Instagram [@renzo.phd](https://www.instagram.com/renzo.phd/) · LinkedIn [Renzo García Farfán](https://www.linkedin.com/in/renzogarciafarfan/)
+
+Gestionado automáticamente por Muse AI: los datos se actualizan solos cada 15 minutos.
 
 ## Sin credenciales
 
