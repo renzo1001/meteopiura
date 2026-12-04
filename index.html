@@ -490,13 +490,13 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
   <div class="card">
     <h2>🔮 Pronósticos por ciudad</h2>
     <p><label><b>Ciudad:</b> <select id="forecastZone" class="zone-select" onchange="changeForecastZone(this.value)" aria-label="Ciudad del pronóstico">
-      <option value="piura" selected>UDEP Piura (Piura, Piura)</option>
-      <option value="chavez">Chávez (Chulucanas, Morropón)</option>
-      <option value="paita">Paita (Paita, Paita)</option>
-      <option value="morropon">Morropón (Morropón, Morropón)</option>
-      <option value="negritos">Negritos (La Brea, Talara)</option>
-      <option value="huancabamba">Huancabamba (Huancabamba, Huancabamba)</option>
-      <option value="bayovar">Bayóvar (Sechura, Sechura)</option>
+      <option value="piura" selected>Piura</option>
+      <option value="chavez">Chulucanas</option>
+      <option value="paita">Paita</option>
+      <option value="morropon">Morropón</option>
+      <option value="negritos">Negritos</option>
+      <option value="huancabamba">Huancabamba</option>
+      <option value="bayovar">Bayóvar</option>
     </select></label></p>
     <p id="forecastNow">Ahora en <span id="nowZoneName">Piura</span>, según UDEP: <b><span id="nowPiura">30,7 °C</span></b><span id="nowZoneTime"></span>. Los modelos no siempre están de acuerdo en la lluvia: se muestran los dos, no se esconde la diferencia.</p>
     <p class="share-row"><a id="shareWaPronostico" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
@@ -505,8 +505,8 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
       <tbody id="forecastBody"></tbody>
     </table>
     <p class="zone-status" id="forecastStatus"></p>
-    <p class="source" id="forecastSource">Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Consulta del 3 dic 2026, 16:30 en Piura. El pronóstico es por punto UDEP Piura (-5,19, -80,63), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.</p>
-    <p class="note"><b>El pronóstico es por punto, no por distrito ni provincia.</b> Para Chávez la coordenada es la de la estación; para las demás zonas es el punto de la ciudad, aproximado. ECMWF celda ~9 km, GFS 11–27 km.</p>
+    <p class="source" id="forecastSource">Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Consulta del 3 dic 2026, 16:30 en Piura. El pronóstico es por punto Piura (-5,19, -80,63), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.</p>
+    <p class="note"><b>El pronóstico es por punto, no por distrito ni provincia.</b> Para Piura y Chulucanas la coordenada es la de la estación; para las demás ciudades es el punto de la ciudad, aproximado. ECMWF celda ~9 km, GFS 11–27 km.</p>
   </div>
 
   <div class="card">
@@ -770,8 +770,8 @@ const STATION_ORDER = ["piura","chavez","paita","morropon","negritos","huancabam
    Piura y Chávez exactas; las demás son el punto de la ciudad, aproximado
    (Nominatim/OpenStreetMap). El pronóstico es por punto, no por distrito. */
 const FORECAST_ZONES = {
-  piura:      {name:"UDEP Piura", loc:"Piura, Piura", lat:-5.19, lon:-80.63, exact:true},
-  chavez:     {name:"Chávez", loc:"Chulucanas, Morropón", lat:-5.137359, lon:-80.305831, exact:true},
+  piura:      {name:"Piura", loc:"Piura, Piura", lat:-5.19, lon:-80.63, exact:true},
+  chavez:     {name:"Chulucanas", loc:"Chulucanas, Morropón", lat:-5.137359, lon:-80.305831, exact:true},
   paita:      {name:"Paita", loc:"Paita, Paita", lat:-5.01, lon:-80.97, exact:false},
   morropon:   {name:"Morropón", loc:"Morropón, Morropón", lat:-5.25, lon:-80.00, exact:false},
   negritos:   {name:"Negritos", loc:"La Brea, Talara", lat:-4.654428, lon:-81.3056025, exact:false},
