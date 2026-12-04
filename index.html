@@ -257,6 +257,22 @@ footer a{color:#fff;font-weight:700}
     <p>Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: cinco veces más que hoy.</p>
     <p class="source">Fuente: GORE Piura, datosh, 3 dic 2026. Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.</p>
   </div>
+  <div class="card" data-dept="piura">
+    <h2>🏞️ Presa San Lorenzo — agua guardada</h2>
+    <p><span class="big">143,20 MMC</span><br><span class="small">volumen guardado en la presa · 73,2 % de su capacidad útil (195,6 MMC)</span></p>
+    <p><b>Cambio: −1,10 MMC vs ayer.</b> La presa tiene 1,10 millones de metros cúbicos menos que ayer.</p>
+    <p>San Lorenzo está en el río Chipillico, afluente del Chira. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
+    <div id="sanLorenzoChart"></div>
+    <p class="source">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 3 dic 2026. Capacidad útil máxima 195,6 MMC (SENAMHI).</p>
+  </div>
+  <div class="card" data-dept="lamb" style="display:none">
+    <h2>🏞️ Presa Tinajones — agua guardada</h2>
+    <p><span class="big">152,70 MMC</span><br><span class="small">volumen guardado en la presa · 46,1 % de su capacidad útil (331,6 MMC)</span></p>
+    <p><b>Cambio: +2,00 MMC vs ayer.</b> La presa tiene 2,00 millones de metros cúbicos más que ayer.</p>
+    <p>Tinajones está en el río Chancay-Lambayeque, en Chongoyape, y lo gestiona el PEOT. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
+    <div id="tinajonesChart"></div>
+    <p class="source">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 3 dic 2026. Capacidad útil máxima 331,6 MMC (SENAMHI).</p>
+  </div>
   <div class="card">
     <h2>📏 ¿Qué significan los colores?</h2>
     <p><span class="chip y">Amarillo</span> vigilancia. <span class="chip o">Naranja</span> peligro, prepárate. <span class="chip r">Rojo</span> peligro alto, sigue las indicaciones oficiales. <span class="chip d">Gris oscuro</span> desborde de 2017.</p>
@@ -383,6 +399,7 @@ footer a{color:#fff;font-weight:700}
       <li><b>UDEP / ECRMM — radar de lluvia.</b> Mapa de lluvia estimada, cada pocos minutos, ~70 km alrededor de Piura. <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Radar/lluvia.html</a></li>
       <li><b>GORE Piura — datosh.</b> Informe diario (imagen/mapa) de ríos Piura y Chira y de la presa Poechos. <a href="https://servicios.regionpiura.gob.pe/datosh" target="_blank" rel="noopener">servicios.regionpiura.gob.pe/datosh</a></li>
       <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora de las estaciones de Lambayeque (Cirato, Puchaca). Motupe, Olmos y Zaña no tienen estación pública en PHISIS. <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=monitoreo-hidrologico</a></li>
+      <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> Volumen guardado diario de las presas San Lorenzo (Piura) y Tinajones (Lambayeque), con su capacidad útil máxima. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica</a></li>
       <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia en ese momento). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
       <li><b>Open-Meteo — ECMWF IFS y GFS.</b> Pronóstico por punto Piura ciudad. <a href="https://open-meteo.com/" target="_blank" rel="noopener">open-meteo.com</a></li>
       <li><b>Ambiand — Ambiental Andina.</b> Pronóstico diario en imagen, con tabla de montos máximos por ciudad. <a href="https://x.com/AmbiandPeru" target="_blank" rel="noopener">x.com/AmbiandPeru</a></li>
@@ -393,7 +410,7 @@ footer a{color:#fff;font-weight:700}
     </ol>
     <h3>Método</h3>
     <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
-    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es un 20 % más que el mayor entre el promedio y el valor más alto del periodo que muestra el gráfico. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE).</p>
+    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es un 20 % más que el mayor entre el promedio y el valor más alto del periodo que muestra el gráfico. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE). Las presas San Lorenzo (Piura) y Tinajones (Lambayeque) tienen su propio gráfico de volumen guardado de los últimos 7 días, con la línea de su capacidad útil máxima.</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (3 dic frente a 2 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
     <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
@@ -540,6 +557,8 @@ const SNAPSHOT = {
      (columna VOLUMEN): para el gráfico de la presa. Se actualiza con cada
      informe nuevo, igual que `daily` de los ríos. */
   poechosDaily: [["27 nov",131.4],["28 nov",187.3],["29 nov",130.9],["30 nov",94.1],["1 dic",76.1],["2 dic",89.5],["3 dic",70.0]],
+  sanLorenzoDaily: [["27 nov",134.608],["28 nov",140.205],["29 nov",139.785],["30 nov",141.3],["1 dic",142.5],["2 dic",144.3],["3 dic",143.2]],
+  tinajonesDaily: [["27 nov",134.938],["28 nov",138.063],["29 nov",141.052],["30 nov",143.8],["1 dic",147.5],["2 dic",150.7],["3 dic",152.7]],
   /* Agua liberada por Poechos (m³/s, promedio diario): columna TOTAL SALIDA
      del informe diario GORE. Para el gráfico de salidas de la presa. */
   poechosReleased: [["27 nov",477.32],["28 nov",1344.25],["29 nov",1352.62],["30 nov",1339.76],["1 dic",1210.36],["2 dic",664.71],["3 dic",1027.16]],
@@ -822,6 +841,37 @@ function poechosVolumeChart(){
   const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
   return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en Poechos en los últimos 7 días, con el sedimento en el fondo y las líneas de capacidad">${grid}${xticks}${sed}${water}${lines}${today}</svg><p class="chart-labels"><span>${s[0][0]}</span><span>Últimos 7 días · agua guardada: mín ${fmtFlow(min)} · máx ${fmtFlow(max)} MMC</span><span>${s[s.length-1][0]}</span></p></div>`;
 }
+function reservoirChart(daily, cap, name){
+  // Gráfico de volumen de un reservorio (San Lorenzo, Tinajones): área azul
+  // con el volumen guardado de los últimos 7 días y línea discontinua en la
+  // capacidad útil máxima. Eje Y de 0 hasta el mayor entre la capacidad × 1,1
+  // y el valor máximo × 1,2, para que la línea de capacidad siempre se vea.
+  if(!daily || daily.length < 2) return "";
+  const W = 320, H = 170, ML = 46, MR = 8, MT = 30, MB = 26;
+  const PW = W-ML-MR, PH = H-MT-MB;
+  const vals = daily.map(p=>p[1]);
+  const maxVal = Math.max.apply(null, vals);
+  const y1 = Math.max(cap*1.1, maxVal*1.2);
+  const X = i => ML + i*(PW/(daily.length-1));
+  const Y = v => MT + PH - v/y1*PH;
+  const fmtY = v => Math.round(v).toLocaleString("es-PE");
+  const step = niceStep(y1/4);
+  let grid = "";
+  for(let v=0; v<=y1+1e-9; v+=step){
+    grid += `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#e5e7eb" stroke-width="1"/><text x="${ML-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#5b6b82">${fmtY(v)}</text>`;
+  }
+  let xticks = "";
+  daily.forEach((p,i)=>{
+    xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#5b6b82">${p[0]}</text>`;
+  });
+  const surf = daily.map((p,i)=>X(i).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ");
+  const water = `<polygon points="${X(0).toFixed(1)},${Y(0).toFixed(1)} ${surf} ${X(daily.length-1).toFixed(1)},${Y(0).toFixed(1)}" fill="rgba(43,95,199,0.18)"/><polyline points="${surf}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const capLine = `<line x1="${ML}" y1="${Y(cap).toFixed(1)}" x2="${W-MR}" y2="${Y(cap).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(cap)+11).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">Capacidad útil ${cap.toLocaleString("es-PE")} MMC</text>`;
+  const last = daily[daily.length-1];
+  const today = `<text x="${X(daily.length-1).toFixed(1)}" y="${(Y(last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${last[1].toLocaleString("es-PE")} MMC</text>`;
+  const min = Math.min.apply(null, vals), max = maxVal;
+  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en ${name} en los últimos 7 días, con la línea de capacidad útil">${grid}${xticks}${water}${capLine}${today}</svg><p class="chart-labels"><span>${daily[0][0]}</span><span>Últimos 7 días · agua guardada: mín ${fmtFlow(min)} · máx ${fmtFlow(max)} MMC</span><span>${daily[daily.length-1][0]}</span></p></div>`;
+}
 function renderRivers(){
   const g = grp => DATA.rivers.filter(r=>r.group===grp).map(flowCard).join("");
   document.getElementById("piuraRivers").innerHTML = g("piura");
@@ -831,6 +881,10 @@ function renderRivers(){
   document.getElementById("tumbRivers").innerHTML = g("tumb");
   const pc = document.getElementById("poechosChart");
   if(pc) pc.innerHTML = poechosVolumeChart();
+  const sl = document.getElementById("sanLorenzoChart");
+  if(sl) sl.innerHTML = reservoirChart(DATA.sanLorenzoDaily, 195.6, "San Lorenzo");
+  const tj = document.getElementById("tinajonesChart");
+  if(tj) tj.innerHTML = reservoirChart(DATA.tinajonesDaily, 331.6, "Tinajones");
   const pr = document.getElementById("poechosRelease");
   if(pr && DATA.poechosReleased) pr.innerHTML = chartHTML({unit:"m³/s", daily:DATA.poechosReleased, lines:[]});
 }
