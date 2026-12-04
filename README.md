@@ -86,7 +86,7 @@ es el mismo repo:
 - **UDEP `api/latest`:** temperatura, humedad, rocío, viento y lluvia actual.
 - **UDEP `api/historical`:** lluvia 6 h / 24 h / 7 d / 30 d por estación
   (suma de bloques; verificado: Piura 7 d = 149,6 mm y 30 d = 199,4 mm).
-- **Open-Meteo:** pronóstico ECMWF IFS + GFS, 3 días, Piura (-5,19, -80,63).
+- **Open-Meteo:** pronóstico ECMWF IFS + GFS, 5 días, para las 7 zonas (Piura por defecto en el desplegable).
 - **METAR (NOAA):** Piura (SPUR), Tumbes (SPME), Talara (SPYL),
   Chiclayo (SPHI) y Trujillo (SPRU).
 - **Ríos (GORE datosh):** informe diario, no tiene API estable.
