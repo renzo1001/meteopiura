@@ -46,6 +46,8 @@ FORECAST_ZONES = {
     "negritos":    (-4.654428, -81.3056025),
     "huancabamba": (-5.4220777, -79.5174150),
     "bayovar":     (-5.8211101, -81.0382015),
+    "tumbes":      (-3.5707875, -80.4596454),
+    "chiclayo":    (-6.7716146, -79.8387175),
 }
 METAR_IDS = ["SPUR", "SPME", "SPYL", "SPHI", "SPRU"]
 METAR_CITY = {"SPUR": "Piura", "SPME": "Tumbes", "SPYL": "Talara", "SPHI": "Chiclayo", "SPRU": "Trujillo"}
@@ -218,7 +220,7 @@ def main():
     else:
         status["udep_rain"] = "sin dato nuevo"
 
-    # ---- 3) Open-Meteo: pronóstico ECMWF + GFS, 5 días, 7 zonas ----
+    # ---- 3) Open-Meteo: pronóstico ECMWF + GFS, 5 días, 9 zonas ----
     # Se conserva el pronóstico anterior de cada zona si su llamada falla
     # (por ejemplo, límite diario de Open-Meteo): nunca se inventa.
     prev_forecasts = prev.get("forecasts") or {}
@@ -226,7 +228,7 @@ def main():
         prev_forecasts["piura"] = prev["forecast"]
     forecasts = dict(prev_forecasts)
     fc_ok = []
-    for key in UDEP_KEYS:
+    for key in FORECAST_ZONES:
         lat, lon = FORECAST_ZONES[key]
         try:
             url = (f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
@@ -254,7 +256,7 @@ def main():
     out["forecasts"] = forecasts
     if forecasts.get("piura"):
         out["forecast"] = forecasts["piura"]  # compatibilidad: Piura por defecto
-    status["openmeteo"] = (f"ok ({len(fc_ok)} de {len(UDEP_KEYS)} zonas)"
+    status["openmeteo"] = (f"ok ({len(fc_ok)} de {len(FORECAST_ZONES)} zonas)"
                            if fc_ok else "sin dato nuevo")
 
     # ---- 4) METAR: aeropuertos ----
