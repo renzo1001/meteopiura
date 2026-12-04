@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 13:31",
-  "updated": "4 dic 2026, 13:31 en Perú",
+  "generated_at_peru": "2026-12-04 13:46",
+  "updated": "4 dic 2026, 13:46 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -44,17 +44,17 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 97.6,
-      "d7": 52.4,
-      "h24": 21.4,
-      "h6": 0.0,
+      "d30": 98.6,
+      "d7": 53.4,
+      "h24": 22.4,
+      "h6": 1.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
     "bayovar": {
       "d30": 97.6,
       "d7": 83.8,
-      "h24": 3.2,
+      "h24": 0.6,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 33.47,
-      "hum": 61.07,
-      "dew": 24.96,
-      "wind": 2.4,
+      "t": 33.09,
+      "hum": 64.39,
+      "dew": 25.49,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "13:00"
+      "time": "13:30"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 30.8,
-      "hum": 79.4,
-      "dew": 26.85,
+      "t": 31.23,
+      "hum": 77.9,
+      "dew": 26.94,
       "wind": null,
       "rain": null,
-      "time": "13:00",
+      "time": "13:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.11,
-      "hum": 69.81,
-      "dew": 16.36,
-      "wind": 3.61,
-      "rain": 0.0,
-      "time": "13:00"
+      "t": 19.04,
+      "hum": 85.9,
+      "dew": 16.65,
+      "wind": 2.4,
+      "rain": 1.0,
+      "time": "13:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -245,7 +245,7 @@
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) (no se pudo publicar: Command '['git', 'push']' returned non-zero exit status 1.)"
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T18:31:26+00:00",
-  "radar_png_updated": "2026-12-04T18:31:48+00:00"
+  "radar_gif_updated": "2026-12-04T18:46:41+00:00",
+  "radar_png_updated": "2026-12-04T18:46:17+00:00"
 }
