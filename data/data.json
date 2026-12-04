@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 05:01",
-  "updated": "4 Dec 2026, 05:01 en Perú",
+  "generated_at_peru": "2026-12-04 05:16",
+  "updated": "4 Dec 2026, 05:16 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -12,7 +12,7 @@
     },
     "chavez": {
       "d30": 513.8,
-      "d7": 130.4,
+      "d7": 129.6,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.16,
-      "hum": 91.24,
-      "dew": 24.65,
-      "wind": 1.2,
+      "t": 26.07,
+      "hum": 91.8,
+      "dew": 24.67,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,23 +84,23 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.38,
-      "hum": 91.5,
-      "dew": 25.91,
+      "t": 27.6,
+      "hum": 92.1,
+      "dew": 26.24,
       "wind": null,
       "rain": null,
-      "time": "04:30",
+      "time": "05:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.97,
-      "hum": 92.9,
-      "dew": 23.77,
+      "t": 25.06,
+      "hum": 93.1,
+      "dew": 23.9,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:40"
+      "time": "05:10"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.64,
-      "hum": 96.69,
-      "dew": 16.13,
-      "wind": 1.2,
-      "rain": 1.4,
-      "time": "04:30"
+      "t": 16.53,
+      "hum": 96.76,
+      "dew": 16.03,
+      "wind": 0.0,
+      "rain": 0.4,
+      "time": "05:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -141,8 +141,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 24,
-      "obs": "2026-12-04T09:00:00.000Z",
-      "wind": "160° a 9 kt",
+      "obs": "2026-12-04T10:00:00.000Z",
+      "wind": "VRB° a 2 kt",
       "q": "Q1009"
     },
     {
@@ -240,12 +240,12 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "sin cambios"
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T09:52:36+00:00",
-  "radar_png_updated": "2026-12-04T10:01:11+00:00"
+  "radar_gif_updated": "2026-12-04T10:07:51+00:00",
+  "radar_png_updated": "2026-12-04T10:16:11+00:00"
 }
