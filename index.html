@@ -84,7 +84,8 @@ nav.tabs button.active{background:#e8eefc;font-weight:700}
   .tabbar-wrap{max-width:980px;margin:0 auto}
 }
 .card a{overflow-wrap:anywhere}
-.phisis-tag{display:inline-block;background:#374151;color:#fff;border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:600}
+.chart-wrap{margin-top:8px}
+.chart-labels{display:flex;justify-content:space-between;gap:6px;font-size:.75rem;color:#5b6b82;margin:2px 0 0}
 .radar img{width:100%;height:auto;border-radius:10px;display:block}
 .radar-btns{display:flex;gap:8px;margin-bottom:8px}
 .radar-btns button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 12px;cursor:pointer}
@@ -178,6 +179,7 @@ footer a{color:#fff;font-weight:700}
     </div>
     <div id="radarFast"><img src="assets/radar-3h-rapido.gif" onerror="this.onerror=null;this.src='https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif'" alt="Animación de radar de lluvia de las últimas 3 horas"></div>
     <div id="radarStill" style="display:none"><img src="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png" alt="Imagen actual del radar de lluvia UDEP"></div>
+    <p class="small" id="radarUpdated"></p>
     <p class="source">Fuente: UDEP / ECRMM, radar. <a href="https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif" target="_blank" rel="noopener">Ver la animación original en la UDEP →</a> · <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">Página del radar UDEP →</a></p>
   </div>
 
@@ -214,7 +216,7 @@ footer a{color:#fff;font-weight:700}
   <div class="alert-ok"><b>Hoy: sin alerta en los ríos de Piura.</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo. En Lambayeque, el río La Leche está justo en su umbral amarillo (2,72 m en Puchaca). Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</div>
   <div class="card">
     <h2>🌊 Río Piura — caudal en m³/s</h2>
-    <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Todos los baldes tienen el mismo tamaño, pero cada uno usa su propia escala según el umbral rojo de su punto: la altura del agua se lee frente a la escala escrita debajo de cada balde. La etiqueta oscura de cada balde es la última hora de PHISIS (SENAMHI); en la ciudad su estación se llama Puente Eguiguren, no Sánchez Cerro.</p>
+    <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Todos los baldes tienen el mismo tamaño, pero cada uno usa su propia escala según el umbral rojo de su punto: la altura del agua se lee frente a la escala escrita debajo de cada balde. El número grande es la última hora de PHISIS (SENAMHI), con su fecha y hora; el dato diario del GORE queda como etiqueta debajo. En la ciudad, la estación de PHISIS se llama Puente Eguiguren, no Sánchez Cerro.</p>
     <p class="small">Dato del informe del jueves 3 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
     <div class="river-grid" id="piuraRivers"></div>
     <p class="source">Fuente: GORE Piura, datosh.</p>
@@ -370,10 +372,11 @@ footer a{color:#fff;font-weight:700}
     <h3>Método</h3>
     <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
     <p><b>Baldes de río:</b> todos los baldes tienen el mismo tamaño, pero cada uno usa la escala de su propio punto: 1,5 veces su umbral rojo. Tambogrande 0–1.800, Ñacara 0–1.650, Sánchez Cerro 0–3.600 (para que entre el desborde de 2017, 3.468), La Ardilla 0–2.700, Cirato 0–450 m³/s y Puchaca 0–6 m (nivel, no caudal). Los puntos sin umbral rojo verificado conservan la escala de su grupo (0–1.900 en el Chira, 0–60 en los canales). Las líneas son sólidas, cada una de un color distinto: amarillo, naranja, rojo, y gris oscuro para el desborde de 2017. Solo se dibujan líneas donde hay un umbral verificado.</p>
+    <p><b>Número grande y gráfico de 24 h:</b> donde hay dato PHISIS (los tres puntos del Piura y los dos de Lambayeque), el número grande es la última hora de PHISIS, con su fecha y hora, y el balde se llena con ese valor; el dato diario del GORE queda como etiqueta debajo. El gráfico muestra la evolución de las últimas 24 horas con datos por hora de PHISIS, con el mínimo y el máximo del día.</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (3 dic frente a 2 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
     <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
-    <p><b>Animación rápida del radar:</b> el GIF original de 3 h de la UDEP (91 imágenes, 1 por segundo) se aceleró a ~140 ms por imagen, unas 7 veces más rápido. Si el archivo acelerado no está disponible, se muestra el GIF original.</p>
+    <p><b>Animación rápida del radar:</b> el GIF original de 3 h de la UDEP (91 imágenes, 1 por segundo) se aceleró a ~140 ms por imagen, unas 7 veces más rápido. Si el archivo acelerado no está disponible, se muestra el GIF original. La animación rápida se regenera cada 15 minutos a partir del GIF actual de la UDEP, para que no quede fosilizada. La etiqueta bajo el radar muestra la última actualización de cada imagen según la UDEP, en hora local de Perú.</p>
     <p><b>“¿Quién acertó más?”:</b> se compara el total de lluvia del análisis de cada modelo con el total del pluviómetro UDEP Piura en el mismo periodo.</p>
     <h3>Glosario</h3>
     <p>1 mm de lluvia = 1 litro de agua por cada metro cuadrado. 1 m³/s = 1.000 litros por segundo pasando por ese punto. msnm = metros sobre el nivel del mar (altura del agua en la presa). MMC = millones de metros cúbicos.</p>
@@ -404,6 +407,8 @@ footer a{color:#fff;font-weight:700}
 /* ===== Datos foto 3 dic 2026 (se usan si data/data.json no existe) ===== */
 const SNAPSHOT = {
   updated: "3 dic 2026, 17:30–18:00 en Perú",
+  radar_gif_updated: null,  // hora UTC de la última actualización del GIF de 3 h (UDEP)
+  radar_png_updated: null,  // hora UTC de la última actualización de la foto actual (UDEP)
   rain: {
     piura:      {name:"UDEP Piura", loc:"Piura, Piura", h6:0.0, h24:0.0, d7:149.6, d30:199.4},
     chavez:     {name:"Chávez", loc:"Chulucanas, Morropón", h6:0.0, h24:0.0, d7:153.8, d30:513.8},
@@ -572,12 +577,39 @@ function trendHTML(r){
   const arrow = d>0 ? "↑ creció" : "↓ bajó", cls = d>0 ? "up" : "down";
   return `<p class="flow-trend ${cls}">Tendencia 24 h: ${arrow} ${fmtFlow(Math.abs(d))} ${u} (${p>0?"+":""}${p.toFixed(1)}% vs 2 dic)</p>`;
 }
+function chartHTML(r){
+  // Gráfico de tendencia de las últimas 24 h (datos por hora de PHISIS).
+  // series: [["3 dic, 02:00", 300.12], ...] en orden cronológico.
+  // El área azul sombreada es el nivel del agua; las líneas de umbral van
+  // POR ENCIMA del área, para que se vea claramente cuándo fueron superadas.
+  const s = r.series;
+  if(!s || s.length < 2) return "";
+  const vals = s.map(p=>p[1]);
+  const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  const W = 280, H = 64, pad = 4;
+  const x = i => pad + i*(W-2*pad)/(s.length-1);
+  const y = v => H-pad - (max===min ? 0.5 : (v-min)/(max-min))*(H-2*pad);
+  const pts = s.map((p,i)=>x(i).toFixed(1)+","+y(p[1]).toFixed(1)).join(" ");
+  const area = pad+","+(H-pad)+" "+pts+" "+(W-pad)+","+(H-pad);
+  const u = r.unit||"m³/s";
+  const tcolor = {y:"#EAB308", o:"#F97316", r:"#DC2626", d:"#374151"};
+  // Solo se dibujan los umbrales que caen dentro del rango del gráfico,
+  // para que ninguna línea salga por debajo del área.
+  const tlines = r.lines.filter(l=>l.v>=min && l.v<=max).map(l=>
+    `<line x1="${pad}" y1="${y(l.v).toFixed(1)}" x2="${W-pad}" y2="${y(l.v).toFixed(1)}" stroke="${tcolor[l.k]||"#666"}" stroke-width="1.5"/>`).join("");
+  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" width="100%" height="64" preserveAspectRatio="none" role="img" aria-label="Evolución de las últimas 24 horas"><polygon points="${area}" fill="rgba(43,95,199,0.25)"/><polyline points="${pts}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${tlines}</svg><p class="chart-labels"><span>${s[0][0]}</span><span>Últimas 24 h · mín ${fmtFlow(min)} · máx ${fmtFlow(max)} ${u}</span><span>${s[s.length-1][0]}</span></p></div>`;
+}
 function flowCard(r){
-  const pct = Math.max(1.5, Math.min(100, r.value/r.scale*100));
+  const u = r.unit||"m³/s";
+  const hasPhisis = !!r.phisis;
+  // Donde hay dato PHISIS, el número grande es la última hora de PHISIS
+  // (con su fecha y hora); el dato diario del GORE queda como etiqueta.
+  const val = hasPhisis ? r.phisis.value : r.value;
+  const pct = Math.max(1.5, Math.min(100, val/r.scale*100));
   const lines = r.lines.map(l=>`<div class="tline ${l.k}" style="bottom:${(l.v/r.scale*100).toFixed(1)}%"></div>`).join("");
   const legend = r.lines.length ? `<p class="flow-legend">${r.lines.map(l=>`<span class="chip ${l.k}">${l.l}</span>`).join(" ")}</p>` : "";
   const yellow = r.lines.find(l=>l.k==="y");
-  const status = (yellow && r.value<yellow.v) ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
+  const status = (yellow && val<yellow.v) ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
   // Explicación dinámica Sullana vs La Ardilla: se calcula con los números del
   // informe vigente, no queda fosilizada la interpretación de un día concreto.
   let dynamic = "";
@@ -591,15 +623,25 @@ function flowCard(r){
       dynamic = ` Hoy no es mayor que en La Ardilla (${fmtFlow(ard.value)} m³/s): la presa no está soltando más agua de la que entra.`;
     }
   }
-  const phisis = r.phisis ? `<p><span class="phisis-tag">Última hora PHISIS${r.phisis.station?` (${r.phisis.station})`:""}: ${fmtFlow(r.phisis.value)} ${r.unit||"m³/s"} · ${r.phisis.time}</span></p>` : "";
+  const bigTime = hasPhisis ? `<p class="small">${r.phisis.time} · PHISIS / SENAMHI${r.phisis.station?` (${r.phisis.station})`:""}</p>` : "";
+  let foot = "";
+  if(hasPhisis){
+    if(r.group==="piura"){
+      const d = (r.prev!==null&&r.prev!==undefined) ? r.value - r.prev : null;
+      const tr = d===null ? "" : (d===0 ? " · → igual que ayer" : ` · ${d>0?"↑":"↓"} ${fmtFlow(Math.abs(d))} ${u} vs ayer`);
+      foot = `<p class="flow-date">Dato diario GORE: ${fmtFlow(r.value)} ${u}${tr}</p>`;
+    }
+  } else {
+    foot = `${trendHTML(r)}<p class="flow-date">Dato: ${r.date||"3 dic 2026, informe diario GORE (hora no publicada)."}</p>`;
+  }
   return `<div class="flow-card"><h3>${r.name}</h3>
-  <p class="flow-big">${fmtFlow(r.value)} <small>${r.unit||"m³/s"}</small></p>
+  <p class="flow-big">${fmtFlow(val)} <small>${u}</small></p>${bigTime}
   <div class="flow-bucket"><div class="fill" style="height:${pct.toFixed(1)}%"></div>${lines}</div>
-  <p class="flow-scale">Escala del balde: 0 – ${r.scale.toLocaleString("es-PE")} ${r.unit||"m³/s"}</p>
+  <p class="flow-scale">Escala del balde: 0 – ${r.scale.toLocaleString("es-PE")} ${u}</p>
   ${legend}${status}
+  ${chartHTML(r)}
   <p class="flow-explain">${r.explain}${dynamic}</p>
-  ${trendHTML(r)}
-  <p class="flow-date">Dato: ${r.date||"3 dic 2026, informe diario GORE (hora no publicada)."}</p>${phisis}</div>`;
+  ${foot}</div>`;
 }
 function renderRivers(){
   const g = grp => DATA.rivers.filter(r=>r.group===grp).map(flowCard).join("");
@@ -761,6 +803,10 @@ function showRadar(which){
   document.getElementById("radarStill").style.display = which==="still"?"block":"none";
   document.getElementById("btnRadarFast").classList.toggle("active", which==="fast");
   document.getElementById("btnRadarStill").classList.toggle("active", which==="still");
+  const iso = which==="fast" ? DATA.radar_gif_updated : DATA.radar_png_updated;
+  document.getElementById("radarUpdated").textContent =
+    (which==="fast" ? "Animación actualizada: " : "Foto actualizada: ") +
+    (iso ? fmtPeru(iso) + " (hora local)" : "sin dato");
 }
 function tickClock(){
   const now = new Date();
@@ -770,14 +816,16 @@ function tickClock(){
   document.getElementById("liveClock").textContent = fmtT.format(now);
 }
 tickClock(); setInterval(tickClock, 1000);
-renderAll();
+renderAll(); showRadar("fast");
 fetch("data/data.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
   if(j.rain) DATA.rain = j.rain; if(j.temp) DATA.temp = j.temp;
   if(j.metar) DATA.metar = j.metar; if(j.forecast) { DATA.forecast = j.forecast; DATA.forecasts.piura = j.forecast; }
   if(j.forecasts) Object.entries(j.forecasts).forEach(([k,v])=>{ if(v && v.length) DATA.forecasts[k] = v; });
   if(j.dengue) DATA.dengue = j.dengue;
+  if(j.radar_gif_updated) DATA.radar_gif_updated = j.radar_gif_updated;
+  if(j.radar_png_updated) DATA.radar_png_updated = j.radar_png_updated;
   if(j.updated) document.querySelectorAll(".rain-updated,.temp-updated").forEach(e=>e.textContent=j.updated);
-  renderAll();
+  renderAll(); showRadar("fast");
 }).catch(()=>{});
 fetch("https://ecrmm.udep.edu.pe/api/latest").then(r=>r.json()).then(latest=>{
   const map = {piura:"piura",chavez:"chavez",paita:"paita",morropon:"morropon",negritos:"negritos",huancabamba:"huancabamba",bayovar:"bayovar"};
