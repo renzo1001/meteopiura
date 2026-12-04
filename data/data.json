@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 11:12",
-  "updated": "4 Dec 2026, 11:12 en Perú",
+  "generated_at_peru": "2026-12-04 11:16",
+  "updated": "4 Dec 2026, 11:16 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 30.98,
-      "hum": 70.08,
-      "dew": 24.92,
-      "wind": 1.2,
+      "t": 32.57,
+      "hum": 64.87,
+      "dew": 25.13,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 30.29,
-      "hum": 80.2,
-      "dew": 26.53,
+      "t": 30.02,
+      "hum": 80.0,
+      "dew": 26.22,
       "wind": null,
       "rain": null,
-      "time": "10:30",
+      "time": "11:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,22 +115,22 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.96,
-      "hum": 68.58,
-      "dew": 16.9,
+      "t": 23.11,
+      "hum": 67.59,
+      "dew": 16.81,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 28.41,
-      "hum": 79.61,
-      "dew": 24.57,
-      "wind": 16.83,
+      "t": 28.39,
+      "hum": 82.49,
+      "dew": 25.15,
+      "wind": 12.02,
       "rain": 0.0,
-      "time": "10:00"
+      "time": "11:00"
     }
   },
   "metar": [
@@ -239,13 +239,13 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_latest": "ok",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "sin cambios"
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T15:58:43+00:00",
-  "radar_png_updated": "2026-12-04T16:11:45+00:00"
+  "radar_gif_updated": "2026-12-04T16:13:58+00:00",
+  "radar_png_updated": "2026-12-04T16:16:15+00:00"
 }
