@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 13:16",
-  "updated": "4 dic 2026, 13:16 en Perú",
+  "generated_at_peru": "2026-12-04 13:31",
+  "updated": "4 dic 2026, 13:31 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -47,14 +47,14 @@
       "d30": 97.6,
       "d7": 52.4,
       "h24": 21.4,
-      "h6": 0.2,
+      "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
     "bayovar": {
       "d30": 97.6,
       "d7": 83.8,
-      "h24": 5.6,
+      "h24": 3.2,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 34.89,
-      "hum": 64.6,
-      "dew": 27.25,
+      "t": 34.04,
+      "hum": 63.6,
+      "dew": 26.19,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "12:50"
+      "time": "13:20"
     },
     "paita": {
       "name": "Paita",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.72,
-      "hum": 76.6,
-      "dew": 26.17,
-      "wind": 6.01,
+      "t": 31.23,
+      "hum": 71.8,
+      "dew": 25.56,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "12:50"
+      "time": "13:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 30.26,
-      "hum": 77.22,
-      "dew": 25.85,
-      "wind": 8.42,
+      "t": 30.73,
+      "hum": 75.5,
+      "dew": 25.93,
+      "wind": 7.21,
       "rain": 0.0,
-      "time": "12:50"
+      "time": "13:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -245,7 +245,7 @@
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
+    "radar_fast_gif": "regenerado (91 imágenes) (no se pudo publicar: Command '['git', 'push']' returned non-zero exit status 1.)"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -583,6 +583,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-04T18:16:07+00:00",
-  "radar_png_updated": "2026-12-04T18:16:16+00:00"
+  "radar_gif_updated": "2026-12-04T18:31:26+00:00",
+  "radar_png_updated": "2026-12-04T18:31:48+00:00"
 }
