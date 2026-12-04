@@ -1241,7 +1241,7 @@ function updateShare(){
   const sel=document.getElementById("riverDept");
   const label=sel?sel.options[sel.selectedIndex].text:"Piura";
   const vis=[...document.querySelectorAll("#view-rios .alert-dept")].find(p=>p.style.display!=="none");
-  const txt=vis?vis.textContent.replace(/\s+/g," ").trim():"";
+  const txt=vis?vis.textContent.replace(/\s+/g," ").replace(/\.([A-ZÁÉÍÓÚÑ])/g,". $1").trim():"";
   const fecha=new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date());
   const msg="MeteoPiura (no oficial) — "+fecha+" (hora Perú). "+label+": "+txt+" https://meteopiura.pages.dev";
   const a=document.getElementById("shareWa"); if(a) a.href="https://wa.me/?text="+encodeURIComponent(msg);
