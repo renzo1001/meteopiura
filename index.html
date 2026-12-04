@@ -213,33 +213,34 @@ footer a{color:#fff;font-weight:700}
 
 <!-- ============ RÍOS HOY ============ -->
 <section class="view" id="view-rios">
-  <div class="alert-ok"><b>Hoy: sin alerta en los ríos de Piura.</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo. En Lambayeque, el río La Leche está justo en su umbral amarillo (2,72 m en Puchaca). Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</div>
-  <div class="card">
+  <p><label><b>Departamento:</b> <select id="riverDept" onchange="showDept(this.value)"><option value="piura" selected>Piura</option><option value="lamb">Lambayeque</option></select></label></p>
+  <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: sin alerta en los ríos de Piura.</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo.</p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche está justo en su umbral amarillo (2,72 m en Puchaca).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p></div>
+  <div class="card" data-dept="piura">
     <h2>🌊 Río Piura — caudal en m³/s</h2>
     <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Todos los baldes tienen el mismo tamaño, pero cada uno usa su propia escala según el umbral rojo de su punto: la altura del agua se lee frente a la escala escrita debajo de cada balde. El número grande es la última hora de PHISIS (SENAMHI), con su fecha y hora; el dato diario del GORE queda como etiqueta debajo. En la ciudad, la estación de PHISIS se llama Puente Eguiguren, no Sánchez Cerro.</p>
     <p class="small">Dato del informe del jueves 3 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
     <div class="river-grid" id="piuraRivers"></div>
     <p class="source">Fuente: GORE Piura, datosh.</p>
   </div>
-  <div class="card">
+  <div class="card" data-dept="piura">
     <h2>🌊 Río Chira — caudal en m³/s</h2>
     <p>El Chira es el río grande del norte de Piura: nace en Ecuador, pasa por Poechos y Sullana y llega al mar por Paita.</p>
     <div class="river-grid" id="chiraRivers"></div>
     <p class="source">Fuente: GORE Piura, datosh. Informe del jueves 3 dic 2026, hora no publicada por el GORE. En el mapa quedaron en blanco E.H. El Papayo y Canal Principal: “sin dato”.</p>
   </div>
-  <div class="card">
+  <div class="card" data-dept="piura">
     <h2>💧 Canales — caudal en m³/s</h2>
     <p>Canales que sacan agua del río para riego y para las ciudades. Son caudales pequeños comparados con el río, por eso su balde usa otra escala (0–60 m³/s).</p>
     <div class="river-grid" id="canalRivers"></div>
     <p class="source">Fuente: GORE Piura, datosh, 3 dic 2026.</p>
   </div>
-  <div class="card">
+  <div class="card" data-dept="lamb">
     <h2>🌊 Ríos Lambayeque</h2>
     <p>El Chancay-Lambayeque y el río La Leche, con datos por hora de PHISIS (SENAMHI). Motupe, Olmos y Zaña no tienen estación pública en PHISIS, por eso no aparecen. Puchaca mide nivel en metros, no caudal.</p>
     <div class="river-grid" id="lambRivers"></div>
-    <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Cirato: 4 dic 2026, 02:00. Puchaca: 3 dic 2026, 06:00 (con retraso).</p>
+    <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Cirato: 4 dic 2026, 03:00. Puchaca: 3 dic 2026, 06:00 (con retraso).</p>
   </div>
-  <div class="card">
+  <div class="card" data-dept="piura">
     <h2>🏞️ Presa Poechos — agua guardada</h2>
     <p><span class="big">70,00 MMC</span><br><span class="small">volumen guardado en la presa</span></p>
     <p><b>Cambio: −19,50 MMC.</b> La presa tiene 19,50 millones de metros cúbicos menos que antes.</p>
@@ -480,9 +481,9 @@ const SNAPSHOT = {
      GORE: se actualiza con cada informe diario; null si no se publica. */
   aliviadero: 929.16,
   rivers: [
-    {group:"piura", name:"E.H. Tambogrande", value:324.13, prev:301.10, scale:1800, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:700,k:"o",l:"Naranja 700"},{v:1200,k:"r",l:"Rojo 1.200"}], explain:"Mide el río Piura aguas arriba, antes de la ciudad. Avisa con tiempo si viene una crecida.", phisis:{value:253.38, time:"4 dic, 02:00"}},
-    {group:"piura", name:"E.H. Ñacara", value:194.58, prev:160.90, scale:1650, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:800,k:"o",l:"Naranja 800"},{v:1100,k:"r",l:"Rojo 1.100"}], explain:"Mide el Piura entre Tambogrande y la ciudad. Confirma si la crecida sigue subiendo.", phisis:{value:354.91, time:"4 dic, 02:00"}},
-    {group:"piura", name:"Pte. Sánchez Cerro", value:385.08, prev:379.00, scale:3600, lines:[{v:900,k:"y",l:"Amarillo 900"},{v:1300,k:"o",l:"Naranja 1.300"},{v:1900,k:"r",l:"Rojo 1.900"},{v:3468,k:"d",l:"Desborde 2017: 3.468"}], explain:"Punto clave en Piura ciudad. Si el caudal sube mucho, se cierran los puentes.", phisis:{value:268.14, time:"4 dic, 03:00", station:"Pte. Eguiguren"}},
+    {group:"piura", name:"E.H. Tambogrande", value:324.13, prev:301.10, scale:1800, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:700,k:"o",l:"Naranja 700"},{v:1200,k:"r",l:"Rojo 1.200"}], explain:"Mide el río Piura aguas arriba, antes de la ciudad. Avisa con tiempo si viene una crecida.", phisis:{value:253.38, time:"4 dic, 03:00"}, series:[["3 dic, 04:00",251.44],["3 dic, 05:00",251.44],["3 dic, 06:00",251.44],["3 dic, 07:00",251.44],["3 dic, 08:00",251.44],["3 dic, 09:00",251.44],["3 dic, 10:00",253.38],["3 dic, 11:00",253.38],["3 dic, 12:00",253.38],["3 dic, 13:00",253.38],["3 dic, 14:00",253.38],["3 dic, 15:00",253.38],["3 dic, 16:00",253.38],["3 dic, 17:00",253.38],["3 dic, 18:00",253.38],["3 dic, 19:00",253.38],["3 dic, 20:00",253.38],["3 dic, 21:00",253.38],["3 dic, 22:00",253.38],["3 dic, 23:00",253.38],["4 dic, 00:00",253.38],["4 dic, 01:00",253.38],["4 dic, 02:00",253.38],["4 dic, 03:00",253.38]]},
+    {group:"piura", name:"E.H. Ñacara", value:194.58, prev:160.90, scale:1650, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:800,k:"o",l:"Naranja 800"},{v:1100,k:"r",l:"Rojo 1.100"}], explain:"Mide el Piura entre Tambogrande y la ciudad. Confirma si la crecida sigue subiendo.", phisis:{value:379.38, time:"4 dic, 03:00"}, series:[["3 dic, 04:00",244.01],["3 dic, 05:00",270.09],["3 dic, 06:00",290.66],["3 dic, 07:00",282.38],["3 dic, 08:00",268.06],["3 dic, 09:00",244.01],["3 dic, 10:00",226.42],["3 dic, 11:00",209.22],["3 dic, 12:00",192.41],["3 dic, 13:00",185.08],["3 dic, 14:00",177.82],["3 dic, 15:00",172.44],["3 dic, 16:00",170.66],["3 dic, 17:00",167.1],["3 dic, 18:00",186.9],["3 dic, 19:00",201.7],["3 dic, 20:00",264.0],["3 dic, 21:00",301.11],["3 dic, 22:00",315.91],["3 dic, 23:00",370.43],["4 dic, 00:00",354.91],["4 dic, 01:00",343.95],["4 dic, 02:00",354.91],["4 dic, 03:00",379.38]]},
+    {group:"piura", name:"Pte. Sánchez Cerro", value:385.08, prev:379.00, scale:3600, lines:[{v:900,k:"y",l:"Amarillo 900"},{v:1300,k:"o",l:"Naranja 1.300"},{v:1900,k:"r",l:"Rojo 1.900"},{v:3468,k:"d",l:"Desborde 2017: 3.468"}], explain:"Punto clave en Piura ciudad. Si el caudal sube mucho, se cierran los puentes.", phisis:{value:258.90, time:"4 dic, 04:00", station:"Pte. Eguiguren"}, series:[["3 dic, 05:00",272.17],["3 dic, 06:00",272.17],["3 dic, 07:00",265.48],["3 dic, 08:00",265.48],["3 dic, 09:00",260.21],["3 dic, 10:00",246.03],["3 dic, 11:00",242.25],["3 dic, 12:00",242.25],["3 dic, 13:00",242.25],["3 dic, 14:00",249.85],["3 dic, 15:00",256.29],["3 dic, 16:00",262.84],["3 dic, 17:00",268.14],["3 dic, 18:00",285.85],["3 dic, 19:00",294.25],["3 dic, 20:00",299.94],["3 dic, 21:00",298.51],["3 dic, 22:00",299.94],["3 dic, 23:00",297.09],["4 dic, 00:00",290.03],["4 dic, 01:00",284.46],["4 dic, 02:00",272.17],["4 dic, 03:00",268.14],["4 dic, 04:00",258.9]]},
     {group:"chira", name:"E.H. Pte. Internacional", value:130.75, prev:159.00, scale:1900, lines:[], explain:"Caudal del Chira que entra desde Ecuador. Es el primer aviso de lo que viene río abajo."},
     {group:"chira", name:"Paraje Grande", value:180.70, prev:103.50, scale:1900, lines:[], explain:"Mide el Chira aguas arriba, en la zona de Lancones."},
     {group:"chira", name:"Ciruelo", value:162.82, prev:216.80, scale:1900, lines:[], explain:"Mide el Chira antes de llegar a la presa Poechos."},
@@ -495,7 +496,7 @@ const SNAPSHOT = {
     {group:"canal", name:"Canal Norte", value:5.00, prev:5.00, scale:60, lines:[], explain:"Canal que lleva agua hacia el norte, a los cultivos."},
     {group:"canal", name:"Miguel Checa", value:0.03, prev:0.03, scale:60, lines:[], explain:"Canal pequeño que lleva agua del Chira a los cultivos."},
     {group:"canal", name:"Huaypirá", value:0.05, prev:0.05, scale:60, lines:[], explain:"Canal pequeño de riego."},
-    {group:"lamb", name:"E.H. Cirato (Chancay)", value:94.55, prev:null, scale:450, lines:[{v:173.21,k:"y",l:"Amarillo 173,21"},{v:249.29,k:"o",l:"Naranja 249,29"},{v:283.04,k:"r",l:"Rojo 283,04"}], explain:"Mide el caudal del Chancay-Lambayeque en su cuenca alta (Cajamarca), aguas arriba de Lambayeque.", src:"phisis", date:"4 dic 2026, 02:00, PHISIS / SENAMHI."},
+    {group:"lamb", name:"E.H. Cirato (Chancay)", value:90.72, prev:null, scale:450, series:[["3 dic, 04:00",103.73],["3 dic, 05:00",99.75],["3 dic, 06:00",95.84],["3 dic, 07:00",95.84],["3 dic, 08:00",91.99],["3 dic, 09:00",90.72],["3 dic, 10:00",99.75],["3 dic, 11:00",101.07],["3 dic, 12:00",99.75],["3 dic, 13:00",89.46],["3 dic, 14:00",93.26],["3 dic, 15:00",98.44],["3 dic, 16:00",94.55],["3 dic, 17:00",91.99],["3 dic, 18:00",85.73],["3 dic, 19:00",91.99],["3 dic, 20:00",90.72],["3 dic, 21:00",94.55],["3 dic, 22:00",118.9],["3 dic, 23:00",101.07],["4 dic, 00:00",102.4],["4 dic, 01:00",101.07],["4 dic, 02:00",94.55],["4 dic, 03:00",90.72]], lines:[{v:173.21,k:"y",l:"Amarillo 173,21"},{v:249.29,k:"o",l:"Naranja 249,29"},{v:283.04,k:"r",l:"Rojo 283,04"}], explain:"Mide el caudal del Chancay-Lambayeque en su cuenca alta (Cajamarca), aguas arriba de Lambayeque.", src:"phisis", date:"4 dic 2026, 03:00, PHISIS / SENAMHI."},
     {group:"lamb", name:"E.H. Puchaca (La Leche)", value:2.72, prev:null, scale:6, unit:"m", lines:[{v:2.72,k:"y",l:"Amarillo 2,72 m"},{v:3.30,k:"o",l:"Naranja 3,30 m"},{v:3.70,k:"r",l:"Rojo 3,70 m"}], explain:"Mide el NIVEL del río La Leche en Puchaca, en metros, no el caudal. Llegó al rojo (3,70 m) el 2 dic a las 18:00.", src:"phisis", date:"3 dic 2026, 06:00, PHISIS / SENAMHI."}
   ],
   forecast: [
@@ -797,6 +798,10 @@ function showView(v){
   document.getElementById("view-"+v).classList.add("active");
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
   window.scrollTo({top:0});
+}
+function showDept(d){
+  document.querySelectorAll("#view-rios .card[data-dept]").forEach(c=>{ c.style.display = c.dataset.dept===d ? "" : "none"; });
+  document.querySelectorAll("#view-rios .alert-dept").forEach(p=>{ p.style.display = p.dataset.dept===d ? "" : "none"; });
 }
 function showRadar(which){
   document.getElementById("radarFast").style.display = which==="fast"?"block":"none";
