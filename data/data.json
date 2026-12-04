@@ -1,10 +1,10 @@
 {
-  "generated_at_peru": "2026-12-04 00:46",
-  "updated": "4 Dec 2026, 00:46 en Perú",
+  "generated_at_peru": "2026-12-04 01:01",
+  "updated": "4 Dec 2026, 01:01 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
-      "d7": 72.0,
+      "d7": 71.4,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Piura, Piura",
@@ -12,7 +12,7 @@
     },
     "chavez": {
       "d30": 513.8,
-      "d7": 151.4,
+      "d7": 141.8,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -45,7 +45,7 @@
     },
     "huancabamba": {
       "d30": 77.2,
-      "d7": 34.2,
+      "d7": 32.8,
       "h24": 1.0,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.23,
-      "hum": 91.4,
-      "dew": 23.76,
+      "t": 25.26,
+      "hum": 91.6,
+      "dew": 23.82,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "00:20"
+      "time": "00:50"
     },
     "paita": {
       "name": "Paita",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.67,
-      "hum": 89.8,
-      "dew": 23.9,
-      "wind": 1.2,
+      "t": 25.48,
+      "hum": 90.3,
+      "dew": 23.8,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "00:20"
+      "time": "00:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.79,
-      "hum": 86.43,
-      "dew": 25.35,
+      "t": 27.9,
+      "hum": 85.35,
+      "dew": 25.24,
       "wind": 15.63,
       "rain": 0.0,
-      "time": "00:20"
+      "time": "00:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,7 +141,7 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "wind": "150° a 7 kt",
+      "wind": "160° a 5 kt",
       "q": "Q1010"
     },
     {
