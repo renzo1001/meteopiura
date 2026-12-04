@@ -363,7 +363,19 @@ def main():
                                           "-c", "user.email=bot@meteopiura.local",
                                           "commit", "-m", "[CF-Pages-Skip] Actualizar animación rápida del radar"],
                                          cwd=ROOT, check=True, timeout=60)
-                            subprocess.run(["git", "push"], cwd=ROOT, check=True, timeout=120)
+                            # main puede haberse movido mientras corría el
+                            # trabajo (otra publicación): traerlo antes de
+                            # empujar, con un reintento si vuelve a chocar.
+                            subprocess.run(["git", "pull", "--rebase", "origin", "main"],
+                                         cwd=ROOT, check=False, timeout=120)
+                            try:
+                                subprocess.run(["git", "push"], cwd=ROOT, check=True, timeout=120)
+                            except Exception:
+                                subprocess.run(["git", "rebase", "--abort"], cwd=ROOT,
+                                             check=False, timeout=60)
+                                subprocess.run(["git", "pull", "--rebase", "origin", "main"],
+                                             cwd=ROOT, check=True, timeout=120)
+                                subprocess.run(["git", "push"], cwd=ROOT, check=True, timeout=120)
                             status["radar_fast_gif"] += " y publicado"
                         except Exception as ge:  # noqa: BLE001
                             status["radar_fast_gif"] += f" (no se pudo publicar: {ge})"
