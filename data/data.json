@@ -1,10 +1,10 @@
 {
-  "generated_at_peru": "2026-12-03 20:25",
-  "updated": "3 Dec 2026, 20:25 en Perú",
+  "generated_at_peru": "2026-12-03 21:31",
+  "updated": "3 Dec 2026, 21:31 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
-      "d7": 83.6,
+      "d7": 72.6,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Piura, Piura",
@@ -12,7 +12,7 @@
     },
     "chavez": {
       "d30": 513.8,
-      "d7": 153.8,
+      "d7": 153.2,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -37,7 +37,7 @@
     },
     "negritos": {
       "d30": 37.8,
-      "d7": 14.8,
+      "d7": 14.2,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "La Brea, Talara",
@@ -47,7 +47,7 @@
       "d30": 77.2,
       "d7": 41.2,
       "h24": 1.0,
-      "h6": 1.0,
+      "h6": 0.2,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,73 +64,73 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 28.73,
-      "hum": 80.16,
-      "dew": 25.0,
-      "wind": 7.21,
+      "t": 28.07,
+      "hum": 82.82,
+      "dew": 24.9,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "20:00"
+      "time": "21:00"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 27.33,
-      "hum": 80.5,
-      "dew": 23.71,
-      "wind": 1.2,
+      "t": 25.72,
+      "hum": 86.3,
+      "dew": 23.29,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "19:50"
+      "time": "21:20"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.67,
-      "hum": 87.3,
-      "dew": 26.38,
+      "t": 28.57,
+      "hum": 86.8,
+      "dew": 26.18,
       "wind": null,
       "rain": null,
-      "time": "20:00",
+      "time": "21:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 27.36,
-      "hum": 86.6,
-      "dew": 24.96,
-      "wind": 4.81,
+      "t": 27.46,
+      "hum": 86.3,
+      "dew": 24.99,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "20:00"
+      "time": "21:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.69,
-      "hum": 84.19,
-      "dew": 25.79,
-      "wind": 21.64,
+      "t": 28.65,
+      "hum": 83.72,
+      "dew": 25.65,
+      "wind": 18.03,
       "rain": 0.0,
-      "time": "19:50"
+      "time": "21:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 18.29,
-      "hum": 91.62,
-      "dew": 16.92,
-      "wind": 1.2,
+      "t": 18.37,
+      "hum": 92.5,
+      "dew": 17.16,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "20:00"
+      "time": "21:00"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 27.27,
-      "hum": 80.3,
-      "dew": 23.61,
-      "wind": 15.63,
+      "t": 27.02,
+      "hum": 81.83,
+      "dew": 23.67,
+      "wind": 8.42,
       "rain": 0.0,
-      "time": "19:00"
+      "time": "20:20"
     }
   },
   "metar": [
@@ -139,10 +139,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
+      "t": 28,
       "dew": 24,
-      "wind": "160° a 12 kt",
-      "q": "Q1009"
+      "wind": "170° a 8 kt",
+      "q": "Q1010"
     },
     {
       "city": "Tumbes",
@@ -151,7 +151,7 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 27,
       "dew": 26,
-      "wind": "150° a 3 kt",
+      "wind": "70° a 3 kt",
       "q": "Q1009"
     },
     {
@@ -167,12 +167,12 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "wind": "170° a 8 kt",
-      "q": "Q1009"
+      "wind": "160° a 9 kt",
+      "q": "Q1010"
     },
     {
       "city": "Trujillo",
@@ -180,9 +180,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 27,
-      "dew": 25,
-      "wind": "160° a 8 kt",
-      "q": "Q1009"
+      "dew": 26,
+      "wind": "160° a 7 kt",
+      "q": "Q1010"
     }
   ],
   "forecast": [
