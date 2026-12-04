@@ -301,9 +301,10 @@ const SNAPSHOT = {
   ]
 };
 let DATA = JSON.parse(JSON.stringify(SNAPSHOT));
+  const STATION_ORDER = ["piura","chavez","paita","morropon","negritos","huancabamba","bayovar"];
 const fmt = v => (v===null||v===undefined) ? "sin dato" : (Math.round(v*10)/10).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " mm";
 function renderRain(){
-  document.getElementById("rainGrid").innerHTML = Object.values(DATA.rain).map(s=>`
+  document.getElementById("rainGrid").innerHTML = STATION_ORDER.filter(k=>DATA.rain[k]).map(k=>DATA.rain[k]).map(s=>`
     <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.loc})</h3>
     ${s.nodata ? `<p><b>Sin pluviómetro.</b> Esta estación no mide lluvia: se muestra “sin dato”, no un cero.</p>` : `
     <p><span class="big">${fmt(s.h6)}</span><br><span class="small">últimas 6 h</span></p>
@@ -316,7 +317,7 @@ function renderRain(){
     </div>`).join("");
 }
 function renderTemp(){
-  document.getElementById("tempGrid").innerHTML = Object.values(DATA.temp).map(s=>`
+  document.getElementById("tempGrid").innerHTML = STATION_ORDER.filter(k=>DATA.temp[k]).map(k=>DATA.temp[k]).map(s=>`
     <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.loc})</h3>
     <p><span class="big">${s.t.toLocaleString("es-PE")} °C</span><br><span class="small">último dato: ${s.time} en Perú</span></p>
     <p>Humedad ${s.hum}% · Punto de rocío ${s.dew} °C<br>Viento ${s.wind===null?"sin dato":s.wind+" km/h"} · Lluvia actual ${s.rain===null?"sin dato":s.rain+" mm/h"}${s.note?"<br>"+s.note:""}</p>
