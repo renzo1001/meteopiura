@@ -1,6 +1,6 @@
 # MeteoPiura — Piura hoy: lluvia, ríos y pronóstico en un vistazo
 
-Web familiar de Piura, para consulta en el celular. Datos de la UDEP, GORE Piura,
+Web de Piura, para consulta en el celular. Datos de la UDEP, GORE Piura,
 NOAA (METAR), Open-Meteo (ECMWF y GFS) y Ambiand. Se actualiza sola cada 15 minutos,
 aunque la computadora esté apagada.
 
