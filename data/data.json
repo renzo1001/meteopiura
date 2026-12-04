@@ -1,10 +1,10 @@
 {
-  "generated_at_peru": "2026-12-04 02:20",
-  "updated": "4 Dec 2026, 02:20 en Perú",
+  "generated_at_peru": "2026-12-04 04:20",
+  "updated": "4 Dec 2026, 04:20 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
-      "d7": 69.0,
+      "d7": 56.2,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Piura, Piura",
@@ -12,7 +12,7 @@
     },
     "chavez": {
       "d30": 513.8,
-      "d7": 134.6,
+      "d7": 130.4,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -37,17 +37,17 @@
     },
     "negritos": {
       "d30": 37.8,
-      "d7": 13.6,
+      "d7": 13.4,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 77.2,
-      "d7": 32.4,
-      "h24": 1.0,
-      "h6": 0.0,
+      "d30": 95.0,
+      "d7": 49.8,
+      "h24": 18.8,
+      "h6": 17.8,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,63 +64,63 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.74,
-      "hum": 89.36,
-      "dew": 24.87,
+      "t": 26.35,
+      "hum": 90.46,
+      "dew": 24.7,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "02:00"
+      "time": "04:00"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.21,
-      "hum": 92.4,
-      "dew": 23.92,
+      "t": 24.8,
+      "hum": 93.9,
+      "dew": 23.78,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "01:50"
+      "time": "03:50"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.14,
-      "hum": 94.2,
-      "dew": 26.16,
+      "t": 27.43,
+      "hum": 91.1,
+      "dew": 25.88,
       "wind": null,
       "rain": null,
-      "time": "02:00",
+      "time": "04:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.28,
-      "hum": 91.4,
-      "dew": 23.81,
+      "t": 25.02,
+      "hum": 92.7,
+      "dew": 23.78,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "02:10"
+      "time": "04:10"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.72,
-      "hum": 84.98,
-      "dew": 25.0,
-      "wind": 18.03,
+      "t": 27.02,
+      "hum": 88.13,
+      "dew": 24.91,
+      "wind": 14.43,
       "rain": 0.0,
-      "time": "01:50"
+      "time": "03:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.19,
-      "hum": 93.0,
-      "dew": 16.07,
-      "wind": 0.0,
-      "rain": 0.0,
-      "time": "02:00"
+      "t": 16.66,
+      "hum": 97.14,
+      "dew": 16.22,
+      "wind": 1.2,
+      "rain": 3.8,
+      "time": "04:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -139,10 +139,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "t": 26,
       "dew": 24,
-      "obs": "2026-12-04T07:00:00.000Z",
-      "wind": "160° a 6 kt",
+      "obs": "2026-12-04T09:00:00.000Z",
+      "wind": "160° a 9 kt",
       "q": "Q1009"
     },
     {
@@ -174,9 +174,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-04T07:00:00.000Z",
-      "wind": "170° a 4 kt",
-      "q": "Q1009"
+      "obs": "2026-12-04T09:00:00.000Z",
+      "wind": "170° a 6 kt",
+      "q": "Q1008"
     },
     {
       "city": "Trujillo",
@@ -185,9 +185,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-04T07:00:00.000Z",
-      "wind": "140° a 6 kt",
-      "q": "Q1009"
+      "obs": "2026-12-04T09:00:00.000Z",
+      "wind": "140° a 5 kt",
+      "q": "Q1008"
     }
   ],
   "forecast": [
@@ -242,7 +242,10 @@
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (7 de 7 zonas)",
-    "metar": "ok"
+    "metar": "ok",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -579,5 +582,7 @@
         "gmin": 25.2
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-04T09:06:50+00:00",
+  "radar_png_updated": "2026-12-04T09:19:11+00:00"
 }
