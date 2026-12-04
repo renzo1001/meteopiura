@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-03 22:46",
-  "updated": "3 Dec 2026, 22:46 en Perú",
+  "generated_at_peru": "2026-12-03 23:01",
+  "updated": "3 Dec 2026, 23:01 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -12,7 +12,7 @@
     },
     "chavez": {
       "d30": 513.8,
-      "d7": 153.2,
+      "d7": 152.6,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -37,7 +37,7 @@
     },
     "negritos": {
       "d30": 37.8,
-      "d7": 13.8,
+      "d7": 13.6,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "La Brea, Talara",
@@ -45,7 +45,7 @@
     },
     "huancabamba": {
       "d30": 77.2,
-      "d7": 41.2,
+      "d7": 36.2,
       "h24": 1.0,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.06,
-      "hum": 88.6,
-      "dew": 23.08,
+      "t": 25.33,
+      "hum": 89.6,
+      "dew": 23.53,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "22:20"
+      "time": "22:50"
     },
     "paita": {
       "name": "Paita",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.43,
-      "hum": 87.7,
-      "dew": 24.25,
-      "wind": 1.2,
+      "t": 26.16,
+      "hum": 88.2,
+      "dew": 24.08,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "22:20"
+      "time": "22:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.54,
-      "hum": 85.61,
-      "dew": 25.92,
-      "wind": 24.05,
+      "t": 28.41,
+      "hum": 85.73,
+      "dew": 25.82,
+      "wind": 18.03,
       "rain": 0.0,
-      "time": "22:20"
+      "time": "22:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,8 +141,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "wind": "170° a 8 kt",
-      "q": "Q1010"
+      "wind": "170° a 7 kt",
+      "q": "Q1011"
     },
     {
       "city": "Tumbes",
@@ -181,7 +181,7 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "wind": "150° a 8 kt",
+      "wind": "140° a 7 kt",
       "q": "Q1010"
     }
   ],
@@ -235,8 +235,8 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
-    "openmeteo": "ok (2 de 7 zonas)",
+    "udep_rain": "ok (5 de 7 estaciones)",
+    "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok"
   },
   "sources": {
