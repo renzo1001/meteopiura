@@ -272,6 +272,7 @@ def main():
             metar.append({
                 "city": METAR_CITY[code], "code": code, "emoji": emoji,
                 "label": label, "t": m.get("temp"), "dew": m.get("dewp"),
+                "obs": m.get("reportTime"),  # hora UTC de la observación METAR
                 "wind": (f"{m.get('wdir')}° a {m.get('wspd')} kt"
                          if m.get("wdir") is not None and m.get("wspd") is not None else "sin dato"),
                 "q": f"Q{m.get('altim')}" if m.get("altim") else "",
