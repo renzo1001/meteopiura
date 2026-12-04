@@ -133,6 +133,10 @@ def metar_emoji(m):
     return "☁️", "Nublado"
 
 
+MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun",
+            "jul", "ago", "sep", "oct", "nov", "dic"]
+
+
 def main():
     now = now_lima()
     now_ms = int(time.time() * 1000)
@@ -142,7 +146,7 @@ def main():
     # ---- base: copia del dato anterior, para conservar lo que falle ----
     out = {
         "generated_at_peru": now.strftime("%Y-%m-%d %H:%M"),
-        "updated": f"{now.strftime('%-d %b %Y, %H:%M')} en Perú",
+        "updated": f"{now.day} {MESES_ES[now.month - 1]} {now.year}, {now.strftime('%H:%M')} en Perú",
         "rain": prev.get("rain", {}),
         "temp": prev.get("temp", {}),
         "metar": prev.get("metar", []),
