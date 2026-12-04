@@ -379,7 +379,7 @@ footer a{color:#fff;font-weight:700}
 </section>
 </main>
 <footer>
-  <p><b>Contacto y sugerencias</b><br>Renzo García Farfán<br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg> Instagram: <a href="https://www.instagram.com/renzo.phd/" target="_blank" rel="noopener">@renzo.phd</a><br><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">in</text></svg> LinkedIn: <a href="https://www.linkedin.com/in/renzogarciafarfan/" target="_blank" rel="noopener">Renzo García Farfán</a><br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="vertical-align:-3px"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> <a href="https://github.com/renzo1001/meteopiura" target="_blank" rel="noopener">Código de esta web en GitHub</a></p>
+  <p><b>Contacto y sugerencias</b><br>Renzo García Farfán<br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg> Instagram: <a href="https://www.instagram.com/renzo.phd/" target="_blank" rel="noopener">@renzo.phd</a><br><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">in</text></svg> LinkedIn: <a href="https://www.linkedin.com/in/renzogarciafarfan/" target="_blank" rel="noopener">Renzo García Farfán</a><br><svg width="16" height="16" viewBox="0 0 24 24" fill="#24292f" style="vertical-align:-3px"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> Código de esta web en GitHub: <a href="https://github.com/renzo1001/meteopiura" target="_blank" rel="noopener">renzo1001/meteopiura</a></p>
   <p class="small" style="color:#cdd6ea">MeteoPiura · Datos de UDEP, GORE Piura, NOAA, Open-Meteo y Ambiand. · Gestionado automáticamente por Muse AI.</p>
 </footer>
 <script>
@@ -452,7 +452,10 @@ const SNAPSHOT = {
      del informe oficial del 2 dic 2026 (PDF datos_hidrometeorologicos_2026-12-02,
      tabla GORE): null = ese informe no trae 07h para ese punto, no inventado.
      Escalas por grupo para que los baldes sean comparables: Piura 0–3600,
-     Chira 0–1900, canales 0–60 m³/s. Líneas solo donde hay umbral verificado. */
+     Chira 0–1900, canales 0–60 m³/s. Líneas solo donde hay umbral verificado.
+     "aliviadero" es el caudal del aliviadero de Poechos (m³/s) del mismo informe
+     GORE: se actualiza con cada informe diario; null si no se publica. */
+  aliviadero: 929.16,
   rivers: [
     {group:"piura", name:"E.H. Tambogrande", value:324.13, prev:301.10, scale:3600, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:700,k:"o",l:"Naranja 700"},{v:1200,k:"r",l:"Rojo 1.200"}], explain:"Mide el río Piura aguas arriba, antes de la ciudad. Avisa con tiempo si viene una crecida."},
     {group:"piura", name:"E.H. Ñacara", value:194.58, prev:160.90, scale:3600, lines:[{v:500,k:"y",l:"Amarillo 500"},{v:800,k:"o",l:"Naranja 800"},{v:1100,k:"r",l:"Rojo 1.100"}], explain:"Mide el Piura entre Tambogrande y la ciudad. Confirma si la crecida sigue subiendo."},
@@ -462,7 +465,7 @@ const SNAPSHOT = {
     {group:"chira", name:"Ciruelo", value:162.82, prev:216.80, scale:1900, lines:[], explain:"Mide el Chira antes de llegar a la presa Poechos."},
     {group:"chira", name:"E.H. La Ardilla", value:510.10, prev:858.80, scale:1900, lines:[{v:704,k:"y",l:"Amarillo 704"},{v:1083,k:"o",l:"Naranja 1.083"},{v:1798,k:"r",l:"Rojo 1.798"}], explain:"Mide el Chira ANTES de la presa Poechos. No es el mismo punto que el Río Chira de Sullana: río abajo la presa suelta agua y el caudal cambia."},
     {group:"chira", name:"Entrada a Poechos", value:801.47, prev:null, scale:1900, lines:[], explain:"Agua que entra al reservorio Poechos. Si entra mucha, la presa guarda o suelta agua."},
-    {group:"chira", name:"Río Chira (Sullana)", value:1002.50, prev:880.00, scale:1900, lines:[], explain:"Mide el Chira DESPUÉS de la presa Poechos, en Sullana. Es mayor que en La Ardilla porque la presa estaba soltando agua (aliviadero 929,16 m³/s ese día). Es el que puede inundar campos y pueblos."},
+    {group:"chira", name:"Río Chira (Sullana)", value:1002.50, prev:880.00, scale:1900, lines:[], explain:"Mide el Chira DESPUÉS de la presa Poechos, en Sullana. Es el que puede inundar campos y pueblos."},
     {group:"chira", name:"Check 29+900", value:48.20, prev:48.20, scale:1900, lines:[], explain:"Punto de control del Chira: mide cuánta agua pasa por ese tramo del río."},
     {group:"chira", name:"C.H. Curumuy", value:40.72, prev:null, scale:1900, lines:[], explain:"Central hidroeléctrica Curumuy: agua que pasa por la central para generar electricidad."},
     {group:"canal", name:"Canal Derivación", value:50.00, prev:50.00, scale:60, lines:[], explain:"Canal que deriva agua del Chira hacia Sullana y los cultivos."},
@@ -553,12 +556,25 @@ function flowCard(r){
   const legend = r.lines.length ? `<p class="flow-legend">${r.lines.map(l=>`<span class="chip ${l.k}">${l.l}</span>`).join(" ")}</p>` : "";
   const yellow = r.lines.find(l=>l.k==="y");
   const status = (yellow && r.value<yellow.v) ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
+  // Explicación dinámica Sullana vs La Ardilla: se calcula con los números del
+  // informe vigente, no queda fosilizada la interpretación de un día concreto.
+  let dynamic = "";
+  if(r.name==="Río Chira (Sullana)"){
+    const ard = DATA.rivers.find(x=>x.name==="E.H. La Ardilla");
+    const al = DATA.aliviadero;
+    if(ard && r.value>ard.value){
+      dynamic = al ? ` Hoy es mayor que en La Ardilla (${fmtFlow(ard.value)} m³/s) porque la presa está soltando agua por el aliviadero (${fmtFlow(al)} m³/s en este informe).`
+                    : ` Hoy es mayor que en La Ardilla (${fmtFlow(ard.value)} m³/s): la presa está soltando agua río abajo.`;
+    } else if(ard){
+      dynamic = ` Hoy no es mayor que en La Ardilla (${fmtFlow(ard.value)} m³/s): la presa no está soltando más agua de la que entra.`;
+    }
+  }
   return `<div class="flow-card"><h3>${r.name}</h3>
   <p class="flow-big">${fmtFlow(r.value)} <small>m³/s</small></p>
   <div class="flow-bucket"><div class="fill" style="height:${pct.toFixed(1)}%"></div>${lines}</div>
   <p class="flow-scale">Escala del balde: 0 – ${r.scale.toLocaleString("es-PE")} m³/s</p>
   ${legend}${status}
-  <p class="flow-explain">${r.explain}</p>
+  <p class="flow-explain">${r.explain}${dynamic}</p>
   ${trendHTML(r)}
   <p class="flow-date">Dato: 3 dic 2026, informe diario GORE (hora no publicada).</p></div>`;
 }
