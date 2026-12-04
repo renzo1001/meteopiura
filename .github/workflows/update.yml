@@ -1,16 +1,11 @@
 name: Actualizar datos MeteoPiura
+run-name: "Actualizar datos (${{ github.event_name }})"
 
-# Corre cada 15 minutos en los servidores de GitHub, aunque la
-# computadora de Renzo esté apagada. Es gratis (GitHub Actions).
-# Nota: GitHub Actions programa los cron con un pequeño retraso
-# posible; en la práctica corre cada 15 minutos aproximadamente.
-# La publicación la hace GitHub Pages desde la rama main (ver README):
-# cada vez que este trabajo guarda data/data.json, Pages vuelve a
-# publicar el sitio solo.
 on:
   schedule:
-    - cron: "*/15 * * * *"
-  workflow_dispatch:  # permite pulsar "Run workflow" a mano
+    # Respaldo del disparador externo. Minutos lejos de :00 y :30.
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ["scripts/sync.py"]
@@ -18,9 +13,6 @@ on:
 permissions:
   contents: write
 
-# Una sola ejecución a la vez: si coinciden dos (por ejemplo, una manual
-# y una por subir sync.py), la segunda espera su turno en vez de chocar
-# al guardar data/data.json a la vez.
 concurrency:
   group: meteopiura-sync
   cancel-in-progress: false
@@ -31,23 +23,53 @@ jobs:
     steps:
       - name: Descargar el repo
         uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decidir si hace falta sincronizar
+        id: guard
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os
+          run = True
+          if os.environ["EVENT"] == "schedule":
+              try:
+                  with open("data/data.json", encoding="utf-8") as f:
+                      stamp = json.load(f)["generated_at_peru"]
+                  lima = dt.timezone(dt.timedelta(hours=-5))
+                  t = dt.datetime.strptime(stamp, "%Y-%m-%d %H:%M").replace(tzinfo=lima)
+                  age = (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 60
+                  print(f"Antigüedad del dato: {age:.0f} min")
+                  run = age >= 17
+              except Exception as e:
+                  print("No se pudo leer data.json, se sincroniza:", e)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"run={'true' if run else 'false'}\n")
+          print("Sincronizar:", run)
+          PY
 
       - name: Python
+        if: steps.guard.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Sincronizar datos (UDEP, Open-Meteo, METAR)
+        if: steps.guard.outputs.run == 'true'
         run: python3 scripts/sync.py
 
       - name: Guardar data/data.json solo si cambió
+        if: steps.guard.outputs.run == 'true'
         run: |
           if git status --porcelain data/data.json | grep -q .; then
             git config user.name "MeteoPiura bot"
             git config user.email "bot@meteopiura.local"
             git add data/data.json
             git commit -m "Actualizar datos $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git push
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
           else
             echo "Sin cambios en data/data.json"
           fi
