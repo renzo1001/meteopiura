@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-03 22:01",
-  "updated": "3 Dec 2026, 22:01 en Perú",
+  "generated_at_peru": "2026-12-03 22:16",
+  "updated": "3 Dec 2026, 22:16 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -47,7 +47,7 @@
       "d30": 77.2,
       "d7": 41.2,
       "h24": 1.0,
-      "h6": 0.2,
+      "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.94,
-      "hum": 83.65,
-      "dew": 24.94,
-      "wind": 2.4,
+      "t": 27.79,
+      "hum": 84.2,
+      "dew": 24.91,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "21:30"
+      "time": "22:00"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.62,
-      "hum": 87.9,
-      "dew": 26.45,
+      "t": 28.22,
+      "hum": 89.0,
+      "dew": 26.27,
       "wind": null,
       "rain": null,
-      "time": "21:30",
+      "time": "22:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 18.05,
-      "hum": 92.48,
-      "dew": 16.84,
+      "t": 17.43,
+      "hum": 93.06,
+      "dew": 16.32,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "21:30"
+      "time": "22:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -236,7 +236,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
-    "openmeteo": "ok (7 de 7 zonas)",
+    "openmeteo": "ok (3 de 7 zonas)",
     "metar": "ok"
   },
   "sources": {
