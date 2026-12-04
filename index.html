@@ -306,11 +306,11 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <h2>📡 Radar de lluvia UDEP</h2>
     <p>Mapa de lluvia estimada por radar, no medida en el suelo. Cubre unos 70 km alrededor de Piura. No llega a la sierra: Huancabamba queda fuera.</p>
     <div class="radar-btns">
-      <button id="btnRadarFast" class="active" onclick="showRadar('fast')">Animación 3 h rápida</button>
-      <button id="btnRadarStill" onclick="showRadar('still')">Foto actual</button>
+      <button id="btnRadarFast" onclick="showRadar('fast')">Animación 3 h rápida</button>
+      <button id="btnRadarStill" class="active" onclick="showRadar('still')">Foto actual</button>
     </div>
-    <div id="radarFast"><img id="radarFastImg" src="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif" onerror="this.onerror=null;this.src='https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif'" alt="Animación de radar de lluvia de las últimas 3 horas"></div>
-    <div id="radarStill" style="display:none"><img id="radarStillImg" src="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png" alt="Imagen actual del radar de lluvia UDEP"></div>
+    <div id="radarFast" style="display:none"><img id="radarFastImg" src="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif" onerror="this.onerror=null;this.src='https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif'" alt="Animación de radar de lluvia de las últimas 3 horas"></div>
+    <div id="radarStill"><img id="radarStillImg" src="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png" alt="Imagen actual del radar de lluvia UDEP"></div>
     <p class="small" id="radarUpdated"></p>
     <p class="source">Fuente: UDEP / ECRMM, radar. <a href="https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif" target="_blank" rel="noopener">Ver la animación original en la UDEP →</a> · <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">Página del radar UDEP →</a></p>
   </div>
@@ -1337,7 +1337,7 @@ function tickClock(){
   document.getElementById("liveClock").textContent = fmtT.format(now);
 }
 tickClock(); setInterval(tickClock, 1000);
-renderAll(); showRadar("fast");
+renderAll(); showRadar("still");
 fetch("https://raw.githubusercontent.com/renzo1001/meteopiura/main/data/data.json", {cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
   if(j.rain) DATA.rain = j.rain; if(j.temp) DATA.temp = j.temp;
   if(j.metar) DATA.metar = j.metar; if(j.forecast) { DATA.forecast = j.forecast; DATA.forecasts.piura = j.forecast; }
@@ -1346,7 +1346,7 @@ fetch("https://raw.githubusercontent.com/renzo1001/meteopiura/main/data/data.jso
   if(j.radar_gif_updated) { DATA.radar_gif_updated = j.radar_gif_updated; const im=document.getElementById("radarFastImg"); if(im) im.src="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif?v="+encodeURIComponent(j.radar_gif_updated); }
   if(j.radar_png_updated) { DATA.radar_png_updated = j.radar_png_updated; const im=document.getElementById("radarStillImg"); if(im) im.src="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png?v="+encodeURIComponent(j.radar_png_updated); }
   if(j.updated) document.querySelectorAll(".rain-updated,.temp-updated").forEach(e=>e.textContent=j.updated);
-  renderAll(); showRadar("fast");
+  renderAll(); showRadar("still");
 }).catch(()=>{});
 fetch("https://ecrmm.udep.edu.pe/api/latest").then(r=>r.json()).then(latest=>{
   const map = {piura:"piura",chavez:"chavez",paita:"paita",morropon:"morropon",negritos:"negritos",huancabamba:"huancabamba",bayovar:"bayovar"};
