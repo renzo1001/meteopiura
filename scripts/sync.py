@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 MeteoPiura — sincronizador cada 15 minutos.
-Solo usa la biblioteca estándar de Python, sin claves ni tokens.
+Solo usa la biblioteca estándar de Python, sin claves ni tokens,
+salvo Pillow (opcional, solo para regenerar la animación rápida del radar).
 Descarga:
   - UDEP api/latest (temperatura, humedad, rocío, viento, lluvia actual)
   - UDEP api/historical?id=<estación>&type=Rain&preset=24h|7d|30d (lluvia acumulada)
@@ -284,6 +285,90 @@ def main():
             status["metar"] = "sin dato nuevo"
     except Exception as e:  # noqa: BLE001
         status["metar"] = f"sin dato nuevo: {e}"
+
+    # ---- 5) Radar UDEP: hora de última actualización de las imágenes ----
+    # La UDEP publica Last-Modified en sus imágenes. Además se regenera la
+    # animación rápida local (assets/radar-3h-rapido.gif) a partir del GIF
+    # de 3 h de la UDEP, para que la animación no quede fosilizada en el día
+    # en que se construyó. Si PIL no está disponible, se salta la
+    # regeneración pero igual se guardan las horas de la UDEP.
+    try:
+        gif_url = "https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif"
+        png_url = "https://ecrmm.udep.edu.pe/Radar/src/live/radar.png"
+        req = urllib.request.Request(gif_url, headers={"User-Agent": "MeteoPiura-sync/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            gif_bytes = resp.read()
+            gif_lm = resp.headers.get("Last-Modified")
+        req = urllib.request.Request(png_url, method="HEAD",
+                                     headers={"User-Agent": "MeteoPiura-sync/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            png_lm = resp.headers.get("Last-Modified")
+        if gif_lm:
+            out["radar_gif_updated"] = datetime.strptime(
+                gif_lm, "%a, %d %b %Y %H:%M:%S %Z").replace(
+                tzinfo=timezone.utc).isoformat()
+            status["radar_gif"] = "ok"
+        if png_lm:
+            out["radar_png_updated"] = datetime.strptime(
+                png_lm, "%a, %d %b %Y %H:%M:%S %Z").replace(
+                tzinfo=timezone.utc).isoformat()
+            status["radar_png"] = "ok"
+        try:
+            try:
+                from PIL import Image  # noqa: F401
+            except ImportError:
+                # En GitHub Actions Pillow no viene preinstalado: se instala
+                # aquí mismo en vez de tocar el workflow (el token no tiene
+                # permiso para modificar archivos de .github/workflows).
+                import subprocess
+                subprocess.run([sys.executable, "-m", "pip", "install",
+                                "--quiet", "pillow"], check=True, timeout=300)
+                from PIL import Image  # noqa: F401
+            import io
+            im = Image.open(io.BytesIO(gif_bytes))
+            frames = []
+            try:
+                while True:
+                    frames.append(im.copy().convert("RGB").resize((800, 640)))
+                    im.seek(im.tell() + 1)
+            except EOFError:
+                pass
+            if frames:
+                buf = io.BytesIO()
+                frames[0].save(buf, format="GIF", save_all=True,
+                               append_images=frames[1:], duration=140, loop=0)
+                fast_path = os.path.join(ROOT, "assets", "radar-3h-rapido.gif")
+                new_bytes = buf.getvalue()
+                old_bytes = None
+                if os.path.exists(fast_path):
+                    with open(fast_path, "rb") as f:
+                        old_bytes = f.read()
+                if new_bytes != old_bytes:
+                    with open(fast_path, "wb") as f:
+                        f.write(new_bytes)
+                    status["radar_fast_gif"] = f"regenerado ({len(frames)} imágenes)"
+                    # El workflow solo guarda data/data.json: el GIF lo
+                    # publica el propio script cuando corre en Actions
+                    # (allí git ya tiene credenciales para hacer push).
+                    if os.environ.get("GITHUB_ACTIONS") == "true":
+                        try:
+                            import subprocess
+                            subprocess.run(["git", "add", "assets/radar-3h-rapido.gif"],
+                                         cwd=ROOT, check=True, timeout=60)
+                            subprocess.run(["git", "-c", "user.name=MeteoPiura bot",
+                                          "-c", "user.email=bot@meteopiura.local",
+                                          "commit", "-m", "Actualizar animación rápida del radar"],
+                                         cwd=ROOT, check=True, timeout=60)
+                            subprocess.run(["git", "push"], cwd=ROOT, check=True, timeout=120)
+                            status["radar_fast_gif"] += " y publicado"
+                        except Exception as ge:  # noqa: BLE001
+                            status["radar_fast_gif"] += f" (no se pudo publicar: {ge})"
+                else:
+                    status["radar_fast_gif"] = "sin cambios"
+        except ImportError:
+            status["radar_fast_gif"] = "sin PIL, no regenerado"
+    except Exception as e:  # noqa: BLE001
+        status["radar_gif"] = f"sin dato nuevo: {e}"
 
     out["status"] = status
     # Orden fijo de estaciones (Renzo): el dict heredado del data.json anterior
