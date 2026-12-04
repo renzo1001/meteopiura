@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 11:31",
-  "updated": "4 dic 2026, 11:31 en Perú",
+  "generated_at_peru": "2026-12-04 11:46",
+  "updated": "4 dic 2026, 11:46 en Perú",
   "rain": {
     "piura": {
       "d30": 199.4,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 32.57,
-      "hum": 64.87,
-      "dew": 25.13,
-      "wind": 0.0,
+      "t": 32.68,
+      "hum": 64.23,
+      "dew": 25.06,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "11:00"
+      "time": "11:30"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 30.02,
-      "hum": 80.0,
-      "dew": 26.22,
+      "t": 29.82,
+      "hum": 82.4,
+      "dew": 26.52,
       "wind": null,
       "rain": null,
-      "time": "11:00",
+      "time": "11:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -105,22 +105,22 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 30.17,
-      "hum": 76.11,
-      "dew": 25.52,
-      "wind": 9.62,
+      "t": 30.02,
+      "hum": 76.42,
+      "dew": 25.45,
+      "wind": 13.23,
       "rain": 0.0,
-      "time": "10:50"
+      "time": "11:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 23.11,
-      "hum": 67.59,
-      "dew": 16.81,
-      "wind": 2.4,
+      "t": 21.91,
+      "hum": 70.43,
+      "dew": 16.31,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "11:00"
+      "time": "11:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -243,7 +243,9 @@
     "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -580,5 +582,7 @@
         "gmin": 25.2
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-04T16:44:29+00:00",
+  "radar_png_updated": "2026-12-04T16:46:15+00:00"
 }
