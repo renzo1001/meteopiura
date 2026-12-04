@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-04 16:01",
-  "updated": "4 dic 2026, 16:01 en Perú",
+  "generated_at_peru": "2026-12-04 16:16",
+  "updated": "4 dic 2026, 16:16 en Perú",
   "rain": {
     "piura": {
-      "d30": 199.4,
-      "d7": 53.2,
-      "h24": 0.0,
-      "h6": 0.0,
+      "d30": 200.2,
+      "d7": 54.0,
+      "h24": 0.8,
+      "h6": 0.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 30.71,
-      "hum": 75.11,
-      "dew": 25.82,
-      "wind": 7.21,
-      "rain": 0.0,
-      "time": "15:30"
+      "t": 27.77,
+      "hum": 88.96,
+      "dew": 25.81,
+      "wind": 8.42,
+      "rain": 0.8,
+      "time": "16:00"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 30.12,
-      "hum": 78.5,
-      "dew": 25.99,
+      "t": 29.92,
+      "hum": 80.8,
+      "dew": 26.29,
       "wind": null,
       "rain": null,
-      "time": "15:30",
+      "time": "16:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 20.35,
-      "hum": 80.4,
-      "dew": 16.88,
+      "t": 19.62,
+      "hum": 81.75,
+      "dew": 16.43,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "15:30"
+      "time": "16:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -240,10 +240,12 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (7 de 7 zonas)",
     "metar": "ok",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -580,5 +582,7 @@
         "gmin": 25.4
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-04T21:04:10+00:00",
+  "radar_png_updated": "2026-12-04T21:17:05+00:00"
 }
