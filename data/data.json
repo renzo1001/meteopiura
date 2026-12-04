@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-04 17:37",
-  "updated": "4 dic 2026, 17:37 en Perú",
+  "generated_at_peru": "2026-12-04 17:46",
+  "updated": "4 dic 2026, 17:46 en Perú",
   "rain": {
     "piura": {
-      "d30": 199.4,
-      "d7": 53.2,
-      "h24": 0.0,
-      "h6": 0.0,
+      "d30": 217.2,
+      "d7": 71.0,
+      "h24": 17.8,
+      "h6": 17.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 513.8,
-      "d7": 77.2,
-      "h24": 0.0,
-      "h6": 0.0,
+      "d30": 517.4,
+      "d7": 80.8,
+      "h24": 3.6,
+      "h6": 3.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.92,
-      "hum": 97.06,
-      "dew": 25.45,
-      "wind": 9.62,
-      "rain": 11.6,
-      "time": "17:00"
+      "t": 24.61,
+      "hum": 97.7,
+      "dew": 24.26,
+      "wind": 2.4,
+      "rain": 8.0,
+      "time": "17:30"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,12 +95,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.21,
-      "hum": 89.9,
-      "dew": 24.45,
-      "wind": 2.4,
+      "t": 25.87,
+      "hum": 91.1,
+      "dew": 24.33,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "17:10"
+      "time": "17:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -240,12 +240,12 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (9 de 9 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes)"
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -678,5 +678,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-04T22:35:58+00:00",
-  "radar_png_updated": "2026-12-04T22:37:19+00:00"
+  "radar_png_updated": "2026-12-04T22:47:18+00:00"
 }
