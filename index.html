@@ -242,9 +242,9 @@ footer a{color:#fff;font-weight:700}
     <p><span class="big">70,00 MMC</span><br><span class="small">volumen guardado en la presa</span></p>
     <p><b>Cambio: −19,50 MMC.</b> La presa tiene 19,50 millones de metros cúbicos menos que antes.</p>
     <p>Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande. El caudal es el agua que pasa por un punto; el volumen es el agua que está guardada.</p>
+    <h3 style="margin-top:14px">💧 Agua guardada y sedimento</h3>
     <div id="poechosChart"></div>
-    <h3 style="margin-top:14px">🧱 ¿Cuánta agua cabe en Poechos?</h3>
-    <div id="poechosCapacity"></div>
+    <p>El sedimento ocupa el fondo de la presa y el agua guardada está por encima de él: la capacidad útil actual (426,3 MMC) es el espacio entre el tope del sedimento y la línea de 885 MMC.</p>
     <p>Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: cinco veces más que hoy.</p>
     <h3 style="margin-top:14px">🚰 Agua liberada por la presa</h3>
     <div id="poechosRelease"></div>
@@ -387,7 +387,7 @@ footer a{color:#fff;font-weight:700}
     </ol>
     <h3>Método</h3>
     <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
-    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es el promedio del día + 20 %. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos también tiene su gráfico, con el volumen guardado en MMC por día; debajo, una barra con sus capacidades (útil actual, lo perdido por sedimentación y el espacio de emergencia) y otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE).</p>
+    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es el promedio del día + 20 %. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE).</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (3 dic frente a 2 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
     <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
@@ -774,6 +774,45 @@ function flowCard(r){
   <p class="flow-explain">${r.explain}${dynamic}</p>
   ${foot}</div>`;
 }
+function poechosVolumeChart(){
+  // Gráfico de Poechos: el sedimento ocupa el fondo de la presa y el agua
+  // guardada está por encima de él. El eje Y es el volumen acumulado desde
+  // el fondo: la superficie del agua de hoy está en sedimento + volumen.
+  // Líneas como umbrales: capacidad útil de diseño (885 MMC) y capacidad
+  // total de diseño (1.025 MMC). La capacidad útil actual (426,3 MMC) es
+  // el espacio entre el tope del sedimento y la línea de 885.
+  const s = DATA.poechosDaily;
+  if(!s || s.length < 2) return "";
+  const SED = 885 - 426.3; /* 458,7 MMC perdidos por sedimentación */
+  const CAP_U = 885, CAP_T = 1025;
+  const y1 = 1075; /* tope: por encima de la capacidad total */
+  const W = 320, H = 200, ML = 46, MR = 8, MT = 30, MB = 26;
+  const PW = W-ML-MR, PH = H-MT-MB;
+  const X = i => ML + i*(PW/(s.length-1));
+  const Y = v => MT + PH - v/y1*PH;
+  const fmtY = v => Math.round(v).toLocaleString("es-PE");
+  let grid = "";
+  [0,250,500,750].forEach(v=>{
+    grid += `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#e5e7eb" stroke-width="1"/><text x="${ML-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#5b6b82">${fmtY(v)}</text>`;
+  });
+  let xticks = "";
+  s.forEach((p,i)=>{
+    xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#5b6b82">${p[0]}</text>`;
+  });
+  /* Sedimento: banda en el fondo, de 0 a 458,7 MMC. */
+  const sed = `<rect x="${ML}" y="${Y(SED).toFixed(1)}" width="${PW}" height="${(Y(0)-Y(SED)).toFixed(1)}" fill="#d8c3a5"/><text x="${ML+4}" y="${(Y(SED)+15).toFixed(1)}" font-size="10" font-weight="600" fill="#7a5c3e">Sedimento acumulado (~459 MMC)</text>`;
+  /* Agua: área entre el tope del sedimento y la superficie (sedimento + volumen). */
+  const surf = s.map((p,i)=>X(i).toFixed(1)+","+Y(SED+p[1]).toFixed(1)).join(" ");
+  const water = `<polygon points="${X(0).toFixed(1)},${Y(SED).toFixed(1)} ${surf} ${X(s.length-1).toFixed(1)},${Y(SED).toFixed(1)}" fill="rgba(43,95,199,0.18)"/><polyline points="${surf}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  /* Líneas de capacidad, como umbrales. */
+  const lines = [[CAP_U,"Capacidad útil de diseño 885 MMC"],[CAP_T,"Capacidad total de diseño 1.025 MMC"]].map(([v,label])=>
+    `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(v)+11).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">${label}</text>`).join("");
+  const last = s[s.length-1];
+  const today = `<text x="${X(s.length-1).toFixed(1)}" y="${(Y(SED+last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${last[1].toLocaleString("es-PE")} MMC</text>`;
+  const vals = s.map(p=>p[1]);
+  const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en Poechos en los últimos 7 días, con el sedimento en el fondo y las líneas de capacidad">${grid}${xticks}${sed}${water}${lines}${today}</svg><p class="chart-labels"><span>${s[0][0]}</span><span>Últimos 7 días · agua guardada: mín ${fmtFlow(min)} · máx ${fmtFlow(max)} MMC</span><span>${s[s.length-1][0]}</span></p></div>`;
+}
 function renderRivers(){
   const g = grp => DATA.rivers.filter(r=>r.group===grp).map(flowCard).join("");
   document.getElementById("piuraRivers").innerHTML = g("piura");
@@ -782,25 +821,7 @@ function renderRivers(){
   document.getElementById("lambRivers").innerHTML = g("lamb");
   document.getElementById("tumbRivers").innerHTML = g("tumb");
   const pc = document.getElementById("poechosChart");
-  if(pc && DATA.poechosDaily) pc.innerHTML = chartHTML({unit:"MMC", daily:DATA.poechosDaily, lines:[]});
-  const cap = document.getElementById("poechosCapacity");
-  if(cap && DATA.poechosDaily){
-    const now = DATA.poechosDaily[DATA.poechosDaily.length-1][1];
-    const capNow = 426.3, capDesign = 885, capTotal = 1025;
-    const W = 320, x0 = 10, x1 = 310, X = v => x0 + v/capTotal*(x1-x0);
-    const pct = (now/capNow*100).toFixed(1).replace(".",",");
-    const ticks = [0,250,500,750,1000].map(v=>`<line x1="${X(v).toFixed(1)}" y1="46" x2="${X(v).toFixed(1)}" y2="52" stroke="#5b6b82" stroke-width="1"/><text x="${X(v).toFixed(1)}" y="64" text-anchor="middle" font-size="9.5" fill="#5b6b82">${v}</text>`).join("");
-    cap.innerHTML = `<svg viewBox="0 0 ${W} 96" style="width:100%;height:auto;display:block" role="img" aria-label="Capacidad de Poechos: hoy ${now} MMC de ${capNow} útiles actuales">
-      <rect x="${X(0).toFixed(1)}" y="28" width="${(X(capNow)-X(0)).toFixed(1)}" height="18" fill="#2B5FC7"/>
-      <rect x="${X(capNow).toFixed(1)}" y="28" width="${(X(capDesign)-X(capNow)).toFixed(1)}" height="18" fill="#9aa5b1"/>
-      <rect x="${X(capDesign).toFixed(1)}" y="28" width="${(X(capTotal)-X(capDesign)).toFixed(1)}" height="18" fill="#dbeafe"/>
-      <line x1="${X(now).toFixed(1)}" y1="22" x2="${X(now).toFixed(1)}" y2="52" stroke="#c65a35" stroke-width="2.5"/>
-      <text x="${Math.min(X(now)+4, 240).toFixed(1)}" y="18" font-size="10.5" font-weight="700" fill="#c65a35">Hoy: ${now.toLocaleString("es-PE")} MMC (${pct} % de la útil actual)</text>
-      ${ticks}
-      <text x="10" y="80" font-size="9.5" fill="#2B5FC7">■ Útil actual ${capNow.toLocaleString("es-PE")} MMC</text>
-      <text x="10" y="93" font-size="9.5" fill="#5b6b82">■ Perdido por sedimentación ${(capDesign-capNow).toLocaleString("es-PE")} MMC · ■ Emergencia/avenidas ${(capTotal-capDesign).toLocaleString("es-PE")} MMC · Total de diseño ${capTotal.toLocaleString("es-PE")} MMC</text>
-    </svg>`;
-  }
+  if(pc) pc.innerHTML = poechosVolumeChart();
   const pr = document.getElementById("poechosRelease");
   if(pr && DATA.poechosReleased) pr.innerHTML = chartHTML({unit:"m³/s", daily:DATA.poechosReleased, lines:[]});
 }
