@@ -110,6 +110,34 @@ footer a{color:#fff;font-weight:700}
 .dept-piura{background:#fbe9dd !important}
 .dept-piura td{font-weight:800;color:var(--navy)}
 .dept-tag{display:inline-block;background:var(--terra);color:#fff;font-size:.75rem;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+/* ---- Ambiand: tarjetas con barras, sin tabla ---- */
+.ambiand-intro{background:#eef2fb;border:2px solid var(--navy);border-radius:10px;padding:10px 12px;font-size:.98rem;margin:0 0 10px}
+.ambiand-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.ambiand-legend span{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff}
+.ambiand-legend .lv1{background:var(--green)}
+.ambiand-legend .lv2{background:#E6A200;color:#3a2e00}
+.ambiand-legend .lv3{background:#F97316}
+.ambiand-legend .lv4{background:var(--red)}
+.ambiand-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.ambiand-grid{grid-template-columns:1fr 1fr}}
+.ambiand-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.ambiand-card.piura{border:2px solid var(--terra);background:#fdf6f1}
+.ambiand-card h3{margin:0 0 8px;font-size:1.1rem;color:var(--navy)}
+.ambiand-card h3 .tag{display:inline-block;background:var(--terra);color:#fff;font-size:.72rem;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.ambiand-day{margin:7px 0}
+.ambiand-day .lbl{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.ambiand-day .lbl b{color:var(--navy)}
+.ambiand-day .lbl .val{font-weight:800;color:var(--navy);white-space:nowrap}
+.ambiand-bar{height:12px;background:#f0ead9;border-radius:999px;overflow:hidden;margin-top:3px}
+.ambiand-bar i{display:block;height:100%;border-radius:999px}
+.ambiand-bar i.lv1{background:var(--green)}
+.ambiand-bar i.lv2{background:#E6A200}
+.ambiand-bar i.lv3{background:#F97316}
+.ambiand-bar i.lv4{background:var(--red)}
+.ambiand-day.peak{background:#fbe9dd;border-radius:8px;padding:6px 8px;margin-left:-8px;margin-right:-8px}
+.ambiand-day.peak .lbl::after{content:"día más lluvioso";font-size:.72rem;font-weight:800;color:var(--terra);white-space:nowrap}
+.ambiand-sum{font-size:.95rem;margin:10px 0 0}
+.ambiand-sum b{color:var(--navy)}
 </style>
 </head>
 <body>
@@ -276,23 +304,27 @@ footer a{color:#fff;font-weight:700}
 
   <div class="card">
     <h2>🗺️ Ambiand — lluvia en el norte</h2>
-    <p>Montos <b>máximos posibles</b> de lluvia en 24 horas, en mm. Son referenciales: hay que fijarse en las zonas y los días, no en la cifra exacta.</p>
-    <table class="stack">
-      <thead><tr><th>Ciudad</th><th>Jue 3</th><th>Vie 4</th><th>Sáb 5</th><th>Dom 6</th><th>Lun 7</th></tr></thead>
-      <tbody id="ambiandBody"></tbody>
-    </table>
+    <div class="ambiand-intro"><b>Cada número es la mayor lluvia que podría caer en un día, en milímetros (mm).</b> No es seguro que caiga eso: es el máximo posible. Fíjate en el día y en la zona, no en la cifra exacta. 1 mm de lluvia = 1 litro de agua por cada metro cuadrado.</div>
+    <p id="ambiandPiuraSummary" style="font-weight:700;color:var(--navy)"></p>
+    <div class="ambiand-legend" aria-label="Leyenda de intensidad">
+      <span class="lv1">Menos de 5 mm · leve</span>
+      <span class="lv2">5–20 mm · moderado</span>
+      <span class="lv3">20–50 mm · fuerte</span>
+      <span class="lv4">Más de 50 mm · muy fuerte</span>
+    </div>
+    <div class="ambiand-grid" id="ambiandGrid"></div>
     <p class="source">Fuente: Ambiental Andina (@AmbiandPeru), post del 3 dic 2026, 22:43. <a href="https://x.com/AmbiandPeru/status/2128606070264222138" target="_blank" rel="noopener">Ver el post en X →</a> · <a href="https://x.com/AmbiandPeru" target="_blank" rel="noopener">Perfil de Ambiand →</a></p>
   </div>
 
   <div class="card">
     <h2>🏆 ¿Quién acertó más en el último mes? (solo Piura ciudad)</h2>
-    <p>Del 4 nov al 3 dic 2026, comparado con lo que realmente llovió en el pluviómetro UDEP Piura.</p>
+    <p>Del 4 nov al 3 dic 2026. Se compara lo que dijeron los modelos con lo que realmente llovió: el dato de la UDEP es el dato real, la base contra la que se mide a los modelos.</p>
     <table class="stack">
-      <thead><tr><th></th><th>30 días</th><th>Últimos 7 días</th><th>Días con lluvia ≥1 mm</th></tr></thead>
+      <thead><tr><th>Modelo</th><th>30 días</th><th>Últimos 7 días</th><th>Días con lluvia ≥1 mm</th></tr></thead>
       <tbody>
-        <tr><td data-label="Modelo"><b>Observado (UDEP Piura)</b></td><td data-label="30 días">199,4 mm</td><td data-label="Últimos 7 días">149,6 mm</td><td data-label="Días con lluvia">—</td></tr>
-        <tr><td data-label="Modelo"><b>ECMWF / ERA5</b></td><td data-label="30 días">280,4 mm</td><td data-label="Últimos 7 días">173,6 mm</td><td data-label="Días con lluvia">21 días</td></tr>
-        <tr><td data-label="Modelo"><b>GFS</b></td><td data-label="30 días">63,7 mm</td><td data-label="Últimos 7 días">21,9 mm</td><td data-label="Días con lluvia">9 días</td></tr>
+        <tr><td data-label="Modelo"><b>Dato real (base): UDEP Piura</b><br><span class="small">Lo que realmente llovió, medido en el pluviómetro. No es un modelo.</span></td><td data-label="30 días">199,4 mm</td><td data-label="Últimos 7 días">149,6 mm</td><td data-label="Días con lluvia">—</td></tr>
+        <tr><td data-label="Modelo"><b>Modelo: ECMWF / ERA5</b><br><span class="small">Predicción (análisis del modelo).</span></td><td data-label="30 días">280,4 mm</td><td data-label="Últimos 7 días">173,6 mm</td><td data-label="Días con lluvia">21 días</td></tr>
+        <tr><td data-label="Modelo"><b>Modelo: GFS</b><br><span class="small">Predicción (análisis del modelo).</span></td><td data-label="30 días">63,7 mm</td><td data-label="Últimos 7 días">21,9 mm</td><td data-label="Días con lluvia">9 días</td></tr>
       </tbody>
     </table>
     <p><b>En resumen: ganó ECMWF.</b> ECMWF sobreestima (280,4 frente a 199,4 mm), pero GFS subestima mucho más (63,7 mm) y se perdió el día fuerte: el 27 nov marcó 7,2 mm frente a 80,4 mm de ERA5. En temperatura máxima, GFS se desvía en promedio 1,3 °C de ERA5 y ECMWF 0,2 °C.</p>
@@ -347,7 +379,7 @@ footer a{color:#fff;font-weight:700}
 </section>
 </main>
 <footer>
-  <p><b>Contacto</b><br>Renzo García Farfán<br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg> Instagram: <a href="https://www.instagram.com/renzo.phd/" target="_blank" rel="noopener">@renzo.phd</a><br><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">in</text></svg> LinkedIn: <a href="https://www.linkedin.com/in/renzogarciafarfan/" target="_blank" rel="noopener">Renzo García Farfán</a></p>
+  <p><b>Contacto y sugerencias</b><br>Renzo García Farfán<br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg> Instagram: <a href="https://www.instagram.com/renzo.phd/" target="_blank" rel="noopener">@renzo.phd</a><br><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">in</text></svg> LinkedIn: <a href="https://www.linkedin.com/in/renzogarciafarfan/" target="_blank" rel="noopener">Renzo García Farfán</a></p>
   <p class="small" style="color:#cdd6ea">MeteoPiura · Datos de UDEP, GORE Piura, NOAA, Open-Meteo y Ambiand. · Gestionado automáticamente por Muse AI.</p>
 </footer>
 <script>
@@ -602,8 +634,55 @@ function renderForecast(){
       <tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS">${fmtVal(f.gfs,"mm")}</td>
       <td data-label="Máx/mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx/mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`).join("");
   }
-  document.getElementById("ambiandBody").innerHTML = DATA.ambiand.map(r=>`
-    <tr><td data-label="Ciudad"><b>${r[0]}</b></td><td data-label="Jue 3">${r[1]}</td><td data-label="Vie 4">${r[2]}</td><td data-label="Sáb 5">${r[3]}</td><td data-label="Dom 6">${r[4]}</td><td data-label="Lun 7">${r[5]}</td></tr>`).join("");
+  renderAmbiand();
+}
+function ambiandMax(r){
+  /* Valor mayor del rango: "<2" vale 2, "10–20" vale 20, ">120" vale 121
+     (más que 120, para que Chulucanas quede primera al ordenar). */
+  const s = String(r).trim();
+  const n = parseFloat(s.replace(/[<>]/g,"").split(/[–-]/).pop());
+  if(s.startsWith(">")) return n + 1;
+  return n;
+}
+function ambiandLevel(max){
+  if(max < 5) return "lv1";
+  if(max <= 20) return "lv2";
+  if(max <= 50) return "lv3";
+  return "lv4";
+}
+function ambiandText(r){
+  const s = String(r).trim();
+  if(s.startsWith(">")) return "más de " + s.slice(1) + " mm en 24 h";
+  if(s.startsWith("<")) return "menos de " + s.slice(1) + " mm en 24 h";
+  return "hasta " + s + " mm en 24 h";
+}
+function renderAmbiand(){
+  const grid = document.getElementById("ambiandGrid");
+  if(!grid || !DATA.ambiand || !DATA.ambiand.length) return;
+  const days = ["Jueves 3 de diciembre","Viernes 4 de diciembre","Sábado 5 de diciembre","Domingo 6 de diciembre","Lunes 7 de diciembre"];
+  const rows = DATA.ambiand.map(r=>{
+    const vals = r.slice(1).map(ambiandMax);
+    const cityMax = Math.max.apply(null, vals);
+    const peak = vals.indexOf(cityMax);
+    return {name:r[0], ranges:r.slice(1), vals, cityMax, peak};
+  }).sort((a,b)=>b.cityMax - a.cityMax); /* de mayor a menor máximo */
+  const piura = rows.find(c=>c.name==="Piura");
+  if(piura){
+    const dayShort = ["jueves 3","viernes 4","sábado 5","domingo 6","lunes 7"][piura.peak];
+    const sum = document.getElementById("ambiandPiuraSummary");
+    if(sum) sum.textContent = "📍 Piura: lo más fuerte, " + dayShort + ", " + ambiandText(piura.ranges[piura.peak]).replace(" en 24 h","") + ".";
+  }
+  grid.innerHTML = rows.map(c=>{
+    const isPiura = c.name==="Piura";
+    const daysHtml = c.ranges.map((r,i)=>{
+      const max = c.vals[i];
+      const pct = Math.max(3, Math.min(100, max/120*100));
+      return `<div class="ambiand-day${i===c.peak?" peak":""}"><div class="lbl"><b>${days[i]}</b><span class="val">${ambiandText(r)}</span></div><div class="ambiand-bar"><i class="${ambiandLevel(max)}" style="width:${pct.toFixed(0)}%"></i></div></div>`;
+    }).join("");
+    const peakRange = c.ranges[c.peak];
+    const peakTxt = peakRange.startsWith(">") ? "más de " + peakRange.slice(1) + " mm" : "hasta " + peakRange + " mm";
+    return `<div class="ambiand-card${isPiura?" piura":""}"><h3>${c.name}${isPiura?'<span class="tag">Piura</span>':""}</h3>${daysHtml}<p class="ambiand-sum">Lo más fuerte en ${c.name}: <b>${days[c.peak].toLowerCase()}, ${peakTxt}.</b></p></div>`;
+  }).join("");
 }
 function changeForecastZone(zone){
   FORECAST_ZONE = zone;
