@@ -818,6 +818,9 @@ let FORECAST_ZONE = "piura";
 let FORECAST_DEPT = "Piura";
 let FORECAST_PROV = "piura";
 const fmt = v => (v===null||v===undefined) ? "sin dato" : (Math.round(v*10)/10).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " mm";
+/* En las fichas SENAMHI, lo que no hay se lee "No hay datos" (a pedido de
+   Renzo), no "sin dato" como en la UDEP. */
+const fmtSen = v => (v===null||v===undefined) ? "No hay datos" : fmt(v);
 function renderRain(){
   /* UDEP en vivo (solo Piura) + SENAMHI de ayer (departamento actual),
      en la misma cuadrícula y con la misma ficha, ordenadas por nombre
@@ -839,9 +842,21 @@ function renderRain(){
       <div><b>${s.h6>0?"🌧️":"☁️"}</b><span>${s.h6>0?"ha llovido":"sin lluvia reciente"}</span></div>
     </div>`}
     </div>`}));
+  /* Ficha SENAMHI: misma ficha que la UDEP (número grande + 4 cuadros).
+     El número grande es el total del día publicado; el cuadro de 24 h es
+     ese mismo total; la semana es la suma de los últimos 7 días que trae
+     sync.py (d7) y sale "No hay datos" si falta algún día; el mes no
+     existe (la serie del SENAMHI solo guarda 15 días) y siempre sale
+     "No hay datos". Se colorea igual que la UDEP cuando llovió (mm>0). */
   (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk).forEach(s=>cards.push({name:s.name, html:`
-    <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.loc || s.dept})</h3>
-    <p><span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">SENAMHI · ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p></div>`}));
+    <div class="card station${s.mm>0?" wet":""}" style="margin:0"><h3>📍 ${s.name} (${s.loc || s.dept})</h3>
+    <p><span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">SENAMHI · ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p>
+    <div class="rainrow">
+      <div><b>${fmtSen(s.mm)}</b><span>últimas 24 h</span></div>
+      <div><b>${fmtSen(s.d7)}</b><span>última semana (7 d)</span></div>
+      <div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>
+      <div><b>${s.mm>0?"🌧️":"☁️"}</b><span>${s.mm>0?"ha llovido":"sin lluvia"}</span></div>
+    </div></div>`}));
   cards.sort(byName);
   const grid = document.getElementById("rainGrid");
   if(!cards.length){
@@ -1598,8 +1613,8 @@ fetchForecastZone("piura");
     const max={h24:0,d7:0,d30:0};
     st.forEach(s=>Object.keys(max).forEach(k=>max[k]=Math.max(max[k],s[k]||0)));
     $$("#rainGrid .station").forEach((c)=>{
-      if(!c.querySelector(".rainrow")) return; /* ficha SENAMHI: sin barras UDEP */
-      const s=DATA.rain[c.dataset.key]; if(!s||s.nodata) return; /* por clave, no por índice: la rejilla va en orden alfabético */
+      if(!c.querySelector(".rainrow")) return; /* sin cuadros no hay nada que decorar */
+      const s=DATA.rain[c.dataset.key]; if(!s||s.nodata) return; /* por clave, no por índice: la rejilla va en orden alfabético. Las SENAMHI tienen rainrow pero no clave UDEP, así que no se decoran aquí: su color va en renderRain */
       if(s.h6>0) c.classList.add("wet");
       $$(".rainrow div",c).slice(0,3).forEach((d,j)=>{
         const k=["h24","d7","d30"][j];
