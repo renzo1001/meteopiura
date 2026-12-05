@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 17:32",
-  "updated": "5 dic 2026, 17:32 en Perú",
+  "generated_at_peru": "2026-12-05 17:35",
+  "updated": "5 dic 2026, 17:35 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.87,
-      "hum": 90.2,
-      "dew": 26.15,
+      "t": 27.65,
+      "hum": 89.8,
+      "dew": 25.86,
       "wind": null,
       "rain": null,
-      "time": "17:00",
+      "time": "17:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -276,16 +276,16 @@
         "mm": 63.3
       },
       {
-        "name": "Lancones",
-        "dept": "Piura",
-        "loc": "Lancones, Sullana",
-        "mm": 61.7
-      },
-      {
         "name": "El Virrey",
         "dept": "Lambayeque",
         "loc": "Olmos, Lambayeque",
         "mm": 58.3
+      },
+      {
+        "name": "Lancones",
+        "dept": "Piura",
+        "loc": "Lancones, Sullana",
+        "mm": 57.5
       },
       {
         "name": "El Salto",
@@ -553,6 +553,154 @@
       }
     ]
   },
+  "senamhi_now": {
+    "source": "SENAMHI — API Observatorio, clima actual",
+    "points": [
+      {
+        "zone": "piura",
+        "name": "Piura",
+        "dept": "Piura",
+        "station": "Piura",
+        "distance_km": 1.1,
+        "near": true,
+        "mm_h": 0.0,
+        "time": "17:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "miraflores",
+        "name": "Miraflores",
+        "dept": "Piura",
+        "station": "Miraflores",
+        "distance_km": 0.0,
+        "near": true,
+        "mm_h": 0.0,
+        "time": "17:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "chavez",
+        "name": "Chulucanas",
+        "dept": "Piura",
+        "station": "Chulucanas",
+        "distance_km": 15.4,
+        "near": false,
+        "mm_h": null,
+        "time": "16:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "paita",
+        "name": "Paita",
+        "dept": "Piura",
+        "station": "El Chira",
+        "distance_km": 31.3,
+        "near": false,
+        "mm_h": null,
+        "time": "17:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "morropon",
+        "name": "Morropón",
+        "dept": "Piura",
+        "station": "Morropon",
+        "distance_km": 6.9,
+        "near": true,
+        "mm_h": 1.6,
+        "time": "16:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "negritos",
+        "name": "Negritos",
+        "dept": "Piura",
+        "station": "El Chira",
+        "distance_km": 67.1,
+        "near": false,
+        "mm_h": null,
+        "time": "17:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "huancabamba",
+        "name": "Huancabamba",
+        "dept": "Piura",
+        "station": "Huancabamba",
+        "distance_km": 20.7,
+        "near": false,
+        "mm_h": null,
+        "time": "16:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "bayovar",
+        "name": "Bayóvar",
+        "dept": "Piura",
+        "station": "Chusis",
+        "distance_km": 40.7,
+        "near": false,
+        "mm_h": null,
+        "time": "17:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "sullana",
+        "name": "Sullana",
+        "dept": "Piura",
+        "station": "El Chira",
+        "distance_km": 6.5,
+        "near": true,
+        "mm_h": 8.4,
+        "time": "17:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "talara",
+        "name": "Talara",
+        "dept": "Piura",
+        "station": "El Chira",
+        "distance_km": 66.9,
+        "near": false,
+        "mm_h": null,
+        "time": "17:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "sechura",
+        "name": "Sechura",
+        "dept": "Piura",
+        "station": "Chusis",
+        "distance_km": 4.7,
+        "near": true,
+        "mm_h": 0.9,
+        "time": "17:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "tumbes",
+        "name": "Tumbes",
+        "dept": "Tumbes",
+        "station": "Campamento Sede",
+        "distance_km": 4.0,
+        "near": true,
+        "mm_h": 0.0,
+        "time": "16:00",
+        "date": "5 dic 2026"
+      },
+      {
+        "zone": "chiclayo",
+        "name": "Chiclayo",
+        "dept": "Lambayeque",
+        "station": "Chiclayo",
+        "distance_km": 2.3,
+        "near": true,
+        "mm_h": 0.0,
+        "time": "17:00",
+        "date": "5 dic 2026"
+      }
+    ]
+  },
   "forecast": [
     {
       "day": "2026-12-05",
@@ -604,18 +752,20 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
-    "openmeteo": "ok (13 de 13 zonas)",
+    "openmeteo": "ok (2 de 13 zonas)",
     "metar": "ok",
-    "senamhi": "sin dato nuevo: <urlopen error timed out>",
+    "senamhi": "ok (59 estaciones, 4 dic 2026)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
+    "radar_fast_gif": "regenerado (91 imágenes)",
+    "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
     "forecast": "Open-Meteo ECMWF IFS + GFS",
     "metar": "NOAA Aviation Weather Center",
-    "senamhi": "SENAMHI — API Observatorio, lluvia diaria acumulada"
+    "senamhi": "SENAMHI — API Observatorio, lluvia diaria acumulada",
+    "senamhi_now": "SENAMHI — API Observatorio, clima actual"
   },
   "forecasts": {
     "piura": [
@@ -1231,5 +1381,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-05T22:32:48+00:00",
-  "radar_png_updated": "2026-12-05T22:31:37+00:00"
+  "radar_png_updated": "2026-12-05T22:36:07+00:00"
 }
