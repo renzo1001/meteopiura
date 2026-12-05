@@ -168,15 +168,19 @@ def metar_emoji(m):
 def fetch_senamhi_rain():
     """Lluvia diaria acumulada del SENAMHI (API Observatorio).
     Devuelve {"date", "date_iso", "period", "source", "api": True,
-    "stations": [{name, dept, loc, mm, key, d7}]} con todas las estaciones de
-    Piura, Tumbes y Lambayeque que reportaron el último día publicado.
-    Desduplicado por nombre dentro de cada departamento: si una estación
-    tiene dos sensores, se queda el mayor valor (coincide con la infografía
-    del SENAMHI en los casos comprobados: Huancabamba, Alamor).
+    "stations": [{name, dept, loc, mm, key, d7}], "history": {...}} con
+    todas las estaciones de Piura, Tumbes y Lambayeque que reportaron
+    el último día publicado. Desduplicado por nombre dentro de cada
+    departamento: si una estación tiene dos sensores, se queda el mayor
+    valor (coincide con la infografía del SENAMHI en los casos
+    comprobados: Huancabamba, Alamor).
     Cada estación lleva además "d7", el total de los últimos 7 días
     (07:00–07:00) terminando en el día publicado, o None si falta algún
-    día de la ventana: no se suma un total parcial. El total de 30 días
-    no existe: la serie diaria del SENAMHI solo guarda 15 días."""
+    día de la ventana: no se suma un total parcial. "history" trae los
+    puntos diarios de la serie de cada estación ({fecha: {clave: mm}})
+    para que main() los acumule: la serie del SENAMHI solo guarda 15
+    días, así que el total de 30 días (d30) no sale de la API, sale del
+    historial acumulado en data.json cuando llevemos 30 días guardando."""
     # La llamada de /dates no tiene reintentos propios: un solo timeout
     # tumbaba el bloque entero (pasó en el run 198, 5 dic 2026, 23:33 UTC).
     dates = None
@@ -248,30 +252,37 @@ def fetch_senamhi_rain():
     # En serie y con presupuesto global de 90 s: si la API del SENAMHI se
     # pone lenta, las estaciones que falten quedan sin d7 antes que dejar
     # colgada toda la sincronización (la web se actualiza cada 15 min).
+    # De paso se recogen los puntos de la serie para el historial diario
+    # (history), que main() acumula para el total de 30 días.
     t_series = time.time()
+    history = {}
     for s in stations:
         if time.time() - t_series > 90:
             s["d7"] = None
             continue
-        s["d7"] = senamhi_week_total(s.get("key") or "", day_iso, s["mm"])
+        pts = fetch_senamhi_series_points(s.get("key") or "")
+        s["d7"] = senamhi_window_total(pts, day_iso, s["mm"], 7)
+        if s.get("key") and pts:
+            for d_iso, mm in pts.items():
+                history.setdefault(d_iso, {})[s["key"]] = mm
+            history.setdefault(day_iso, {})[s["key"]] = s["mm"]
     return {
         "date": date_es, "date_iso": day_iso, "period": "07:00–07:00",
         "source": "SENAMHI — API Observatorio, lluvia diaria acumulada",
         "api": True,
         "stations": stations,
+        "history": history,
     }
 
 
-def senamhi_week_total(key, day_iso, day_mm):
-    """Suma de lluvia de los últimos 7 días (07:00–07:00) de una estación
-    SENAMHI, terminando en day_iso. Usa la serie diaria del Observatorio
-    (/stations/{key}/daily-series) para los 6 días anteriores y el total
-    del día publicado (day_mm, de /observations) para el último día, que
-    es el dato autorizado y llega antes que la serie. Si falta algún día
-    de la ventana, devuelve None: no se inventa un total parcial.
-    Un 0,0 es dato (llovió cero), no ausencia: solo None es falta."""
+def fetch_senamhi_series_points(key):
+    """Puntos diarios de lluvia (PREC) de una estación SENAMHI
+    ({fecha_iso: mm}) de la serie diaria del Observatorio (14 días).
+    Devuelve {} si la estación no tiene clave o la llamada falla.
+    Un 0,0 es dato (llovió cero), no ausencia: solo faltan los días
+    que no vienen en la serie."""
     if not key:
-        return None
+        return {}
     try:
         series = fetch_json(
             f"{SENAMHI_API}/meteorology/stations/{key}/daily-series?variable=PREC",
@@ -282,20 +293,64 @@ def senamhi_week_total(key, day_iso, day_mm):
                 for p in var.get("points") or []:
                     if p.get("date") and p.get("value") is not None:
                         points[p["date"]] = float(p["value"])
-        y, m, d = (int(x) for x in day_iso.split("-"))
-        base = datetime(y, m, d)
-        vals = []
-        for i in range(6, -1, -1):
-            day = (base - timedelta(days=i)).strftime("%Y-%m-%d")
-            if i == 0:
-                vals.append(float(day_mm))
-            elif day not in points:
-                return None
-            else:
-                vals.append(points[day])
-        return round(sum(vals), 1)
+        return points
     except Exception:
+        return {}
+
+
+def senamhi_window_total(points, day_iso, day_mm, ndays):
+    """Suma de lluvia de los últimos ndays días (07:00–07:00) de una
+    estación, terminando en day_iso. points trae la serie diaria (sin
+    el último día, que se toma de day_mm, el dato autorizado de
+    /observations, que llega antes que la serie). Si falta algún día
+    de la ventana, devuelve None: no se inventa un total parcial."""
+    y, m, d = (int(x) for x in day_iso.split("-"))
+    base = datetime(y, m, d)
+    vals = []
+    for i in range(ndays - 1, -1, -1):
+        day = (base - timedelta(days=i)).strftime("%Y-%m-%d")
+        if i == 0:
+            vals.append(float(day_mm))
+        elif day not in points:
+            return None
+        else:
+            vals.append(points[day])
+    return round(sum(vals), 1)
+
+
+def merge_senamhi_history(prev_hist, new_hist, day_iso):
+    """Acumula el historial diario de lluvia SENAMHI ({fecha: {clave: mm}})
+    y lo devuelve recortado a los últimos 30 días terminando en day_iso.
+    Cada sincronización añade los 14 días de la serie de cada estación;
+    al cabo de 30 días guardando, el historial cubre un mes entero y el
+    total de 30 días (d30) deja de ser None. Los días que una estación
+    no reportó no están en el historial, así que su d30 sigue en None:
+    no se suma un total parcial."""
+    hist = {d: dict(v) for d, v in (prev_hist or {}).items()}
+    for d_iso, by_key in (new_hist or {}).items():
+        hist.setdefault(d_iso, {}).update(by_key)
+    y, m, d = (int(x) for x in day_iso.split("-"))
+    base = datetime(y, m, d)
+    cutoff = (base - timedelta(days=29)).strftime("%Y-%m-%d")
+    return {d_iso: v for d_iso, v in hist.items() if d_iso >= cutoff}
+
+
+def senamhi_month_total(hist, key, day_iso):
+    """Total de lluvia de los últimos 30 días (07:00–07:00) de una
+    estación, desde el historial acumulado. None si falta algún día
+    de la ventana o la estación no tiene clave."""
+    if not key or not hist:
         return None
+    y, m, d = (int(x) for x in day_iso.split("-"))
+    base = datetime(y, m, d)
+    vals = []
+    for i in range(29, -1, -1):
+        day = (base - timedelta(days=i)).strftime("%Y-%m-%d")
+        mm = (hist.get(day) or {}).get(key)
+        if mm is None:
+            return None
+        vals.append(float(mm))
+    return round(sum(vals), 1)
 
 
 def fetch_senamhi_now(prev_points):
@@ -558,6 +613,24 @@ def main():
             sen["stations"] = sorted(merged.values(),
                                      key=lambda s: (-s["mm"], s["name"]))
         out["senamhi"] = sen
+        # Historial diario SENAMHI: se acumula día a día en data.json
+        # para que el total de 30 días (d30) exista cuando llevemos un
+        # mes guardando (la API solo da 15 días hacia atrás). El
+        # historial se recorta a los últimos 30 días. El punto de hoy
+        # se anota para todas las estaciones del bloque (también las
+        # que vienen del bloque anterior por la fusión de cobertura
+        # del mismo día, cuya serie no se volvió a pedir). d30 sale
+        # "No hay datos" hasta que el historial cubra 30 días o si
+        # falta algún día de la ventana.
+        hist = merge_senamhi_history(prev.get("senamhi_history"),
+                                     sen.get("history"), sen["date_iso"])
+        for s in out["senamhi"]["stations"]:
+            if s.get("key"):
+                hist.setdefault(sen["date_iso"], {})[s["key"]] = s["mm"]
+        out["senamhi_history"] = hist
+        for s in out["senamhi"]["stations"]:
+            s["d30"] = senamhi_month_total(hist, s.get("key") or "",
+                                           sen["date_iso"])
         n_sen = len(out["senamhi"]["stations"])
         status["senamhi"] = f"ok ({n_sen} estaciones, {out['senamhi']['date']})"
     except Exception as e:  # noqa: BLE001 - se conserva el último bueno
