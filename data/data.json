@@ -1,18 +1,18 @@
 {
-  "generated_at_peru": "2026-12-04 22:46",
-  "updated": "4 dic 2026, 22:46 en Perú",
+  "generated_at_peru": "2026-12-04 23:01",
+  "updated": "4 dic 2026, 23:01 en Perú",
   "rain": {
     "piura": {
-      "d30": 236.6,
-      "d7": 63.8,
-      "h24": 37.2,
-      "h6": 27.0,
+      "d30": 237.0,
+      "d7": 61.4,
+      "h24": 37.6,
+      "h6": 25.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
       "d30": 550.6,
-      "d7": 57.2,
+      "d7": 56.8,
       "h24": 36.8,
       "h6": 33.4,
       "loc": "Chulucanas, Morropón",
@@ -36,18 +36,18 @@
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 58.8,
-      "d7": 31.8,
-      "h24": 21.0,
-      "h6": 20.6,
+      "d30": 59.4,
+      "d7": 32.4,
+      "h24": 21.6,
+      "h6": 21.2,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
     "huancabamba": {
       "d30": 104.4,
-      "d7": 59.2,
+      "d7": 59.0,
       "h24": 27.2,
-      "h6": 4.6,
+      "h6": 3.2,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.64,
-      "hum": 99.93,
-      "dew": 24.66,
+      "t": 24.55,
+      "hum": 100.0,
+      "dew": 24.58,
       "wind": 0.0,
-      "rain": 1.2,
-      "time": "22:10"
+      "rain": 1.0,
+      "time": "22:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.32,
-      "hum": 95.53,
-      "dew": 24.59,
-      "wind": 8.42,
-      "rain": 4.6,
-      "time": "22:20"
+      "t": 25.49,
+      "hum": 94.17,
+      "dew": 24.52,
+      "wind": 12.02,
+      "rain": 2.4,
+      "time": "22:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,9 +141,9 @@
       "label": "Lluvia · -RA",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-05T03:00:00.000Z",
-      "wind": "120° a 3 kt",
-      "q": "Q1013"
+      "obs": "2026-12-05T04:00:00.000Z",
+      "wind": "100° a 2 kt",
+      "q": "Q1012"
     },
     {
       "city": "Tumbes",
@@ -172,10 +172,10 @@
       "code": "SPHI",
       "emoji": "🌦️",
       "label": "Garúa · DZ",
-      "t": 27,
+      "t": 26,
       "dew": 24,
-      "obs": "2026-12-05T03:00:00.000Z",
-      "wind": "120° a 3 kt",
+      "obs": "2026-12-05T04:00:00.000Z",
+      "wind": "90° a 3 kt",
       "q": "Q1012"
     },
     {
@@ -185,8 +185,8 @@
       "label": "Lluvia · RA",
       "t": 27,
       "dew": 26,
-      "obs": "2026-12-05T03:40:00.000Z",
-      "wind": "160° a 3 kt",
+      "obs": "2026-12-05T04:00:00.000Z",
+      "wind": "150° a 3 kt",
       "q": "Q1012"
     }
   ],
@@ -677,6 +677,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T03:42:28+00:00",
-  "radar_png_updated": "2026-12-05T03:46:35+00:00"
+  "radar_gif_updated": "2026-12-05T03:57:43+00:00",
+  "radar_png_updated": "2026-12-05T04:01:24+00:00"
 }
