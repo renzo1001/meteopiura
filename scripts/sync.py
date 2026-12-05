@@ -53,6 +53,26 @@ FORECAST_ZONES = {
     "tumbes":      (-3.5707875, -80.4596454),
     "chiclayo":    (-6.7716146, -79.8387175),
 }
+# Nombre y departamento de cada punto clave, para la lluvia de ahora.
+NOW_ZONES = {
+    "piura":       ("Piura", "Piura"),
+    "miraflores":  ("Miraflores", "Piura"),
+    "chavez":      ("Chulucanas", "Piura"),
+    "paita":       ("Paita", "Piura"),
+    "morropon":    ("Morropón", "Piura"),
+    "negritos":    ("Negritos", "Piura"),
+    "huancabamba": ("Huancabamba", "Piura"),
+    "bayovar":     ("Bayóvar", "Piura"),
+    "sullana":     ("Sullana", "Piura"),
+    "talara":      ("Talara", "Piura"),
+    "sechura":     ("Sechura", "Piura"),
+    "tumbes":      ("Tumbes", "Tumbes"),
+    "chiclayo":    ("Chiclayo", "Lambayeque"),
+}
+# Distancia máxima (km) para aceptar la estación automática más cercana
+# como dato local: más lejos, se dice "sin estación cercana" y no se
+# muestra su valor (Paita y Talara caen en El Chira, a 49–67 km).
+SENAMHI_NOW_MAX_KM = 10
 METAR_IDS = ["SPUR", "SPME", "SPYL", "SPHI", "SPRU"]
 METAR_CITY = {"SPUR": "Piura", "SPME": "Tumbes", "SPYL": "Talara", "SPHI": "Chiclayo", "SPRU": "Trujillo"}
 # SENAMHI — API pública del Observatorio, sin clave.
@@ -214,6 +234,72 @@ def fetch_senamhi_rain():
     }
 
 
+def fetch_senamhi_now(prev_points):
+    """Lluvia de ahora (mm/h) del SENAMHI, punto por punto.
+
+    Misma API pública del Observatorio, sin clave:
+    GET /api/station/stations/current-weather?latitude=&longitude=
+    Devuelve la estación automática más cercana con su lectura horaria
+    (temperatura, precipitación en mm/h, humedad, viento, fecha y hora).
+    Verificado el 5 dic 2026: lecturas cada hora, con ~10 min a ~1 h de
+    retraso. No hay endpoint masivo: una llamada por punto clave.
+    Esto es intensidad ahora (mm/h), NO el acumulado del día: el
+    acumulado sigue viniendo de la API diaria (fetch_senamhi_rain).
+    Si la estación más cercana está a más de SENAMHI_NOW_MAX_KM, no se
+    muestra su valor (no sería local). Si la llamada de un punto falla,
+    se conserva su último valor bueno; si no hay, se omite el punto.
+    """
+    points = []
+    for key in FORECAST_ZONES:
+        lat, lon = FORECAST_ZONES[key]
+        name, dept = NOW_ZONES[key]
+        try:
+            cur = fetch_json(
+                f"{SENAMHI_API}/station/stations/current-weather"
+                f"?latitude={lat}&longitude={lon}", timeout=30)
+            data = cur.get("data") or {}
+            st = data.get("station") or {}
+            prec = data.get("precipitation") or {}
+            mm_h = prec.get("value")
+            try:
+                mm_h = round(float(mm_h), 1) if mm_h is not None else None
+            except (TypeError, ValueError):
+                mm_h = None
+            dist = st.get("distanceKm")
+            try:
+                dist = round(float(dist), 1) if dist is not None else None
+            except (TypeError, ValueError):
+                dist = None
+            near = bool(data.get("available")) and dist is not None \
+                and dist <= SENAMHI_NOW_MAX_KM
+            # Fecha "05/12/2026" -> "5 dic 2026".
+            date_es = ""
+            try:
+                dd, mm, yy = (int(x) for x in str(data.get("date", "")).split("/"))
+                date_es = f"{dd} {MESES_ES[mm - 1]} {yy}"
+            except (ValueError, IndexError):
+                date_es = str(data.get("date", ""))
+            points.append({
+                "zone": key, "name": name, "dept": dept,
+                "station": (st.get("name") or "").strip().replace("?", "Ñ").title() or None,
+                "distance_km": dist, "near": near,
+                "mm_h": mm_h if near else None,
+                "time": str(data.get("time", "")),
+                "date": date_es,
+            })
+        except Exception:
+            old = prev_points.get(key)
+            if old:
+                points.append(old)
+            continue
+    if not points:
+        raise ValueError("la API del SENAMHI no devolvió clima actual")
+    return {
+        "source": "SENAMHI — API Observatorio, clima actual",
+        "points": points,
+    }
+
+
 MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun",
             "jul", "ago", "sep", "oct", "nov", "dic"]
 
@@ -232,6 +318,7 @@ def main():
         "temp": prev.get("temp", {}),
         "metar": prev.get("metar", []),
         "senamhi": prev.get("senamhi"),
+        "senamhi_now": prev.get("senamhi_now"),
         "forecast": prev.get("forecast", []),
         "rivers_note": ("Ríos: informe diario GORE Piura datosh, hora no publicada. "
                         "El sincronizador no inventa caudales: los ríos solo se "
@@ -242,6 +329,7 @@ def main():
             "forecast": "Open-Meteo ECMWF IFS + GFS",
             "metar": "NOAA Aviation Weather Center",
             "senamhi": "SENAMHI — API Observatorio, lluvia diaria acumulada",
+            "senamhi_now": "SENAMHI — API Observatorio, clima actual",
         },
     }
 
@@ -522,6 +610,22 @@ def main():
             status["radar_fast_gif"] = "sin PIL, no regenerado"
     except Exception as e:  # noqa: BLE001
         status["radar_gif"] = f"sin dato nuevo: {e}"
+
+    # ---- 7) SENAMHI: ¿llueve ahora? (mm/h de la estación más cercana) ----
+    # Misma API pública del Observatorio (sin clave), endpoint
+    # current-weather: una llamada por punto clave (13 zonas). Si la
+    # estación más cercana está a más de 10 km, no se muestra su valor.
+    # Si todo falla, se conserva el último bloque bueno.
+    try:
+        prev_now = prev.get("senamhi_now") or {}
+        prev_points = {p["zone"]: p for p in prev_now.get("points", [])}
+        now_data = fetch_senamhi_now(prev_points)
+        out["senamhi_now"] = now_data
+        n_now = len(now_data["points"])
+        n_near = sum(1 for p in now_data["points"] if p.get("near"))
+        status["senamhi_now"] = f"ok ({n_near} de {n_now} puntos con estación cercana)"
+    except Exception as e:  # noqa: BLE001 - se conserva el último bueno
+        status["senamhi_now"] = f"sin dato nuevo: {e}"
 
     out["status"] = status
     # Orden fijo de estaciones (Renzo): el dict heredado del data.json anterior
