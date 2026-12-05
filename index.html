@@ -306,6 +306,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <p class="small" id="rainDataUdep">Datos UDEP: <span class="rain-updated">foto del 3 dic 2026, 17:30–18:00 en Perú</span>. Al abrir la página se intenta actualizar en vivo desde la UDEP.</p>
     <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia diaria acumulada.</p>
     <p class="share-row" id="rainShareRow"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
+    <div id="rainNow"></div>
     <div class="grid" id="rainGrid"></div>
     <p class="source" id="rainSourceUdep">Fuente: UDEP / ECRMM, api/latest y api/historical (lluvia). Paita no tiene pluviómetro: se muestra “sin dato”, no un cero falso.</p>
     <p class="source" id="rainSourceSenamhi">Fuente SENAMHI: SENAMHI Perú.</p>
@@ -561,6 +562,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
       <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora de las estaciones de Lambayeque (Cirato, Puchaca). Motupe, Olmos y Zaña no tienen estación pública en PHISIS. <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=monitoreo-hidrologico</a></li>
       <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> Volumen guardado diario de las presas San Lorenzo (Piura) y Tinajones (Lambayeque), con su capacidad útil máxima. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica</a></li>
       <li><b>SENAMHI — Observatorio, lluvia diaria acumulada.</b> Lluvia del día (07:00–07:00) de todas las estaciones de Piura, Tumbes y Lambayeque que reportaron, con un día de retraso y la fecha real publicada. API pública del Observatorio del SENAMHI.</li>
+      <li><b>SENAMHI — Observatorio, clima actual.</b> Lluvia por hora (mm/h) de la estación automática más cercana a cada punto, con la hora de la lectura; solo se muestra si la estación está a menos de 10 km. API pública del Observatorio del SENAMHI.</li>
       <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia en ese momento). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
       <li><b>Open-Meteo — ECMWF IFS y GFS.</b> Pronóstico por punto Piura ciudad. <a href="https://open-meteo.com/" target="_blank" rel="noopener">open-meteo.com</a></li>
       <li><b>Ambiand — Ambiental Andina.</b> Pronóstico diario en imagen, con tabla de montos máximos por ciudad. <a href="https://x.com/AmbiandPeru" target="_blank" rel="noopener">x.com/AmbiandPeru</a></li>
@@ -571,7 +573,8 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     </ol>
     <h3>Método</h3>
     <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
-    <p><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y la fecha real se muestra en cada ficha. Las estaciones se ordenan de más a menos lluvia. Si una estación tiene dos sensores, se muestra el mayor valor, que es el que usa la infografía diaria del SENAMHI.</p>
+    <p><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y la fecha real se muestra en cada ficha. Las estaciones se ordenan por nombre (A-Z). Si una estación tiene dos sensores, se muestra el mayor valor, que es el que usa la infografía diaria del SENAMHI.</p>
+    <p><b>¿Llueve ahora? (SENAMHI):</b> lluvia por hora (mm/h) en este momento, de la estación automática más cercana a cada punto; las lecturas llegan cada hora con poco retraso. Solo se muestra el punto si su estación está a menos de 10 km; si está más lejos, se dice «sin estación cercana». No es el acumulado del día: para el total del día están las fichas de abajo.</p>
     <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es un 20 % más que el mayor entre el promedio y el valor más alto del periodo que muestra el gráfico. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE). Las presas San Lorenzo (Piura) y Tinajones (Lambayeque) tienen su propio gráfico de volumen guardado de los últimos 7 días, con la línea de su capacidad útil máxima.</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (4 dic frente a 3 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
@@ -857,6 +860,25 @@ function renderRain(){
   const dl = document.getElementById("rainDataSenamhi");
   if(dl && DATA.senamhi) dl.textContent = "Datos SENAMHI: lluvia del " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
   updateShareLluvia();
+  renderNow();
+}
+function renderNow(){
+  /* "¿Llueve ahora?" (SENAMHI, clima actual): lluvia por hora (mm/h)
+     de la estación automática más cercana a cada punto clave, solo si
+     está a menos de 10 km. No es el acumulado del día. Filas simples,
+     sin .rainrow, para no chocar con la capa visual. */
+  const el = document.getElementById("rainNow");
+  const pts = (DATA.senamhi_now && DATA.senamhi_now.points ? DATA.senamhi_now.points : []).filter(p=>p.dept===RAIN_DEPT);
+  if(!el){ return; }
+  if(!pts.length){ el.innerHTML = ""; return; }
+  const fmtH = v => (Math.round(v*10)/10).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1});
+  const lines = pts.map(p=>{
+    if(!p.near) return `<p><b>${p.name}:</b> sin estación cercana.<br><span class="small">La más próxima (${p.station}) está a ${fmtH(p.distance_km)} km.</span></p>`;
+    if(p.mm_h === null || p.mm_h === undefined) return `<p><b>${p.name}:</b> sin dato.</p>`;
+    if(p.mm_h > 0) return `<p>🌧️ <b>${p.name}:</b> llueve ahora, ${fmtH(p.mm_h)} mm/h.<br><span class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</span></p>`;
+    return `<p>☁️ <b>${p.name}:</b> sin lluvia ahora.<br><span class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</span></p>`;
+  }).join("");
+  el.innerHTML = `<h3>🌧️ ¿Llueve ahora?</h3>` + lines + `<p class="source">Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra si está a menos de 10 km.</p>`;
 }
 function renderTemp(){
   document.getElementById("tempGrid").innerHTML = STATION_ORDER.filter(k=>DATA.temp[k]).map(k=>DATA.temp[k]).map(s=>`
@@ -1467,6 +1489,7 @@ fetch("https://raw.githubusercontent.com/renzo1001/meteopiura/main/data/data.jso
   if(j.forecasts) Object.entries(j.forecasts).forEach(([k,v])=>{ if(v && v.length) DATA.forecasts[k] = v; });
   if(j.dengue) DATA.dengue = j.dengue;
   if(j.senamhi && j.senamhi.stations) DATA.senamhi = j.senamhi;
+  if(j.senamhi_now && j.senamhi_now.points) DATA.senamhi_now = j.senamhi_now;
   if(j.radar_gif_updated) { DATA.radar_gif_updated = j.radar_gif_updated; const im=document.getElementById("radarFastImg"); if(im) im.src="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif?v="+encodeURIComponent(j.radar_gif_updated); }
   if(j.radar_png_updated) { DATA.radar_png_updated = j.radar_png_updated; const im=document.getElementById("radarStillImg"); if(im) im.src="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png?v="+encodeURIComponent(j.radar_png_updated); }
   if(j.updated) document.querySelectorAll(".rain-updated,.temp-updated").forEach(e=>e.textContent=j.updated);
