@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-05 04:47",
-  "updated": "5 dic 2026, 04:47 en Perú",
+  "generated_at_peru": "2026-12-05 04:52",
+  "updated": "5 dic 2026, 04:52 en Perú",
   "rain": {
     "piura": {
-      "d30": 237.4,
-      "d7": 60.4,
-      "h24": 38.0,
-      "h6": 0.4,
+      "d30": 199.4,
+      "d7": 53.2,
+      "h24": 0.0,
+      "h6": 0.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -14,7 +14,7 @@
       "d30": 551.4,
       "d7": 57.6,
       "h24": 37.6,
-      "h6": 0.6,
+      "h6": 0.4,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -39,23 +39,23 @@
       "d30": 61.2,
       "d7": 34.2,
       "h24": 23.4,
-      "h6": 2.0,
+      "h6": 1.8,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 9.0,
+      "h24": 9.4,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
     "bayovar": {
-      "d30": 98.4,
-      "d7": 84.6,
-      "h24": 0.8,
-      "h6": 0.8,
+      "d30": 97.6,
+      "d7": 83.8,
+      "h24": 0.0,
+      "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
     }
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.31,
-      "hum": 99.93,
-      "dew": 24.34,
+      "t": 24.36,
+      "hum": 99.92,
+      "dew": 24.38,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:10"
+      "time": "04:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,12 +95,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 23.74,
-      "hum": 97.1,
-      "dew": 23.28,
+      "t": 23.93,
+      "hum": 97.2,
+      "dew": 23.49,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:20"
+      "time": "04:50"
     },
     "negritos": {
       "name": "Negritos",
@@ -240,12 +240,12 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
-    "openmeteo": "ok (9 de 9 zonas)",
+    "udep_rain": "ok (3 de 7 estaciones)",
+    "openmeteo": "ok (10 de 10 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
+    "radar_fast_gif": "regenerado (91 imágenes)"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -675,8 +675,55 @@
         "gmax": 31.7,
         "gmin": 24.6
       }
+    ],
+    "miraflores": [
+      {
+        "day": "2026-12-05",
+        "ecmwf": 43.8,
+        "gfs": 7.0,
+        "emax": 26.4,
+        "emin": 24.7,
+        "gmax": 30.9,
+        "gmin": 25.8
+      },
+      {
+        "day": "2026-12-06",
+        "ecmwf": 11.5,
+        "gfs": 4.6,
+        "emax": 31.8,
+        "emin": 24.2,
+        "gmax": 30.6,
+        "gmin": 24.7
+      },
+      {
+        "day": "2026-12-07",
+        "ecmwf": 0.8,
+        "gfs": 5.8,
+        "emax": 30.9,
+        "emin": 24.3,
+        "gmax": 29.5,
+        "gmin": 24.5
+      },
+      {
+        "day": "2026-12-08",
+        "ecmwf": 1.4,
+        "gfs": 0.2,
+        "emax": 32.2,
+        "emin": 24.3,
+        "gmax": 31.3,
+        "gmin": 25.8
+      },
+      {
+        "day": "2026-12-09",
+        "ecmwf": 2.8,
+        "gfs": 1.8,
+        "emax": 31.8,
+        "emin": 24.7,
+        "gmax": 31.6,
+        "gmin": 25.5
+      }
     ]
   },
-  "radar_gif_updated": "2026-12-05T09:33:30+00:00",
-  "radar_png_updated": "2026-12-05T09:46:27+00:00"
+  "radar_gif_updated": "2026-12-05T09:48:45+00:00",
+  "radar_png_updated": "2026-12-05T09:50:57+00:00"
 }
