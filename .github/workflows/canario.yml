@@ -10,7 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Marcar hora
-        run: echo "Canario OK: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+        run: |
+          echo "Canario OK: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+
 
 
 
