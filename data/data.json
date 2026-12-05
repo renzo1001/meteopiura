@@ -1,11 +1,11 @@
 {
-  "generated_at_peru": "2026-12-05 16:02",
-  "updated": "5 dic 2026, 16:02 en Perú",
+  "generated_at_peru": "2026-12-05 16:17",
+  "updated": "5 dic 2026, 16:17 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 38.4,
+      "h24": 35.2,
       "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 552.0,
       "d7": 58.2,
-      "h24": 36.6,
+      "h24": 35.6,
       "h6": 0.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.82,
-      "hum": 93.8,
-      "dew": 24.77,
+      "t": 25.87,
+      "hum": 94.4,
+      "dew": 24.93,
       "wind": 0.0,
-      "rain": 0.4,
-      "time": "15:30"
+      "rain": 0.2,
+      "time": "16:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.87,
-      "hum": 91.4,
-      "dew": 26.38,
+      "t": 28.3,
+      "hum": 89.7,
+      "dew": 26.47,
       "wind": null,
       "rain": null,
-      "time": "15:30",
+      "time": "16:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.9,
-      "hum": 50.17,
-      "dew": 11.99,
-      "wind": 2.4,
+      "t": 22.75,
+      "hum": 52.29,
+      "dew": 12.49,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "15:30"
+      "time": "16:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -1230,6 +1230,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T21:01:00+00:00",
-  "radar_png_updated": "2026-12-05T21:03:20+00:00"
+  "radar_gif_updated": "2026-12-05T21:16:17+00:00",
+  "radar_png_updated": "2026-12-05T21:16:36+00:00"
 }
