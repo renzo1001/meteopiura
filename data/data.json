@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-05 04:52",
-  "updated": "5 dic 2026, 04:52 en Perú",
+  "generated_at_peru": "2026-12-05 04:53",
+  "updated": "5 dic 2026, 04:53 en Perú",
   "rain": {
     "piura": {
-      "d30": 199.4,
-      "d7": 53.2,
-      "h24": 0.0,
-      "h6": 0.0,
+      "d30": 237.4,
+      "d7": 60.4,
+      "h24": 38.0,
+      "h6": 0.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 9.4,
+      "h24": 9.0,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -239,13 +239,11 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (3 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (10 de 10 zonas)",
     "metar": "ok",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes)"
+    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -723,7 +721,5 @@
         "gmin": 25.5
       }
     ]
-  },
-  "radar_gif_updated": "2026-12-05T09:48:45+00:00",
-  "radar_png_updated": "2026-12-05T09:50:57+00:00"
+  }
 }
