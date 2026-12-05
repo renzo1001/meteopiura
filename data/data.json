@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-05 16:31",
-  "updated": "5 dic 2026, 16:31 en Perú",
+  "generated_at_peru": "2026-12-05 16:46",
+  "updated": "5 dic 2026, 16:46 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 29.4,
+      "h24": 29.0,
       "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 552.0,
-      "d7": 58.2,
-      "h24": 35.0,
-      "h6": 0.6,
+      "d30": 553.0,
+      "d7": 59.2,
+      "h24": 35.8,
+      "h6": 1.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.87,
-      "hum": 94.4,
-      "dew": 24.93,
+      "t": 25.06,
+      "hum": 94.8,
+      "dew": 24.2,
       "wind": 0.0,
-      "rain": 0.2,
-      "time": "16:00"
+      "rain": 1.0,
+      "time": "16:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.3,
-      "hum": 89.7,
-      "dew": 26.47,
+      "t": 27.97,
+      "hum": 90.1,
+      "dew": 26.23,
       "wind": null,
       "rain": null,
-      "time": "16:00",
+      "time": "16:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.75,
-      "hum": 52.29,
-      "dew": 12.49,
-      "wind": 3.61,
+      "t": 21.8,
+      "hum": 57.67,
+      "dew": 13.11,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "16:00"
+      "time": "16:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -159,12 +159,12 @@
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "🌧️",
-      "label": "Lluvia · -RA BR",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 26,
-      "dew": 25,
-      "obs": "2026-12-05T21:00:00.000Z",
-      "wind": "210° a 9 kt",
+      "dew": 24,
+      "obs": "2026-12-05T21:45:00.000Z",
+      "wind": "210° a 10 kt",
       "q": "Q1008"
     },
     {
@@ -1230,6 +1230,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T21:31:37+00:00",
-  "radar_png_updated": "2026-12-05T21:31:36+00:00"
+  "radar_gif_updated": "2026-12-05T21:46:52+00:00",
+  "radar_png_updated": "2026-12-05T21:46:37+00:00"
 }
