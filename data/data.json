@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 06:32",
-  "updated": "5 dic 2026, 06:32 en Perú",
+  "generated_at_peru": "2026-12-05 06:46",
+  "updated": "5 dic 2026, 06:46 en Perú",
   "rain": {
     "piura": {
       "d30": 237.8,
@@ -14,7 +14,7 @@
       "d30": 551.4,
       "d7": 57.6,
       "h24": 37.6,
-      "h6": 0.2,
+      "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 8.0,
+      "h24": 7.8,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.47,
+      "t": 23.54,
       "hum": 99.1,
-      "dew": 23.35,
+      "dew": 23.43,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "06:00"
+      "time": "06:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.11,
-      "hum": 99.1,
-      "dew": 25.99,
+      "t": 26.16,
+      "hum": 98.7,
+      "dew": 25.97,
       "wind": null,
       "rain": null,
-      "time": "06:00",
+      "time": "06:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.0,
-      "hum": 97.2,
-      "dew": 23.56,
+      "t": 24.19,
+      "hum": 97.3,
+      "dew": 23.77,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "06:10"
+      "time": "06:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 15.5,
-      "hum": 96.02,
-      "dew": 14.89,
+      "t": 15.52,
+      "hum": 96.48,
+      "dew": 14.98,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "06:00"
+      "time": "06:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T11:20:18+00:00",
-  "radar_png_updated": "2026-12-05T11:31:28+00:00"
+  "radar_gif_updated": "2026-12-05T11:35:33+00:00",
+  "radar_png_updated": "2026-12-05T11:46:28+00:00"
 }
