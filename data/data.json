@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 08:17",
-  "updated": "5 dic 2026, 08:17 en Perú",
+  "generated_at_peru": "2026-12-05 08:32",
+  "updated": "5 dic 2026, 08:32 en Perú",
   "rain": {
     "piura": {
       "d30": 237.8,
@@ -36,10 +36,10 @@
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 63.0,
-      "d7": 36.0,
-      "h24": 24.8,
-      "h6": 3.2,
+      "d30": 64.4,
+      "d7": 37.4,
+      "h24": 26.2,
+      "h6": 4.6,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.36,
-      "hum": 99.11,
-      "dew": 24.24,
-      "wind": 0.0,
+      "t": 24.51,
+      "hum": 97.92,
+      "dew": 24.19,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "07:40"
+      "time": "08:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 24.79,
-      "hum": 96.31,
-      "dew": 24.19,
-      "wind": 16.83,
-      "rain": 1.8,
-      "time": "07:50"
+      "t": 25.15,
+      "hum": 95.38,
+      "dew": 24.39,
+      "wind": 10.82,
+      "rain": 3.2,
+      "time": "08:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -160,12 +160,12 @@
       "city": "Talara",
       "code": "SPYL",
       "emoji": "🌦️",
-      "label": "Garúa · DZ BR",
+      "label": "Garúa · -DZ BR",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-05T13:00:00.000Z",
-      "wind": "360° a 8 kt",
-      "q": "Q1012"
+      "obs": "2026-12-05T13:29:00.000Z",
+      "wind": "340° a 4 kt",
+      "q": "Q1013"
     },
     {
       "city": "Chiclayo",
@@ -241,7 +241,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
-    "openmeteo": "sin dato nuevo",
+    "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T13:07:06+00:00",
-  "radar_png_updated": "2026-12-05T13:16:29+00:00"
+  "radar_gif_updated": "2026-12-05T13:22:22+00:00",
+  "radar_png_updated": "2026-12-05T13:32:13+00:00"
 }
