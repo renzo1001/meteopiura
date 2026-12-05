@@ -221,6 +221,7 @@ table.stack:has(#dengueDeptTable) thead{display:none}
 #forecastBody td.rain{position:relative;padding-bottom:12px!important;font-weight:700}
 #forecastBody td.rain::after{content:"";position:absolute;left:6px;bottom:3px;height:6px;border-radius:99px;width:calc(var(--w,0%) - 12px);min-width:4px;background:#1d78d6}
 #forecastBody td.rain.gfs::after{background:#0d9488}
+#forecastBody td.rain.ambiand::after{background:#C65D2E}
 .ambiand-intro{border:0;border-radius:14px;background:#eaf1fd}
 .ambiand-grid>*{min-width:0}
 .ambiand-card{border-radius:16px}
@@ -515,26 +516,13 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <p id="forecastNow">Ahora en <span id="nowZoneName">Piura</span>, según <span id="nowZoneSrc">UDEP</span>: <b><span id="nowPiura">30,7 °C</span></b><span id="nowZoneTime"></span>. Los modelos no siempre están de acuerdo en la lluvia: se muestran los dos, no se esconde la diferencia.</p>
     <p class="share-row"><a id="shareWaPronostico" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
     <table class="stack">
-      <thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
+      <thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Ambiand (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
       <tbody id="forecastBody"></tbody>
     </table>
     <p class="zone-status" id="forecastStatus"></p>
     <p class="source" id="forecastSource">Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Consulta del 3 dic 2026, 16:30 en Piura. El pronóstico es por punto Piura (-5,19, -80,63), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.</p>
+    <p class="note"><b>Ambiand:</b> la columna muestra el rango de la mayor lluvia que podría caer ese día (máximo posible, no seguro que caiga eso). Solo para las ciudades que publica Ambiand y solo dentro de su publicación vigente (3–7 dic 2026); fuera de ahí, sin dato. Fuente: Ambiental Andina (@AmbiandPeru), post del 3 dic 2026, 22:43. <a href="https://x.com/AmbiandPeru/status/2128606070264222138" target="_blank" rel="noopener">Ver el post en X →</a> · <a href="https://x.com/AmbiandPeru" target="_blank" rel="noopener">Perfil de Ambiand →</a></p>
     <p class="note"><b>El pronóstico es por punto, no por distrito ni provincia.</b> Para Piura, Miraflores y Chulucanas la coordenada es la de la estación; para las demás ciudades es el punto de la ciudad, aproximado. ECMWF celda ~9 km, GFS 11–27 km.</p>
-  </div>
-
-  <div class="card">
-    <h2>🗺️ Ambiand — lluvia en el norte</h2>
-    <div class="ambiand-intro"><b>Cada número es la mayor lluvia que podría caer en un día, en milímetros (mm).</b> No es seguro que caiga eso: es el máximo posible. Fíjate en el día y en la zona, no en la cifra exacta. 1 mm de lluvia = 1 litro de agua por cada metro cuadrado.</div>
-    <p id="ambiandPiuraSummary" style="font-weight:700;color:var(--navy)"></p>
-    <div class="ambiand-legend" aria-label="Leyenda de intensidad">
-      <span class="lv1">Menos de 5 mm · leve</span>
-      <span class="lv2">5–20 mm · moderado</span>
-      <span class="lv3">20–50 mm · fuerte</span>
-      <span class="lv4">Más de 50 mm · muy fuerte</span>
-    </div>
-    <div class="ambiand-grid" id="ambiandGrid"></div>
-    <p class="source">Fuente: Ambiental Andina (@AmbiandPeru), post del 3 dic 2026, 22:43. <a href="https://x.com/AmbiandPeru/status/2128606070264222138" target="_blank" rel="noopener">Ver el post en X →</a> · <a href="https://x.com/AmbiandPeru" target="_blank" rel="noopener">Perfil de Ambiand →</a></p>
   </div>
 
   <div class="card">
@@ -1197,13 +1185,16 @@ function renderForecast(){
   const src = document.getElementById("forecastSource");
   src.textContent = "Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Pronóstico por punto " + z.name + " (" + z.lat + ", " + z.lon + ")" + (z.exact ? " — coordenada de la estación" : " — punto de la ciudad, aproximado") + ", celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.";
   if(!rows || !rows.length){
-    document.getElementById("forecastBody").innerHTML = `<tr><td data-label="Día" colspan="5"><b>Sin pronóstico guardado para esta zona todavía.</b> Elige otra zona o vuelve a intentarlo más tarde; no se muestra un dato inventado.</td></tr>`;
+    document.getElementById("forecastBody").innerHTML = `<tr><td data-label="Día" colspan="6"><b>Sin pronóstico guardado para esta zona todavía.</b> Elige otra zona o vuelve a intentarlo más tarde; no se muestra un dato inventado.</td></tr>`;
   } else {
-    document.getElementById("forecastBody").innerHTML = rows.map(f=>`
-      <tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS">${fmtVal(f.gfs,"mm")}</td>
-      <td data-label="Máx/mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx/mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`).join("");
+    document.getElementById("forecastBody").innerHTML = rows.map(f=>{
+      const ar = ambiandRangeFor(z.name, f.day);
+      const cell = ar===null ? "sin dato" : ambiandCellText(ar);
+      const amax = ar===null ? "" : ` data-ambmax="${ambiandMax(ar)}"`;
+      return `<tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS">${fmtVal(f.gfs,"mm")}</td><td data-label="Ambiand"${amax}>${cell}</td>
+      <td data-label="Máx/mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx/mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`;
+    }).join("");
   }
-  renderAmbiand();
   updateSharePronostico();
 }
 function ambiandMax(r){
@@ -1226,37 +1217,31 @@ function ambiandText(r){
   if(s.startsWith("<")) return "menos de " + s.slice(1) + " mm en 24 h";
   return "hasta " + s + " mm en 24 h";
 }
-function renderAmbiand(){
-  const grid = document.getElementById("ambiandGrid");
-  if(!grid || !DATA.ambiand || !DATA.ambiand.length) return;
-  const days = ["Jueves 3 de diciembre","Viernes 4 de diciembre","Sábado 5 de diciembre","Domingo 6 de diciembre","Lunes 7 de diciembre"];
-  /* Regla de Renzo (5 dic 2026): en Ambiand solo Piura, Tumbes y
-     Lambayeque. Si una publicación nueva trae otra ciudad de estos
-     departamentos, añade su nombre a esta lista al transcribirla. */
-  const AMBIAND_OK = ["Piura","Sullana","Tambogrande","Chulucanas","Paita","Ayabaca","Talara","Máncora","Tumbes","Olmos","Chiclayo"];
-  const rows = DATA.ambiand.filter(r=>AMBIAND_OK.includes(r[0])).map(r=>{
-    const vals = r.slice(1).map(ambiandMax);
-    const cityMax = Math.max.apply(null, vals);
-    const peak = vals.indexOf(cityMax);
-    return {name:r[0], ranges:r.slice(1), vals, cityMax, peak};
-  }).sort((a,b)=>b.cityMax - a.cityMax); /* de mayor a menor máximo */
-  const piura = rows.find(c=>c.name==="Piura");
-  if(piura){
-    const dayShort = ["jueves 3","viernes 4","sábado 5","domingo 6","lunes 7"][piura.peak];
-    const sum = document.getElementById("ambiandPiuraSummary");
-    if(sum) sum.textContent = "📍 Piura: lo más fuerte, " + dayShort + ", " + ambiandText(piura.ranges[piura.peak]).replace(" en 24 h","") + ".";
+/* Días de la publicación vigente de Ambiand (3–7 dic 2026). Al transcribir
+   una publicación nueva, actualizar esta lista junto con DATA.ambiand. */
+const AMBIAND_DAYS = [{d:3,m:12},{d:4,m:12},{d:5,m:12},{d:6,m:12},{d:7,m:12}];
+function ambiandRangeFor(city, dayStr){
+  const row = (DATA.ambiand||[]).find(r=>r[0]===city);
+  if(!row) return null;
+  let dnum, mon;
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dayStr||"");
+  if(iso){ dnum = +iso[3]; mon = +iso[2]; }
+  else {
+    const mt = /(\d{1,2})\s+([a-záéíóú]{3})/i.exec(dayStr||"");
+    if(!mt) return null;
+    dnum = +mt[1];
+    mon = {"ene":1,"feb":2,"mar":3,"abr":4,"may":5,"jun":6,"jul":7,"ago":8,"sep":9,"set":9,"oct":10,"nov":11,"dic":12}[mt[2].toLowerCase().replace(".","")];
+    if(!mon) return null;
   }
-  grid.innerHTML = rows.map(c=>{
-    const isPiura = c.name==="Piura";
-    const daysHtml = c.ranges.map((r,i)=>{
-      const max = c.vals[i];
-      const pct = Math.max(3, Math.min(100, max/120*100));
-      return `<div class="ambiand-day${i===c.peak?" peak":""}"><div class="lbl"><b>${days[i]}</b><span class="val">${ambiandText(r)}</span></div><div class="ambiand-bar"><i class="${ambiandLevel(max)}" style="width:${pct.toFixed(0)}%"></i></div></div>`;
-    }).join("");
-    const peakRange = c.ranges[c.peak];
-    const peakTxt = peakRange.startsWith(">") ? "más de " + peakRange.slice(1) + " mm" : "hasta " + peakRange + " mm";
-    return `<div class="ambiand-card${isPiura?" piura":""}"><h3>${c.name}</h3>${daysHtml}<p class="ambiand-sum">Lo más fuerte en ${c.name}: <b>${days[c.peak].toLowerCase()}, ${peakTxt}.</b></p></div>`;
-  }).join("");
+  const idx = AMBIAND_DAYS.findIndex(x=>x.d===dnum && x.m===mon);
+  if(idx<0) return null;
+  return row[idx+1] || null;
+}
+function ambiandCellText(r){
+  const s = String(r).trim();
+  if(s.startsWith(">")) return "más de " + s.slice(1) + " mm";
+  if(s.startsWith("<")) return "menos de " + s.slice(1) + " mm";
+  return s + " mm";
 }
 function changeForecastDept(dept){
   const sel = document.getElementById("forecastZone");
@@ -1304,7 +1289,7 @@ function showRainDept(d){
   document.getElementById("rainShareRow").style.display = d==="Piura" ? "" : "none";
   const note = document.getElementById("rainNoDept");
   note.style.display = d==="Piura" ? "none" : "";
-  if(d!=="Piura") note.textContent = "En " + d + " no hay estaciones de lluvia en vivo de la UDEP: las 7 estaciones son de Piura. Abajo está el aeropuerto (METAR).";
+  if(d!=="Piura") note.textContent = "En " + d + " no hay estaciones de lluvia en vivo de la UDEP: las 7 estaciones son de Piura. Abajo está el aeropuerto de " + (d==="Tumbes" ? "Tumbes (SPME)" : "Chiclayo (SPHI)") + ", con su METAR.";
   document.getElementById("radarCard").style.display = d==="Piura" ? "" : "none";
   renderMetar();
 }
@@ -1491,6 +1476,11 @@ fetchForecastZone("piura");
     $$("#forecastBody tr").forEach((tr,i)=>{
       const f=rows[i]; if(!f) return;
       [f.ecmwf,f.gfs].forEach((v,j)=>{ const td=tr.children[j+1]; td.classList.add("rain"); if(j) td.classList.add("gfs"); td.style.setProperty("--w",((v||0)/m*100)+"%"); });
+      const amb=tr.children[3];
+      if(amb && amb.dataset.ambmax!==undefined && amb.dataset.ambmax!==""){
+        amb.classList.add("rain","ambiand");
+        amb.style.setProperty("--w",Math.min(100,(+amb.dataset.ambmax||0)/m*100)+"%");
+      }
     });
   }
   const after=(name,fn)=>{ const o=window[name]; window[name]=function(...a){ const x=o.apply(this,a); fn(...a); return x; }; };
