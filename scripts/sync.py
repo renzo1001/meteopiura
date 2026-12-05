@@ -55,6 +55,12 @@ FORECAST_ZONES = {
 }
 METAR_IDS = ["SPUR", "SPME", "SPYL", "SPHI", "SPRU"]
 METAR_CITY = {"SPUR": "Piura", "SPME": "Tumbes", "SPYL": "Talara", "SPHI": "Chiclayo", "SPRU": "Trujillo"}
+# SENAMHI — API pública del Observatorio, sin clave.
+# Lluvia diaria acumulada (el "date" es el día 07:00–07:00) de todas las
+# estaciones que reportaron. Verificado el 5 dic 2026: los valores coinciden
+# exactos con la infografía diaria del SENAMHI.
+SENAMHI_API = "https://servicios.senamhi.gob.pe/api"
+SENAMHI_DEPTS = ["PIURA", "TUMBES", "LAMBAYEQUE"]
 
 
 def now_lima():
@@ -139,6 +145,71 @@ def metar_emoji(m):
     return "☁️", "Nublado"
 
 
+def fetch_senamhi_rain():
+    """Lluvia diaria acumulada del SENAMHI (API Observatorio).
+    Devuelve {"date", "date_iso", "period", "source", "api": True,
+    "stations": [{name, dept, loc, mm}]} con todas las estaciones de
+    Piura, Tumbes y Lambayeque que reportaron el último día publicado.
+    Desduplicado por nombre dentro de cada departamento: si una estación
+    tiene dos sensores, se queda el mayor valor (coincide con la infografía
+    del SENAMHI en los casos comprobados: Huancabamba, Alamor)."""
+    dates = fetch_json(
+        f"{SENAMHI_API}/meteorology/observations/dates?variable=PREC", timeout=30)
+    days = dates.get("data") or []
+    if not days or not days[0].get("date"):
+        raise ValueError("la API del SENAMHI no devolvió fechas de lluvia")
+    day_iso = days[0]["date"]
+    y, m, d = (int(x) for x in day_iso.split("-"))
+    date_es = f"{d} {MESES_ES[m - 1]} {y}"
+    stations = []
+    for dept in SENAMHI_DEPTS:
+        # La API devuelve en cada llamada un subconjunto distinto de
+        # estaciones del mismo día (comprobado el 5 dic 2026: 35 y 42
+        # estaciones en llamadas seguidas a Piura, con Miraflores presente
+        # en unas y ausente en otras). Se hacen 5 intentos por departamento
+        # y se acumula la unión, para no publicar una cobertura parcial por
+        # azar en una sola llamada.
+        best = {}
+        for _attempt in range(5):
+            try:
+                obs = fetch_json(
+                    f"{SENAMHI_API}/meteorology/observations"
+                    f"?variable=PREC&date={day_iso}&department={dept}", timeout=60)
+            except Exception:
+                continue
+            data = obs.get("data") or {}
+            rows = data if isinstance(data, list) else data.get("stations") or []
+            for s in rows:
+                name = (s.get("name") or "").strip()
+                val = s.get("value")
+                if not name or val is None:
+                    continue
+                try:
+                    mm = round(float(val), 1)
+                except (TypeError, ValueError):
+                    continue
+                if name not in best or mm > best[name]["mm"]:
+                    prov = (s.get("province") or "").strip().title()
+                    dist = (s.get("district") or "").strip().title()
+                    loc = f"{dist}, {prov}" if dist and prov else (prov or dist or "")
+                    best[name] = {
+                        "name": name.title(),
+                        "dept": dept.title(),
+                        "loc": loc,
+                        "mm": mm,
+                    }
+        stations.extend(best.values())
+    if not stations:
+        raise ValueError("la API del SENAMHI no devolvió estaciones")
+    stations.sort(key=lambda s: (-s["mm"], s["name"]))
+    return {
+        "date": date_es, "date_iso": day_iso, "period": "07:00–07:00",
+        "source": "SENAMHI — API Observatorio, lluvia diaria acumulada",
+        "api": True,
+        "stations": stations,
+    }
+
+
 MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun",
             "jul", "ago", "sep", "oct", "nov", "dic"]
 
@@ -156,6 +227,7 @@ def main():
         "rain": prev.get("rain", {}),
         "temp": prev.get("temp", {}),
         "metar": prev.get("metar", []),
+        "senamhi": prev.get("senamhi"),
         "forecast": prev.get("forecast", []),
         "rivers_note": ("Ríos: informe diario GORE Piura datosh, hora no publicada. "
                         "El sincronizador no inventa caudales: los ríos solo se "
@@ -165,6 +237,7 @@ def main():
             "temp_rain": "UDEP / ECRMM api/latest y api/historical",
             "forecast": "Open-Meteo ECMWF IFS + GFS",
             "metar": "NOAA Aviation Weather Center",
+            "senamhi": "SENAMHI — API Observatorio, lluvia diaria acumulada",
         },
     }
 
@@ -296,7 +369,35 @@ def main():
     except Exception as e:  # noqa: BLE001
         status["metar"] = f"sin dato nuevo: {e}"
 
-    # ---- 5) Radar UDEP: hora de última actualización de las imágenes ----
+    # ---- 5) SENAMHI: lluvia diaria acumulada de todas las estaciones ----
+    # API pública del Observatorio (sin clave). Se consulta el último día
+    # publicado y se guardan todas las estaciones de Piura, Tumbes y
+    # Lambayeque que reportaron. Si la API falla, se conserva el último
+    # bloque bueno (la web sigue mostrando su fecha real).
+    try:
+        sen = fetch_senamhi_rain()
+        prev_sen = prev.get("senamhi") or {}
+        if prev_sen.get("date_iso") == sen["date_iso"] and prev_sen.get("stations"):
+            # La API devuelve en cada llamada un subconjunto distinto de
+            # estaciones del mismo día (comprobado el 5 dic 2026: 35 y 42
+            # estaciones en llamadas seguidas a Piura, con Miraflores
+            # presente en unas y ausente en otras). Para que ninguna ficha
+            # desaparezca entre sincronizaciones, se acumula la cobertura
+            # del día: se actualizan los valores de las estaciones
+            # presentes y se conservan las ausentes. Al cambiar de día
+            # se reemplaza el bloque entero.
+            merged = {(s["dept"], s["name"]): s for s in prev_sen["stations"]}
+            for s in sen["stations"]:
+                merged[(s["dept"], s["name"])] = s
+            sen["stations"] = sorted(merged.values(),
+                                     key=lambda s: (-s["mm"], s["name"]))
+        out["senamhi"] = sen
+        n_sen = len(out["senamhi"]["stations"])
+        status["senamhi"] = f"ok ({n_sen} estaciones, {out['senamhi']['date']})"
+    except Exception as e:  # noqa: BLE001 - se conserva el último bueno
+        status["senamhi"] = f"sin dato nuevo: {e}"
+
+    # ---- 6) Radar UDEP: hora de última actualización de las imágenes ----
     # La UDEP publica Last-Modified en sus imágenes. Además se regenera la
     # animación rápida local (assets/radar-3h-rapido.gif) a partir del GIF
     # de 3 h de la UDEP, para que la animación no quede fosilizada en el día
