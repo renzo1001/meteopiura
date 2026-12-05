@@ -410,19 +410,19 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
   </div>
   <div class="card" data-dept="piura">
     <h2>🏞️ Presa San Lorenzo — agua guardada</h2>
-    <p><span class="big">143,20 MMC</span><br><span class="small">volumen guardado en la presa · 73,2 % de su capacidad útil (195,6 MMC)</span></p>
+    <p><span class="big">142,10 MMC</span><br><span class="small">volumen guardado en la presa · 72,6 % de su capacidad útil (195,6 MMC)</span></p>
     <p><b>Cambio: −1,10 MMC vs ayer.</b> La presa tiene 1,10 millones de metros cúbicos menos que ayer.</p>
     <p>San Lorenzo está en el río Chipillico, afluente del Chira. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
     <div id="sanLorenzoChart"></div>
-    <p class="source">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 3 dic 2026. Capacidad útil máxima 195,6 MMC (SENAMHI).</p>
+    <p class="source">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 4 dic 2026. Capacidad útil máxima 195,6 MMC (SENAMHI).</p>
   </div>
   <div class="card" data-dept="lamb" style="display:none">
     <h2>🏞️ Presa Tinajones — agua guardada</h2>
-    <p><span class="big">152,70 MMC</span><br><span class="small">volumen guardado en la presa · 46,1 % de su capacidad útil (331,6 MMC)</span></p>
-    <p><b>Cambio: +2,00 MMC vs ayer.</b> La presa tiene 2,00 millones de metros cúbicos más que ayer.</p>
+    <p><span class="big">155,60 MMC</span><br><span class="small">volumen guardado en la presa · 46,9 % de su capacidad útil (331,6 MMC)</span></p>
+    <p><b>Cambio: +2,90 MMC vs ayer.</b> La presa tiene 2,90 millones de metros cúbicos más que ayer.</p>
     <p>Tinajones está en el río Chancay-Lambayeque, en Chongoyape, y lo gestiona el PEOT. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
     <div id="tinajonesChart"></div>
-    <p class="source">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 3 dic 2026. Capacidad útil máxima 331,6 MMC (SENAMHI).</p>
+    <p class="source">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 4 dic 2026. Capacidad útil máxima 331,6 MMC (SENAMHI).</p>
   </div>
   <div class="card">
     <h2>📏 ¿Qué significan los colores?</h2>
@@ -713,8 +713,8 @@ const SNAPSHOT = {
      (columna VOLUMEN): para el gráfico de la presa. Se actualiza con cada
      informe nuevo, igual que `daily` de los ríos. */
   poechosDaily: [["28 nov",187.3],["29 nov",130.9],["30 nov",94.1],["1 dic",76.1],["2 dic",89.5],["3 dic",70.0],["4 dic",57.2]],
-  sanLorenzoDaily: [["27 nov",134.608],["28 nov",140.205],["29 nov",139.785],["30 nov",141.3],["1 dic",142.5],["2 dic",144.3],["3 dic",143.2]],
-  tinajonesDaily: [["27 nov",134.938],["28 nov",138.063],["29 nov",141.052],["30 nov",143.8],["1 dic",147.5],["2 dic",150.7],["3 dic",152.7]],
+  sanLorenzoDaily: [["28 nov",140.205],["29 nov",139.785],["30 nov",141.3],["1 dic",142.5],["2 dic",144.3],["3 dic",143.2],["4 dic",142.1]],
+  tinajonesDaily: [["28 nov",138.063],["29 nov",141.052],["30 nov",143.8],["1 dic",147.5],["2 dic",150.7],["3 dic",152.7],["4 dic",155.6]],
   /* Agua liberada por Poechos (m³/s, promedio diario): columna TOTAL SALIDA
      del informe diario GORE. Para el gráfico de salidas de la presa. */
   poechosReleased: [["28 nov",1344.25],["29 nov",1352.62],["30 nov",1339.76],["1 dic",1210.36],["2 dic",664.71],["3 dic",1027.16],["4 dic",647.83]],
