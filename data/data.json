@@ -1,19 +1,19 @@
 {
-  "generated_at_peru": "2026-12-05 15:48",
-  "updated": "5 dic 2026, 15:48 en Perú",
+  "generated_at_peru": "2026-12-05 15:53",
+  "updated": "5 dic 2026, 15:53 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
       "h24": 39.2,
-      "h6": 0.6,
+      "h6": 0.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
       "d30": 552.0,
       "d7": 58.2,
-      "h24": 38.2,
+      "h24": 38.0,
       "h6": 0.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.02,
-      "hum": 86.12,
-      "dew": 24.53,
+      "t": 27.38,
+      "hum": 85.75,
+      "dew": 24.81,
       "wind": 8.42,
       "rain": 0.0,
-      "time": "15:10"
+      "time": "15:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -210,7 +210,7 @@
         "mm": 130.8
       },
       {
-        "name": "Ca?Averal",
+        "name": "Cañaveral",
         "dept": "Tumbes",
         "loc": "Casitas, Contralmirante Villar",
         "mm": 110.3
@@ -506,7 +506,7 @@
       {
         "name": "Sipan",
         "dept": "Lambayeque",
-        "loc": "Sa?A, Chiclayo",
+        "loc": "Saña, Chiclayo",
         "mm": 8.3
       },
       {
@@ -606,7 +606,7 @@
     "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
-    "senamhi": "sin dato nuevo: <urlopen error timed out>",
+    "senamhi": "ok (59 estaciones, 4 dic 2026)",
     "radar_gif": "ok",
     "radar_png": "ok",
     "radar_fast_gif": "sin cambios"
@@ -1231,5 +1231,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-05T20:45:45+00:00",
-  "radar_png_updated": "2026-12-05T20:48:06+00:00"
+  "radar_png_updated": "2026-12-05T20:52:36+00:00"
 }
