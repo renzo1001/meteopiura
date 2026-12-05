@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-05 09:47",
-  "updated": "5 dic 2026, 09:47 en Perú",
+  "generated_at_peru": "2026-12-05 10:01",
+  "updated": "5 dic 2026, 10:01 en Perú",
   "rain": {
     "piura": {
-      "d30": 237.8,
-      "d7": 60.8,
-      "h24": 38.4,
-      "h6": 0.4,
+      "d30": 238.0,
+      "d7": 61.0,
+      "h24": 38.6,
+      "h6": 0.6,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -39,7 +39,7 @@
       "d30": 64.4,
       "d7": 37.4,
       "h24": 26.2,
-      "h6": 4.2,
+      "h6": 3.4,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.7,
-      "hum": 95.7,
-      "dew": 24.0,
-      "wind": 3.61,
-      "rain": 0.0,
-      "time": "09:10"
+      "t": 24.96,
+      "hum": 95.88,
+      "dew": 24.29,
+      "wind": 0.0,
+      "rain": 0.2,
+      "time": "09:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.16,
-      "hum": 92.14,
-      "dew": 24.81,
-      "wind": 7.21,
+      "t": 26.61,
+      "hum": 89.41,
+      "dew": 24.75,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "09:20"
+      "time": "09:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -140,9 +140,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 25,
-      "dew": 23,
-      "obs": "2026-12-05T14:00:00.000Z",
-      "wind": "190° a 5 kt",
+      "dew": 24,
+      "obs": "2026-12-05T15:00:00.000Z",
+      "wind": "200° a 4 kt",
       "q": "Q1013"
     },
     {
@@ -151,20 +151,20 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 26,
-      "dew": 26,
-      "obs": "2026-12-05T14:00:00.000Z",
-      "wind": "190° a 3 kt",
-      "q": "Q1013"
+      "dew": 25,
+      "obs": "2026-12-05T15:00:00.000Z",
+      "wind": "150° a 3 kt",
+      "q": "Q1012"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "🌦️",
-      "label": "Garúa · -DZ",
-      "t": 25,
-      "dew": 25,
-      "obs": "2026-12-05T14:00:00.000Z",
-      "wind": "30° a 4 kt",
+      "label": "Garúa · DZ BR",
+      "t": 26,
+      "dew": 24,
+      "obs": "2026-12-05T15:00:00.000Z",
+      "wind": "20° a 7 kt",
       "q": "Q1013"
     },
     {
@@ -172,9 +172,9 @@
       "code": "SPHI",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 27,
+      "t": 28,
       "dew": 24,
-      "obs": "2026-12-05T14:00:00.000Z",
+      "obs": "2026-12-05T15:00:00.000Z",
       "wind": "170° a 6 kt",
       "q": "Q1012"
     },
@@ -185,8 +185,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "obs": "2026-12-05T14:00:00.000Z",
-      "wind": "140° a 5 kt",
+      "obs": "2026-12-05T15:00:00.000Z",
+      "wind": "170° a 8 kt",
       "q": "Q1012"
     }
   ],
@@ -240,7 +240,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T14:38:44+00:00",
-  "radar_png_updated": "2026-12-05T14:47:00+00:00"
+  "radar_gif_updated": "2026-12-05T14:53:59+00:00",
+  "radar_png_updated": "2026-12-05T15:01:30+00:00"
 }
