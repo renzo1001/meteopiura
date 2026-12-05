@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-05 04:08",
-  "updated": "5 dic 2026, 04:08 en Perú",
+  "generated_at_peru": "2026-12-05 04:16",
+  "updated": "5 dic 2026, 04:16 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
       "d7": 60.4,
       "h24": 38.0,
-      "h6": 1.0,
+      "h6": 0.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -14,7 +14,7 @@
       "d30": 551.4,
       "d7": 57.6,
       "h24": 37.6,
-      "h6": 1.6,
+      "h6": 1.4,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 9.4,
+      "h24": 9.2,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -240,12 +240,12 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (9 de 9 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
+    "radar_fast_gif": "sin cambios"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -678,5 +678,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-05T09:02:59+00:00",
-  "radar_png_updated": "2026-12-05T09:07:27+00:00"
+  "radar_png_updated": "2026-12-05T09:16:27+00:00"
 }
