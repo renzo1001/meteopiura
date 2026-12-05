@@ -300,6 +300,8 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
       <option value="Piura" selected>Piura</option>
       <option value="Tumbes">Tumbes</option>
       <option value="Lambayeque">Lambayeque</option>
+    </select></label> <label><b>Provincia:</b> <select id="rainProv" class="zone-select" onchange="showRainProv(this.value)" aria-label="Provincia de lluvia">
+      <option value="" selected>Todas</option>
     </select></label></p>
     <p class="small" id="rainDataUdep">Datos UDEP: <span class="rain-updated">foto del 3 dic 2026, 17:30–18:00 en Perú</span>. Al abrir la página se intenta actualizar en vivo desde la UDEP.</p>
     <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia diaria acumulada.</p>
@@ -811,8 +813,11 @@ let FORECAST_ZONE = "piura";
 const fmt = v => (v===null||v===undefined) ? "sin dato" : (Math.round(v*10)/10).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " mm";
 function renderRain(){
   /* UDEP en vivo (solo Piura) + SENAMHI de ayer (departamento actual),
-     en la misma cuadrícula y con la misma ficha. */
-  const udep = RAIN_DEPT==="Piura" ? STATION_ORDER.filter(k=>DATA.rain[k]).map(k=>DATA.rain[k]).map(s=>`
+     en la misma cuadrícula y con la misma ficha. El filtro de provincia
+     (RAIN_PROV) se aplica a ambas: la provincia es la parte de `loc`
+     después de la coma ("distrito, provincia"). */
+  const provOk = s => !RAIN_PROV || normProv(provOf(s.loc)) === RAIN_PROV;
+  const udep = RAIN_DEPT==="Piura" ? STATION_ORDER.filter(k=>DATA.rain[k]).map(k=>DATA.rain[k]).filter(provOk).map(s=>`
     <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.loc})</h3>
     ${s.nodata ? `<p><b>Sin pluviómetro.</b> Esta estación no mide lluvia: se muestra “sin dato”, no un cero.</p>` : `
     <p><span class="big">${fmt(s.h6)}</span><br><span class="small">últimas 6 h</span></p>
@@ -823,14 +828,22 @@ function renderRain(){
       <div><b>${s.h6>0?"🌧️":"☁️"}</b><span>${s.h6>0?"ha llovido":"sin lluvia reciente"}</span></div>
     </div>`}
     </div>`).join("") : "";
-  const sen = (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).map(s=>`
+  const sen = (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk).map(s=>`
     <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.loc || s.dept})</h3>
     <p><span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">SENAMHI · ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p></div>`).join("");
   const grid = document.getElementById("rainGrid");
   if(!udep && !sen){
-    grid.innerHTML = (DATA.senamhi && DATA.senamhi.api)
-      ? `<p><b>Sin dato en ${RAIN_DEPT}.</b> Ninguna estación de ${RAIN_DEPT} reportó datos el ${DATA.senamhi.date}.</p>`
-      : `<p><b>Sin dato en ${RAIN_DEPT} en esta publicación.</b> El SENAMHI publica cada día solo las estaciones con más lluvia del norte; en esta publicación ninguna de ${RAIN_DEPT} está en la lista.</p>`;
+    const anyInDept = (RAIN_DEPT==="Piura" && STATION_ORDER.some(k=>DATA.rain[k])) || (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).some(s=>s.dept===RAIN_DEPT);
+    if(RAIN_PROV && anyInDept){
+      const provName = (document.getElementById("rainProv").selectedOptions[0]||{}).textContent || RAIN_PROV;
+      grid.innerHTML = (DATA.senamhi && DATA.senamhi.date)
+        ? `<p><b>Sin dato en ${provName} (${RAIN_DEPT}).</b> Ninguna estación de esa provincia reportó datos el ${DATA.senamhi.date}.</p>`
+        : `<p><b>Sin dato en ${provName} (${RAIN_DEPT}).</b> Ninguna estación de esa provincia está en esta publicación.</p>`;
+    } else {
+      grid.innerHTML = (DATA.senamhi && DATA.senamhi.api)
+        ? `<p><b>Sin dato en ${RAIN_DEPT}.</b> Ninguna estación de ${RAIN_DEPT} reportó datos el ${DATA.senamhi.date}.</p>`
+        : `<p><b>Sin dato en ${RAIN_DEPT} en esta publicación.</b> El SENAMHI publica cada día solo las estaciones con más lluvia del norte; en esta publicación ninguna de ${RAIN_DEPT} está en la lista.</p>`;
+    }
   } else {
     grid.innerHTML = udep + sen;
   }
@@ -1321,6 +1334,26 @@ function showTempDept(d){
   else { udep.style.display="none"; air.style.display=""; renderAirportTemp(d); }
 }
 let RAIN_DEPT = "Piura";
+let RAIN_PROV = "";
+/* Provincia de una ficha: la parte de `loc` después de la coma
+   ("distrito, provincia"). Sin coma, no se sabe la provincia. */
+function provOf(loc){ const p = String(loc||"").split(","); return p.length>=2 ? p[p.length-1].trim() : ""; }
+/* Comparación sin tildes ni mayúsculas: el SENAMHI escribe las
+   provincias sin tildes (Morropon) y la UDEP con tildes (Morropón). */
+function normProv(s){ return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+function fillRainProv(){
+  /* Provincias de las estaciones que se ven en el departamento actual
+     (UDEP solo en Piura + SENAMHI diaria). Si una provincia llega en
+     dos formas (Morropon / Morropón), se muestra la forma con tilde. */
+  const hasAccent = s => /[\u00C0-\u017F]/.test(s);
+  const map = new Map();
+  const add = loc => { const pr = provOf(loc); if(!pr) return; const k = normProv(pr); const cur = map.get(k); if(!cur || (!hasAccent(cur) && hasAccent(pr))) map.set(k, pr); };
+  if(RAIN_DEPT==="Piura") STATION_ORDER.filter(k=>DATA.rain[k]).forEach(k=>add(DATA.rain[k].loc));
+  (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).forEach(s=>add(s.loc));
+  if(RAIN_PROV && !map.has(RAIN_PROV)) RAIN_PROV = "";
+  document.getElementById("rainProv").innerHTML = `<option value=""${RAIN_PROV===""?" selected":""}>Todas</option>` + [...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${k===RAIN_PROV?" selected":""}>${v}</option>`).join("");
+}
+function showRainProv(v){ RAIN_PROV = v; renderRain(); }
 function showRainDept(d){
   /* Las estaciones de lluvia en vivo y el radar son solo de Piura (UDEP).
      En Tumbes y Lambayeque queda el aeropuerto (METAR) y el satélite.
@@ -1332,6 +1365,7 @@ function showRainDept(d){
   document.getElementById("rainDataUdep").style.display = isPiura ? "" : "none";
   document.getElementById("rainSourceUdep").style.display = isPiura ? "" : "none";
   document.getElementById("radarCard").style.display = isPiura ? "" : "none";
+  fillRainProv();
   renderRain();
   renderMetar();
 }
