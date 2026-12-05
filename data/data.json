@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 12:01",
-  "updated": "5 dic 2026, 12:01 en Perú",
+  "generated_at_peru": "2026-12-05 12:16",
+  "updated": "5 dic 2026, 12:16 en Perú",
   "rain": {
     "piura": {
       "d30": 238.4,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 551.4,
-      "d7": 57.6,
-      "h24": 37.6,
-      "h6": 0.0,
+      "d30": 551.6,
+      "d7": 57.8,
+      "h24": 37.8,
+      "h6": 0.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -239,7 +239,7 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
+    "udep_latest": "sin dato nuevo: <urlopen error [Errno -3] Temporary failure in name resolution>",
     "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T16:56:09+00:00",
-  "radar_png_updated": "2026-12-05T17:01:51+00:00"
+  "radar_gif_updated": "2026-12-05T17:11:24+00:00",
+  "radar_png_updated": "2026-12-05T17:16:33+00:00"
 }
