@@ -864,7 +864,7 @@ function renderSenamhi(){
   } else {
     grid.innerHTML = list.map(s=>`
     <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.dept})</h3>
-    <p><span class="big">${s.mm.toLocaleString("es-PE")} mm</span><br><span class="small">lluvia acumulada el ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p></div>`).join("");
+    <p><span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">lluvia acumulada el ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p></div>`).join("");
   }
   if(src) src.textContent = "Fuente: " + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a revisión y validación. El SENAMHI publica cada día solo las estaciones con más lluvia: si una estación no aparece, no significa que no lloviera.";
   const dl = document.getElementById("rainDataSenamhi");
