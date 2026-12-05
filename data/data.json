@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-05 09:01",
-  "updated": "5 dic 2026, 09:01 en Perú",
+  "generated_at_peru": "2026-12-05 09:17",
+  "updated": "5 dic 2026, 09:17 en Perú",
   "rain": {
     "piura": {
       "d30": 237.8,
       "d7": 60.8,
       "h24": 38.4,
-      "h6": 0.6,
+      "h6": 0.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.32,
-      "hum": 99.1,
-      "dew": 24.2,
+      "t": 24.87,
+      "hum": 99.0,
+      "dew": 24.74,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.5,
-      "hum": 96.7,
-      "dew": 25.97,
+      "t": 26.84,
+      "hum": 95.5,
+      "dew": 26.1,
       "wind": null,
       "rain": null,
-      "time": "08:30",
+      "time": "09:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.97,
-      "hum": 97.0,
-      "dew": 24.49,
-      "wind": 1.2,
+      "t": 25.65,
+      "hum": 96.6,
+      "dew": 25.1,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "08:40"
+      "time": "09:10"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.41,
-      "hum": 85.9,
-      "dew": 15.04,
-      "wind": 2.4,
+      "t": 18.29,
+      "hum": 80.9,
+      "dew": 14.97,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -240,10 +240,12 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -862,5 +864,7 @@
         "gmin": 25.4
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-05T14:08:08+00:00",
+  "radar_png_updated": "2026-12-05T14:16:30+00:00"
 }
