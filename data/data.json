@@ -1,11 +1,11 @@
 {
-  "generated_at_peru": "2026-12-05 17:16",
-  "updated": "5 dic 2026, 17:16 en Perú",
+  "generated_at_peru": "2026-12-05 17:32",
+  "updated": "5 dic 2026, 17:32 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 25.4,
+      "h24": 21.4,
       "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.17,
-      "hum": 88.01,
-      "dew": 25.04,
-      "wind": 4.81,
+      "t": 27.25,
+      "hum": 87.73,
+      "dew": 25.07,
+      "wind": 7.21,
       "rain": 0.0,
-      "time": "16:40"
+      "time": "17:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.15,
-      "hum": 96.2,
-      "dew": 23.53,
-      "wind": 4.81,
+      "t": 24.44,
+      "hum": 96.3,
+      "dew": 23.84,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "16:50"
+      "time": "17:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.04,
-      "hum": 85.57,
-      "dew": 24.44,
-      "wind": 18.03,
+      "t": 27.0,
+      "hum": 87.72,
+      "dew": 24.82,
+      "wind": 21.64,
       "rain": 0.0,
-      "time": "16:50"
+      "time": "17:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -159,12 +159,12 @@
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
+      "emoji": "🌧️",
+      "label": "Lluvia · RA",
       "t": 26,
-      "dew": 25,
-      "obs": "2026-12-05T22:00:00.000Z",
-      "wind": "210° a 8 kt",
+      "dew": 24,
+      "obs": "2026-12-05T22:19:00.000Z",
+      "wind": "200° a 8 kt",
       "q": "Q1008"
     },
     {
@@ -1230,6 +1230,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T22:17:27+00:00",
-  "radar_png_updated": "2026-12-05T22:16:37+00:00"
+  "radar_gif_updated": "2026-12-05T22:32:48+00:00",
+  "radar_png_updated": "2026-12-05T22:31:37+00:00"
 }
