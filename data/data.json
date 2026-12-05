@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 15:01",
-  "updated": "5 dic 2026, 15:01 en Perú",
+  "generated_at_peru": "2026-12-05 15:16",
+  "updated": "5 dic 2026, 15:16 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 551.6,
-      "d7": 57.8,
-      "h24": 37.8,
-      "h6": 0.2,
+      "d30": 551.8,
+      "d7": 58.0,
+      "h24": 38.0,
+      "h6": 0.4,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 26.28,
-      "hum": 91.4,
-      "dew": 24.8,
+      "t": 25.82,
+      "hum": 92.7,
+      "dew": 24.58,
       "wind": 0.0,
-      "rain": 0.0,
-      "time": "14:30"
+      "rain": 0.2,
+      "time": "15:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.51,
-      "hum": 87.7,
-      "dew": 25.31,
+      "t": 27.6,
+      "hum": 89.4,
+      "dew": 25.73,
       "wind": null,
       "rain": null,
-      "time": "14:30",
+      "time": "15:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 23.95,
-      "hum": 43.53,
-      "dew": 10.81,
-      "wind": 4.81,
+      "t": 23.54,
+      "hum": 48.69,
+      "dew": 12.13,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "14:30"
+      "time": "15:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -159,12 +159,12 @@
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "emoji": "🌧️",
+      "label": "Lluvia · -RA BR",
+      "t": 26,
       "dew": 24,
-      "obs": "2026-12-05T20:00:00.000Z",
-      "wind": "240° a 7 kt",
+      "obs": "2026-12-05T20:13:00.000Z",
+      "wind": "230° a 7 kt",
       "q": "Q1009"
     },
     {
@@ -241,7 +241,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
-    "openmeteo": "sin dato nuevo",
+    "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T19:59:45+00:00",
-  "radar_png_updated": "2026-12-05T20:00:05+00:00"
+  "radar_gif_updated": "2026-12-05T20:15:05+00:00",
+  "radar_png_updated": "2026-12-05T20:15:05+00:00"
 }
