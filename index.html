@@ -845,9 +845,10 @@ function renderRain(){
   /* Ficha SENAMHI: misma ficha que la UDEP (número grande + 4 cuadros).
      El número grande es el total del día publicado; el cuadro de 24 h es
      ese mismo total; la semana es la suma de los últimos 7 días que trae
-     sync.py (d7) y sale "No hay datos" si falta algún día; el mes no
-     existe (la serie del SENAMHI solo guarda 15 días) y siempre sale
-     "No hay datos". Se colorea igual que la UDEP cuando llovió (mm>0). */
+     sync.py (d7) y sale "No hay datos" si falta algún día; el mes es la
+     suma de los últimos 30 días del historial que guarda sync.py (d30)
+     y sale "No hay datos" hasta que llevemos 30 días guardando o si
+     falta algún día. Se colorea igual que la UDEP cuando llovió (mm>0). */
   (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk).forEach(s=>cards.push({name:s.name, html:`
     <div class="card station${s.mm>0?" wet":""}" style="margin:0"><h3>📍 ${s.name} (${s.loc || s.dept})</h3>
     <p><span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">SENAMHI · ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p>
