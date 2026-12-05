@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-05 11:46",
-  "updated": "5 dic 2026, 11:46 en Perú",
+  "generated_at_peru": "2026-12-05 12:01",
+  "updated": "5 dic 2026, 12:01 en Perú",
   "rain": {
     "piura": {
       "d30": 238.4,
       "d7": 61.4,
       "h24": 39.0,
-      "h6": 0.8,
+      "h6": 0.6,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.2,
-      "hum": 90.53,
-      "dew": 24.56,
-      "wind": 2.4,
+      "t": 26.82,
+      "hum": 87.65,
+      "dew": 24.63,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "11:10"
+      "time": "11:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.06,
-      "hum": 86.18,
-      "dew": 24.58,
+      "t": 27.23,
+      "hum": 84.43,
+      "dew": 24.41,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "11:20"
+      "time": "11:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,31 +141,31 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 24,
-      "obs": "2026-12-05T16:00:00.000Z",
-      "wind": "210° a 4 kt",
-      "q": "Q1013"
+      "obs": "2026-12-05T17:00:00.000Z",
+      "wind": "170° a 4 kt",
+      "q": "Q1012"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
-      "dew": 25,
-      "obs": "2026-12-05T16:00:00.000Z",
-      "wind": "230° a 3 kt",
-      "q": "Q1012"
+      "t": 29,
+      "dew": 24,
+      "obs": "2026-12-05T17:00:00.000Z",
+      "wind": "290° a 4 kt",
+      "q": "Q1011"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "🌦️",
-      "label": "Garúa · DZ",
+      "label": "Garúa · -DZ",
       "t": 26,
       "dew": 24,
-      "obs": "2026-12-05T16:00:00.000Z",
-      "wind": "50° a 7 kt",
-      "q": "Q1013"
+      "obs": "2026-12-05T17:00:00.000Z",
+      "wind": "50° a 5 kt",
+      "q": "Q1012"
     },
     {
       "city": "Chiclayo",
@@ -173,20 +173,20 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 29,
-      "dew": 24,
-      "obs": "2026-12-05T16:00:00.000Z",
-      "wind": "180° a 6 kt",
-      "q": "Q1012"
+      "dew": 23,
+      "obs": "2026-12-05T17:00:00.000Z",
+      "wind": "170° a 6 kt",
+      "q": "Q1011"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
       "emoji": "☀️",
       "label": "Soleado · Sin lluvia",
-      "t": 28,
+      "t": 29,
       "dew": 24,
-      "obs": "2026-12-05T16:00:00.000Z",
-      "wind": "180° a 9 kt",
+      "obs": "2026-12-05T17:00:00.000Z",
+      "wind": "200° a 12 kt",
       "q": "Q1011"
     }
   ],
@@ -240,7 +240,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T16:40:53+00:00",
-  "radar_png_updated": "2026-12-05T16:46:33+00:00"
+  "radar_gif_updated": "2026-12-05T16:56:09+00:00",
+  "radar_png_updated": "2026-12-05T17:01:51+00:00"
 }
