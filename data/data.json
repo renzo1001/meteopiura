@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 14:46",
-  "updated": "5 dic 2026, 14:46 en Perú",
+  "generated_at_peru": "2026-12-05 15:01",
+  "updated": "5 dic 2026, 15:01 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.31,
-      "hum": 92.28,
-      "dew": 24.99,
-      "wind": 1.2,
+      "t": 27.4,
+      "hum": 88.45,
+      "dew": 25.36,
+      "wind": 8.42,
       "rain": 0.2,
-      "time": "14:10"
+      "time": "14:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.97,
-      "hum": 89.5,
-      "dew": 23.15,
+      "t": 24.56,
+      "hum": 92.1,
+      "dew": 23.22,
       "wind": 8.42,
       "rain": 0.0,
-      "time": "14:30"
+      "time": "14:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.4,
-      "hum": 85.02,
-      "dew": 24.69,
-      "wind": 12.02,
+      "t": 27.06,
+      "hum": 86.05,
+      "dew": 24.56,
+      "wind": 15.63,
       "rain": 0.0,
-      "time": "14:20"
+      "time": "14:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -139,11 +139,11 @@
       "code": "SPUR",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 29,
-      "dew": 25,
-      "obs": "2026-12-05T19:00:00.000Z",
-      "wind": "190° a 4 kt",
-      "q": "Q1010"
+      "t": 27,
+      "dew": 24,
+      "obs": "2026-12-05T20:00:00.000Z",
+      "wind": "240° a 12 kt",
+      "q": "Q1009"
     },
     {
       "city": "Tumbes",
@@ -151,42 +151,42 @@
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 28,
-      "dew": 25,
-      "obs": "2026-12-05T19:00:00.000Z",
-      "wind": "300° a 5 kt",
-      "q": "Q1009"
+      "dew": 24,
+      "obs": "2026-12-05T20:00:00.000Z",
+      "wind": "330° a 6 kt",
+      "q": "Q1008"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "🌦️",
-      "label": "Garúa · -DZ",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 27,
-      "dew": 25,
-      "obs": "2026-12-05T19:00:00.000Z",
-      "wind": "260° a 4 kt",
+      "dew": 24,
+      "obs": "2026-12-05T20:00:00.000Z",
+      "wind": "240° a 7 kt",
       "q": "Q1009"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 30,
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 29,
       "dew": 23,
-      "obs": "2026-12-05T19:00:00.000Z",
-      "wind": "210° a 8 kt",
+      "obs": "2026-12-05T20:00:00.000Z",
+      "wind": "230° a 8 kt",
       "q": "Q1009"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 24,
-      "obs": "2026-12-05T19:00:00.000Z",
-      "wind": "200° a 10 kt",
+      "obs": "2026-12-05T20:00:00.000Z",
+      "wind": "190° a 7 kt",
       "q": "Q1009"
     }
   ],
@@ -241,7 +241,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
-    "openmeteo": "ok (13 de 13 zonas)",
+    "openmeteo": "sin dato nuevo",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T19:44:25+00:00",
-  "radar_png_updated": "2026-12-05T19:47:02+00:00"
+  "radar_gif_updated": "2026-12-05T19:59:45+00:00",
+  "radar_png_updated": "2026-12-05T20:00:05+00:00"
 }
