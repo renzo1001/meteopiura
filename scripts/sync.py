@@ -19,7 +19,6 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -235,12 +234,15 @@ def fetch_senamhi_rain():
     # Total de los últimos 7 días por estación, con la misma ficha que la
     # UDEP (una llamada a la serie diaria por estación; si una falla, esa
     # estación queda sin total semanal, no se cae el bloque entero).
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        week = list(ex.map(
-            lambda s: senamhi_week_total(s.get("key") or "", day_iso, s["mm"]),
-            stations))
-    for s, d7 in zip(stations, week):
-        s["d7"] = d7
+    # En serie y con presupuesto global de 90 s: si la API del SENAMHI se
+    # pone lenta, las estaciones que falten quedan sin d7 antes que dejar
+    # colgada toda la sincronización (la web se actualiza cada 15 min).
+    t_series = time.time()
+    for s in stations:
+        if time.time() - t_series > 90:
+            s["d7"] = None
+            continue
+        s["d7"] = senamhi_week_total(s.get("key") or "", day_iso, s["mm"])
     return {
         "date": date_es, "date_iso": day_iso, "period": "07:00–07:00",
         "source": "SENAMHI — API Observatorio, lluvia diaria acumulada",
@@ -262,7 +264,7 @@ def senamhi_week_total(key, day_iso, day_mm):
     try:
         series = fetch_json(
             f"{SENAMHI_API}/meteorology/stations/{key}/daily-series?variable=PREC",
-            timeout=20)
+            timeout=10)
         points = {}
         for var in (series.get("data") or {}).get("variables") or []:
             if var.get("variable") == "PREC":
