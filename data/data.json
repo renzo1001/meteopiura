@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-04 21:46",
-  "updated": "4 dic 2026, 21:46 en Perú",
+  "generated_at_peru": "2026-12-04 22:01",
+  "updated": "4 dic 2026, 22:01 en Perú",
   "rain": {
     "piura": {
-      "d30": 235.4,
-      "d7": 65.0,
-      "h24": 36.0,
-      "h6": 36.0,
+      "d30": 236.0,
+      "d7": 63.2,
+      "h24": 36.6,
+      "h6": 35.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
       "d30": 549.6,
-      "d7": 58.4,
+      "d7": 56.2,
       "h24": 35.8,
-      "h6": 35.8,
+      "h6": 34.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -36,10 +36,10 @@
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 54.2,
-      "d7": 27.2,
-      "h24": 16.4,
-      "h6": 16.0,
+      "d30": 57.0,
+      "d7": 30.0,
+      "h24": 19.2,
+      "h6": 18.8,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -52,10 +52,10 @@
       "name": "Huancabamba"
     },
     "bayovar": {
-      "d30": 97.8,
-      "d7": 84.0,
-      "h24": 0.2,
-      "h6": 0.2,
+      "d30": 98.4,
+      "d7": 84.6,
+      "h24": 0.8,
+      "h6": 0.8,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
     }
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.61,
-      "hum": 99.72,
-      "dew": 24.6,
+      "t": 24.66,
+      "hum": 99.89,
+      "dew": 24.67,
       "wind": 0.0,
-      "rain": 1.4,
-      "time": "21:10"
+      "rain": 1.2,
+      "time": "21:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.0,
-      "hum": 94.62,
-      "dew": 24.11,
-      "wind": 6.01,
-      "rain": 8.2,
-      "time": "21:20"
+      "t": 25.11,
+      "hum": 95.25,
+      "dew": 24.33,
+      "wind": 7.21,
+      "rain": 5.6,
+      "time": "21:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -125,12 +125,12 @@
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 26.72,
-      "hum": 86.22,
-      "dew": 24.25,
-      "wind": 26.45,
-      "rain": 0.2,
-      "time": "21:20"
+      "t": 26.42,
+      "hum": 88.77,
+      "dew": 24.44,
+      "wind": 20.44,
+      "rain": 0.8,
+      "time": "21:40"
     }
   },
   "metar": [
@@ -141,19 +141,19 @@
       "label": "Lluvia · -RA",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-05T02:00:00.000Z",
-      "wind": "70° a 2 kt",
-      "q": "Q1012"
+      "obs": "2026-12-05T03:00:00.000Z",
+      "wind": "120° a 3 kt",
+      "q": "Q1013"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "🌧️",
-      "label": "Lluvia · RA",
+      "label": "Lluvia · -RA",
       "t": 25,
       "dew": 25,
-      "obs": "2026-12-05T02:36:00.000Z",
-      "wind": "170° a 3 kt",
+      "obs": "2026-12-05T03:00:00.000Z",
+      "wind": "150° a 3 kt",
       "q": "Q1012"
     },
     {
@@ -171,23 +171,23 @@
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "🌦️",
-      "label": "Garúa · -DZ",
+      "label": "Garúa · DZ",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-05T02:00:00.000Z",
-      "wind": "170° a 6 kt",
-      "q": "Q1011"
+      "obs": "2026-12-05T03:00:00.000Z",
+      "wind": "120° a 3 kt",
+      "q": "Q1012"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "🌦️",
-      "label": "Garúa · DZ",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 26,
-      "obs": "2026-12-05T02:00:00.000Z",
+      "obs": "2026-12-05T03:00:00.000Z",
       "wind": "160° a 5 kt",
-      "q": "Q1011"
+      "q": "Q1012"
     }
   ],
   "forecast": [
@@ -677,6 +677,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T02:41:08+00:00",
-  "radar_png_updated": "2026-12-05T02:46:23+00:00"
+  "radar_gif_updated": "2026-12-05T02:56:29+00:00",
+  "radar_png_updated": "2026-12-05T03:01:23+00:00"
 }
