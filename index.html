@@ -302,17 +302,22 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
       <option value="Lambayeque">Lambayeque</option>
     </select></label></p>
     <p class="small" id="rainDataUdep">Datos UDEP: <span class="rain-updated">foto del 3 dic 2026, 17:30–18:00 en Perú</span>. Al abrir la página se intenta actualizar en vivo desde la UDEP.</p>
-    <p class="small" id="rainDataSenamhi" style="display:none">Datos SENAMHI: lluvia de ayer.</p>
+    <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia de ayer.</p>
     <p class="share-row" id="rainShareRow"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
     <div class="grid" id="rainGrid"></div>
     <p class="source" id="rainSourceUdep">Fuente: UDEP / ECRMM, api/latest y api/historical (lluvia). Paita no tiene pluviómetro: se muestra “sin dato”, no un cero falso.</p>
+    <p class="source" id="rainSourceSenamhi">Fuente SENAMHI: SENAMHI Perú.</p>
   </div>
 
+
+
   <div class="card">
-    <h2>🌧️ SENAMHI — lluvia de ayer</h2>
-    <p>Lo que llovió ayer en las estaciones del SENAMHI. No es en vivo: el SENAMHI publica el dato al día siguiente.</p>
-    <div class="grid" id="senamhiGrid"></div>
-    <p class="source" id="senamhiSource">Fuente: SENAMHI Perú.</p>
+    <h2>✈️ ¿Llueve en el aeropuerto?</h2>
+    <p>El METAR dice si llueve en ese momento en el aeropuerto, pero no sustituye al pluviómetro para los milímetros.</p>
+    <div class="metar-grid" id="metarGrid"></div>
+    <h3>¿Cómo se lee?</h3>
+    <p>☀️ soleado · 🌤️ parcialmente nublado · ☁️ nublado · 🌧️ lluvia · 🌦️ garúa · ⛈️ tormenta · 🌫️ neblina</p>
+    <p class="source">Fuente: NOAA Aviation Weather Center, METAR. Cada aeropuerto muestra su última observación en hora local de Perú. Tumbes es SPME; SPTU es Puerto Maldonado y no va en esta lista.</p>
   </div>
 
   <div class="card radar" id="radarCard">
@@ -333,15 +338,6 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <p>Vista de satélite de Windy (modelo ECMWF). La imagen es del momento: dale play para ver el radar en las últimas 2 horas.</p>
     <iframe style="width:100%;height:450px;border:0;border-radius:10px" title="Satélite Windy sobre Piura" src="https://embed.windy.com/embed2.html?lat=-5.800&amp;lon=-79.900&amp;detailLat=-5.194&amp;detailLon=-80.633&amp;width=1000&amp;height=500&amp;zoom=7&amp;level=surface&amp;overlay=satellite&amp;product=ecmwf&amp;menu=&amp;message=&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;metricWind=default&amp;metricTemp=default&amp;radarRange=-1" loading="lazy"></iframe>
     <p class="source">Fuente: Windy.com, satélite ECMWF. <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">Abrir en Windy →</a> · A este zoom la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
-  </div>
-
-  <div class="card">
-    <h2>✈️ ¿Llueve en el aeropuerto?</h2>
-    <p>El METAR dice si llueve en ese momento en el aeropuerto, pero no sustituye al pluviómetro para los milímetros.</p>
-    <div class="metar-grid" id="metarGrid"></div>
-    <h3>¿Cómo se lee?</h3>
-    <p>☀️ soleado · 🌤️ parcialmente nublado · ☁️ nublado · 🌧️ lluvia · 🌦️ garúa · ⛈️ tormenta · 🌫️ neblina</p>
-    <p class="source">Fuente: NOAA Aviation Weather Center, METAR. Cada aeropuerto muestra su última observación en hora local de Perú. Tumbes es SPME; SPTU es Puerto Maldonado y no va en esta lista.</p>
   </div>
 </section>
 
@@ -811,7 +807,9 @@ const FORECAST_ZONES = {
 let FORECAST_ZONE = "piura";
 const fmt = v => (v===null||v===undefined) ? "sin dato" : (Math.round(v*10)/10).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " mm";
 function renderRain(){
-  document.getElementById("rainGrid").innerHTML = STATION_ORDER.filter(k=>DATA.rain[k]).map(k=>DATA.rain[k]).map(s=>`
+  /* UDEP en vivo (solo Piura) + SENAMHI de ayer (departamento actual),
+     en la misma cuadrícula y con la misma ficha. */
+  const udep = RAIN_DEPT==="Piura" ? STATION_ORDER.filter(k=>DATA.rain[k]).map(k=>DATA.rain[k]).map(s=>`
     <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.loc})</h3>
     ${s.nodata ? `<p><b>Sin pluviómetro.</b> Esta estación no mide lluvia: se muestra “sin dato”, no un cero.</p>` : `
     <p><span class="big">${fmt(s.h6)}</span><br><span class="small">últimas 6 h</span></p>
@@ -821,7 +819,20 @@ function renderRain(){
       <div><b>${fmt(s.d30)}</b><span>último mes (30 d)</span></div>
       <div><b>${s.h6>0?"🌧️":"☁️"}</b><span>${s.h6>0?"ha llovido":"sin lluvia reciente"}</span></div>
     </div>`}
-    </div>`).join("");
+    </div>`).join("") : "";
+  const sen = (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).map(s=>`
+    <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.dept})</h3>
+    <p><span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">SENAMHI · lluvia de ayer, ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p></div>`).join("");
+  const grid = document.getElementById("rainGrid");
+  if(!udep && !sen){
+    grid.innerHTML = `<p><b>Sin dato en ${RAIN_DEPT} en esta publicación.</b> El SENAMHI publica cada día solo las estaciones con más lluvia del norte; en esta publicación ninguna de ${RAIN_DEPT} está en la lista.</p>`;
+  } else {
+    grid.innerHTML = udep + sen;
+  }
+  const src = document.getElementById("rainSourceSenamhi");
+  if(src && DATA.senamhi) src.textContent = "Fuente SENAMHI: " + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a revisión y validación. El SENAMHI publica cada día solo las estaciones con más lluvia: si una estación no aparece, no significa que no lloviera.";
+  const dl = document.getElementById("rainDataSenamhi");
+  if(dl && DATA.senamhi) dl.textContent = "Datos SENAMHI: lluvia de ayer, " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
   updateShareLluvia();
 }
 function renderTemp(){
@@ -853,22 +864,6 @@ function renderAirportTemp(dept){
     <p>Humedad ${hum===null?"sin dato":hum+"%"} · Punto de rocío ${m.dew} °C<br>Viento ${wind===null?"sin dato":wind+" km/h"} · Lluvia actual ${metarRaining(m)?"llueve ahora":"sin lluvia"}</p>
     </div>`;
   }).join("");
-}
-function renderSenamhi(){
-  const grid = document.getElementById("senamhiGrid");
-  const src = document.getElementById("senamhiSource");
-  if(!grid || !DATA.senamhi) return;
-  const list = (DATA.senamhi.stations||[]).filter(s=>s.dept===RAIN_DEPT);
-  if(!list.length){
-    grid.innerHTML = `<p><b>Sin dato en ${RAIN_DEPT} en esta publicación.</b> El SENAMHI publica cada día solo las estaciones con más lluvia del norte; en esta publicación ninguna de ${RAIN_DEPT} está en la lista.</p>`;
-  } else {
-    grid.innerHTML = list.map(s=>`
-    <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.dept})</h3>
-    <p><span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">lluvia acumulada el ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p></div>`).join("");
-  }
-  if(src) src.textContent = "Fuente: " + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a revisión y validación. El SENAMHI publica cada día solo las estaciones con más lluvia: si una estación no aparece, no significa que no lloviera.";
-  const dl = document.getElementById("rainDataSenamhi");
-  if(dl) dl.textContent = "Datos SENAMHI: lluvia de ayer, " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
 }
 function renderMetar(){
   const METAR_DEPT = {SPUR:"Piura", SPYL:"Piura", SPME:"Tumbes", SPHI:"Lambayeque"};
@@ -1323,19 +1318,17 @@ function showTempDept(d){
 let RAIN_DEPT = "Piura";
 function showRainDept(d){
   /* Las estaciones de lluvia en vivo y el radar son solo de Piura (UDEP).
-     En Tumbes y Lambayeque queda el aeropuerto (METAR) y el satélite. */
-  /* La línea "Datos:" cambia con el departamento: Piura usa UDEP en vivo;
-     Tumbes y Lambayeque usan SENAMHI (ayer) y METAR. */
+     En Tumbes y Lambayeque queda el aeropuerto (METAR) y el satélite.
+     La cuadrícula mezcla UDEP (solo Piura) y SENAMHI de ayer (cada
+     departamento); por eso la línea "Datos SENAMHI" se ve siempre. */
   RAIN_DEPT = d;
   const isPiura = d==="Piura";
-  document.getElementById("rainGrid").style.display = isPiura ? "" : "none";
   document.getElementById("rainShareRow").style.display = isPiura ? "" : "none";
   document.getElementById("rainDataUdep").style.display = isPiura ? "" : "none";
-  document.getElementById("rainDataSenamhi").style.display = isPiura ? "none" : "";
   document.getElementById("rainSourceUdep").style.display = isPiura ? "" : "none";
   document.getElementById("radarCard").style.display = isPiura ? "" : "none";
+  renderRain();
   renderMetar();
-  renderSenamhi();
 }
 function renderAll(){ renderRain(); renderTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); showDept(document.getElementById("riverDept").value); showTempDept(document.getElementById("tempDept").value); showRainDept(document.getElementById("rainDept").value); }
 function showView(v){
@@ -1451,6 +1444,7 @@ fetchForecastZone("piura");
     const max={h24:0,d7:0,d30:0};
     st.forEach(s=>Object.keys(max).forEach(k=>max[k]=Math.max(max[k],s[k]||0)));
     $$("#rainGrid .station").forEach((c,i)=>{
+      if(!c.querySelector(".rainrow")) return; /* ficha SENAMHI: sin barras UDEP */
       const s=st[i]; if(!s||s.nodata) return;
       if(s.h6>0) c.classList.add("wet");
       $$(".rainrow div",c).slice(0,3).forEach((d,j)=>{
