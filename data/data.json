@@ -1,11 +1,11 @@
 {
-  "generated_at_peru": "2026-12-05 16:46",
-  "updated": "5 dic 2026, 16:46 en Perú",
+  "generated_at_peru": "2026-12-05 17:02",
+  "updated": "5 dic 2026, 17:02 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 29.0,
+      "h24": 26.8,
       "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 4.6,
+      "h24": 3.2,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.87,
-      "hum": 89.38,
-      "dew": 25.0,
+      "t": 27.17,
+      "hum": 88.01,
+      "dew": 25.04,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "16:10"
+      "time": "16:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.22,
-      "hum": 95.9,
-      "dew": 23.55,
+      "t": 24.15,
+      "hum": 96.2,
+      "dew": 23.53,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "16:20"
+      "time": "16:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
       "t": 27.04,
-      "hum": 86.26,
-      "dew": 24.58,
+      "hum": 85.57,
+      "dew": 24.44,
       "wind": 18.03,
       "rain": 0.0,
-      "time": "16:20"
+      "time": "16:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -140,20 +140,20 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 27,
-      "dew": 24,
-      "obs": "2026-12-05T21:00:00.000Z",
-      "wind": "200° a 10 kt",
-      "q": "Q1009"
+      "dew": 25,
+      "obs": "2026-12-05T22:00:00.000Z",
+      "wind": "210° a 7 kt",
+      "q": "Q1008"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 28,
       "dew": 25,
-      "obs": "2026-12-05T21:00:00.000Z",
-      "wind": "300° a 6 kt",
+      "obs": "2026-12-05T22:00:00.000Z",
+      "wind": "320° a 6 kt",
       "q": "Q1008"
     },
     {
@@ -1230,6 +1230,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T21:46:52+00:00",
-  "radar_png_updated": "2026-12-05T21:46:37+00:00"
+  "radar_gif_updated": "2026-12-05T22:02:12+00:00",
+  "radar_png_updated": "2026-12-05T22:03:07+00:00"
 }
