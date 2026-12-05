@@ -1,11 +1,11 @@
 {
-  "generated_at_peru": "2026-12-05 17:35",
-  "updated": "5 dic 2026, 17:35 en Perú",
+  "generated_at_peru": "2026-12-05 17:47",
+  "updated": "5 dic 2026, 17:47 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 21.4,
+      "h24": 19.2,
       "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.21,
-      "hum": 95.1,
-      "dew": 24.4,
+      "t": 25.16,
+      "hum": 95.4,
+      "dew": 24.41,
       "wind": 0.0,
-      "rain": 1.6,
-      "time": "17:00"
+      "rain": 0.6,
+      "time": "17:30"
     },
     "paita": {
       "name": "Paita",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 20.8,
-      "hum": 59.02,
-      "dew": 12.52,
-      "wind": 2.4,
+      "t": 20.09,
+      "hum": 63.56,
+      "dew": 12.98,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "17:00"
+      "time": "17:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -752,12 +752,12 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
-    "openmeteo": "ok (2 de 13 zonas)",
+    "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
-    "senamhi": "ok (59 estaciones, 4 dic 2026)",
+    "senamhi": "sin dato nuevo: <urlopen error timed out>",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes)",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -1380,6 +1380,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T22:32:48+00:00",
-  "radar_png_updated": "2026-12-05T22:36:07+00:00"
+  "radar_gif_updated": "2026-12-05T22:48:03+00:00",
+  "radar_png_updated": "2026-12-05T22:48:07+00:00"
 }
