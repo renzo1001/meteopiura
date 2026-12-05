@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 08:32",
-  "updated": "5 dic 2026, 08:32 en Perú",
+  "generated_at_peru": "2026-12-05 08:47",
+  "updated": "5 dic 2026, 08:47 en Perú",
   "rain": {
     "piura": {
       "d30": 237.8,
@@ -148,13 +148,13 @@
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "🌫️",
-      "label": "Neblina · BR",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 25,
-      "dew": 24,
-      "obs": "2026-12-05T13:14:00.000Z",
-      "wind": "150° a 4 kt",
-      "q": "Q1012"
+      "dew": 25,
+      "obs": "2026-12-05T13:36:00.000Z",
+      "wind": "170° a 3 kt",
+      "q": "Q1013"
     },
     {
       "city": "Talara",
@@ -239,8 +239,8 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "udep_rain": "ok (3 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T13:22:22+00:00",
-  "radar_png_updated": "2026-12-05T13:32:13+00:00"
+  "radar_gif_updated": "2026-12-05T13:37:37+00:00",
+  "radar_png_updated": "2026-12-05T13:46:30+00:00"
 }
