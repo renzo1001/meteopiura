@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-05 01:16",
-  "updated": "5 dic 2026, 01:16 en Perú",
+  "generated_at_peru": "2026-12-05 01:31",
+  "updated": "5 dic 2026, 01:31 en Perú",
   "rain": {
     "piura": {
       "d30": 237.2,
       "d7": 60.2,
       "h24": 37.8,
-      "h6": 9.4,
+      "h6": 7.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 551.2,
-      "d7": 57.4,
-      "h24": 37.4,
-      "h6": 21.6,
+      "d30": 551.4,
+      "d7": 57.6,
+      "h24": 37.6,
+      "h6": 6.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -47,7 +47,7 @@
       "d30": 104.4,
       "d7": 59.0,
       "h24": 27.2,
-      "h6": 2.0,
+      "h6": 1.8,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.34,
+      "t": 24.42,
       "hum": 100.0,
-      "dew": 24.37,
+      "dew": 24.46,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "00:40"
+      "time": "01:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 23.83,
+      "t": 23.66,
       "hum": 96.8,
-      "dew": 23.33,
+      "dew": 23.16,
       "wind": 3.61,
       "rain": 0.0,
-      "time": "00:50"
+      "time": "01:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.22,
-      "hum": 91.67,
-      "dew": 24.79,
-      "wind": 8.42,
-      "rain": 0.2,
-      "time": "00:50"
+      "t": 25.62,
+      "hum": 93.41,
+      "dew": 24.51,
+      "wind": 9.62,
+      "rain": 0.0,
+      "time": "01:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -240,7 +240,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (9 de 9 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
@@ -677,6 +677,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T06:15:08+00:00",
-  "radar_png_updated": "2026-12-05T06:17:55+00:00"
+  "radar_gif_updated": "2026-12-05T06:30:24+00:00",
+  "radar_png_updated": "2026-12-05T06:31:25+00:00"
 }
