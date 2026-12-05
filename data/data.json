@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-05 04:59",
-  "updated": "5 dic 2026, 04:59 en Perú",
+  "generated_at_peru": "2026-12-05 05:01",
+  "updated": "5 dic 2026, 05:01 en Perú",
   "rain": {
     "piura": {
-      "d30": 199.4,
-      "d7": 53.2,
-      "h24": 0.0,
-      "h6": 0.0,
+      "d30": 237.4,
+      "d7": 60.4,
+      "h24": 38.0,
+      "h6": 0.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -170,12 +170,12 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
+      "emoji": "🌧️",
+      "label": "Lluvia · -RA",
       "t": 24,
       "dew": 23,
-      "obs": "2026-12-05T09:00:00.000Z",
-      "wind": "10° a 4 kt",
+      "obs": "2026-12-05T10:00:00.000Z",
+      "wind": "VRB° a 2 kt",
       "q": "Q1010"
     },
     {
@@ -239,13 +239,11 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (3 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_gif": "sin cambios"
+    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -864,7 +862,5 @@
         "gmin": 25.5
       }
     ]
-  },
-  "radar_gif_updated": "2026-12-05T09:48:45+00:00",
-  "radar_png_updated": "2026-12-05T09:59:57+00:00"
+  }
 }
