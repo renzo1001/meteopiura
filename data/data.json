@@ -1,11 +1,11 @@
 {
-  "generated_at_peru": "2026-12-05 18:16",
-  "updated": "5 dic 2026, 18:16 en Perú",
+  "generated_at_peru": "2026-12-05 18:25",
+  "updated": "5 dic 2026, 18:25 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 14.2,
+      "h24": 13.2,
       "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 552.2,
       "d7": 59.8,
-      "h24": 35.8,
+      "h24": 35.2,
       "h6": 2.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 2.8,
+      "h24": 2.6,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.74,
-      "hum": 89.2,
-      "dew": 24.84,
-      "wind": 4.81,
+      "t": 26.87,
+      "hum": 90.69,
+      "dew": 25.25,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "17:40"
+      "time": "18:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,12 +95,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.05,
-      "hum": 96.4,
-      "dew": 23.47,
-      "wind": 2.4,
+      "t": 24.24,
+      "hum": 96.3,
+      "dew": 23.65,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "17:50"
+      "time": "18:20"
     },
     "negritos": {
       "name": "Negritos",
@@ -1380,6 +1380,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T23:03:19+00:00",
-  "radar_png_updated": "2026-12-05T23:17:03+00:00"
+  "radar_gif_updated": "2026-12-05T23:18:40+00:00",
+  "radar_png_updated": "2026-12-05T23:26:43+00:00"
 }
