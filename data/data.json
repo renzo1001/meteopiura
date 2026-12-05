@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-05 17:02",
-  "updated": "5 dic 2026, 17:02 en Perú",
+  "generated_at_peru": "2026-12-05 17:16",
+  "updated": "5 dic 2026, 17:16 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 26.8,
+      "h24": 25.4,
       "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 553.0,
-      "d7": 59.2,
-      "h24": 35.8,
-      "h6": 1.6,
+      "d30": 553.6,
+      "d7": 59.8,
+      "h24": 36.2,
+      "h6": 2.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 3.2,
+      "h24": 3.0,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.06,
-      "hum": 94.8,
-      "dew": 24.2,
+      "t": 25.21,
+      "hum": 95.1,
+      "dew": 24.4,
       "wind": 0.0,
-      "rain": 1.0,
-      "time": "16:30"
+      "rain": 1.6,
+      "time": "17:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.97,
-      "hum": 90.1,
-      "dew": 26.23,
+      "t": 27.87,
+      "hum": 90.2,
+      "dew": 26.15,
       "wind": null,
       "rain": null,
-      "time": "16:30",
+      "time": "17:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 21.8,
-      "hum": 57.67,
-      "dew": 13.11,
+      "t": 20.8,
+      "hum": 59.02,
+      "dew": 12.52,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "16:30"
+      "time": "17:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -162,9 +162,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 26,
-      "dew": 24,
-      "obs": "2026-12-05T21:45:00.000Z",
-      "wind": "210° a 10 kt",
+      "dew": 25,
+      "obs": "2026-12-05T22:00:00.000Z",
+      "wind": "210° a 8 kt",
       "q": "Q1008"
     },
     {
@@ -174,7 +174,7 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 29,
       "dew": 23,
-      "obs": "2026-12-05T21:00:00.000Z",
+      "obs": "2026-12-05T22:00:00.000Z",
       "wind": "210° a 9 kt",
       "q": "Q1008"
     },
@@ -185,8 +185,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "obs": "2026-12-05T21:00:00.000Z",
-      "wind": "200° a 7 kt",
+      "obs": "2026-12-05T22:00:00.000Z",
+      "wind": "200° a 6 kt",
       "q": "Q1008"
     }
   ],
@@ -1230,6 +1230,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T22:02:12+00:00",
-  "radar_png_updated": "2026-12-05T22:03:07+00:00"
+  "radar_gif_updated": "2026-12-05T22:17:27+00:00",
+  "radar_png_updated": "2026-12-05T22:16:37+00:00"
 }
