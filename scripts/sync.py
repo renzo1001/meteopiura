@@ -177,8 +177,19 @@ def fetch_senamhi_rain():
     (07:00–07:00) terminando en el día publicado, o None si falta algún
     día de la ventana: no se suma un total parcial. El total de 30 días
     no existe: la serie diaria del SENAMHI solo guarda 15 días."""
-    dates = fetch_json(
-        f"{SENAMHI_API}/meteorology/observations/dates?variable=PREC", timeout=30)
+    # La llamada de /dates no tiene reintentos propios: un solo timeout
+    # tumbaba el bloque entero (pasó en el run 198, 5 dic 2026, 23:33 UTC).
+    dates = None
+    for _attempt in range(3):
+        try:
+            dates = fetch_json(
+                f"{SENAMHI_API}/meteorology/observations/dates?variable=PREC",
+                timeout=20)
+            break
+        except Exception:
+            continue
+    if dates is None:
+        raise ValueError("la API del SENAMHI no devolvió fechas de lluvia")
     days = dates.get("data") or []
     if not days or not days[0].get("date"):
         raise ValueError("la API del SENAMHI no devolvió fechas de lluvia")
