@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-05 05:46",
-  "updated": "5 dic 2026, 05:46 en Perú",
+  "generated_at_peru": "2026-12-05 06:01",
+  "updated": "5 dic 2026, 06:01 en Perú",
   "rain": {
     "piura": {
-      "d30": 237.4,
-      "d7": 60.4,
-      "h24": 38.0,
-      "h6": 0.2,
+      "d30": 237.6,
+      "d7": 60.6,
+      "h24": 38.2,
+      "h6": 0.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 61.2,
       "d7": 34.2,
-      "h24": 23.4,
+      "h24": 23.2,
       "h6": 1.6,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 9.0,
+      "h24": 8.6,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.29,
-      "hum": 99.89,
-      "dew": 24.31,
+      "t": 24.21,
+      "hum": 99.7,
+      "dew": 24.19,
       "wind": 0.0,
-      "rain": 0.0,
-      "time": "05:10"
+      "rain": 0.2,
+      "time": "05:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 23.91,
-      "hum": 97.3,
-      "dew": 23.48,
+      "t": 23.95,
+      "hum": 97.2,
+      "dew": 23.51,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "05:10"
+      "time": "05:40"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.21,
-      "hum": 94.09,
-      "dew": 24.23,
-      "wind": 2.4,
+      "t": 25.52,
+      "hum": 94.13,
+      "dew": 24.53,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "05:20"
+      "time": "05:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -139,10 +139,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 25,
+      "t": 24,
       "dew": 24,
-      "obs": "2026-12-05T10:00:00.000Z",
-      "wind": "170° a 4 kt",
+      "obs": "2026-12-05T11:00:00.000Z",
+      "wind": "160° a 3 kt",
       "q": "Q1011"
     },
     {
@@ -159,24 +159,24 @@
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "⛈️",
-      "label": "Tormenta · +TSRA BR",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 25,
       "dew": 25,
-      "obs": "2026-12-05T01:00:00.000Z",
-      "wind": "170° a 4 kt",
+      "obs": "2026-12-05T11:00:00.000Z",
+      "wind": "130° a 4 kt",
       "q": "Q1011"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌧️",
-      "label": "Lluvia · -RA",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 24,
       "dew": 23,
-      "obs": "2026-12-05T10:00:00.000Z",
-      "wind": "VRB° a 2 kt",
-      "q": "Q1010"
+      "obs": "2026-12-05T11:00:00.000Z",
+      "wind": "100° a 3 kt",
+      "q": "Q1011"
     },
     {
       "city": "Trujillo",
@@ -184,10 +184,10 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 26,
-      "dew": 25,
-      "obs": "2026-12-05T10:00:00.000Z",
-      "wind": "150° a 5 kt",
-      "q": "Q1010"
+      "dew": 24,
+      "obs": "2026-12-05T11:00:00.000Z",
+      "wind": "130° a 6 kt",
+      "q": "Q1011"
     }
   ],
   "forecast": [
@@ -240,7 +240,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T10:34:32+00:00",
-  "radar_png_updated": "2026-12-05T10:46:28+00:00"
+  "radar_gif_updated": "2026-12-05T10:49:47+00:00",
+  "radar_png_updated": "2026-12-05T11:01:28+00:00"
 }
