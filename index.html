@@ -489,22 +489,18 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
 <section class="view" id="view-pronostico">
   <div class="card">
     <h2>🔮 Pronósticos por ciudad</h2>
-    <p><label><b>Ciudad:</b> <select id="forecastZone" class="zone-select" onchange="changeForecastZone(this.value)" aria-label="Ciudad del pronóstico">
-      <optgroup label="Piura">
-        <option value="piura" selected>Piura</option>
-        <option value="chavez">Chulucanas</option>
-        <option value="paita">Paita</option>
-        <option value="morropon">Morropón</option>
-        <option value="negritos">Negritos</option>
-        <option value="huancabamba">Huancabamba</option>
-        <option value="bayovar">Bayóvar</option>
-      </optgroup>
-      <optgroup label="Tumbes">
-        <option value="tumbes">Tumbes</option>
-      </optgroup>
-      <optgroup label="Lambayeque">
-        <option value="chiclayo">Chiclayo</option>
-      </optgroup>
+    <p><label><b>Departamento:</b> <select id="forecastDept" class="zone-select" onchange="changeForecastDept(this.value)" aria-label="Departamento del pronóstico">
+      <option value="Piura" selected>Piura</option>
+      <option value="Tumbes">Tumbes</option>
+      <option value="Lambayeque">Lambayeque</option>
+    </select></label> <label><b>Ciudad:</b> <select id="forecastZone" class="zone-select" onchange="changeForecastZone(this.value)" aria-label="Ciudad del pronóstico">
+      <option value="piura" selected>Piura</option>
+      <option value="chavez">Chulucanas</option>
+      <option value="paita">Paita</option>
+      <option value="morropon">Morropón</option>
+      <option value="negritos">Negritos</option>
+      <option value="huancabamba">Huancabamba</option>
+      <option value="bayovar">Bayóvar</option>
     </select></label></p>
     <p id="forecastNow">Ahora en <span id="nowZoneName">Piura</span>, según <span id="nowZoneSrc">UDEP</span>: <b><span id="nowPiura">30,7 °C</span></b><span id="nowZoneTime"></span>. Los modelos no siempre están de acuerdo en la lluvia: se muestran los dos, no se esconde la diferencia.</p>
     <p class="share-row"><a id="shareWaPronostico" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
@@ -778,15 +774,15 @@ const STATION_ORDER = ["piura","chavez","paita","morropon","negritos","huancabam
    Piura y Chulucanas exactas; las demás son el punto de la ciudad, aproximado
    (Nominatim/OpenStreetMap). El pronóstico es por punto, no por distrito. */
 const FORECAST_ZONES = {
-  piura:      {name:"Piura", loc:"Piura, Piura", lat:-5.19, lon:-80.63, exact:true},
-  chavez:     {name:"Chulucanas", loc:"Chulucanas, Morropón", lat:-5.137359, lon:-80.305831, exact:true},
-  paita:      {name:"Paita", loc:"Paita, Paita", lat:-5.01, lon:-80.97, exact:false},
-  morropon:   {name:"Morropón", loc:"Morropón, Morropón", lat:-5.25, lon:-80.00, exact:false},
-  negritos:   {name:"Negritos", loc:"La Brea, Talara", lat:-4.654428, lon:-81.3056025, exact:false},
-  huancabamba:{name:"Huancabamba", loc:"Huancabamba, Huancabamba", lat:-5.4220777, lon:-79.5174150, exact:false},
-  bayovar:    {name:"Bayóvar", loc:"Sechura, Sechura", lat:-5.8211101, lon:-81.0382015, exact:false},
-  tumbes:     {name:"Tumbes", loc:"Tumbes, Tumbes", lat:-3.5707875, lon:-80.4596454, exact:false, metar:"SPME"},
-  chiclayo:   {name:"Chiclayo", loc:"Chiclayo, Lambayeque", lat:-6.7716146, lon:-79.8387175, exact:false, metar:"SPHI"}
+  piura:      {name:"Piura", loc:"Piura, Piura", lat:-5.19, lon:-80.63, exact:true, dept:"Piura"},
+  chavez:     {name:"Chulucanas", loc:"Chulucanas, Morropón", lat:-5.137359, lon:-80.305831, exact:true, dept:"Piura"},
+  paita:      {name:"Paita", loc:"Paita, Paita", lat:-5.01, lon:-80.97, exact:false, dept:"Piura"},
+  morropon:   {name:"Morropón", loc:"Morropón, Morropón", lat:-5.25, lon:-80.00, exact:false, dept:"Piura"},
+  negritos:   {name:"Negritos", loc:"La Brea, Talara", lat:-4.654428, lon:-81.3056025, exact:false, dept:"Piura"},
+  huancabamba:{name:"Huancabamba", loc:"Huancabamba, Huancabamba", lat:-5.4220777, lon:-79.5174150, exact:false, dept:"Piura"},
+  bayovar:    {name:"Bayóvar", loc:"Sechura, Sechura", lat:-5.8211101, lon:-81.0382015, exact:false, dept:"Piura"},
+  tumbes:     {name:"Tumbes", loc:"Tumbes, Tumbes", lat:-3.5707875, lon:-80.4596454, exact:false, metar:"SPME", dept:"Tumbes"},
+  chiclayo:   {name:"Chiclayo", loc:"Chiclayo, Lambayeque", lat:-6.7716146, lon:-79.8387175, exact:false, metar:"SPHI", dept:"Lambayeque"}
 };
 let FORECAST_ZONE = "piura";
 const fmt = v => (v===null||v===undefined) ? "sin dato" : (Math.round(v*10)/10).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " mm";
@@ -1244,6 +1240,12 @@ function renderAmbiand(){
     const peakTxt = peakRange.startsWith(">") ? "más de " + peakRange.slice(1) + " mm" : "hasta " + peakRange + " mm";
     return `<div class="ambiand-card${isPiura?" piura":""}"><h3>${c.name}${isPiura?'<span class="tag">Piura</span>':""}</h3>${daysHtml}<p class="ambiand-sum">Lo más fuerte en ${c.name}: <b>${days[c.peak].toLowerCase()}, ${peakTxt}.</b></p></div>`;
   }).join("");
+}
+function changeForecastDept(dept){
+  const sel = document.getElementById("forecastZone");
+  const cities = Object.keys(FORECAST_ZONES).filter(k=>FORECAST_ZONES[k].dept===dept);
+  sel.innerHTML = cities.map(k=>`<option value="${k}">${FORECAST_ZONES[k].name}</option>`).join("");
+  changeForecastZone(cities[0]);
 }
 function changeForecastZone(zone){
   FORECAST_ZONE = zone;
