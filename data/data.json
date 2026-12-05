@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 10:01",
-  "updated": "5 dic 2026, 10:01 en Perú",
+  "generated_at_peru": "2026-12-05 10:17",
+  "updated": "5 dic 2026, 10:17 en Perú",
   "rain": {
     "piura": {
       "d30": 238.0,
@@ -239,7 +239,7 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
+    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
     "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T14:53:59+00:00",
-  "radar_png_updated": "2026-12-05T15:01:30+00:00"
+  "radar_gif_updated": "2026-12-05T15:09:14+00:00",
+  "radar_png_updated": "2026-12-05T15:16:30+00:00"
 }
