@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 15:46",
-  "updated": "5 dic 2026, 15:46 en Perú",
+  "generated_at_peru": "2026-12-05 15:45",
+  "updated": "5 dic 2026, 15:45 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
@@ -190,6 +190,369 @@
       "q": "Q1009"
     }
   ],
+  "senamhi": {
+    "date": "4 dic 2026",
+    "date_iso": "2026-12-04",
+    "period": "07:00–07:00",
+    "source": "SENAMHI — API Observatorio, lluvia diaria acumulada",
+    "api": true,
+    "stations": [
+      {
+        "name": "Puerto Pizarro",
+        "dept": "Tumbes",
+        "loc": "Tumbes, Tumbes",
+        "mm": 152.6
+      },
+      {
+        "name": "Jayanca",
+        "dept": "Lambayeque",
+        "loc": "Jayanca, Lambayeque",
+        "mm": 130.8
+      },
+      {
+        "name": "Ca?Averal",
+        "dept": "Tumbes",
+        "loc": "Casitas, Contralmirante Villar",
+        "mm": 110.3
+      },
+      {
+        "name": "Miraflores",
+        "dept": "Piura",
+        "loc": "Castilla, Piura",
+        "mm": 97.4
+      },
+      {
+        "name": "Sapillica",
+        "dept": "Piura",
+        "loc": "Sapillica, Ayabaca",
+        "mm": 85.5
+      },
+      {
+        "name": "Bernal",
+        "dept": "Piura",
+        "loc": "Bernal, Sechura",
+        "mm": 84.7
+      },
+      {
+        "name": "Campamento Sede",
+        "dept": "Tumbes",
+        "loc": "Tumbes, Tumbes",
+        "mm": 79.0
+      },
+      {
+        "name": "San Miguel",
+        "dept": "Piura",
+        "loc": "Catacaos, Piura",
+        "mm": 78.0
+      },
+      {
+        "name": "Rica Playa",
+        "dept": "Tumbes",
+        "loc": "San Jacinto, Tumbes",
+        "mm": 68.2
+      },
+      {
+        "name": "El Ciruelo",
+        "dept": "Piura",
+        "loc": "Suyo, Ayabaca",
+        "mm": 67.7
+      },
+      {
+        "name": "Canchaque",
+        "dept": "Piura",
+        "loc": "San Miguel De El Faique, Huancabamba",
+        "mm": 64.0
+      },
+      {
+        "name": "Puente Tumbes",
+        "dept": "Tumbes",
+        "loc": "Tumbes, Tumbes",
+        "mm": 63.4
+      },
+      {
+        "name": "Mallares",
+        "dept": "Piura",
+        "loc": "Marcavelica, Sullana",
+        "mm": 63.3
+      },
+      {
+        "name": "Lancones",
+        "dept": "Piura",
+        "loc": "Lancones, Sullana",
+        "mm": 61.7
+      },
+      {
+        "name": "El Virrey",
+        "dept": "Lambayeque",
+        "loc": "Olmos, Lambayeque",
+        "mm": 58.3
+      },
+      {
+        "name": "El Salto",
+        "dept": "Tumbes",
+        "loc": "Zarumilla, Zarumilla",
+        "mm": 55.4
+      },
+      {
+        "name": "Chusis",
+        "dept": "Piura",
+        "loc": "Sechura, Sechura",
+        "mm": 53.9
+      },
+      {
+        "name": "Oyotun",
+        "dept": "Lambayeque",
+        "loc": "Oyotun, Chiclayo",
+        "mm": 53.0
+      },
+      {
+        "name": "Huarmaca",
+        "dept": "Piura",
+        "loc": "Huarmaca, Huancabamba",
+        "mm": 51.5
+      },
+      {
+        "name": "Chalaco",
+        "dept": "Piura",
+        "loc": "Chalaco, Morropon",
+        "mm": 40.3
+      },
+      {
+        "name": "Alto De Poclus",
+        "dept": "Piura",
+        "loc": "Frias, Ayabaca",
+        "mm": 40.2
+      },
+      {
+        "name": "La Ardilla",
+        "dept": "Piura",
+        "loc": "Lancones, Sullana",
+        "mm": 37.0
+      },
+      {
+        "name": "Hualcuy",
+        "dept": "Piura",
+        "loc": "Ayabaca, Ayabaca",
+        "mm": 36.8
+      },
+      {
+        "name": "Malacasi",
+        "dept": "Piura",
+        "loc": "Salitral, Morropon",
+        "mm": 33.8
+      },
+      {
+        "name": "El Tigre",
+        "dept": "Tumbes",
+        "loc": "San Jacinto, Tumbes",
+        "mm": 32.1
+      },
+      {
+        "name": "Tambo Grande",
+        "dept": "Piura",
+        "loc": "Tambo Grande, Piura",
+        "mm": 32.1
+      },
+      {
+        "name": "Paimas",
+        "dept": "Piura",
+        "loc": "Paimas, Ayabaca",
+        "mm": 31.2
+      },
+      {
+        "name": "La Esperanza",
+        "dept": "Piura",
+        "loc": "Colan, Paita",
+        "mm": 30.5
+      },
+      {
+        "name": "Santo Domingo",
+        "dept": "Piura",
+        "loc": "Santo Domingo, Morropon",
+        "mm": 30.0
+      },
+      {
+        "name": "Pananga",
+        "dept": "Piura",
+        "loc": "Marcavelica, Sullana",
+        "mm": 28.5
+      },
+      {
+        "name": "Pasabar",
+        "dept": "Lambayeque",
+        "loc": "Olmos, Lambayeque",
+        "mm": 26.4
+      },
+      {
+        "name": "Salala",
+        "dept": "Piura",
+        "loc": "El Carmen De La Frontera, Huancabamba",
+        "mm": 25.6
+      },
+      {
+        "name": "Matapalo",
+        "dept": "Tumbes",
+        "loc": "Matapalo, Zarumilla",
+        "mm": 23.6
+      },
+      {
+        "name": "El Alto",
+        "dept": "Piura",
+        "loc": "El Alto, Talara",
+        "mm": 23.2
+      },
+      {
+        "name": "Morropon",
+        "dept": "Piura",
+        "loc": "Morropon, Morropon",
+        "mm": 23.2
+      },
+      {
+        "name": "Hacienda Barrios",
+        "dept": "Piura",
+        "loc": "San Juan De Bigote, Morropon",
+        "mm": 23.0
+      },
+      {
+        "name": "Ayabaca",
+        "dept": "Piura",
+        "loc": "Ayabaca, Ayabaca",
+        "mm": 21.6
+      },
+      {
+        "name": "Puente Macara",
+        "dept": "Piura",
+        "loc": "Suyo, Ayabaca",
+        "mm": 21.6
+      },
+      {
+        "name": "Papayal",
+        "dept": "Tumbes",
+        "loc": "Papayal, Zarumilla",
+        "mm": 21.1
+      },
+      {
+        "name": "Alamor",
+        "dept": "Piura",
+        "loc": "Lancones, Sullana",
+        "mm": 20.9
+      },
+      {
+        "name": "Hacienda Bigote",
+        "dept": "Piura",
+        "loc": "San Juan De Bigote, Morropon",
+        "mm": 19.2
+      },
+      {
+        "name": "Bocatoma Chipillico",
+        "dept": "Piura",
+        "loc": "Las Lomas, Piura",
+        "mm": 18.4
+      },
+      {
+        "name": "Chulucanas",
+        "dept": "Piura",
+        "loc": "Chulucanas, Morropon",
+        "mm": 17.0
+      },
+      {
+        "name": "Puente Ñacara",
+        "dept": "Piura",
+        "loc": "Chulucanas, Morropon",
+        "mm": 16.9
+      },
+      {
+        "name": "Tongorrape",
+        "dept": "Lambayeque",
+        "loc": "Motupe, Lambayeque",
+        "mm": 14.0
+      },
+      {
+        "name": "Cayalti",
+        "dept": "Lambayeque",
+        "loc": "Cayalti, Chiclayo",
+        "mm": 13.4
+      },
+      {
+        "name": "Lagartera",
+        "dept": "Piura",
+        "loc": "Las Lomas, Piura",
+        "mm": 13.1
+      },
+      {
+        "name": "Tinajones",
+        "dept": "Lambayeque",
+        "loc": "Chongoyape, Chiclayo",
+        "mm": 12.9
+      },
+      {
+        "name": "Salitral",
+        "dept": "Piura",
+        "loc": "Salitral, Morropon",
+        "mm": 11.4
+      },
+      {
+        "name": "Sondorillo",
+        "dept": "Piura",
+        "loc": "Sondorillo, Huancabamba",
+        "mm": 10.4
+      },
+      {
+        "name": "Huancabamba",
+        "dept": "Piura",
+        "loc": "Huancabamba, Huancabamba",
+        "mm": 9.4
+      },
+      {
+        "name": "Sipan",
+        "dept": "Lambayeque",
+        "loc": "Sa?A, Chiclayo",
+        "mm": 8.3
+      },
+      {
+        "name": "Corral Del Medio",
+        "dept": "Piura",
+        "loc": "Buenos Aires, Morropon",
+        "mm": 7.7
+      },
+      {
+        "name": "Partidor",
+        "dept": "Piura",
+        "loc": "Las Lomas, Piura",
+        "mm": 7.3
+      },
+      {
+        "name": "Incahuasi",
+        "dept": "Lambayeque",
+        "loc": "Incahuasi, Ferreñafe",
+        "mm": 3.1
+      },
+      {
+        "name": "Porculla",
+        "dept": "Piura",
+        "loc": "Huarmaca, Huancabamba",
+        "mm": 2.5
+      },
+      {
+        "name": "Reque",
+        "dept": "Lambayeque",
+        "loc": "Eten, Chiclayo",
+        "mm": 0.6
+      },
+      {
+        "name": "Puente Simon Rodriguez",
+        "dept": "Piura",
+        "loc": "Amotape, Paita",
+        "mm": 0.2
+      },
+      {
+        "name": "San Pedro",
+        "dept": "Piura",
+        "loc": "Morropon, Morropon",
+        "mm": 0.0
+      }
+    ]
+  },
   "forecast": [
     {
       "day": "2026-12-05",
@@ -243,14 +606,16 @@
     "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
+    "senamhi": "ok (59 estaciones, 4 dic 2026)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado"
+    "radar_fast_gif": "regenerado (91 imágenes)"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
     "forecast": "Open-Meteo ECMWF IFS + GFS",
-    "metar": "NOAA Aviation Weather Center"
+    "metar": "NOAA Aviation Weather Center",
+    "senamhi": "SENAMHI — API Observatorio, lluvia diaria acumulada"
   },
   "forecasts": {
     "piura": [
@@ -866,5 +1231,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-05T20:45:45+00:00",
-  "radar_png_updated": "2026-12-05T20:46:36+00:00"
+  "radar_png_updated": "2026-12-05T20:45:06+00:00"
 }
