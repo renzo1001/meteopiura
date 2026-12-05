@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 07:02",
-  "updated": "5 dic 2026, 07:02 en Perú",
+  "generated_at_peru": "2026-12-05 07:16",
+  "updated": "5 dic 2026, 07:16 en Perú",
   "rain": {
     "piura": {
       "d30": 237.8,
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 7.8,
+      "h24": 7.0,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.54,
+      "t": 23.69,
       "hum": 99.1,
-      "dew": 23.43,
+      "dew": 23.57,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "06:30"
+      "time": "07:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
       "t": 26.16,
-      "hum": 98.7,
-      "dew": 25.97,
+      "hum": 98.0,
+      "dew": 25.85,
       "wind": null,
       "rain": null,
-      "time": "06:30",
+      "time": "07:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.19,
+      "t": 24.17,
       "hum": 97.3,
-      "dew": 23.77,
+      "dew": 23.75,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "06:40"
+      "time": "07:10"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 15.52,
-      "hum": 96.48,
-      "dew": 14.98,
-      "wind": 0.0,
+      "t": 15.86,
+      "hum": 95.32,
+      "dew": 15.13,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "06:30"
+      "time": "07:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -240,7 +240,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "radar_gif": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T11:50:50+00:00",
-  "radar_png_updated": "2026-12-05T12:02:58+00:00"
+  "radar_gif_updated": "2026-12-05T12:06:05+00:00",
+  "radar_png_updated": "2026-12-05T12:14:59+00:00"
 }
