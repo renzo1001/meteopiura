@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-04 22:31",
-  "updated": "4 dic 2026, 22:31 en Perú",
+  "generated_at_peru": "2026-12-04 22:46",
+  "updated": "4 dic 2026, 22:46 en Perú",
   "rain": {
     "piura": {
       "d30": 236.6,
       "d7": 63.8,
       "h24": 37.2,
-      "h6": 27.4,
+      "h6": 27.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 549.8,
-      "d7": 56.4,
-      "h24": 36.0,
-      "h6": 32.8,
+      "d30": 550.6,
+      "d7": 57.2,
+      "h24": 36.8,
+      "h6": 33.4,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.69,
-      "hum": 97.5,
-      "dew": 23.3,
+      "t": 23.62,
+      "hum": 97.6,
+      "dew": 23.25,
       "wind": 0.0,
-      "rain": 0.8,
-      "time": "22:00"
+      "rain": 1.0,
+      "time": "22:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 25.43,
-      "hum": 97.7,
-      "dew": 25.07,
+      "t": 25.48,
+      "hum": 97.8,
+      "dew": 25.14,
       "wind": null,
       "rain": null,
-      "time": "22:00",
+      "time": "22:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.05,
-      "hum": 95.8,
-      "dew": 23.37,
+      "t": 23.93,
+      "hum": 96.1,
+      "dew": 23.3,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "22:00"
+      "time": "22:30"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 15.43,
-      "hum": 89.05,
-      "dew": 13.66,
+      "t": 15.2,
+      "hum": 92.03,
+      "dew": 13.93,
       "wind": 2.4,
-      "rain": 0.2,
-      "time": "22:00"
+      "rain": 0.0,
+      "time": "22:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -181,12 +181,12 @@
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
+      "emoji": "🌧️",
+      "label": "Lluvia · RA",
       "t": 27,
       "dew": 26,
-      "obs": "2026-12-05T03:00:00.000Z",
-      "wind": "160° a 5 kt",
+      "obs": "2026-12-05T03:40:00.000Z",
+      "wind": "160° a 3 kt",
       "q": "Q1012"
     }
   ],
@@ -677,6 +677,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T03:27:08+00:00",
-  "radar_png_updated": "2026-12-05T03:32:36+00:00"
+  "radar_gif_updated": "2026-12-05T03:42:28+00:00",
+  "radar_png_updated": "2026-12-05T03:46:35+00:00"
 }
