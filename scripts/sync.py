@@ -40,6 +40,7 @@ UDEP_KEYS = ["piura", "chavez", "paita", "morropon", "negritos", "huancabamba", 
 # Piura y Chávez con coordenada exacta; las demás, punto de la ciudad (aprox.).
 FORECAST_ZONES = {
     "piura":       (-5.19, -80.63),
+    "miraflores":  (-5.1753, -80.6165),
     "chavez":      (-5.137359, -80.305831),
     "paita":       (-5.01, -80.97),
     "morropon":    (-5.25, -80.00),
