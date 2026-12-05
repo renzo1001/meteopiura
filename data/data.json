@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 05:01",
-  "updated": "5 dic 2026, 05:01 en Perú",
+  "generated_at_peru": "2026-12-05 05:03",
+  "updated": "5 dic 2026, 05:03 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -141,9 +141,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-05T09:00:00.000Z",
-      "wind": "180° a 3 kt",
-      "q": "Q1010"
+      "obs": "2026-12-05T10:00:00.000Z",
+      "wind": "170° a 4 kt",
+      "q": "Q1011"
     },
     {
       "city": "Tumbes",
@@ -183,10 +183,10 @@
       "code": "SPRU",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "t": 26,
       "dew": 25,
-      "obs": "2026-12-05T09:00:00.000Z",
-      "wind": "130° a 4 kt",
+      "obs": "2026-12-05T10:00:00.000Z",
+      "wind": "150° a 5 kt",
       "q": "Q1010"
     }
   ],
@@ -240,7 +240,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
