@@ -19,6 +19,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -168,11 +169,15 @@ def metar_emoji(m):
 def fetch_senamhi_rain():
     """Lluvia diaria acumulada del SENAMHI (API Observatorio).
     Devuelve {"date", "date_iso", "period", "source", "api": True,
-    "stations": [{name, dept, loc, mm}]} con todas las estaciones de
+    "stations": [{name, dept, loc, mm, key, d7}]} con todas las estaciones de
     Piura, Tumbes y Lambayeque que reportaron el último día publicado.
     Desduplicado por nombre dentro de cada departamento: si una estación
     tiene dos sensores, se queda el mayor valor (coincide con la infografía
-    del SENAMHI en los casos comprobados: Huancabamba, Alamor)."""
+    del SENAMHI en los casos comprobados: Huancabamba, Alamor).
+    Cada estación lleva además "d7", el total de los últimos 7 días
+    (07:00–07:00) terminando en el día publicado, o None si falta algún
+    día de la ventana: no se suma un total parcial. El total de 30 días
+    no existe: la serie diaria del SENAMHI solo guarda 15 días."""
     dates = fetch_json(
         f"{SENAMHI_API}/meteorology/observations/dates?variable=PREC", timeout=30)
     days = dates.get("data") or []
@@ -221,17 +226,63 @@ def fetch_senamhi_rain():
                         "dept": dept.title(),
                         "loc": loc,
                         "mm": mm,
+                        "key": s.get("key") or "",
                     }
         stations.extend(best.values())
     if not stations:
         raise ValueError("la API del SENAMHI no devolvió estaciones")
     stations.sort(key=lambda s: (-s["mm"], s["name"]))
+    # Total de los últimos 7 días por estación, con la misma ficha que la
+    # UDEP (una llamada a la serie diaria por estación; si una falla, esa
+    # estación queda sin total semanal, no se cae el bloque entero).
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        week = list(ex.map(
+            lambda s: senamhi_week_total(s.get("key") or "", day_iso, s["mm"]),
+            stations))
+    for s, d7 in zip(stations, week):
+        s["d7"] = d7
     return {
         "date": date_es, "date_iso": day_iso, "period": "07:00–07:00",
         "source": "SENAMHI — API Observatorio, lluvia diaria acumulada",
         "api": True,
         "stations": stations,
     }
+
+
+def senamhi_week_total(key, day_iso, day_mm):
+    """Suma de lluvia de los últimos 7 días (07:00–07:00) de una estación
+    SENAMHI, terminando en day_iso. Usa la serie diaria del Observatorio
+    (/stations/{key}/daily-series) para los 6 días anteriores y el total
+    del día publicado (day_mm, de /observations) para el último día, que
+    es el dato autorizado y llega antes que la serie. Si falta algún día
+    de la ventana, devuelve None: no se inventa un total parcial.
+    Un 0,0 es dato (llovió cero), no ausencia: solo None es falta."""
+    if not key:
+        return None
+    try:
+        series = fetch_json(
+            f"{SENAMHI_API}/meteorology/stations/{key}/daily-series?variable=PREC",
+            timeout=20)
+        points = {}
+        for var in (series.get("data") or {}).get("variables") or []:
+            if var.get("variable") == "PREC":
+                for p in var.get("points") or []:
+                    if p.get("date") and p.get("value") is not None:
+                        points[p["date"]] = float(p["value"])
+        y, m, d = (int(x) for x in day_iso.split("-"))
+        base = datetime(y, m, d)
+        vals = []
+        for i in range(6, -1, -1):
+            day = (base - timedelta(days=i)).strftime("%Y-%m-%d")
+            if i == 0:
+                vals.append(float(day_mm))
+            elif day not in points:
+                return None
+            else:
+                vals.append(points[day])
+        return round(sum(vals), 1)
+    except Exception:
+        return None
 
 
 def fetch_senamhi_now(prev_points):
