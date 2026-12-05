@@ -180,7 +180,11 @@ def fetch_senamhi_rain():
             data = obs.get("data") or {}
             rows = data if isinstance(data, list) else data.get("stations") or []
             for s in rows:
-                name = (s.get("name") or "").strip()
+                # La API sirve algunos nombres con "?" en lugar de "Ñ"
+                # (Cañaveral, Saña): es un dato roto del propio SENAMHI,
+                # no un fallo de decodificación. La "?" no pertenece a
+                # ningún nombre geográfico peruano, así que se restaura Ñ.
+                name = (s.get("name") or "").strip().replace("?", "Ñ")
                 val = s.get("value")
                 if not name or val is None:
                     continue
@@ -189,8 +193,8 @@ def fetch_senamhi_rain():
                 except (TypeError, ValueError):
                     continue
                 if name not in best or mm > best[name]["mm"]:
-                    prov = (s.get("province") or "").strip().title()
-                    dist = (s.get("district") or "").strip().title()
+                    prov = (s.get("province") or "").strip().replace("?", "Ñ").title()
+                    dist = (s.get("district") or "").strip().replace("?", "Ñ").title()
                     loc = f"{dist}, {prov}" if dist and prov else (prov or dist or "")
                     best[name] = {
                         "name": name.title(),
@@ -386,7 +390,17 @@ def main():
             # del día: se actualizan los valores de las estaciones
             # presentes y se conservan las ausentes. Al cambiar de día
             # se reemplaza el bloque entero.
-            merged = {(s["dept"], s["name"]): s for s in prev_sen["stations"]}
+            # Los nombres viejos pueden traer "?" en lugar de "Ñ"
+            # (versión anterior al arreglo): se normalizan al fusionar
+            # para no duplicar la misma estación. Ojo: "?" separa palabras
+            # en .title(), así que "CA?AVERAL" quedó como "Ca?Averal" y
+            # hay que re-titular después de restaurar la Ñ.
+            merged = {}
+            for _s in prev_sen["stations"]:
+                _s = dict(_s,
+                         name=_s["name"].replace("?", "Ñ").title(),
+                         loc=_s.get("loc", "").replace("?", "Ñ").title())
+                merged[(_s["dept"], _s["name"])] = _s
             for s in sen["stations"]:
                 merged[(s["dept"], s["name"])] = s
             sen["stations"] = sorted(merged.values(),
