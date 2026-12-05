@@ -1255,7 +1255,7 @@ function renderAmbiand(){
     }).join("");
     const peakRange = c.ranges[c.peak];
     const peakTxt = peakRange.startsWith(">") ? "más de " + peakRange.slice(1) + " mm" : "hasta " + peakRange + " mm";
-    return `<div class="ambiand-card${isPiura?" piura":""}"><h3>${c.name}${isPiura?'<span class="tag">Piura</span>':""}</h3>${daysHtml}<p class="ambiand-sum">Lo más fuerte en ${c.name}: <b>${days[c.peak].toLowerCase()}, ${peakTxt}.</b></p></div>`;
+    return `<div class="ambiand-card${isPiura?" piura":""}"><h3>${c.name}</h3>${daysHtml}<p class="ambiand-sum">Lo más fuerte en ${c.name}: <b>${days[c.peak].toLowerCase()}, ${peakTxt}.</b></p></div>`;
   }).join("");
 }
 function changeForecastDept(dept){
