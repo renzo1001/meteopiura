@@ -1,11 +1,11 @@
 {
-  "generated_at_peru": "2026-12-05 16:17",
-  "updated": "5 dic 2026, 16:17 en Perú",
+  "generated_at_peru": "2026-12-05 16:31",
+  "updated": "5 dic 2026, 16:31 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 35.2,
+      "h24": 29.4,
       "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 552.0,
       "d7": 58.2,
-      "h24": 35.6,
+      "h24": 35.0,
       "h6": 0.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.38,
-      "hum": 85.75,
-      "dew": 24.81,
-      "wind": 8.42,
+      "t": 26.87,
+      "hum": 89.38,
+      "dew": 25.0,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "15:40"
+      "time": "16:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.53,
-      "hum": 95.5,
-      "dew": 23.8,
-      "wind": 1.2,
+      "t": 24.22,
+      "hum": 95.9,
+      "dew": 23.55,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "15:50"
+      "time": "16:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.85,
-      "hum": 86.55,
-      "dew": 24.44,
-      "wind": 20.44,
+      "t": 27.04,
+      "hum": 86.26,
+      "dew": 24.58,
+      "wind": 18.03,
       "rain": 0.0,
-      "time": "15:50"
+      "time": "16:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -1230,6 +1230,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T21:16:17+00:00",
-  "radar_png_updated": "2026-12-05T21:16:36+00:00"
+  "radar_gif_updated": "2026-12-05T21:31:37+00:00",
+  "radar_png_updated": "2026-12-05T21:31:36+00:00"
 }
