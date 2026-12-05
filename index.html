@@ -310,7 +310,6 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <p class="share-row" id="rainShareRow"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
     <div id="rainNow"></div>
     <div class="grid" id="rainGrid"></div>
-    <p class="source" id="rainSourceUdep">Fuente: UDEP / ECRMM, api/latest y api/historical (lluvia). Paita no tiene pluviómetro: se muestra “sin dato”, no un cero falso.</p>
     <p class="source" id="rainSourceSenamhi">Fuente SENAMHI: SENAMHI Perú.</p>
   </div>
 
@@ -351,7 +350,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
   <div class="card">
     <h2>🌡️ Temperaturas hoy</h2>
     <p>Temperatura medida en cada estación, no estimada por un modelo.</p>
-    <p><label><b>Departamento:</b> <select id="tempDept" onchange="showTempDept(this.value)"><option value="piura" selected>Piura</option><option value="tumbes">Tumbes</option><option value="lambayeque">Lambayeque</option></select></label> <label><b>Provincia:</b> <select id="tempProv" onchange="showTempProv(this.value)">
+    <p><label><b>Departamento:</b> <select id="tempDept" class="zone-select" onchange="showTempDept(this.value)"><option value="piura" selected>Piura</option><option value="tumbes">Tumbes</option><option value="lambayeque">Lambayeque</option></select></label> <label><b>Provincia:</b> <select id="tempProv" class="zone-select" onchange="showTempProv(this.value)">
       <option value="piura" selected>Piura</option>
       <option value="huancabamba">Huancabamba</option>
       <option value="morropon">Morropón</option>
@@ -860,7 +859,7 @@ function renderRain(){
     grid.innerHTML = cards.map(c=>c.html).join("");
   }
   const src = document.getElementById("rainSourceSenamhi");
-  if(src && DATA.senamhi) src.textContent = "Fuente SENAMHI: " + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a revisión y validación." + (DATA.senamhi.api ? " Se muestran todas las estaciones que reportaron ese día; si una estación no aparece, es que no reportó." : " El SENAMHI publica cada día solo las estaciones con más lluvia: si una estación no aparece, no significa que no lloviera.");
+  if(src && DATA.senamhi) src.textContent = (RAIN_DEPT==="Piura" ? "Fuentes: UDEP / ECRMM, api/latest y api/historical (lluvia) — Paita no tiene pluviómetro: se muestra “sin dato”, no un cero falso — y " : "Fuente SENAMHI: ") + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a revisión y validación." + (DATA.senamhi.api ? " Se muestran todas las estaciones que reportaron ese día; si una estación no aparece, es que no reportó." : " El SENAMHI publica cada día solo las estaciones con más lluvia: si una estación no aparece, no significa que no lloviera.");
   const dl = document.getElementById("rainDataSenamhi");
   if(dl && DATA.senamhi) dl.textContent = "Datos SENAMHI: lluvia del " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
   updateShareLluvia();
@@ -1476,7 +1475,6 @@ function showRainDept(d){
   const isPiura = d==="Piura";
   document.getElementById("rainShareRow").style.display = isPiura ? "" : "none";
   document.getElementById("rainDataUdep").style.display = isPiura ? "" : "none";
-  document.getElementById("rainSourceUdep").style.display = isPiura ? "" : "none";
   document.getElementById("radarCard").style.display = isPiura ? "" : "none";
   fillRainProv();
   renderRain();
