@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 05:16",
-  "updated": "5 dic 2026, 05:16 en Perú",
+  "generated_at_peru": "2026-12-05 05:31",
+  "updated": "5 dic 2026, 05:31 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -39,7 +39,7 @@
       "d30": 61.2,
       "d7": 34.2,
       "h24": 23.4,
-      "h6": 1.8,
+      "h6": 1.6,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.36,
-      "hum": 99.92,
-      "dew": 24.38,
+      "t": 24.29,
+      "hum": 99.89,
+      "dew": 24.31,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:40"
+      "time": "05:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 23.93,
-      "hum": 97.2,
-      "dew": 23.49,
+      "t": 23.91,
+      "hum": 97.3,
+      "dew": 23.48,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:50"
+      "time": "05:10"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.17,
-      "hum": 93.6,
-      "dew": 24.1,
-      "wind": 3.61,
-      "rain": 0.8,
-      "time": "04:50"
+      "t": 25.21,
+      "hum": 94.09,
+      "dew": 24.23,
+      "wind": 2.4,
+      "rain": 0.0,
+      "time": "05:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -241,7 +241,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
-    "openmeteo": "ok (13 de 13 zonas)",
+    "openmeteo": "sin dato nuevo",
     "metar": "ok",
     "radar_gif": "ok",
     "radar_png": "ok",
@@ -865,6 +865,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T10:04:01+00:00",
-  "radar_png_updated": "2026-12-05T10:16:27+00:00"
+  "radar_gif_updated": "2026-12-05T10:19:16+00:00",
+  "radar_png_updated": "2026-12-05T10:31:28+00:00"
 }
