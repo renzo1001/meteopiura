@@ -1,0 +1,22 @@
+name: Canario
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  canario:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Marcar hora
+        run: echo "Canario OK: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+
+
+
+
+
+
+
+
+
