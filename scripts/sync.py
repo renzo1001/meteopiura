@@ -368,18 +368,34 @@ def main():
                             # main puede haberse movido mientras corría el
                             # trabajo (otra publicación): traerlo antes de
                             # empujar, con un reintento si vuelve a chocar.
-                            subprocess.run(["git", "pull", "--rebase", "origin", "main"],
+                            # La identidad va en cada git que crea commits:
+                            # el rebase reescribe el commit del GIF y sin
+                            # identidad queda a medias y rompe el paso
+                            # siguiente del workflow (fallos #128 y #130).
+                            # Y nunca se deja un rebase a medias atrás.
+                            subprocess.run(["git", "rebase", "--abort"], cwd=ROOT,
+                                         check=False, timeout=60)
+                            subprocess.run(["git", "-c", "user.name=MeteoPiura bot",
+                                          "-c", "user.email=bot@meteopiura.local",
+                                          "pull", "--rebase", "origin", "main"],
                                          cwd=ROOT, check=False, timeout=120)
                             try:
                                 subprocess.run(["git", "push"], cwd=ROOT, check=True, timeout=120)
                             except Exception:
                                 subprocess.run(["git", "rebase", "--abort"], cwd=ROOT,
                                              check=False, timeout=60)
-                                subprocess.run(["git", "pull", "--rebase", "origin", "main"],
+                                subprocess.run(["git", "-c", "user.name=MeteoPiura bot",
+                                              "-c", "user.email=bot@meteopiura.local",
+                                              "pull", "--rebase", "origin", "main"],
                                              cwd=ROOT, check=True, timeout=120)
                                 subprocess.run(["git", "push"], cwd=ROOT, check=True, timeout=120)
                             status["radar_fast_gif"] += " y publicado"
                         except Exception as ge:  # noqa: BLE001
+                            try:
+                                subprocess.run(["git", "rebase", "--abort"], cwd=ROOT,
+                                             check=False, timeout=60)
+                            except Exception:
+                                pass
                             status["radar_fast_gif"] += f" (no se pudo publicar: {ge})"
                 else:
                     status["radar_fast_gif"] = "sin cambios"
