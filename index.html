@@ -492,7 +492,6 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
 
   <div class="card">
     <h2>⚠️ Para cuidarse</h2>
-    <p>Estos son casos acumulados en todo 2026, no casos nuevos de un solo día. Las cifras de las semanas recientes son provisionales y pueden cambiar cuando llegan notificaciones tarde.</p>
     <p>Ante síntomas —fiebre alta, dolor de cabeza, dolor detrás de los ojos, dolor muscular— acude a un establecimiento de salud; no te automediques. Elimina el agua estancada donde se cría el zancudo (baldes, llantas, floreros).</p>
     <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m. Las alertas oficiales de salud son del MINSA, no de esta web.</p>
   </div>
@@ -506,18 +505,17 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
       <option value="Piura" selected>Piura</option>
       <option value="Tumbes">Tumbes</option>
       <option value="Lambayeque">Lambayeque</option>
+    </select></label> <label><b>Provincia:</b> <select id="forecastProv" class="zone-select" onchange="changeForecastProv(this.value)" aria-label="Provincia del pronóstico">
+      <option value="piura" selected>Piura</option>
+      <option value="huancabamba">Huancabamba</option>
+      <option value="morropon">Morropón</option>
+      <option value="paita">Paita</option>
+      <option value="sechura">Sechura</option>
+      <option value="sullana">Sullana</option>
+      <option value="talara">Talara</option>
     </select></label> <label><b>Ciudad:</b> <select id="forecastZone" class="zone-select" onchange="changeForecastZone(this.value)" aria-label="Ciudad del pronóstico">
       <option value="piura" selected>Piura</option>
       <option value="miraflores">Miraflores</option>
-      <option value="chavez">Chulucanas</option>
-      <option value="paita">Paita</option>
-      <option value="morropon">Morropón</option>
-      <option value="negritos">Negritos</option>
-      <option value="huancabamba">Huancabamba</option>
-      <option value="bayovar">Bayóvar</option>
-      <option value="sullana">Sullana</option>
-      <option value="talara">Talara</option>
-      <option value="sechura">Sechura</option>
     </select></label></p>
     <p id="forecastNow">Ahora en <span id="nowZoneName">Piura</span>, según <span id="nowZoneSrc">UDEP</span>: <b><span id="nowPiura">30,7 °C</span></b><span id="nowZoneTime"></span>. Los modelos no siempre están de acuerdo en la lluvia: se muestran los dos, no se esconde la diferencia.</p>
     <p class="share-row"><a id="shareWaPronostico" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
@@ -813,6 +811,9 @@ const FORECAST_ZONES = {
   chiclayo:   {name:"Chiclayo", loc:"Chiclayo, Lambayeque", lat:-6.7716146, lon:-79.8387175, exact:false, metar:"SPHI", dept:"Lambayeque"}
 };
 let FORECAST_ZONE = "piura";
+/* Departamento y provincia del pronóstico. Por defecto, Piura/Piura. */
+let FORECAST_DEPT = "Piura";
+let FORECAST_PROV = "piura";
 const fmt = v => (v===null||v===undefined) ? "sin dato" : (Math.round(v*10)/10).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " mm";
 function renderRain(){
   /* UDEP en vivo (solo Piura) + SENAMHI de ayer (departamento actual),
@@ -876,7 +877,7 @@ function renderNow(){
     if(!p.near) return `<p><b>${p.name}:</b> sin estación cercana.<br><span class="small">La más próxima (${p.station}) está a ${fmtH(p.distance_km)} km.</span></p>`;
     if(p.mm_h === null || p.mm_h === undefined) return `<p><b>${p.name}:</b> sin dato.</p>`;
     if(p.mm_h > 0) return `<p>🌧️ <b>${p.name}:</b> llueve ahora, ${fmtH(p.mm_h)} mm/h.<br><span class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</span></p>`;
-    return `<p>☁️ <b>${p.name}:</b> sin lluvia ahora.<br><span class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</span></p>`;
+    return `<p>☁️ <b>${p.name}:</b> sin lluvia ahora, ${fmtH(p.mm_h)} mm/h.<br><span class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</span></p>`;
   }).join("");
   el.innerHTML = `<h3>🌧️ ¿Llueve ahora?</h3>` + lines + `<p class="source">Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra si está a menos de 10 km.</p>`;
 }
@@ -1323,11 +1324,39 @@ function ambiandCellText(r){
   if(s.startsWith("<")) return "menos de " + s.slice(1) + " mm";
   return s + " mm";
 }
-function changeForecastDept(dept){
-  const sel = document.getElementById("forecastZone");
-  const cities = Object.keys(FORECAST_ZONES).filter(k=>FORECAST_ZONES[k].dept===dept);
-  sel.innerHTML = cities.map(k=>`<option value="${k}">${FORECAST_ZONES[k].name}</option>`).join("");
+function fillForecastProv(){
+  /* Provincias con punto de pronóstico en el departamento actual. La
+     provincia de cada zona es la parte de `loc` después de la coma
+     ("distrito, provincia"). Sin "Todas": si la provincia elegida ya no
+     existe en el departamento nuevo, se elige la del mismo nombre
+     (Piura en Piura, Tumbes en Tumbes, Lambayeque en Lambayeque) y si
+     no la primera en orden alfabético. */
+  const hasAccent = s => /[\u00C0-\u017F]/.test(s);
+  const map = new Map();
+  Object.keys(FORECAST_ZONES).filter(k=>FORECAST_ZONES[k].dept===FORECAST_DEPT).forEach(k=>{
+    const pr = provOf(FORECAST_ZONES[k].loc); if(!pr) return;
+    const key = normProv(pr); const cur = map.get(key);
+    if(!cur || (!hasAccent(cur) && hasAccent(pr))) map.set(key, pr);
+  });
+  if(!FORECAST_PROV || !map.has(FORECAST_PROV)) FORECAST_PROV = pickDefault(map, normProv(FORECAST_DEPT));
+  document.getElementById("forecastProv").innerHTML = [...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${k===FORECAST_PROV?" selected":""}>${v}</option>`).join("");
+}
+function fillForecastCities(){
+  /* Ciudades con punto de pronóstico en el departamento y la provincia
+     actuales, en el orden fijo de Renzo. Al cambiar de provincia, la
+     ciudad pasa a la primera de esa provincia. */
+  const cities = Object.keys(FORECAST_ZONES).filter(k=>FORECAST_ZONES[k].dept===FORECAST_DEPT && normProv(provOf(FORECAST_ZONES[k].loc))===FORECAST_PROV);
+  document.getElementById("forecastZone").innerHTML = cities.map(k=>`<option value="${k}">${FORECAST_ZONES[k].name}</option>`).join("");
   changeForecastZone(cities[0]);
+}
+function changeForecastProv(prov){
+  FORECAST_PROV = prov;
+  fillForecastCities();
+}
+function changeForecastDept(dept){
+  FORECAST_DEPT = dept;
+  fillForecastProv();
+  fillForecastCities();
 }
 function changeForecastZone(zone){
   FORECAST_ZONE = zone;
@@ -1483,6 +1512,7 @@ function tickClock(){
 }
 tickClock(); setInterval(tickClock, 1000);
 renderAll(); showRadar("still");
+fillForecastProv(); fillForecastCities();
 fetch("https://raw.githubusercontent.com/renzo1001/meteopiura/main/data/data.json", {cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
   if(j.rain) DATA.rain = j.rain; if(j.temp) DATA.temp = j.temp;
   if(j.metar) DATA.metar = j.metar; if(j.forecast) { DATA.forecast = j.forecast; DATA.forecasts.piura = j.forecast; }
