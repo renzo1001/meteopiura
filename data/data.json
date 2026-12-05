@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 15:45",
-  "updated": "5 dic 2026, 15:45 en Perú",
+  "generated_at_peru": "2026-12-05 15:48",
+  "updated": "5 dic 2026, 15:48 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
@@ -606,10 +606,10 @@
     "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
-    "senamhi": "ok (59 estaciones, 4 dic 2026)",
+    "senamhi": "sin dato nuevo: <urlopen error timed out>",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes)"
+    "radar_fast_gif": "sin cambios"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -1231,5 +1231,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-05T20:45:45+00:00",
-  "radar_png_updated": "2026-12-05T20:45:06+00:00"
+  "radar_png_updated": "2026-12-05T20:48:06+00:00"
 }
