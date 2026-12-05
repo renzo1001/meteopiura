@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-04 20:01",
-  "updated": "4 dic 2026, 20:01 en Perú",
+  "generated_at_peru": "2026-12-04 20:16",
+  "updated": "4 dic 2026, 20:16 en Perú",
   "rain": {
     "piura": {
       "d30": 229.8,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 544.8,
-      "d7": 70.0,
-      "h24": 31.0,
-      "h6": 31.0,
+      "d30": 547.4,
+      "d7": 72.6,
+      "h24": 33.6,
+      "h6": 33.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.23,
-      "hum": 96.5,
-      "dew": 22.67,
+      "t": 23.62,
+      "hum": 96.8,
+      "dew": 23.11,
       "wind": 0.0,
-      "rain": 17.8,
-      "time": "19:30"
+      "rain": 7.2,
+      "time": "20:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.79,
-      "hum": 90.4,
-      "dew": 27.1,
+      "t": 28.05,
+      "hum": 92.2,
+      "dew": 26.7,
       "wind": null,
       "rain": null,
-      "time": "19:30",
+      "time": "20:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.36,
-      "hum": 92.9,
-      "dew": 24.16,
+      "t": 24.75,
+      "hum": 93.3,
+      "dew": 23.63,
       "wind": 3.61,
       "rain": 0.0,
-      "time": "19:40"
+      "time": "20:00"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,22 +115,22 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.75,
-      "hum": 84.19,
-      "dew": 15.07,
-      "wind": 3.61,
-      "rain": 0.8,
-      "time": "19:30"
+      "t": 16.44,
+      "hum": 91.18,
+      "dew": 15.02,
+      "wind": 1.2,
+      "rain": 0.4,
+      "time": "20:00"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 27.06,
-      "hum": 85.54,
-      "dew": 24.46,
-      "wind": 33.66,
+      "t": 27.04,
+      "hum": 84.26,
+      "dew": 24.18,
+      "wind": 36.07,
       "rain": 0.0,
-      "time": "18:50"
+      "time": "20:00"
     }
   },
   "metar": [
@@ -138,56 +138,56 @@
       "city": "Piura",
       "code": "SPUR",
       "emoji": "⛈️",
-      "label": "Tormenta · TSRA",
+      "label": "Tormenta · -TSRA",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-05T00:00:00.000Z",
-      "wind": "90° a 6 kt",
-      "q": "Q1010"
+      "obs": "2026-12-05T01:00:00.000Z",
+      "wind": "360° a 4 kt",
+      "q": "Q1012"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "⛈️",
-      "label": "Tormenta · +TSRA",
+      "label": "Tormenta · TSRA",
       "t": 25,
       "dew": 25,
-      "obs": "2026-12-05T00:23:00.000Z",
-      "wind": "140° a 3 kt",
-      "q": "Q1010"
+      "obs": "2026-12-05T01:00:00.000Z",
+      "wind": "0° a 0 kt",
+      "q": "Q1011"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "⛈️",
-      "label": "Tormenta · BR +TSRA",
-      "t": 26,
+      "label": "Tormenta · +TSRA BR",
+      "t": 25,
       "dew": 25,
-      "obs": "2026-12-05T00:40:00.000Z",
-      "wind": "300° a 7 kt",
+      "obs": "2026-12-05T01:00:00.000Z",
+      "wind": "170° a 4 kt",
       "q": "Q1011"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 29,
-      "dew": 23,
-      "obs": "2026-12-05T00:00:00.000Z",
-      "wind": "190° a 10 kt",
-      "q": "Q1009"
+      "emoji": "🌦️",
+      "label": "Garúa · -DZ",
+      "t": 28,
+      "dew": 24,
+      "obs": "2026-12-05T01:00:00.000Z",
+      "wind": "170° a 9 kt",
+      "q": "Q1010"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
-      "dew": 25,
-      "obs": "2026-12-05T00:00:00.000Z",
+      "t": 27,
+      "dew": 26,
+      "obs": "2026-12-05T01:00:00.000Z",
       "wind": "160° a 7 kt",
-      "q": "Q1009"
+      "q": "Q1010"
     }
   ],
   "forecast": [
@@ -677,6 +677,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T00:53:49+00:00",
-  "radar_png_updated": "2026-12-05T01:02:12+00:00"
+  "radar_gif_updated": "2026-12-05T01:09:09+00:00",
+  "radar_png_updated": "2026-12-05T01:16:22+00:00"
 }
