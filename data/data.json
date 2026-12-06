@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 03:19",
-  "updated": "6 dic 2026, 03:19 en Perú",
+  "generated_at_peru": "2026-12-06 03:32",
+  "updated": "6 dic 2026, 03:32 en Perú",
   "rain": {
     "piura": {
       "d30": 237.6,
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 64.4,
       "d7": 37.4,
-      "h24": 4.6,
+      "h24": 4.4,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.13,
-      "hum": 97.67,
-      "dew": 24.77,
-      "wind": 0.0,
+      "t": 25.06,
+      "hum": 97.85,
+      "dew": 24.73,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "02:40"
+      "time": "03:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.03,
-      "hum": 96.9,
-      "dew": 23.53,
+      "t": 24.1,
+      "hum": 97.0,
+      "dew": 23.6,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:00"
+      "time": "03:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.56,
-      "hum": 89.2,
-      "dew": 23.68,
+      "t": 25.77,
+      "hum": 89.79,
+      "dew": 24.0,
       "wind": 8.42,
       "rain": 0.0,
-      "time": "02:50"
+      "time": "03:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -1443,6 +1443,7 @@
       }
     }
   },
+  "senamhi_history": {},
   "senamhi_now": {
     "source": "SENAMHI — API Observatorio, clima actual",
     "points": [
@@ -1645,7 +1646,9 @@
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2267,5 +2270,7 @@
         "gmin": 25.8
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-06T08:28:04+00:00",
+  "radar_png_updated": "2026-12-06T08:36:14+00:00"
 }
