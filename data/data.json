@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 06:02",
-  "updated": "6 dic 2026, 06:02 en Perú",
+  "generated_at_peru": "2026-12-06 06:17",
+  "updated": "6 dic 2026, 06:17 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -54,7 +54,7 @@
     "bayovar": {
       "d30": 132.8,
       "d7": 121.0,
-      "h24": 10.4,
+      "h24": 10.2,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -1646,7 +1646,9 @@
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2268,5 +2270,7 @@
         "gmin": 25.8
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-06T11:15:51+00:00",
+  "radar_png_updated": "2026-12-06T11:21:16+00:00"
 }
