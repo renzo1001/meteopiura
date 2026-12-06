@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 12:17",
-  "updated": "6 dic 2026, 12:17 en Perú",
+  "generated_at_peru": "2026-12-06 12:32",
+  "updated": "6 dic 2026, 12:32 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 32.08,
-      "hum": 70.5,
-      "dew": 26.06,
-      "wind": 1.2,
+      "t": 32.34,
+      "hum": 65.44,
+      "dew": 25.05,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "11:40"
+      "time": "12:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.23,
-      "hum": 76.06,
-      "dew": 24.6,
-      "wind": 4.81,
+      "t": 29.53,
+      "hum": 76.04,
+      "dew": 24.89,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "11:50"
+      "time": "12:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -1642,13 +1642,13 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
+    "radar_fast_gif": "sin cambios",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2272,5 +2272,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-06T17:21:57+00:00",
-  "radar_png_updated": "2026-12-06T17:21:19+00:00"
+  "radar_png_updated": "2026-12-06T17:36:20+00:00"
 }
