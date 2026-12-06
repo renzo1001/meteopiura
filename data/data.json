@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 14:24",
-  "updated": "6 dic 2026, 14:24 en Perú",
+  "generated_at_peru": "2026-12-06 14:37",
+  "updated": "6 dic 2026, 14:37 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -74,53 +74,53 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 34.92,
-      "hum": 66.0,
-      "dew": 27.64,
+      "t": 35.42,
+      "hum": 60.6,
+      "dew": 26.66,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "14:00"
+      "time": "14:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.24,
-      "hum": 82.3,
-      "dew": 25.94,
+      "t": 29.21,
+      "hum": 83.1,
+      "dew": 26.08,
       "wind": null,
       "rain": null,
-      "time": "14:00",
+      "time": "14:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 31.64,
-      "hum": 71.5,
-      "dew": 25.88,
+      "t": 32.0,
+      "hum": 71.0,
+      "dew": 26.1,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "14:00"
+      "time": "14:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.94,
-      "hum": 82.64,
-      "dew": 24.74,
-      "wind": 7.21,
+      "t": 28.32,
+      "hum": 83.28,
+      "dew": 25.25,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "13:50"
+      "time": "14:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 24.49,
-      "hum": 54.95,
-      "dew": 14.86,
+      "t": 24.83,
+      "hum": 52.41,
+      "dew": 14.44,
       "wind": 3.61,
       "rain": 0.0,
-      "time": "14:00"
+      "time": "14:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -1646,7 +1646,9 @@
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta)",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2268,5 +2270,7 @@
         "gmin": 25.9
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-06T19:39:15+00:00",
+  "radar_png_updated": "2026-12-06T19:40:51+00:00"
 }
