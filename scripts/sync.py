@@ -187,6 +187,42 @@ def metar_emoji(m):
     return "☁️", "Nublado"
 
 
+def read_repo_data_json():
+    """Lee el data.json actual de origin/main (solo en GitHub Actions).
+    Devuelve el dict parseado o None si no se puede leer (sin git, sin
+    red, JSON roto): en ese caso main() sigue con el cálculo local."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return None
+    try:
+        import subprocess
+        subprocess.run(["git", "fetch", "origin", "main"], cwd=ROOT,
+                       check=True, timeout=120, capture_output=True)
+        raw = subprocess.run(["git", "show", "origin/main:data/data.json"],
+                             cwd=ROOT, check=True, timeout=60,
+                             capture_output=True, text=True)
+        data = json.loads(raw.stdout)
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+def newest_senamhi_block(local_sen, local_hist, local_status, repo_data):
+    """Devuelve (senamhi, senamhi_history, status_senamhi) con el bloque
+    SENAMHI más reciente por date_iso entre el cálculo local y el
+    data.json actual del repo. Si el del repo no es más reciente, se
+    devuelven los locales sin tocar. Nunca inventa datos: si el repo no
+    trae bloque o historial, se conserva el local."""
+    repo_sen = (repo_data or {}).get("senamhi") or {}
+    repo_day = repo_sen.get("date_iso") or ""
+    local_day = (local_sen or {}).get("date_iso") or ""
+    if repo_day > local_day:
+        repo_status = ((repo_data or {}).get("status") or {}).get("senamhi")
+        return (repo_sen,
+                (repo_data or {}).get("senamhi_history") or {},
+                repo_status or local_status)
+    return local_sen, local_hist, local_status
+
+
 def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
     """Lluvia diaria acumulada del SENAMHI (API Observatorio).
     Devuelve {"date", "date_iso", "period", "source", "api": True,
@@ -864,6 +900,23 @@ def main():
         status["senamhi_now"] = f"ok ({n_near} de {n_now} puntos con estación cercana)"
     except Exception as e:  # noqa: BLE001 - se conserva el último bueno
         status["senamhi_now"] = f"sin dato nuevo: {e}"
+
+    # ---- 8) Carrera con la fusión SENAMHI de la VM ----
+    # senamhi_vm_fetch.py fusiona el bloque SENAMHI desde la computadora
+    # de Coco cuando el corredor no llega a la API diaria. Un run que
+    # empezó con un bloque viejo y falló el paso SENAMHI republicaba ese
+    # bloque viejo encima de la fusión (6 dic 2026 23:28 CET: el bloque
+    # del 5 dic volvió al 4 dic en el commit d4f72fd2). Antes de escribir
+    # data.json se vuelve a leer el data.json de origin/main y, solo para
+    # las claves SENAMHI, se queda el bloque más reciente por date_iso,
+    # con su historial y su status. Todo lo demás sale del cálculo local.
+    # Si la lectura falla, se sigue con el cálculo local sin romper nada.
+    repo_data = read_repo_data_json()
+    if repo_data is not None:
+        (out["senamhi"], out["senamhi_history"],
+         status["senamhi"]) = newest_senamhi_block(
+            out.get("senamhi"), out.get("senamhi_history", {}),
+            status.get("senamhi"), repo_data)
 
     out["status"] = status
     # Orden fijo de estaciones (Renzo): el dict heredado del data.json anterior
