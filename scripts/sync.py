@@ -464,6 +464,7 @@ def main():
         "temp": prev.get("temp", {}),
         "metar": prev.get("metar", []),
         "senamhi": prev.get("senamhi"),
+        "senamhi_history": prev.get("senamhi_history", {}),
         "senamhi_now": prev.get("senamhi_now"),
         "forecast": prev.get("forecast", []),
         "rivers_note": ("Ríos: informe diario GORE Piura datosh, hora no publicada. "
