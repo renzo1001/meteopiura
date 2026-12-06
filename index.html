@@ -167,6 +167,12 @@ main{padding-top:14px;overflow-x:clip}
 .rainrow{grid-template-columns:repeat(3,1fr)}
 .rainrow div{background:#eef4fb;border-radius:12px;padding:9px 8px;position:relative;overflow:hidden}
 .rainrow div:nth-child(4){grid-column:1/-1;display:flex;align-items:center;gap:8px;background:#f4f6f9}
+/* Fichas SENAMHI (5 cuadros: 6 h, 24 h, 7 d, 30 d + indicador): 2
+   columnas, el indicador a todo lo ancho y el 4.º cuadro como cuadro
+   normal, no a todo lo ancho como en la ficha UDEP de 4 cuadros. */
+.rainrow.sen5{grid-template-columns:1fr 1fr}
+.rainrow.sen5 div:nth-child(4){grid-column:auto;display:block;background:#eef4fb}
+.rainrow.sen5 div:nth-child(5){grid-column:1/-1;display:flex;align-items:center;gap:8px;background:#f4f6f9}
 .rainrow b{font-size:1.05rem}
 .rainrow i.meter{position:absolute;left:0;bottom:0;height:4px;background:#1d78d6}
 
@@ -843,17 +849,19 @@ function renderRain(){
       <div><b>${s.h6>0?"🌧️":"☁️"}</b><span>${s.h6>0?"ha llovido":"sin lluvia reciente"}</span></div>
     </div>`}
     </div>`}));
-  /* Ficha SENAMHI: misma ficha que la UDEP (número grande + 4 cuadros).
+  /* Ficha SENAMHI: misma ficha que la UDEP (número grande + cuadros).
      El número grande es el total del día publicado; el cuadro de 24 h es
-     ese mismo total; la semana es la suma de los últimos 7 días que trae
-     sync.py (d7) y sale "No hay datos" si falta algún día; el mes es la
-     suma de los últimos 30 días del historial que guarda sync.py (d30)
-     y sale "No hay datos" hasta que llevemos 30 días guardando o si
-     falta algún día. Se colorea igual que la UDEP cuando llovió (mm>0). */
+     ese mismo total; la semana es la suma de los últimos 7 días (d7) y
+     el mes la de los últimos 30 días (d30), ambas desde el historial
+     que guarda sync.py, y salen "No hay datos" si falta algún día. El
+     cuadro de 6 h sale siempre "No hay datos": el SENAMHI no publica
+     lluvia por horas, solo el total diario. Se colorea igual que la
+     UDEP cuando llovió (mm>0). */
   (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk).forEach(s=>cards.push({name:s.name, html:`
     <div class="card station${s.mm>0?" wet":""}" style="margin:0"><h3>📍 ${s.name} (${s.loc || s.dept})</h3>
     <p><span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">SENAMHI · ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p>
-    <div class="rainrow">
+    <div class="rainrow sen5">
+      <div><b>No hay datos</b><span>últimas 6 h</span></div>
       <div><b>${fmtSen(s.mm)}</b><span>últimas 24 h</span></div>
       <div><b>${fmtSen(s.d7)}</b><span>última semana (7 d)</span></div>
       <div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>
