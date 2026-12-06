@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 23:17",
-  "updated": "5 dic 2026, 23:17 en Perú",
+  "generated_at_peru": "2026-12-05 23:31",
+  "updated": "5 dic 2026, 23:31 en Perú",
   "rain": {
     "piura": {
       "d30": 237.6,
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 64.4,
       "d7": 37.4,
-      "h24": 5.0,
+      "h24": 4.8,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -54,7 +54,7 @@
     "bayovar": {
       "d30": 134.2,
       "d7": 121.0,
-      "h24": 28.6,
+      "h24": 27.6,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.49,
-      "hum": 94.93,
-      "dew": 24.65,
+      "t": 25.43,
+      "hum": 95.37,
+      "dew": 24.67,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "22:40"
+      "time": "23:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.35,
-      "hum": 90.93,
-      "dew": 24.78,
-      "wind": 6.01,
+      "t": 25.73,
+      "hum": 92.36,
+      "dew": 24.43,
+      "wind": 10.82,
       "rain": 0.0,
-      "time": "22:50"
+      "time": "23:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -125,12 +125,12 @@
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 25.0,
-      "hum": 88.79,
-      "dew": 23.05,
-      "wind": 8.42,
+      "t": 25.39,
+      "hum": 87.02,
+      "dew": 23.1,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "21:50"
+      "time": "23:10"
     }
   },
   "metar": [
@@ -757,7 +757,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "sin cambios",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -1380,6 +1380,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T04:08:42+00:00",
-  "radar_png_updated": "2026-12-06T04:21:12+00:00"
+  "radar_gif_updated": "2026-12-06T04:23:57+00:00",
+  "radar_png_updated": "2026-12-06T04:36:12+00:00"
 }
