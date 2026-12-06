@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 02:19",
-  "updated": "6 dic 2026, 02:19 en Perú",
+  "generated_at_peru": "2026-12-06 02:35",
+  "updated": "6 dic 2026, 02:35 en Perú",
   "rain": {
     "piura": {
       "d30": 237.6,
@@ -54,7 +54,7 @@
     "bayovar": {
       "d30": 133.0,
       "d7": 121.0,
-      "h24": 14.2,
+      "h24": 14.0,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.26,
-      "hum": 96.44,
-      "dew": 24.68,
+      "t": 25.21,
+      "hum": 97.07,
+      "dew": 24.75,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "01:40"
+      "time": "02:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,43 +84,43 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.35,
-      "hum": 94.3,
-      "dew": 25.4,
+      "t": 26.28,
+      "hum": 94.2,
+      "dew": 25.31,
       "wind": null,
       "rain": null,
-      "time": "02:00",
+      "time": "02:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.1,
-      "hum": 96.9,
-      "dew": 23.61,
+      "t": 23.98,
+      "hum": 97.0,
+      "dew": 23.5,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "02:00"
+      "time": "02:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.45,
-      "hum": 88.59,
-      "dew": 23.46,
-      "wind": 6.01,
+      "t": 25.56,
+      "hum": 87.41,
+      "dew": 23.34,
+      "wind": 7.21,
       "rain": 0.0,
-      "time": "01:50"
+      "time": "02:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 15.22,
-      "hum": 91.19,
+      "t": 15.09,
+      "hum": 91.42,
       "dew": 13.81,
-      "wind": 1.2,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "02:00"
+      "time": "02:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -752,7 +752,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
-    "openmeteo": "ok (12 de 13 zonas)",
+    "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
     "radar_gif": "ok",
@@ -1380,6 +1380,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T07:11:48+00:00",
-  "radar_png_updated": "2026-12-06T07:24:14+00:00"
+  "radar_gif_updated": "2026-12-06T07:27:04+00:00",
+  "radar_png_updated": "2026-12-06T07:40:44+00:00"
 }
