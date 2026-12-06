@@ -849,24 +849,21 @@ function renderRain(){
       <div><b>${s.h6>0?"🌧️":"☁️"}</b><span>${s.h6>0?"ha llovido":"sin lluvia reciente"}</span></div>
     </div>`}
     </div>`}));
+  /* Decimales con coma a mano para los mm/h en vivo: toLocaleString
+     ("es-PE") da punto en estos navegadores. */
+  const fmtH = v => (Math.round(v*10)/10).toFixed(1).replace(".", ",");
   /* Ficha SENAMHI: misma ficha que la UDEP (número grande + cuadros).
-     El número grande es el total del día publicado; el cuadro de 24 h es
-     ese mismo total; la semana es la suma de los últimos 7 días (d7) y
-     el mes la de los últimos 30 días (d30), ambas desde el historial
-     que guarda sync.py, y salen "No hay datos" si falta algún día. El
-     cuadro de 6 h sale siempre "No hay datos": el SENAMHI no publica
-     lluvia por horas, solo el total diario. Se colorea igual que la
-     UDEP cuando llovió (mm>0). */
-  (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk).forEach(s=>cards.push({name:s.name, html:`
-    <div class="card station${s.mm>0?" wet":""}" style="margin:0"><h3>📍 ${s.name} (${s.loc || s.dept})</h3>
-    <p><span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">SENAMHI · ${DATA.senamhi.date}, ${DATA.senamhi.period}</span></p>
-    <div class="rainrow sen5">
-      <div><b>No hay datos</b><span>últimas 6 h</span></div>
-      <div><b>${fmtSen(s.mm)}</b><span>últimas 24 h</span></div>
-      <div><b>${fmtSen(s.d7)}</b><span>última semana (7 d)</span></div>
-      <div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>
-      <div><b>${s.mm>0?"🌧️":"☁️"}</b><span>${s.mm>0?"ha llovido":"sin lluvia"}</span></div>
-    </div></div>`}));
+     Sin dato en vivo, el número grande es el total del día publicado;
+     con dato en vivo (estación automática cercana con mm/h), el número
+     grande es el mm/h en vivo, como la UDEP muestra las últimas 6 h en
+     grande (a pedido de Renzo, 6 dic 2026), y el total diario queda en
+     el cuadro de 24 h. El cuadro de 6 h sale siempre "No hay datos":
+     el SENAMHI no publica lluvia por horas, solo el total diario. La
+     semana es la suma de los últimos 7 días (d7) y el mes la de los
+     últimos 30 días (d30), ambas desde el historial que guarda sync.py,
+     y salen "No hay datos" si falta algún día. El color y el indicador
+     siguen al titular (vivo o total diario). Ver senamhiCardHtml. */
+  (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk).forEach(s=>cards.push({name:s.name, sen:s, html: senamhiCardHtml(s, null, fmtH)}));
   /* "¿Llueve ahora?" (SENAMHI, clima actual): la lluvia por hora se
      fusiona en la ficha diaria del mismo lugar (a pedido de Renzo,
      6 dic 2026). Si el punto tiene estación UDEP, su línea va en esa
@@ -876,7 +873,6 @@ function renderRain(){
      (con la lluvia de ahora de Piura) y Miraflores van primero. */
   const provOfZone = p => normProv(provOf((FORECAST_ZONES[p.zone]||{}).loc||""));
   const pts = (DATA.senamhi_now && DATA.senamhi_now.points ? DATA.senamhi_now.points : []).filter(p=>p.dept===RAIN_DEPT && provOfZone(p)===RAIN_PROV);
-  const fmtH = v => (Math.round(v*10)/10).toFixed(1).replace(".", ",");
   let hasNow = false;
   pts.forEach(p=>{
     hasNow = true;
@@ -888,7 +884,15 @@ function renderRain(){
       target = cards.find(c=>c.html.indexOf("data-key=")<0 && normName(c.name)===nm) || null;
     }
     if(target){
-      target.now = line;
+      /* Ficha SENAMHI con dato en vivo: el vivo va en grande (la ficha
+         se reconstruye) y NO se añade la línea "Ahora:", que duplicaría
+         el subtítulo. Sin vivo, la línea va como antes y la ficha queda
+         igual. Las fichas UDEP no tienen `sen`, así que no se tocan. */
+      if(target.sen && p.near && p.mm_h !== null && p.mm_h !== undefined){
+        target.html = senamhiCardHtml(target.sen, p, fmtH);
+      } else {
+        target.now = line;
+      }
       if(p.name==="Miraflores") target.pin = 1;
     } else {
       cards.push({name:p.name, html: nowCardHtml(p, fmtH)});
@@ -919,6 +923,31 @@ function renderRain(){
   const ns = document.getElementById("rainNowSource");
   if(ns) ns.style.display = hasNow ? "" : "none";
   updateShareLluvia();
+}
+function senamhiCardHtml(s, live, fmtH){
+  /* Ficha SENAMHI (número grande + 5 cuadros). Con dato en vivo (live =
+     punto de senamhi_now con estación cercana y mm/h), el número grande
+     es el mm/h en vivo con coma decimal y el subtítulo lleva dos líneas:
+     el estado en vivo ("Ahora: llueve ahora / sin lluvia ahora —
+     estación …, Y km · lectura HH:MM, fecha") y la procedencia del
+     total diario ("SENAMHI · fecha, periodo"); el total diario queda
+     en el cuadro de 24 h. Sin vivo (live null), el número grande es el
+     total diario. El color y el indicador siguen al titular: con vivo,
+     mm/h > 0 y el estado en vivo; sin vivo, el total del día. */
+  const raining = live ? live.mm_h > 0 : s.mm > 0;
+  const big = live
+    ? `<span class="big">${fmtH(live.mm_h)} mm/h</span><br><span class="small">Ahora: ${raining?"llueve ahora":"sin lluvia ahora"} — estación ${live.station}, ${fmtH(live.distance_km)} km · lectura ${live.time}, ${live.date}</span><br><span class="small">SENAMHI · ${DATA.senamhi.date}, ${DATA.senamhi.period}</span>`
+    : `<span class="big">${s.mm.toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1})} mm</span><br><span class="small">SENAMHI · ${DATA.senamhi.date}, ${DATA.senamhi.period}</span>`;
+  return `
+    <div class="card station${raining?" wet":""}" style="margin:0"><h3>📍 ${s.name} (${s.loc || s.dept})</h3>
+    <p>${big}</p>
+    <div class="rainrow sen5">
+      <div><b>No hay datos</b><span>últimas 6 h</span></div>
+      <div><b>${fmtSen(s.mm)}</b><span>últimas 24 h</span></div>
+      <div><b>${fmtSen(s.d7)}</b><span>última semana (7 d)</span></div>
+      <div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>
+      <div><b>${raining?"🌧️":"☁️"}</b><span>${raining?(live?"llueve ahora":"ha llovido"):(live?"sin lluvia ahora":"sin lluvia")}</span></div>
+    </div></div>`;
 }
 function nowLine(p, fmtH){
   /* Línea de lluvia por hora para fusionar en la ficha diaria del
