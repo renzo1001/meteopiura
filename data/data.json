@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 16:19",
-  "updated": "6 dic 2026, 16:19 en Perú",
+  "generated_at_peru": "2026-12-06 16:32",
+  "updated": "6 dic 2026, 16:32 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 547.8,
       "d7": 60.2,
-      "h24": 1.8,
+      "h24": 1.0,
       "h6": 0.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 31.95,
-      "hum": 68.0,
-      "dew": 25.33,
+      "t": 31.03,
+      "hum": 69.93,
+      "dew": 24.92,
       "wind": 10.82,
       "rain": 0.0,
-      "time": "15:40"
+      "time": "16:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 28.62,
-      "hum": 81.8,
-      "dew": 25.23,
-      "wind": 7.21,
+      "t": 28.39,
+      "hum": 80.0,
+      "dew": 24.64,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "16:00"
+      "time": "16:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.73,
-      "hum": 83.61,
-      "dew": 25.71,
-      "wind": 10.82,
+      "t": 28.88,
+      "hum": 81.83,
+      "dew": 25.5,
+      "wind": 16.83,
       "rain": 0.0,
-      "time": "15:50"
+      "time": "16:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -1642,11 +1642,13 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (2 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2268,5 +2270,7 @@
         "gmin": 25.9
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-06T21:26:05+00:00",
+  "radar_png_updated": "2026-12-06T21:35:56+00:00"
 }
