@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-05 20:47",
-  "updated": "5 dic 2026, 20:47 en Perú",
+  "generated_at_peru": "2026-12-05 21:05",
+  "updated": "5 dic 2026, 21:05 en Perú",
   "rain": {
     "piura": {
-      "d30": 238.6,
+      "d30": 237.6,
       "d7": 61.6,
-      "h24": 3.8,
+      "h24": 3.4,
       "h6": 0.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 550.2,
+      "d30": 550.0,
       "d7": 60.0,
-      "h24": 5.2,
-      "h6": 2.2,
+      "h24": 4.8,
+      "h6": 2.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 64.4,
       "d7": 37.4,
-      "h24": 14.8,
+      "h24": 11.6,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 0.6,
+      "h24": 0.2,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -65,11 +65,11 @@
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
       "t": 25.58,
-      "hum": 94.11,
-      "dew": 24.59,
+      "hum": 92.92,
+      "dew": 24.38,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "20:10"
+      "time": "20:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.04,
-      "hum": 91.4,
-      "dew": 25.55,
+      "t": 27.01,
+      "hum": 91.3,
+      "dew": 25.51,
       "wind": null,
       "rain": null,
-      "time": "20:30",
+      "time": "21:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.93,
-      "hum": 86.46,
-      "dew": 24.51,
-      "wind": 12.02,
+      "t": 27.1,
+      "hum": 85.05,
+      "dew": 24.4,
+      "wind": 10.82,
       "rain": 0.0,
-      "time": "20:20"
+      "time": "20:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -139,11 +139,11 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 25,
+      "t": 26,
       "dew": 24,
-      "obs": "2026-12-06T01:00:00.000Z",
-      "wind": "140° a 5 kt",
-      "q": "Q1010"
+      "obs": "2026-12-06T02:00:00.000Z",
+      "wind": "130° a 5 kt",
+      "q": "Q1011"
     },
     {
       "city": "Tumbes",
@@ -152,9 +152,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-06T01:00:00.000Z",
-      "wind": "0° a 0 kt",
-      "q": "Q1010"
+      "obs": "2026-12-06T02:00:00.000Z",
+      "wind": "100° a 3 kt",
+      "q": "Q1011"
     },
     {
       "city": "Talara",
@@ -170,12 +170,12 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 27,
       "dew": 23,
-      "obs": "2026-12-06T01:00:00.000Z",
-      "wind": "190° a 9 kt",
+      "obs": "2026-12-06T02:00:00.000Z",
+      "wind": "180° a 7 kt",
       "q": "Q1010"
     },
     {
@@ -185,8 +185,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "obs": "2026-12-06T01:00:00.000Z",
-      "wind": "150° a 6 kt",
+      "obs": "2026-12-06T02:00:00.000Z",
+      "wind": "130° a 6 kt",
       "q": "Q1010"
     }
   ],
@@ -1380,6 +1380,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T01:51:25+00:00",
-  "radar_png_updated": "2026-12-06T01:52:40+00:00"
+  "radar_gif_updated": "2026-12-06T02:06:40+00:00",
+  "radar_png_updated": "2026-12-06T02:09:10+00:00"
 }
