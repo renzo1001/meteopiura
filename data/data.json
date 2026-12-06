@@ -1,11 +1,11 @@
 {
-  "generated_at_peru": "2026-12-05 18:45",
-  "updated": "5 dic 2026, 18:45 en Perú",
+  "generated_at_peru": "2026-12-05 18:55",
+  "updated": "5 dic 2026, 18:55 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 12.8,
+      "h24": 12.4,
       "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 552.2,
       "d7": 59.8,
-      "h24": 24.0,
+      "h24": 17.0,
       "h6": 2.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.87,
-      "hum": 90.69,
-      "dew": 25.25,
-      "wind": 0.0,
+      "t": 26.59,
+      "hum": 89.02,
+      "dew": 24.66,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "18:10"
+      "time": "18:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,12 +95,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.24,
+      "t": 24.51,
       "hum": 96.3,
-      "dew": 23.65,
+      "dew": 23.91,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "18:20"
+      "time": "18:50"
     },
     "negritos": {
       "name": "Negritos",
@@ -757,7 +757,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "sin cambios",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -1380,6 +1380,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-05T23:33:59+00:00",
-  "radar_png_updated": "2026-12-05T23:47:09+00:00"
+  "radar_gif_updated": "2026-12-05T23:49:14+00:00",
+  "radar_png_updated": "2026-12-05T23:56:18+00:00"
 }
