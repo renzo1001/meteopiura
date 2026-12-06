@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 15:02",
-  "updated": "6 dic 2026, 15:02 en Perú",
+  "generated_at_peru": "2026-12-06 15:17",
+  "updated": "6 dic 2026, 15:17 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 547.8,
       "d7": 60.2,
-      "h24": 2.2,
+      "h24": 2.0,
       "h6": 0.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 35.42,
-      "hum": 60.6,
-      "dew": 26.66,
-      "wind": 1.2,
+      "t": 35.39,
+      "hum": 59.1,
+      "dew": 26.21,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "14:30"
+      "time": "15:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.21,
-      "hum": 83.1,
-      "dew": 26.08,
+      "t": 28.92,
+      "hum": 85.3,
+      "dew": 26.23,
       "wind": null,
       "rain": null,
-      "time": "14:30",
+      "time": "15:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 32.0,
-      "hum": 71.0,
-      "dew": 26.1,
-      "wind": 4.81,
+      "t": 29.82,
+      "hum": 72.4,
+      "dew": 24.34,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "14:30"
+      "time": "15:00"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 24.83,
-      "hum": 52.41,
-      "dew": 14.44,
+      "t": 24.59,
+      "hum": 52.04,
+      "dew": 14.12,
       "wind": 3.61,
       "rain": 0.0,
-      "time": "14:30"
+      "time": "15:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -1643,7 +1643,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
-    "openmeteo": "ok (13 de 13 zonas)",
+    "openmeteo": "sin dato nuevo",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
@@ -2271,6 +2271,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T19:54:31+00:00",
-  "radar_png_updated": "2026-12-06T20:04:51+00:00"
+  "radar_gif_updated": "2026-12-06T20:09:46+00:00",
+  "radar_png_updated": "2026-12-06T20:19:52+00:00"
 }
