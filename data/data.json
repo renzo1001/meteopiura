@@ -1,17 +1,17 @@
 {
-  "generated_at_peru": "2026-12-06 05:47",
-  "updated": "6 dic 2026, 05:47 en Perú",
+  "generated_at_peru": "2026-12-06 06:02",
+  "updated": "6 dic 2026, 06:02 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
       "d7": 61.6,
-      "h24": 1.0,
+      "h24": 0.8,
       "h6": 0.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 547.8,
+      "d30": 547.6,
       "d7": 60.0,
       "h24": 2.4,
       "h6": 0.0,
@@ -54,7 +54,7 @@
     "bayovar": {
       "d30": 132.8,
       "d7": 121.0,
-      "h24": 10.6,
+      "h24": 10.4,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -141,8 +141,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-06T10:00:00.000Z",
-      "wind": "350° a 5 kt",
+      "obs": "2026-12-06T11:00:00.000Z",
+      "wind": "360° a 4 kt",
       "q": "Q1009"
     },
     {
@@ -174,18 +174,18 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 24,
-      "obs": "2026-12-06T10:00:00.000Z",
-      "wind": "10° a 3 kt",
+      "obs": "2026-12-06T11:00:00.000Z",
+      "wind": "10° a 2 kt",
       "q": "Q1008"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "🌦️",
-      "label": "Garúa · -DZ",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-06T10:00:00.000Z",
+      "obs": "2026-12-06T11:00:00.000Z",
       "wind": "0° a 0 kt",
       "q": "Q1008"
     }
@@ -1641,14 +1641,12 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
+    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2270,7 +2268,5 @@
         "gmin": 25.8
       }
     ]
-  },
-  "radar_gif_updated": "2026-12-06T10:45:21+00:00",
-  "radar_png_updated": "2026-12-06T10:51:15+00:00"
+  }
 }
