@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-05 20:33",
-  "updated": "5 dic 2026, 20:33 en Perú",
+  "generated_at_peru": "2026-12-05 20:47",
+  "updated": "5 dic 2026, 20:47 en Perú",
   "rain": {
     "piura": {
       "d30": 238.6,
       "d7": 61.6,
-      "h24": 4.0,
+      "h24": 3.8,
       "h6": 0.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 550.0,
-      "d7": 59.8,
-      "h24": 5.0,
-      "h6": 2.0,
+      "d30": 550.2,
+      "d7": 60.0,
+      "h24": 5.2,
+      "h6": 2.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 64.4,
       "d7": 37.4,
-      "h24": 15.8,
+      "h24": 14.8,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 104.4,
       "d7": 59.0,
-      "h24": 1.0,
+      "h24": 0.6,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.15,
-      "hum": 97.3,
-      "dew": 23.72,
+      "t": 24.19,
+      "hum": 97.5,
+      "dew": 23.81,
       "wind": 0.0,
-      "rain": 0.0,
-      "time": "20:00"
+      "rain": 0.2,
+      "time": "20:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.99,
-      "hum": 91.6,
-      "dew": 25.54,
+      "t": 27.04,
+      "hum": 91.4,
+      "dew": 25.55,
       "wind": null,
       "rain": null,
-      "time": "20:00",
+      "time": "20:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.41,
-      "hum": 96.4,
-      "dew": 23.83,
-      "wind": 0.0,
+      "t": 24.51,
+      "hum": 96.5,
+      "dew": 23.95,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "20:10"
+      "time": "20:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.53,
-      "hum": 84.59,
-      "dew": 13.94,
+      "t": 16.7,
+      "hum": 82.82,
+      "dew": 13.78,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "20:00"
+      "time": "20:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -1380,6 +1380,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T01:36:09+00:00",
-  "radar_png_updated": "2026-12-06T01:37:39+00:00"
+  "radar_gif_updated": "2026-12-06T01:51:25+00:00",
+  "radar_png_updated": "2026-12-06T01:52:40+00:00"
 }
