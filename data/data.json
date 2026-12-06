@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 00:47",
-  "updated": "6 dic 2026, 00:47 en Perú",
+  "generated_at_peru": "2026-12-06 01:02",
+  "updated": "6 dic 2026, 01:02 en Perú",
   "rain": {
     "piura": {
       "d30": 237.6,
@@ -52,9 +52,9 @@
       "name": "Huancabamba"
     },
     "bayovar": {
-      "d30": 133.6,
+      "d30": 133.4,
       "d7": 121.0,
-      "h24": 19.0,
+      "h24": 17.0,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.37,
-      "hum": 95.25,
-      "dew": 24.58,
+      "t": 25.34,
+      "hum": 95.76,
+      "dew": 24.65,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "00:10"
+      "time": "00:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.37,
-      "hum": 93.28,
-      "dew": 24.23,
-      "wind": 12.02,
+      "t": 25.11,
+      "hum": 92.94,
+      "dew": 23.92,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "00:20"
+      "time": "00:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,9 +141,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-06T05:00:00.000Z",
-      "wind": "120° a 1 kt",
-      "q": "Q1011"
+      "obs": "2026-12-06T06:00:00.000Z",
+      "wind": "140° a 2 kt",
+      "q": "Q1012"
     },
     {
       "city": "Tumbes",
@@ -170,24 +170,24 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 26,
-      "dew": 23,
-      "obs": "2026-12-06T05:00:00.000Z",
+      "dew": 24,
+      "obs": "2026-12-06T06:00:00.000Z",
       "wind": "60° a 2 kt",
-      "q": "Q1010"
+      "q": "Q1009"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "emoji": "🌦️",
+      "label": "Garúa · DZ",
+      "t": 26,
       "dew": 25,
-      "obs": "2026-12-06T05:00:00.000Z",
-      "wind": "130° a 4 kt",
-      "q": "Q1010"
+      "obs": "2026-12-06T06:00:00.000Z",
+      "wind": "140° a 3 kt",
+      "q": "Q1009"
     }
   ],
   "senamhi": {
@@ -1380,6 +1380,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T05:40:14+00:00",
-  "radar_png_updated": "2026-12-06T05:51:13+00:00"
+  "radar_gif_updated": "2026-12-06T05:55:29+00:00",
+  "radar_png_updated": "2026-12-06T06:06:13+00:00"
 }
