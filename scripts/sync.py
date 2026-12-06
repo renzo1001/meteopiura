@@ -182,22 +182,28 @@ def fetch_senamhi_rain():
     días, así que el total de 30 días (d30) no sale de la API, sale del
     historial acumulado en data.json cuando llevemos 30 días guardando."""
     # La llamada de /dates no tiene reintentos propios: un solo timeout
-    # tumbaba el bloque entero (pasó en el run 198, 5 dic 2026, 23:33 UTC).
-    dates = None
-    for _attempt in range(3):
+    # tumbaba el bloque entero (pasó en el run 198, 5 dic 2026, 23:33 UTC,
+    # y en el run 203, 23:54 UTC, con 3 reintentos de 20 s). Si /dates no
+    # responde, se prueba directamente con los días candidatos en
+    # /observations (hoy y ayer, hora Perú): el primer día que devuelva
+    # estaciones es el publicado. Así el bloque no depende de un solo
+    # endpoint lento.
+    day_iso = None
+    for _attempt in range(2):
         try:
             dates = fetch_json(
                 f"{SENAMHI_API}/meteorology/observations/dates?variable=PREC",
-                timeout=20)
+                timeout=45)
+            days = dates.get("data") or []
+            if days and days[0].get("date"):
+                day_iso = days[0]["date"]
             break
         except Exception:
             continue
-    if dates is None:
+    if day_iso is None:
+        day_iso = _probe_published_day()
+    if day_iso is None:
         raise ValueError("la API del SENAMHI no devolvió fechas de lluvia")
-    days = dates.get("data") or []
-    if not days or not days[0].get("date"):
-        raise ValueError("la API del SENAMHI no devolvió fechas de lluvia")
-    day_iso = days[0]["date"]
     y, m, d = (int(x) for x in day_iso.split("-"))
     date_es = f"{d} {MESES_ES[m - 1]} {y}"
     stations = []
@@ -273,6 +279,27 @@ def fetch_senamhi_rain():
         "stations": stations,
         "history": history,
     }
+
+
+def _probe_published_day():
+    """Día publicado sin pasar por /dates: prueba hoy y ayer (hora Perú)
+    con /observations de Piura; el primer día que devuelva estaciones es
+    el publicado. Devuelve None si ningún candidato responde."""
+    today = now_lima().date()
+    for cand in (today, today - timedelta(days=1)):
+        iso = cand.strftime("%Y-%m-%d")
+        for _attempt in range(2):
+            try:
+                obs = fetch_json(
+                    f"{SENAMHI_API}/meteorology/observations"
+                    f"?variable=PREC&date={iso}&department=PIURA", timeout=45)
+            except Exception:
+                continue
+            data = obs.get("data") or {}
+            rows = data if isinstance(data, list) else data.get("stations") or []
+            if rows:
+                return iso
+    return None
 
 
 def fetch_senamhi_series_points(key):
