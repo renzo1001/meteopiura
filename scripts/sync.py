@@ -223,6 +223,61 @@ def newest_senamhi_block(local_sen, local_hist, local_status, repo_data):
     return local_sen, local_hist, local_status
 
 
+def parse_senamhi_now_when(point):
+    """(año, mes, día, hora, minuto) de un punto de ahora, como tupla
+    comparable. La fecha viene como "6 dic 2026" (mes abreviado en
+    español) y la hora como "HH:MM". Sin fecha/hora válida, devuelve la
+    tupla mínima para que el punto del otro lado gane."""
+    try:
+        dnum, mon, yy = str((point or {}).get("date", "")).split()
+        mon = mon.strip().lower()[:3]
+        if mon == "set":
+            mon = "sep"
+        month = MESES_ES.index(mon) + 1
+        hh, mm = (int(x) for x in str((point or {}).get("time", "")).split(":"))
+        return (int(yy), month, int(dnum), hh, mm)
+    except (ValueError, IndexError, AttributeError):
+        return (0, 0, 0, 0, 0)
+
+
+def newest_senamhi_now(local_now, repo_now):
+    """Fusiona los puntos de ahora (mm/h) del cálculo local y del
+    data.json actual del repo, quedándose por zona con el punto más
+    reciente por (fecha, hora). Devuelve (senamhi_now, status, adopted):
+    el dict fusionado con sus puntos en el orden fijo de FORECAST_ZONES,
+    el status "ok (N de M puntos con estación cercana)" del conjunto
+    fusionado, y adopted=True si algún punto del repo es más reciente que
+    el local (o el local no lo tenía). Si no hay puntos en ningún lado,
+    devuelve (None, None, False): main() conserva entonces lo local."""
+    merged = {}
+    adopted = False
+    for src, is_repo in ((local_now, False), (repo_now, True)):
+        for p in (src or {}).get("points", []) or []:
+            zone = (p or {}).get("zone")
+            if not zone:
+                continue
+            cur = merged.get(zone)
+            if cur is None:
+                merged[zone] = p
+                if is_repo:
+                    adopted = True
+            elif parse_senamhi_now_when(p) > parse_senamhi_now_when(cur):
+                merged[zone] = p
+                if is_repo:
+                    adopted = True
+    if not merged:
+        return None, None, False
+    order = {z: i for i, z in enumerate(FORECAST_ZONES)}
+    points = sorted(merged.values(),
+                    key=lambda p: order.get(p["zone"], len(order)))
+    n_near = sum(1 for p in points if p.get("near"))
+    status = f"ok ({n_near} de {len(points)} puntos con estación cercana)"
+    source = ((local_now or {}).get("source")
+              or (repo_now or {}).get("source")
+              or "SENAMHI — API Observatorio, clima actual")
+    return {"source": source, "points": points}, status, adopted
+
+
 def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
     """Lluvia diaria acumulada del SENAMHI (API Observatorio).
     Devuelve {"date", "date_iso", "period", "source", "api": True,
@@ -917,6 +972,19 @@ def main():
          status["senamhi"]) = newest_senamhi_block(
             out.get("senamhi"), out.get("senamhi_history", {}),
             status.get("senamhi"), repo_data)
+        # Misma carrera para la lluvia de ahora: el paso senamhi_now
+        # conserva los prev_points de su checkout viejo cuando la llamada
+        # falla, y los puntos quedaban atascados en el día anterior (6 dic
+        # 2026: Sullana seguía en 8,4 mm/h del 5 dic aunque la API ya daba
+        # 0,0). Por zona se queda el punto más reciente por (fecha, hora);
+        # el status se recalcula solo si el repo aportó algún punto nuevo,
+        # para no tapar un "sin dato nuevo" local cuando nada cambió.
+        merged_now, now_status, adopted = newest_senamhi_now(
+            out.get("senamhi_now"), repo_data.get("senamhi_now"))
+        if merged_now is not None:
+            out["senamhi_now"] = merged_now
+            if adopted:
+                status["senamhi_now"] = now_status
 
     out["status"] = status
     # Orden fijo de estaciones (Renzo): el dict heredado del data.json anterior
