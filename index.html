@@ -881,16 +881,26 @@ function nowLine(p, fmtH){
 function nowCardHtml(p, fmtH){
   /* Tarjeta aparte de lluvia por hora, solo para los puntos que no
      tienen ficha diaria en el filtro actual (Sullana, Talara, Sechura,
-     Tumbes, Chiclayo): mismo contenido que antes, con el número grande
-     en mm/h. */
-  if(!p.near) return `<div class="card station" style="margin:0"><h3>📍 ${p.name}</h3>
-    <p><b>Sin estación cercana.</b><br><span class="small">La más próxima (${p.station}) está a ${fmtH(p.distance_km)} km.</span></p></div>`;
-  if(p.mm_h === null || p.mm_h === undefined) return `<div class="card station" style="margin:0"><h3>📍 ${p.name}</h3>
-    <p><b>Sin dato.</b><br><span class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</span></p></div>`;
-  const raining = p.mm_h > 0;
-  return `<div class="card station${raining?" wet":""}" style="margin:0"><h3>${raining?"🌧️":"☁️"} ${p.name}</h3>
-    <p><span class="big">${fmtH(p.mm_h)} mm/h</span><br><span class="small">${raining?"llueve ahora":"sin lluvia ahora"}</span></p>
-    <p class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</p></div>`;
+     Tumbes, Chiclayo, Miraflores cuando no reporta): mismo formato
+     exacto que la ficha UDEP Piura (a pedido de Renzo, 7 dic 2026).
+     La intensidad ya no es el número grande: va como línea "Ahora:",
+     la misma que nowLine pone en las fichas diarias. Como estos
+     lugares no tienen ficha diaria, no hay dato de 6 h, ni de 24 h,
+     ni de semana, ni de mes: todo "No hay datos". El indicador sigue
+     el estado en vivo (llueve ahora / sin lluvia ahora); si no hay
+     lectura en vivo, "sin dato en vivo". */
+  const loc = (FORECAST_ZONES[p.zone]||{}).loc || p.dept;
+  const raining = (p.near && p.mm_h !== null && p.mm_h !== undefined) ? p.mm_h > 0 : null;
+  const ind = raining === null ? ["☁️","sin dato en vivo"] : raining ? ["🌧️","llueve ahora"] : ["☁️","sin lluvia ahora"];
+  return `<div class="card station${raining?" wet":""}" style="margin:0"><h3>📍 ${p.name} (${loc})</h3>
+    ${nowLine(p, fmtH)}
+    <p><span class="big">No hay datos</span><br><span class="small">últimas 6 h</span></p>
+    <div class="rainrow">
+      <div><b>No hay datos</b><span>últimas 24 h</span></div>
+      <div><b>No hay datos</b><span>última semana (7 d)</span></div>
+      <div><b>No hay datos</b><span>último mes (30 d)</span></div>
+      <div><b>${ind[0]}</b><span>${ind[1]}</span></div>
+    </div></div>`;
 }
 function renderTemp(){
   document.getElementById("tempGrid").innerHTML = STATION_ORDER.filter(k=>DATA.temp[k]).filter(k=>!TEMP_PROV || normProv(provOf(DATA.temp[k].loc))===TEMP_PROV).map(k=>DATA.temp[k]).map(s=>`
