@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 11:22",
-  "updated": "6 dic 2026, 11:22 en Perú",
+  "generated_at_peru": "2026-12-06 11:35",
+  "updated": "6 dic 2026, 11:35 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.72,
-      "hum": 84.1,
-      "dew": 25.8,
+      "t": 29.77,
+      "hum": 81.7,
+      "dew": 26.33,
       "wind": null,
       "rain": null,
-      "time": "11:00",
+      "time": "11:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.9,
-      "hum": 75.56,
-      "dew": 24.18,
-      "wind": 8.42,
+      "t": 29.55,
+      "hum": 75.12,
+      "dew": 24.7,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "10:50"
+      "time": "11:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -1644,7 +1644,7 @@
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
-    "metar": "sin dato nuevo: HTTP Error 502: Bad Gateway",
+    "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
     "radar_gif": "ok",
     "radar_png": "ok",
@@ -2271,6 +2271,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T16:20:56+00:00",
-  "radar_png_updated": "2026-12-06T16:27:19+00:00"
+  "radar_gif_updated": "2026-12-06T16:36:11+00:00",
+  "radar_png_updated": "2026-12-06T16:39:19+00:00"
 }
