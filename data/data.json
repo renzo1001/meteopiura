@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 17:32",
-  "updated": "6 dic 2026, 17:32 en Perú",
+  "generated_at_peru": "2026-12-06 17:47",
+  "updated": "6 dic 2026, 17:47 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 547.8,
-      "d7": 60.2,
-      "h24": 0.4,
-      "h6": 0.2,
+      "d30": 549.4,
+      "d7": 61.8,
+      "h24": 2.0,
+      "h6": 1.8,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 28.82,
-      "hum": 77.3,
-      "dew": 24.47,
+      "t": 24.97,
+      "hum": 86.6,
+      "dew": 22.61,
       "wind": 0.0,
-      "rain": 0.0,
-      "time": "17:00"
+      "rain": 1.6,
+      "time": "17:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.29,
-      "hum": 83.5,
-      "dew": 26.24,
+      "t": 28.97,
+      "hum": 85.8,
+      "dew": 26.38,
       "wind": null,
       "rain": null,
-      "time": "17:00",
+      "time": "17:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 23.97,
-      "hum": 57.53,
-      "dew": 15.09,
-      "wind": 2.4,
+      "t": 22.9,
+      "hum": 62.08,
+      "dew": 15.27,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "17:00"
+      "time": "17:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2064,7 +2064,7 @@
     "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
-    "senamhi": "ok (48 estaciones, 5 dic 2026; historial 14 días)",
+    "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
     "radar_fast_gif": "regenerado (91 imágenes) y publicado",
@@ -2690,6 +2690,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T22:27:10+00:00",
-  "radar_png_updated": "2026-12-06T22:36:23+00:00"
+  "radar_gif_updated": "2026-12-06T22:42:26+00:00",
+  "radar_png_updated": "2026-12-06T22:52:53+00:00"
 }
