@@ -81,6 +81,28 @@ METAR_CITY = {"SPUR": "Piura", "SPME": "Tumbes", "SPYL": "Talara", "SPHI": "Chic
 # exactos con la infografía diaria del SENAMHI.
 SENAMHI_API = "https://servicios.senamhi.gob.pe/api"
 SENAMHI_DEPTS = ["PIURA", "TUMBES", "LAMBAYEQUE"]
+# La API diaria (/meteorology/*) dejó de responder desde el corredor de
+# GitHub el 5 dic 2026 por la noche, aunque desde fuera del corredor
+# responde en <1 s y /station/current-weather sigue funcionando desde el
+# corredor. Se prueba con un User-Agent de navegador por si el bloqueo es
+# por cabecera, y se guarda el último error para que el status diga el
+# motivo real (timeout, HTTP 403, conexión rechazada...).
+SENAMHI_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+SENAMHI_LAST_ERR = ""
+
+
+def _note_senamhi_err(e):
+    """Guarda el último error de la API diaria del SENAMHI en forma corta.
+    Antes los except lo tragaban y no se sabía si era un bloqueo o un
+    cuelgue de red."""
+    global SENAMHI_LAST_ERR
+    if isinstance(e, urllib.error.HTTPError):
+        SENAMHI_LAST_ERR = f"HTTP {e.code}"
+        return
+    reason = getattr(e, "reason", e)
+    txt = str(reason) or type(reason).__name__
+    SENAMHI_LAST_ERR = "timeout" if "timed out" in txt.lower() else txt[:70]
 
 
 def now_lima():
@@ -91,8 +113,8 @@ def fmt_time(dt):
     return dt.strftime("%H:%M")
 
 
-def fetch_json(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": "MeteoPiura-sync/1.0"})
+def fetch_json(url, timeout=30, user_agent=None):
+    req = urllib.request.Request(url, headers={"User-Agent": user_agent or "MeteoPiura-sync/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -197,12 +219,13 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
         try:
             dates = fetch_json(
                 f"{SENAMHI_API}/meteorology/observations/dates?variable=PREC",
-                timeout=60)
+                timeout=60, user_agent=SENAMHI_UA)
             days = dates.get("data") or []
             if days and days[0].get("date"):
                 day_iso = days[0]["date"]
             break
-        except Exception:
+        except Exception as e:
+            _note_senamhi_err(e)
             continue
     if day_iso is None:
         today = now_lima().date()
@@ -219,7 +242,7 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
         day_iso = _probe_day(cands)
     if day_iso is None:
         raise ValueError("la API del SENAMHI no devolvió fechas de lluvia "
-                         "(/dates y /observations sin respuesta)")
+                         f"(/dates y /observations sin respuesta; último error: {SENAMHI_LAST_ERR or '?'})")
     y, m, d = (int(x) for x in day_iso.split("-"))
     date_es = f"{d} {MESES_ES[m - 1]} {y}"
     stations = []
@@ -235,8 +258,10 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
             try:
                 obs = fetch_json(
                     f"{SENAMHI_API}/meteorology/observations"
-                    f"?variable=PREC&date={day_iso}&department={dept}", timeout=60)
-            except Exception:
+                    f"?variable=PREC&date={day_iso}&department={dept}", timeout=60,
+                    user_agent=SENAMHI_UA)
+            except Exception as e:
+                _note_senamhi_err(e)
                 continue
             data = obs.get("data") or {}
             rows = data if isinstance(data, list) else data.get("stations") or []
@@ -309,8 +334,10 @@ def _probe_day(candidates):
             try:
                 obs = fetch_json(
                     f"{SENAMHI_API}/meteorology/observations"
-                    f"?variable=PREC&date={iso}&department=PIURA", timeout=60)
-            except Exception:
+                    f"?variable=PREC&date={iso}&department=PIURA", timeout=60,
+                    user_agent=SENAMHI_UA)
+            except Exception as e:
+                _note_senamhi_err(e)
                 continue
             data = obs.get("data") or {}
             rows = data if isinstance(data, list) else data.get("stations") or []
@@ -330,7 +357,7 @@ def fetch_senamhi_series_points(key):
     try:
         series = fetch_json(
             f"{SENAMHI_API}/meteorology/stations/{key}/daily-series?variable=PREC",
-            timeout=10)
+            timeout=10, user_agent=SENAMHI_UA)
         points = {}
         for var in (series.get("data") or {}).get("variables") or []:
             if var.get("variable") == "PREC":
@@ -338,7 +365,8 @@ def fetch_senamhi_series_points(key):
                     if p.get("date") and p.get("value") is not None:
                         points[p["date"]] = float(p["value"])
         return points
-    except Exception:
+    except Exception as e:
+        _note_senamhi_err(e)
         return {}
 
 
