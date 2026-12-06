@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-05 22:51",
-  "updated": "5 dic 2026, 22:51 en Perú",
+  "generated_at_peru": "2026-12-05 23:04",
+  "updated": "5 dic 2026, 23:04 en Perú",
   "rain": {
     "piura": {
       "d30": 237.6,
@@ -14,7 +14,7 @@
       "d30": 550.0,
       "d7": 60.0,
       "h24": 2.8,
-      "h6": 0.4,
+      "h6": 0.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -52,9 +52,9 @@
       "name": "Huancabamba"
     },
     "bayovar": {
-      "d30": 134.8,
+      "d30": 134.2,
       "d7": 121.0,
-      "h24": 29.8,
+      "h24": 29.2,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.15,
-      "hum": 85.68,
-      "dew": 24.57,
-      "wind": 9.62,
+      "t": 26.35,
+      "hum": 90.93,
+      "dew": 24.78,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "22:20"
+      "time": "22:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -139,11 +139,11 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 26,
+      "t": 25,
       "dew": 24,
-      "obs": "2026-12-06T03:00:00.000Z",
-      "wind": "110° a 3 kt",
-      "q": "Q1011"
+      "obs": "2026-12-06T04:00:00.000Z",
+      "wind": "70° a 1 kt",
+      "q": "Q1012"
     },
     {
       "city": "Tumbes",
@@ -170,12 +170,12 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌦️",
-      "label": "Garúa · -DZ",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 23,
-      "obs": "2026-12-06T03:00:00.000Z",
-      "wind": "170° a 6 kt",
+      "obs": "2026-12-06T04:00:00.000Z",
+      "wind": "VRB° a 2 kt",
       "q": "Q1011"
     },
     {
@@ -185,9 +185,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "obs": "2026-12-06T03:00:00.000Z",
+      "obs": "2026-12-06T04:00:00.000Z",
       "wind": "130° a 4 kt",
-      "q": "Q1010"
+      "q": "Q1011"
     }
   ],
   "senamhi": {
@@ -1380,6 +1380,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T03:53:27+00:00",
-  "radar_png_updated": "2026-12-06T03:55:41+00:00"
+  "radar_gif_updated": "2026-12-06T04:08:42+00:00",
+  "radar_png_updated": "2026-12-06T04:09:11+00:00"
 }
