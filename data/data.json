@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 03:06",
-  "updated": "6 dic 2026, 03:06 en Perú",
+  "generated_at_peru": "2026-12-06 03:19",
+  "updated": "6 dic 2026, 03:19 en Perú",
   "rain": {
     "piura": {
       "d30": 237.6,
@@ -11,7 +11,7 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 549.0,
+      "d30": 548.6,
       "d7": 60.0,
       "h24": 2.4,
       "h6": 0.0,
@@ -54,7 +54,7 @@
     "bayovar": {
       "d30": 132.8,
       "d7": 121.0,
-      "h24": 13.4,
+      "h24": 13.0,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -1641,7 +1641,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
