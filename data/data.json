@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 03:46",
-  "updated": "6 dic 2026, 03:46 en Perú",
+  "generated_at_peru": "2026-12-06 04:01",
+  "updated": "6 dic 2026, 04:01 en Perú",
   "rain": {
     "piura": {
       "d30": 237.6,
@@ -11,7 +11,7 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 548.6,
+      "d30": 547.8,
       "d7": 60.0,
       "h24": 2.4,
       "h6": 0.0,
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 64.4,
       "d7": 37.4,
-      "h24": 4.4,
+      "h24": 3.4,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -54,7 +54,7 @@
     "bayovar": {
       "d30": 132.8,
       "d7": 121.0,
-      "h24": 12.8,
+      "h24": 12.4,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -64,63 +64,63 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.06,
-      "hum": 97.85,
-      "dew": 24.73,
-      "wind": 1.2,
+      "t": 25.0,
+      "hum": 97.79,
+      "dew": 24.66,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "03:10"
+      "time": "03:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.52,
-      "hum": 98.4,
+      "t": 23.5,
+      "hum": 98.6,
       "dew": 23.29,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:00"
+      "time": "03:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.3,
-      "hum": 94.1,
-      "dew": 25.31,
+      "t": 26.33,
+      "hum": 94.6,
+      "dew": 25.43,
       "wind": null,
       "rain": null,
-      "time": "03:00",
+      "time": "03:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.1,
+      "t": 24.07,
       "hum": 97.0,
       "dew": 23.6,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:30"
+      "time": "03:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.77,
-      "hum": 89.79,
-      "dew": 24.0,
+      "t": 25.79,
+      "hum": 90.16,
+      "dew": 24.09,
       "wind": 8.42,
       "rain": 0.0,
-      "time": "03:20"
+      "time": "03:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 15.22,
-      "hum": 90.59,
-      "dew": 13.71,
-      "wind": 1.2,
+      "t": 15.09,
+      "hum": 91.5,
+      "dew": 13.74,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "03:00"
+      "time": "03:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -141,8 +141,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-06T08:00:00.000Z",
-      "wind": "140° a 2 kt",
+      "obs": "2026-12-06T09:00:00.000Z",
+      "wind": "350° a 4 kt",
       "q": "Q1009"
     },
     {
@@ -173,20 +173,20 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 26,
-      "dew": 23,
-      "obs": "2026-12-06T08:00:00.000Z",
-      "wind": "40° a 4 kt",
+      "dew": 24,
+      "obs": "2026-12-06T09:00:00.000Z",
+      "wind": "20° a 3 kt",
       "q": "Q1008"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "🌧️",
-      "label": "Lluvia · RA",
+      "emoji": "🌦️",
+      "label": "Garúa · DZ",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-06T08:00:00.000Z",
-      "wind": "160° a 3 kt",
+      "obs": "2026-12-06T09:00:00.000Z",
+      "wind": "0° a 0 kt",
       "q": "Q1008"
     }
   ],
@@ -1641,14 +1641,12 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_latest": "ok",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
+    "radar_gif": "sin dato nuevo: <urlopen error [Errno -2] Name or service not known>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2270,7 +2268,5 @@
         "gmin": 25.8
       }
     ]
-  },
-  "radar_gif_updated": "2026-12-06T08:43:19+00:00",
-  "radar_png_updated": "2026-12-06T08:51:14+00:00"
+  }
 }
