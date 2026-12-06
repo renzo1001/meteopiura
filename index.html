@@ -109,34 +109,6 @@ footer a{color:#fff;font-weight:700}
 .dept-piura{background:#fbe9dd !important}
 .dept-piura td{font-weight:800;color:var(--navy)}
 .dept-tag{display:inline-block;background:var(--terra);color:#fff;font-size:.75rem;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
-/* ---- Ambiand: tarjetas con barras, sin tabla ---- */
-.ambiand-intro{background:#eef2fb;border:2px solid var(--navy);border-radius:10px;padding:10px 12px;font-size:.98rem;margin:0 0 10px}
-.ambiand-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.ambiand-legend span{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff}
-.ambiand-legend .lv1{background:var(--green)}
-.ambiand-legend .lv2{background:#E6A200;color:#3a2e00}
-.ambiand-legend .lv3{background:#F97316}
-.ambiand-legend .lv4{background:var(--red)}
-.ambiand-grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.ambiand-grid{grid-template-columns:1fr 1fr}}
-.ambiand-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
-.ambiand-card.piura{border:2px solid var(--terra);background:#fdf6f1}
-.ambiand-card h3{margin:0 0 8px;font-size:1.1rem;color:var(--navy)}
-.ambiand-card h3 .tag{display:inline-block;background:var(--terra);color:#fff;font-size:.72rem;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
-.ambiand-day{margin:7px 0}
-.ambiand-day .lbl{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
-.ambiand-day .lbl b{color:var(--navy)}
-.ambiand-day .lbl .val{font-weight:800;color:var(--navy);white-space:nowrap}
-.ambiand-bar{height:12px;background:#f0ead9;border-radius:999px;overflow:hidden;margin-top:3px}
-.ambiand-bar i{display:block;height:100%;border-radius:999px}
-.ambiand-bar i.lv1{background:var(--green)}
-.ambiand-bar i.lv2{background:#E6A200}
-.ambiand-bar i.lv3{background:#F97316}
-.ambiand-bar i.lv4{background:var(--red)}
-.ambiand-day.peak{background:#fbe9dd;border-radius:8px;padding:6px 8px;margin-left:-8px;margin-right:-8px}
-.ambiand-day.peak .lbl::after{content:"día más lluvioso";font-size:.72rem;font-weight:800;color:var(--terra);white-space:nowrap}
-.ambiand-sum{font-size:.95rem;margin:10px 0 0}
-.ambiand-sum b{color:var(--navy)}
 </style>
 <style id="skin">
 /* ===== Capa visual: no cambia pestañas, orden ni contenido ===== */
@@ -227,15 +199,6 @@ table.stack:has(#dengueDeptTable) thead{display:none}
 .forecastBody td.rain{position:relative;padding-bottom:12px!important;font-weight:700}
 .forecastBody td.rain::after{content:"";position:absolute;left:6px;bottom:3px;height:6px;border-radius:99px;width:calc(var(--w,0%) - 12px);min-width:4px;background:#1d78d6}
 .forecastBody td.rain.gfs::after{background:#0d9488}
-.forecastBody td.rain.ambiand::after{background:#C65D2E}
-.ambiand-intro{border:0;border-radius:14px;background:#eaf1fd}
-.ambiand-grid>*{min-width:0}
-.ambiand-card{border-radius:16px}
-.ambiand-day .lbl{flex-wrap:wrap}
-.ambiand-day .lbl .val{white-space:normal;text-align:right;margin-left:auto}
-.ambiand-day.peak{margin-left:0;margin-right:0}
-.ambiand-day.peak .lbl::after{flex-basis:100%}
-.ambiand-bar{height:14px}
 
 /* Fuentes y legal */
 #view-fuentes ol{list-style:none;padding:0;counter-reset:f}
@@ -273,10 +236,6 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
   .rainrow{gap:5px}
   .rainrow div{padding:8px 7px}
   .rainrow b{font-size:.96rem;white-space:nowrap}
-  .ambiand-card{padding:12px 9px}
-  .ambiand-day .lbl{font-size:.76rem;gap:4px}
-  .ambiand-day.peak{padding:6px 4px}
-  .ambiand-day{margin:6px 0}
 }
 </style>
 </head>
@@ -532,7 +491,6 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <div id="forecastCities"></div>
     <p class="zone-status" id="forecastStatus"></p>
     <p class="source" id="forecastSource">Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Consulta del 3 dic 2026, 16:30 en Piura. El pronóstico es por punto Piura (-5,19, -80,63), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.</p>
-    <p class="note"><b>Ambiand:</b> la columna muestra el rango de la mayor lluvia que podría caer ese día (máximo posible, no seguro que caiga eso). Solo para las ciudades que publica Ambiand y solo dentro de su publicación vigente (3–7 dic 2026); fuera de ahí, sin dato. Fuente: Ambiental Andina (@AmbiandPeru), post del 3 dic 2026, 22:43. <a href="https://x.com/AmbiandPeru/status/2128606070264222138" target="_blank" rel="noopener">Ver el post en X →</a> · <a href="https://x.com/AmbiandPeru" target="_blank" rel="noopener">Perfil de Ambiand →</a></p>
     <p class="note"><b>El pronóstico es por punto, no por distrito ni provincia.</b> Para Piura, Miraflores y Chulucanas la coordenada es la de la estación; para las demás ciudades es el punto de la ciudad, aproximado. ECMWF celda ~9 km, GFS 11–27 km.</p>
   </div>
 
@@ -545,12 +503,11 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
         <tr><td data-label="Modelo"><b>Dato real (base): UDEP Piura</b><br><span class="small">Lo que realmente llovió, medido en el pluviómetro. No es un modelo.</span></td><td data-label="30 días">199,4 mm</td><td data-label="Últimos 7 días">149,6 mm</td><td data-label="Días con lluvia">—</td></tr>
         <tr><td data-label="Modelo"><b>Modelo: ECMWF / ERA5</b><br><span class="small">Predicción (análisis del modelo).</span></td><td data-label="30 días">280,4 mm</td><td data-label="Últimos 7 días">173,6 mm</td><td data-label="Días con lluvia">21 días</td></tr>
         <tr><td data-label="Modelo"><b>Modelo: GFS</b><br><span class="small">Predicción (análisis del modelo).</span></td><td data-label="30 días">63,7 mm</td><td data-label="Últimos 7 días">21,9 mm</td><td data-label="Días con lluvia">9 días</td></tr>
-        <tr><td data-label="Modelo"><b>Modelo: Ambiand</b><br><span class="small">Rangos de máximo posible por día, no un valor único. Publica solo 5 días y solo desde el 3 dic 2026, así que no tiene total de 30 ni de 7 días en este periodo.</span></td><td data-label="30 días">sin dato</td><td data-label="Últimos 7 días">sin dato</td><td data-label="Días con lluvia">sin dato</td></tr>
       </tbody>
     </table>
     <p><b>En resumen: ganó ECMWF.</b> ECMWF sobreestima (280,4 frente a 199,4 mm), pero GFS subestima mucho más (63,7 mm) y se perdió el día fuerte: el 27 nov marcó 7,2 mm frente a 80,4 mm de ERA5. En temperatura máxima, GFS se desvía en promedio 1,3 °C de ERA5 y ECMWF 0,2 °C.</p>
     <div class="note"><b>¿Para qué lugar es el dato del modelo?</b> No es por distrito ni por provincia: es para un punto en Piura ciudad (-5,19, -80,63), con una celda de unos 9 km en ECMWF y 11–27 km en GFS, que cubre Piura y alrededores. Por eso la lluvia del modelo es un promedio de esa zona y la de la UDEP es lo que cayó justo en la estación.</div>
-    <p class="source">Cautela: esto compara el análisis de los modelos con lo observado, no el pronóstico emitido 24 horas antes. Para esa verificación exacta hay que guardar cada día el pronóstico. Fuentes: UDEP (observado), Open-Meteo / ERA5 y GFS (modelos), periodo 4 nov – 3 dic 2026. Ambiand publica rangos de máximo posible por día (no totales) y solo desde el 3 dic 2026, por eso no entra en la comparación mensual.</p>
+    <p class="source">Cautela: esto compara el análisis de los modelos con lo observado, no el pronóstico emitido 24 horas antes. Para esa verificación exacta hay que guardar cada día el pronóstico. Fuentes: UDEP (observado), Open-Meteo / ERA5 y GFS (modelos), periodo 4 nov – 3 dic 2026.</p>
   </div>
 </section>
 
@@ -570,8 +527,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
       <li><b>SENAMHI — Observatorio, clima actual.</b> Lluvia por hora (mm/h) de la estación automática más cercana a cada punto, con la hora de la lectura; solo se muestra si la estación está a menos de 10 km. API pública del Observatorio del SENAMHI.</li>
       <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia en ese momento). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
       <li><b>Open-Meteo — ECMWF IFS y GFS.</b> Pronóstico por punto Piura ciudad. <a href="https://open-meteo.com/" target="_blank" rel="noopener">open-meteo.com</a></li>
-      <li><b>Ambiand — Ambiental Andina.</b> Pronóstico diario en imagen, con tabla de montos máximos por ciudad. <a href="https://x.com/AmbiandPeru" target="_blank" rel="noopener">x.com/AmbiandPeru</a></li>
-      <li><b>Windy.com — satélite.</b> Vista de satélite (ECMWF) con Piura en el centro, incrustada gratis con el configurador oficial de Windy. La imagen es del momento y la línea de tiempo permite ver las últimas 24 horas y 1 hora adelante; el pronóstico se ve cambiando la capa a «Nubes» o «Lluvia, truenos». <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">windy.com</a></li>
+      <li><b>Windy.com — satélite.</b> Vista de satélite (ECMWF) con Piura en el centro, incrustada gratis con el configurador oficial de Windy. La imagen es del momento y la línea de tiempo permite ver las últimas 24 horas y 1 hora adelante; el pronóstico se ve al cambiar la capa a «Nubes» o «Lluvia, truenos». <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">windy.com</a></li>
       <li><b>SENAMHI.</b> Alertas oficiales de lluvia y ríos. <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">senamhi.gob.pe</a></li>
       <li><b>INDECI / COER Piura.</b> Alertas y umbrales de emergencia. Las alertas oficiales son de ellos, no de esta web.</li>
       <li><b>CDC-MINSA — Sala Situacional Diaria de Dengue.</b> Casos acumulados de dengue (confirmados + probables) por departamento, provincia y distrito, actualizada cada día laborable con corte a las 8:00 a. m. Los datos de las semanas recientes son provisionales.</li>
@@ -585,14 +541,14 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
     <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
     <p><b>Animación rápida del radar:</b> el GIF original de 3 h de la UDEP (91 imágenes, 1 por segundo) se aceleró a ~140 ms por imagen, unas 7 veces más rápido. Si el archivo acelerado no está disponible, se muestra el GIF original. La animación rápida se regenera cada 15 minutos a partir del GIF actual de la UDEP, para que no quede fosilizada. La etiqueta bajo el radar muestra la última actualización de cada imagen según la UDEP, en hora local de Perú. Cada imagen lleva además la hora de su versión en la dirección, para que el navegador no muestre una copia guardada antigua.</p>
-    <p><b>“¿Quién acertó más?”:</b> se compara el total de lluvia del análisis de cada modelo con el total del pluviómetro UDEP Piura en el mismo periodo. Ambiand no tiene total comparable en este periodo: da rangos de máximo posible por día y solo publica desde el 3 dic 2026.</p>
+    <p><b>“¿Quién acertó más?”:</b> se compara el total de lluvia del análisis de cada modelo con el total del pluviómetro UDEP Piura en el mismo periodo.</p>
     <h3>Glosario</h3>
     <p>1 mm de lluvia = 1 litro de agua por cada metro cuadrado. 1 m³/s = 1.000 litros por segundo pasando por ese punto. msnm = metros sobre el nivel del mar (altura del agua en la presa). MMC = millones de metros cúbicos.</p>
     <h3>Ubicaciones de las estaciones UDEP</h3>
     <p>UDEP Piura (Piura, Piura) · Chávez (Chulucanas, Morropón): carretera Piura–Chulucanas km 35, cerca de Recreo, -5,137359, -80,305831, CP 20300 · Paita (Paita, Paita) · Morropón (Morropón, Morropón) · Negritos (La Brea, Talara) · Huancabamba (Huancabamba, Huancabamba) · Bayóvar (Sechura, Sechura).</p>
     <p class="source">Esta web es solo para consulta. Ante una emergencia, sigue las indicaciones de SENAMHI, INDECI y COER Piura.</p>
     <h3>Aviso legal</h3>
-    <p>MeteoPiura es una web informativa y no oficial. No pertenece a SENAMHI, INDECI, UDEP, GORE Piura, NOAA ni Ambiand. Los datos pertenecen a sus fuentes y se muestran con su crédito y su enlace; no se presentan como propios. Los datos pueden tener retrasos o errores y no sustituyen los avisos oficiales: ante una emergencia, sigue siempre las indicaciones de SENAMHI, INDECI y COER Piura. Esta web no recoge datos personales, no usa cookies de seguimiento y no muestra publicidad.</p>
+    <p>MeteoPiura es una web informativa y no oficial. No pertenece a SENAMHI, INDECI, UDEP, GORE Piura ni NOAA. Los datos pertenecen a sus fuentes y se muestran con su crédito y su enlace; no se presentan como propios. Los datos pueden tener retrasos o errores y no sustituyen los avisos oficiales: ante una emergencia, sigue siempre las indicaciones de SENAMHI, INDECI y COER Piura. Esta web no recoge datos personales, no usa cookies de seguimiento y no muestra publicidad.</p>
   </div>
 </section>
 
@@ -600,16 +556,16 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
 <section class="view" id="view-legal">
   <div class="card">
     <h2>⚖️ Aviso legal</h2>
-    <p>MeteoPiura es una web informativa y no oficial. No pertenece a SENAMHI, INDECI, UDEP, GORE Piura, NOAA ni Ambiand.</p>
+    <p>MeteoPiura es una web informativa y no oficial. No pertenece a SENAMHI, INDECI, UDEP, GORE Piura ni NOAA.</p>
     <p>Los datos pertenecen a sus fuentes y se muestran con su crédito y su enlace; no se presentan como propios. Los datos pueden tener retrasos o errores y no sustituyen los avisos oficiales: ante una emergencia, sigue siempre las indicaciones de SENAMHI, INDECI y COER Piura.</p>
     <p>Esta web no recoge datos personales, no usa cookies de seguimiento y no muestra publicidad.</p>
-    <p class="source">Fuente: UDEP / ECRMM, GORE Piura, NOAA, Open-Meteo, ECMWF, GFS y Ambiand. Ver 📚 Fuentes y método.</p>
+    <p class="source">Fuente: UDEP / ECRMM, GORE Piura, NOAA, Open-Meteo, ECMWF y GFS. Ver 📚 Fuentes y método.</p>
   </div>
 </section>
 </main>
 <footer>
   <p><b>Contacto y sugerencias</b><br>Renzo García Farfán<br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg> Instagram: <a href="https://www.instagram.com/renzo.phd/" target="_blank" rel="noopener">@renzo.phd</a><br><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">in</text></svg> LinkedIn: <a href="https://www.linkedin.com/in/renzogarciafarfan/" target="_blank" rel="noopener">Renzo García Farfán</a><br><svg width="16" height="16" viewBox="0 0 24 24" fill="#24292f" style="vertical-align:-3px"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> Código de esta web en GitHub: <a href="https://github.com/renzo1001/meteopiura" target="_blank" rel="noopener">renzo1001/meteopiura</a></p>
-  <p class="small" style="color:#cdd6ea">MeteoPiura · Datos de UDEP, GORE Piura, NOAA, Open-Meteo, Ambiand y Windy. · Diseñada y gestionada automáticamente por Muse AI y Claude.</p>
+  <p class="small" style="color:#cdd6ea">MeteoPiura · Datos de UDEP, GORE Piura, NOAA, Open-Meteo y Windy. · Diseñada y gestionada automáticamente por Muse AI y Claude.</p>
 </footer>
 <script>
 /* ===== Datos foto 3 dic 2026 (se usan si data/data.json no existe) ===== */
@@ -757,19 +713,6 @@ const SNAPSHOT = {
     {day:"Jue 3 dic", ecmwf:7.4, gfs:0.3, emax:31.7, emin:25.4, gmax:32.6, gmin:26.7},
     {day:"Vie 4 dic", ecmwf:14.7, gfs:0.8, emax:31.2, emin:24.5, gmax:32.9, gmin:26.8},
     {day:"Sáb 5 dic", ecmwf:21.3, gfs:2.5, emax:30.4, emin:24.2, gmax:31.6, gmin:26.1}
-  ],
-  ambiand: [
-    ["Piura","<2","10–20","6–18","30–60","<6"],
-    ["Sullana","<6","20–45","10–20","30–60","<2"],
-    ["Tambogrande","10–20","25–50","25–50","70–120","3–15"],
-    ["Chulucanas","10–20","30–60","40–80",">120","10–20"],
-    ["Paita","<1","3–15","<3","5–12","<1"],
-    ["Ayabaca","20–40","50–100","40–80","25–50","<2"],
-    ["Talara","<1","20–35","5–12","3–15","<1"],
-    ["Máncora","20–45","20–35","20–40","6–18","<1"],
-    ["Tumbes","40–80","15–25","20–40","20–35","<1"],
-    ["Olmos","<4","25–50","40–80","20–40","<3"],
-    ["Chiclayo","<1","<4","4–11","<1","<1"]
   ],
   /* Lluvia diaria del SENAMHI. En vivo viene de data.json (API del
      Observatorio, todas las estaciones que reportaron); este bloque
@@ -1368,12 +1311,9 @@ function renderForecast(){
   const rowsHTML = key => {
     const rows = DATA.forecasts[key];
     const z = FORECAST_ZONES[key];
-    if(!rows || !rows.length) return `<tr><td data-label="Día" colspan="6"><b>Sin pronóstico guardado para esta zona todavía.</b> Elige otra zona o vuelve a intentarlo más tarde; no se muestra un dato inventado.</td></tr>`;
+    if(!rows || !rows.length) return `<tr><td data-label="Día" colspan="5"><b>Sin pronóstico guardado para esta zona todavía.</b> Elige otra zona o vuelve a intentarlo más tarde; no se muestra un dato inventado.</td></tr>`;
     return rows.map(f=>{
-      const ar = ambiandRangeFor(z.name, f.day);
-      const cell = ar===null ? "sin dato" : ambiandCellText(ar);
-      const amax = ar===null ? "" : ` data-ambmax="${ambiandMax(ar)}"`;
-      return `<tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS">${fmtVal(f.gfs,"mm")}</td><td data-label="Ambiand"${amax}>${cell}</td>
+      return `<tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS">${fmtVal(f.gfs,"mm")}</td>
       <td data-label="Máx/mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx/mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`;
     }).join("");
   };
@@ -1381,58 +1321,12 @@ function renderForecast(){
     const z = FORECAST_ZONES[key];
     return `<h3>📍 ${z.name}</h3>
     <p>${nowLine(key)}</p>
-    <table class="stack"><thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Ambiand (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
+    <table class="stack"><thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
     <tbody class="forecastBody" data-zone="${key}">${rowsHTML(key)}</tbody></table>`;
   }).join("");
   const src = document.getElementById("forecastSource");
   src.textContent = "Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Pronóstico por punto para cada ciudad de la provincia (coordenada de la estación en Piura, Miraflores y Chulucanas; punto de la ciudad, aproximado, en las demás), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.";
   updateSharePronostico();
-}
-function ambiandMax(r){
-  /* Valor mayor del rango: "<2" vale 2, "10–20" vale 20, ">120" vale 121
-     (más que 120, para que Chulucanas quede primera al ordenar). */
-  const s = String(r).trim();
-  const n = parseFloat(s.replace(/[<>]/g,"").split(/[–-]/).pop());
-  if(s.startsWith(">")) return n + 1;
-  return n;
-}
-function ambiandLevel(max){
-  if(max < 5) return "lv1";
-  if(max <= 20) return "lv2";
-  if(max <= 50) return "lv3";
-  return "lv4";
-}
-function ambiandText(r){
-  const s = String(r).trim();
-  if(s.startsWith(">")) return "más de " + s.slice(1) + " mm en 24 h";
-  if(s.startsWith("<")) return "menos de " + s.slice(1) + " mm en 24 h";
-  return "hasta " + s + " mm en 24 h";
-}
-/* Días de la publicación vigente de Ambiand (3–7 dic 2026). Al transcribir
-   una publicación nueva, actualizar esta lista junto con DATA.ambiand. */
-const AMBIAND_DAYS = [{d:3,m:12},{d:4,m:12},{d:5,m:12},{d:6,m:12},{d:7,m:12}];
-function ambiandRangeFor(city, dayStr){
-  const row = (DATA.ambiand||[]).find(r=>r[0]===city);
-  if(!row) return null;
-  let dnum, mon;
-  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dayStr||"");
-  if(iso){ dnum = +iso[3]; mon = +iso[2]; }
-  else {
-    const mt = /(\d{1,2})\s+([a-záéíóú]{3})/i.exec(dayStr||"");
-    if(!mt) return null;
-    dnum = +mt[1];
-    mon = {"ene":1,"feb":2,"mar":3,"abr":4,"may":5,"jun":6,"jul":7,"ago":8,"sep":9,"set":9,"oct":10,"nov":11,"dic":12}[mt[2].toLowerCase().replace(".","")];
-    if(!mon) return null;
-  }
-  const idx = AMBIAND_DAYS.findIndex(x=>x.d===dnum && x.m===mon);
-  if(idx<0) return null;
-  return row[idx+1] || null;
-}
-function ambiandCellText(r){
-  const s = String(r).trim();
-  if(s.startsWith(">")) return "más de " + s.slice(1) + " mm";
-  if(s.startsWith("<")) return "menos de " + s.slice(1) + " mm";
-  return s + " mm";
 }
 function fillForecastProv(){
   /* Provincias con punto de pronóstico en el departamento actual. La
@@ -1751,11 +1645,6 @@ fetchForecastZone("piura");
       $$("tr",tb).forEach((tr,i)=>{
         const f=rows[i]; if(!f) return;
         [f.ecmwf,f.gfs].forEach((v,j)=>{ const td=tr.children[j+1]; td.classList.add("rain"); if(j) td.classList.add("gfs"); td.style.setProperty("--w",((v||0)/m*100)+"%"); });
-        const amb=tr.children[3];
-        if(amb && amb.dataset.ambmax!==undefined && amb.dataset.ambmax!==""){
-          amb.classList.add("rain","ambiand");
-          amb.style.setProperty("--w",Math.min(100,(+amb.dataset.ambmax||0)/m*100)+"%");
-        }
       });
     });
   }
