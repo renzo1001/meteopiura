@@ -163,8 +163,6 @@ main{padding-top:14px;overflow-x:clip}
 /* Lluvia */
 #rainGrid .station{border-top:5px solid #cbd5e1}
 #rainGrid .station.wet{border-top-color:#1d78d6;background:linear-gradient(180deg,#eaf5ff,#fbfdff 60%)}
-#rainNow .station{border-top:5px solid #cbd5e1}
-#rainNow .station.wet{border-top-color:#1d78d6;background:linear-gradient(180deg,#eaf5ff,#fbfdff 60%)}
 #rainGrid .big{font-size:2.5rem}
 .rainrow{grid-template-columns:repeat(3,1fr)}
 .rainrow div{background:#eef4fb;border-radius:12px;padding:9px 8px;position:relative;overflow:hidden}
@@ -308,9 +306,9 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <p class="small" id="rainDataUdep">Datos UDEP: <span class="rain-updated">foto del 3 dic 2026, 17:30–18:00 en Perú</span>. Al abrir la página se intenta actualizar en vivo desde la UDEP.</p>
     <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia diaria acumulada.</p>
     <p class="share-row" id="rainShareRow"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
-    <div id="rainNow"></div>
     <div class="grid" id="rainGrid"></div>
     <p class="source" id="rainSourceSenamhi">Fuente SENAMHI: SENAMHI Perú.</p>
+    <p class="source" id="rainNowSource" style="display:none">Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra si está a menos de 10 km.</p>
   </div>
 
 
@@ -575,7 +573,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <h3>Método</h3>
     <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
     <p><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y la fecha real se muestra en cada ficha. Las estaciones se ordenan por nombre (A-Z). Si una estación tiene dos sensores, se muestra el mayor valor, que es el que usa la infografía diaria del SENAMHI.</p>
-    <p><b>¿Llueve ahora? (SENAMHI):</b> lluvia por hora (mm/h) en este momento, de la estación automática más cercana a cada punto; las lecturas llegan cada hora con poco retraso. Solo se muestra el punto si su estación está a menos de 10 km; si está más lejos, se dice «sin estación cercana». No es el acumulado del día: para el total del día están las fichas de abajo.</p>
+    <p><b>¿Llueve ahora? (SENAMHI):</b> lluvia por hora (mm/h) en este momento, de la estación automática más cercana a cada punto; las lecturas llegan cada hora con poco retraso. Solo se muestra el punto si su estación está a menos de 10 km; si está más lejos, se dice «sin estación cercana». No es el acumulado del día: el total del día está en las fichas de lluvia de la misma cuadrícula.</p>
     <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es un 20 % más que el mayor entre el promedio y el valor más alto del periodo que muestra el gráfico. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE). Las presas San Lorenzo (Piura) y Tinajones (Lambayeque) tienen su propio gráfico de volumen guardado de los últimos 7 días, con la línea de su capacidad útil máxima.</p>
     <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (4 dic frente a 3 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
@@ -823,15 +821,17 @@ const fmt = v => (v===null||v===undefined) ? "sin dato" : (Math.round(v*10)/10).
 const fmtSen = v => (v===null||v===undefined) ? "No hay datos" : fmt(v);
 function renderRain(){
   /* UDEP en vivo (solo Piura) + SENAMHI de ayer (departamento actual),
-     en la misma cuadrícula y con la misma ficha, ordenadas por nombre
-     de estación (A-Z, sin distinguir tildes ni mayúsculas). El filtro
-     de provincia (RAIN_PROV) se aplica a ambas: en `loc`
-     ("distrito, provincia"), la provincia es la parte después de la
-     coma. */
+     en la misma cuadrícula y con la misma ficha, más las tarjetas de
+     lluvia por hora ("¿Llueve ahora?") en esa misma cuadrícula: todo
+     en un solo bloque (a pedido de Renzo, 6 dic 2026). Orden: UDEP
+     Piura, Piura y Miraflores primero, el resto por nombre de estación
+     (A-Z, sin distinguir tildes ni mayúsculas). El filtro de provincia
+     (RAIN_PROV) se aplica a todas: en `loc` ("distrito, provincia"),
+     la provincia es la parte después de la coma. */
   const provOk = s => !RAIN_PROV || normProv(provOf(s.loc)) === RAIN_PROV;
   const byName = (a,b) => a.name.localeCompare(b.name, "es", {sensitivity:"base"});
   const cards = [];
-  if(RAIN_DEPT==="Piura") STATION_ORDER.filter(k=>DATA.rain[k]).map(k=>({key:k, s:DATA.rain[k]})).filter(({s})=>provOk(s)).forEach(({key,s})=>cards.push({name:s.name, html:`
+  if(RAIN_DEPT==="Piura") STATION_ORDER.filter(k=>DATA.rain[k]).map(k=>({key:k, s:DATA.rain[k]})).filter(({s})=>provOk(s)).forEach(({key,s})=>cards.push({name:s.name, pin: key==="piura" ? 0 : undefined, html:`
     <div class="card station" data-key="${key}" style="margin:0"><h3>📍 ${s.name} (${s.loc})</h3>
     ${s.nodata ? `<p><b>Sin pluviómetro.</b> Esta estación no mide lluvia: se muestra “sin dato”, no un cero.</p>` : `
     <p><span class="big">${fmt(s.h6)}</span><br><span class="small">últimas 6 h</span></p>
@@ -858,7 +858,13 @@ function renderRain(){
       <div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>
       <div><b>${s.mm>0?"🌧️":"☁️"}</b><span>${s.mm>0?"ha llovido":"sin lluvia"}</span></div>
     </div></div>`}));
-  cards.sort(byName);
+  /* "¿Llueve ahora?" (SENAMHI, clima actual): las tarjetas de lluvia
+     por hora van en la MISMA cuadrícula que las fichas diarias (a pedido
+     de Renzo, 6 dic 2026): UDEP Piura, Piura y Miraflores van primero,
+     el resto en orden alfabético. */
+  const now = nowCards();
+  now.forEach(c=>cards.push(c));
+  cards.sort((a,b)=>((a.pin===undefined?99:a.pin)-(b.pin===undefined?99:b.pin)) || byName(a,b));
   const grid = document.getElementById("rainGrid");
   if(!cards.length){
     const anyInDept = (RAIN_DEPT==="Piura" && STATION_ORDER.some(k=>DATA.rain[k])) || (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).some(s=>s.dept===RAIN_DEPT);
@@ -879,34 +885,34 @@ function renderRain(){
   if(src && DATA.senamhi) src.textContent = (RAIN_DEPT==="Piura" ? "Fuentes: UDEP / ECRMM, api/latest y api/historical (lluvia) — Paita no tiene pluviómetro: se muestra “sin dato”, no un cero falso — y " : "Fuente SENAMHI: ") + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a revisión y validación." + (DATA.senamhi.api ? " Se muestran todas las estaciones que reportaron ese día; si una estación no aparece, es que no reportó." : " El SENAMHI publica cada día solo las estaciones con más lluvia: si una estación no aparece, no significa que no lloviera.");
   const dl = document.getElementById("rainDataSenamhi");
   if(dl && DATA.senamhi) dl.textContent = "Datos SENAMHI: lluvia del " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
+  const ns = document.getElementById("rainNowSource");
+  if(ns) ns.style.display = now.length ? "" : "none";
   updateShareLluvia();
-  renderNow();
 }
-function renderNow(){
+function nowCards(){
   /* "¿Llueve ahora?" (SENAMHI, clima actual): lluvia por hora (mm/h)
      de la estación automática más cercana a cada punto clave, solo si
-     está a menos de 10 km. No es el acumulado del día. Sale en tarjetas,
-     igual que las fichas de lluvia, y respeta el filtro de departamento
-     Y provincia: cada punto sale en su provincia (la provincia del punto
-     es la de su zona de pronóstico). Los decimales se escriben con coma
-     a mano: toLocaleString("es-PE") da punto en estos navegadores. */
-  const el = document.getElementById("rainNow");
+     está a menos de 10 km. No es el acumulado del día. Devuelve las
+     tarjetas para la misma cuadrícula que las fichas diarias: Piura y
+     Miraflores van primero (pin 1 y 2), tras UDEP Piura (pin 0).
+     Respeta el filtro de departamento Y provincia: cada punto sale en
+     su provincia (la provincia del punto es la de su zona de
+     pronóstico). Los decimales se escriben con coma a mano:
+     toLocaleString("es-PE") da punto en estos navegadores. */
   const provOfZone = p => normProv(provOf((FORECAST_ZONES[p.zone]||{}).loc||""));
   const pts = (DATA.senamhi_now && DATA.senamhi_now.points ? DATA.senamhi_now.points : []).filter(p=>p.dept===RAIN_DEPT && provOfZone(p)===RAIN_PROV);
-  if(!el){ return; }
-  if(!pts.length){ el.innerHTML = ""; return; }
   const fmtH = v => (Math.round(v*10)/10).toFixed(1).replace(".", ",");
-  const cards = pts.map(p=>{
-    if(!p.near) return `<div class="card station" style="margin:0"><h3>📍 ${p.name}</h3>
-    <p><b>Sin estación cercana.</b><br><span class="small">La más próxima (${p.station}) está a ${fmtH(p.distance_km)} km.</span></p></div>`;
-    if(p.mm_h === null || p.mm_h === undefined) return `<div class="card station" style="margin:0"><h3>📍 ${p.name}</h3>
-    <p><b>Sin dato.</b><br><span class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</span></p></div>`;
+  return pts.map(p=>{
+    const pin = p.name==="Piura" ? 1 : p.name==="Miraflores" ? 2 : undefined;
+    if(!p.near) return {name:p.name, pin, html:`<div class="card station" style="margin:0"><h3>📍 ${p.name}</h3>
+    <p><b>Sin estación cercana.</b><br><span class="small">La más próxima (${p.station}) está a ${fmtH(p.distance_km)} km.</span></p></div>`};
+    if(p.mm_h === null || p.mm_h === undefined) return {name:p.name, pin, html:`<div class="card station" style="margin:0"><h3>📍 ${p.name}</h3>
+    <p><b>Sin dato.</b><br><span class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</span></p></div>`};
     const raining = p.mm_h > 0;
-    return `<div class="card station${raining?" wet":""}" style="margin:0"><h3>${raining?"🌧️":"☁️"} ${p.name}</h3>
+    return {name:p.name, pin, html:`<div class="card station${raining?" wet":""}" style="margin:0"><h3>${raining?"🌧️":"☁️"} ${p.name}</h3>
     <p><span class="big">${fmtH(p.mm_h)} mm/h</span><br><span class="small">${raining?"llueve ahora":"sin lluvia ahora"}</span></p>
-    <p class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</p></div>`;
-  }).join("");
-  el.innerHTML = `<h3>🌧️ ¿Llueve ahora?</h3><div class="grid">${cards}</div><p class="source">Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra si está a menos de 10 km.</p>`;
+    <p class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</p></div>`};
+  });
 }
 function renderTemp(){
   document.getElementById("tempGrid").innerHTML = STATION_ORDER.filter(k=>DATA.temp[k]).filter(k=>!TEMP_PROV || normProv(provOf(DATA.temp[k].loc))===TEMP_PROV).map(k=>DATA.temp[k]).map(s=>`
