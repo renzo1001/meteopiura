@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 18:01",
-  "updated": "6 dic 2026, 18:01 en Perú",
+  "generated_at_peru": "2026-12-06 18:15",
+  "updated": "6 dic 2026, 18:15 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 549.4,
-      "d7": 61.8,
-      "h24": 2.0,
-      "h6": 1.6,
+      "d30": 581.6,
+      "d7": 94.0,
+      "h24": 34.2,
+      "h6": 33.8,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.97,
-      "hum": 86.6,
-      "dew": 22.61,
+      "t": 24.39,
+      "hum": 93.9,
+      "dew": 23.37,
       "wind": 0.0,
-      "rain": 1.6,
-      "time": "17:30"
+      "rain": 33.8,
+      "time": "18:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.97,
-      "hum": 85.8,
-      "dew": 26.38,
+      "t": 28.52,
+      "hum": 88.0,
+      "dew": 26.37,
       "wind": null,
       "rain": null,
-      "time": "17:30",
+      "time": "18:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -105,22 +105,22 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.71,
-      "hum": 84.69,
-      "dew": 25.91,
-      "wind": 24.05,
+      "t": 28.02,
+      "hum": 85.79,
+      "dew": 25.45,
+      "wind": 25.25,
       "rain": 0.0,
-      "time": "17:20"
+      "time": "17:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.9,
-      "hum": 62.08,
-      "dew": 15.27,
-      "wind": 0.0,
+      "t": 21.46,
+      "hum": 69.95,
+      "dew": 15.77,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "17:30"
+      "time": "18:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -150,10 +150,10 @@
       "code": "SPME",
       "emoji": "☀️",
       "label": "Soleado · Sin lluvia",
-      "t": 30,
-      "dew": 25,
-      "obs": "2026-12-06T22:00:00.000Z",
-      "wind": "330° a 5 kt",
+      "t": 29,
+      "dew": 24,
+      "obs": "2026-12-06T23:00:00.000Z",
+      "wind": "320° a 6 kt",
       "q": "Q1006"
     },
     {
@@ -183,10 +183,10 @@
       "code": "SPRU",
       "emoji": "☀️",
       "label": "Soleado · Sin lluvia",
-      "t": 29,
+      "t": 28,
       "dew": 25,
-      "obs": "2026-12-06T22:00:00.000Z",
-      "wind": "170° a 11 kt",
+      "obs": "2026-12-06T23:00:00.000Z",
+      "wind": "160° a 10 kt",
       "q": "Q1006"
     }
   ],
@@ -2690,6 +2690,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T22:57:41+00:00",
-  "radar_png_updated": "2026-12-06T23:06:24+00:00"
+  "radar_gif_updated": "2026-12-06T23:12:57+00:00",
+  "radar_png_updated": "2026-12-06T23:21:24+00:00"
 }
