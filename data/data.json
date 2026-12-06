@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-06 09:17",
-  "updated": "6 dic 2026, 09:17 en Perú",
+  "generated_at_peru": "2026-12-06 09:31",
+  "updated": "6 dic 2026, 09:31 en Perú",
   "rain": {
     "piura": {
       "d30": 237.4,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.72,
-      "hum": 89.51,
-      "dew": 24.88,
+      "t": 27.77,
+      "hum": 85.9,
+      "dew": 25.22,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "08:40"
+      "time": "09:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.45,
-      "hum": 78.7,
-      "dew": 23.44,
-      "wind": 12.02,
+      "t": 28.35,
+      "hum": 76.38,
+      "dew": 23.82,
+      "wind": 7.21,
       "rain": 0.0,
-      "time": "08:50"
+      "time": "09:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -1643,7 +1643,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
-    "openmeteo": "ok (13 de 13 zonas)",
+    "openmeteo": "ok (12 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia",
     "radar_gif": "ok",
@@ -2271,6 +2271,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-06T14:18:54+00:00",
-  "radar_png_updated": "2026-12-06T14:21:17+00:00"
+  "radar_gif_updated": "2026-12-06T14:34:09+00:00",
+  "radar_png_updated": "2026-12-06T14:36:18+00:00"
 }
