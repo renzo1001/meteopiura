@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 00:50",
-  "updated": "7 dic 2026, 00:50 en Perú",
+  "generated_at_peru": "2026-12-07 01:05",
+  "updated": "7 dic 2026, 01:05 en Perú",
   "rain": {
     "piura": {
       "d30": 238.2,
@@ -36,18 +36,18 @@
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 65.0,
-      "d7": 38.0,
-      "h24": 0.6,
-      "h6": 0.6,
+      "d30": 65.2,
+      "d7": 38.2,
+      "h24": 0.8,
+      "h6": 0.8,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 105.0,
-      "d7": 60.2,
-      "h24": 1.4,
-      "h6": 1.4,
+      "d30": 105.8,
+      "d7": 61.0,
+      "h24": 2.2,
+      "h6": 2.2,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.87,
-      "hum": 94.9,
-      "dew": 27.02,
+      "t": 28.12,
+      "hum": 91.5,
+      "dew": 26.64,
       "wind": null,
       "rain": null,
-      "time": "00:30",
+      "time": "01:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.66,
-      "hum": 87.31,
-      "dew": 25.39,
+      "t": 27.4,
+      "hum": 89.51,
+      "dew": 25.56,
       "wind": 6.01,
-      "rain": 0.0,
-      "time": "00:20"
+      "rain": 0.2,
+      "time": "00:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -121,16 +121,6 @@
       "wind": 0.0,
       "rain": 0.0,
       "time": "00:30"
-    },
-    "bayovar": {
-      "name": "Bayóvar",
-      "loc": "Sechura, Sechura",
-      "t": 25.24,
-      "hum": null,
-      "dew": null,
-      "wind": null,
-      "rain": null,
-      "time": "01:00"
     }
   },
   "metar": [
@@ -139,11 +129,11 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
-      "dew": 26,
-      "obs": "2026-12-07T05:00:00.000Z",
-      "wind": "90° a 3 kt",
-      "q": "Q1010"
+      "t": 26,
+      "dew": 25,
+      "obs": "2026-12-07T06:00:00.000Z",
+      "wind": "110° a 4 kt",
+      "q": "Q1009"
     },
     {
       "city": "Tumbes",
@@ -174,8 +164,8 @@
       "label": "Lluvia · -RA",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-07T05:00:00.000Z",
-      "wind": "160° a 5 kt",
+      "obs": "2026-12-07T06:00:00.000Z",
+      "wind": "70° a 3 kt",
       "q": "Q1009"
     },
     {
@@ -185,8 +175,8 @@
       "label": "Soleado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "obs": "2026-12-07T05:00:00.000Z",
-      "wind": "150° a 8 kt",
+      "obs": "2026-12-07T06:00:00.000Z",
+      "wind": "140° a 7 kt",
       "q": "Q1009"
     }
   ],
@@ -2781,6 +2771,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T05:50:42+00:00",
-  "radar_png_updated": "2026-12-07T05:54:29+00:00"
+  "radar_gif_updated": "2026-12-07T06:05:57+00:00",
+  "radar_png_updated": "2026-12-07T06:09:29+00:00"
 }
