@@ -255,3 +255,7 @@ details.meta-details table{margin-top:8px}
 @media(min-width:640px){.windy-frame{height:450px}}
 /* El ⓘ de METAR ocupa todo el ancho de la tarjeta */
 #metarGrid .station details{grid-column:1/-1}
+
+.flow-card .loc,.card .loc{font-size:.85rem;color:var(--muted);margin:2px 0 8px}
+.tl-list{margin:6px 0 4px;padding-left:20px}
+.tl-list li{margin:4px 0;line-height:1.45}
