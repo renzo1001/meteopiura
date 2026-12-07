@@ -133,12 +133,12 @@ main{padding-top:14px;overflow-x:clip}
 .note{border-radius:14px}
 
 /* Lluvia */
-#rainGrid .station{border-top:5px solid #cbd5e1}
-#rainGrid .station.wet{border-top-color:#1d78d6;background:linear-gradient(180deg,#eaf5ff,#fbfdff 60%)}
-#rainGrid .big{font-size:2.5rem}
+#rainGrid .station,#nowGrid .station{border-top:5px solid #cbd5e1}
+#rainGrid .station.wet,#nowGrid .station.wet{border-top-color:#1d78d6;background:linear-gradient(180deg,#eaf5ff,#fbfdff 60%)}
+#rainGrid .big,#nowGrid .big{font-size:2.5rem}
 .rainrow{grid-template-columns:repeat(3,1fr)}
 .rainrow div{background:#eef4fb;border-radius:12px;padding:9px 8px;position:relative;overflow:hidden}
-.rainrow div:nth-child(4){grid-column:1/-1;display:flex;align-items:center;gap:8px;background:#f4f6f9}
+.rainrow div.rain-ind{grid-column:1/-1;display:flex;align-items:center;gap:8px;background:#f4f6f9}
 .rainrow b{font-size:1.05rem}
 .rainrow i.meter{position:absolute;left:0;bottom:0;height:4px;background:#1d78d6}
 
@@ -169,6 +169,9 @@ main{padding-top:14px;overflow-x:clip}
 .flow-card{border-radius:18px;border:1px solid var(--line);border-top:6px solid #94a3b8;background:#fbfdff;padding:14px;min-width:0}
 .river-grid>*{min-width:0}
 .flow-card.s-g{border-top-color:#22a559}.flow-card.s-y{border-top-color:#eab308;background:#fffdf0}.flow-card.s-o{border-top-color:#f97316;background:#fff8f1}.flow-card.s-r{border-top-color:#dc2626;background:#fff5f5}
+.flow-sub h4{margin:10px 0 2px;font-size:.95rem;color:var(--navy)}
+.flow-sub p{margin:4px 0}
+.flow-sub + .flow-sub{border-top:1px dashed var(--line);padding-top:4px}
 .flow-big{font-size:2.4rem}
 .gauge{position:relative;display:flex;height:12px;border-radius:99px;margin:8px 0 12px}
 .gauge b{display:block;height:100%}.gauge b:first-of-type{border-radius:99px 0 0 99px}.gauge b:last-of-type{border-radius:0 99px 99px 0}
@@ -226,7 +229,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
 @media(max-width:639px){
   header{padding:12px 16px 26px}
   h1{font-size:1.8rem}
-  #rainGrid .station{padding:14px 12px}
+  #rainGrid .station,#nowGrid .station{padding:14px 12px}
   .rainrow{gap:5px}
   .rainrow div{padding:8px 7px}
   .rainrow b{font-size:.96rem;white-space:nowrap}
@@ -265,9 +268,15 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <p class="small" id="rainDataUdep">Datos UDEP: <span class="rain-updated">foto del 3 dic 2026, 17:30–18:00 en Perú</span>. Al abrir la página se intenta actualizar en vivo desde la UDEP.</p>
     <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia diaria acumulada.</p>
     <p class="share-row" id="rainShareRow"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
+    <h3>🌧️ Lluvia ahora (en vivo)</h3>
+    <p>Intensidad de lluvia en este momento, en milímetros por hora (mm/h). No es lo que ha llovido hoy: es lo fuerte que llueve ahora mismo, medido por la estación automática más cercana a cada lugar.</p>
+    <div class="grid" id="nowGrid"></div>
+    <p class="source" id="rainNowSource" style="display:none">Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra el valor si está a menos de 10 km.</p>
+    <h3>🌧️ Lluvia acumulada — totales diarios</h3>
+    <p>Acumulados de lluvia. Las tarjetas UDEP muestran ventanas móviles hasta ahora (últimas 6 h, 24 h, 7 d y 30 d); las del SENAMHI muestran el total del día publicado, de 07:00 a 07:00, con sus acumulados de 7 y 30 días.</p>
+    <p class="small" id="dailyDateLine"></p>
     <div class="grid" id="rainGrid"></div>
     <p class="source" id="rainSourceSenamhi">Fuente SENAMHI: SENAMHI Perú.</p>
-    <p class="source" id="rainNowSource" style="display:none">Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra si está a menos de 10 km.</p>
   </div>
 
 
@@ -338,8 +347,8 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
   <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez bajó del umbral rojo y está en naranja (1.174,27 m³/s, 7 dic 13:00).</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo.</p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche sigue por debajo del umbral amarillo (2,59 m en Puchaca, 7 dic 06:00) y el Chancay-Lambayeque sigue bajo (68,06 m³/s en Cirato, 7 dic 06:00).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes sigue por debajo del amarillo en El Tigre (556,84 m³/s, 7 dic 07:00) y en Cabo Inga (552,89 m³/s, 6 dic 14:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p></div>
   <div class="card" data-dept="piura">
     <h2>🌊 Río Piura — caudal en m³/s</h2>
-    <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. El número grande es la última hora de PHISIS (SENAMHI), con su fecha y hora; el dato diario del GORE queda como etiqueta debajo. En la ciudad, la estación de PHISIS se llama Puente Eguiguren, no Sánchez Cerro.</p>
-    <p class="small">Dato del informe del lunes 7 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
+    <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Cada tarjeta separa dos datos: la última hora de PHISIS (SENAMHI) y el informe diario del GORE, cada uno con su fecha. En la ciudad, la estación de PHISIS se llama Puente Eguiguren, no Sánchez Cerro.</p>
+    <p class="small" id="goreReportDate">Dato del informe del lunes 7 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
     <div class="river-grid" id="piuraRivers"></div>
     <p class="source">Fuente: GORE Piura, datosh.</p>
   </div>
@@ -509,7 +518,7 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
 <section class="view" id="view-fuentes">
   <div class="card">
     <h2>📚 Fuentes y método</h2>
-    <p>Todo dato de esta web tiene fecha, hora y fuente. Si una fuente está en blanco, se muestra “sin dato”, no se inventa.</p>
+    <p>Todo dato de esta web tiene fecha, hora y fuente. Cuando una estación no reporta, se dice «sin reportar»; cuando una fuente no publica un dato, ese dato no aparece (no se muestra un «No hay datos» en su lugar). Nada se inventa.</p>
     <h3>Fuentes</h3>
     <ol>
       <li><b>UDEP / ECRMM — estaciones meteorológicas.</b> Temperatura, humedad, rocío, viento y lluvia de 7 estaciones. <a href="https://ecrmm.udep.edu.pe/Meteorologico/estaciones.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Meteorologico/estaciones.html</a> · API: <a href="https://ecrmm.udep.edu.pe/api/latest" target="_blank" rel="noopener">api/latest</a></li>
@@ -527,11 +536,11 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
       <li><b>CDC-MINSA — Sala Situacional Diaria de Dengue.</b> Casos acumulados de dengue (confirmados + probables) por departamento, provincia y distrito, actualizada cada día laborable con corte a las 8:00 a. m. Los datos de las semanas recientes son provisionales.</li>
     </ol>
     <h3>Método</h3>
-    <p><b>Lluvia 6 h / 24 h / 7 d / 30 d:</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición.</p>
-    <p><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y la fecha real se muestra en cada ficha. Las estaciones se ordenan por nombre (A-Z). Si una estación tiene dos sensores, se muestra el mayor valor, que es el que usa la infografía diaria del SENAMHI.</p>
-    <p><b>¿Llueve ahora? (SENAMHI):</b> lluvia por hora (mm/h) en este momento, de la estación automática más cercana a cada punto; las lecturas llegan cada hora con poco retraso. Solo se muestra el punto si su estación está a menos de 10 km; si está más lejos, se dice «sin estación cercana». No es el acumulado del día: el total del día es el número grande de la ficha, y la lluvia de ahora va en una línea dentro de esa misma ficha (si el lugar no tiene ficha diaria, queda como tarjeta aparte).</p>
+    <p><b>Lluvia UDEP (6 h / 24 h / 7 d / 30 d):</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición. Son ventanas móviles hasta ahora, no totales de un día fijo: solo la UDEP publica estas cuatro ventanas.</p>
+    <p><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y la fecha real se muestra en el encabezado del bloque y en cada tarjeta. Las estaciones se ordenan por nombre (A-Z). La tarjeta muestra solo lo que publica el SENAMHI: el total del día, y los acumulados de 7 y 30 días desde el historial que guarda esta web. No hay ventana de 6 h: el SENAMHI no publica lluvia por horas. Si un acumulado no se puede calcular porque faltan días, ese cuadro no aparece. Si una estación tiene dos sensores, se muestra el mayor valor, que es el que usa la infografía diaria del SENAMHI.</p>
+    <p><b>Lluvia ahora, en vivo (SENAMHI):</b> intensidad de lluvia en este momento, en milímetros por hora (mm/h), de la estación automática más cercana a cada punto; las lecturas llegan cada hora con poco retraso. Solo se muestra el valor si la estación está a menos de 10 km; si está más lejos, se dice «sin estación cercana». No es el acumulado del día ni de las últimas 6 horas: es lo fuerte que llueve en el momento de la lectura. Por eso un 0,0 mm/h no significa que no haya llovido en las últimas 6 horas: solo dice que en el momento de la lectura no llovía. La lluvia en vivo va en su propio bloque, separada de los acumulados.</p>
     <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es un 20 % más que el mayor entre el promedio y el valor más alto del periodo que muestra el gráfico. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE). Las presas San Lorenzo (Piura) y Tinajones (Lambayeque) tienen su propio gráfico de volumen guardado de los últimos 7 días, con la línea de su capacidad útil máxima.</p>
-    <p><b>Tendencia 24 h:</b> se compara el caudal de hoy con el del informe GORE del día anterior (4 dic frente a 3 dic 2026), con flecha ↑ creció / ↓ bajó / → igual, cambio en m³/s y en %. No hay tendencia de 3 horas porque el GORE publica un informe diario, no datos por hora. SENAMHI sí publica hidrogramas horarios en sus avisos hidrológicos y monitoreo en tiempo casi real (PHISIS / Observatorio SENAMHI, observatorio.senamhi.gob.pe), pero no encontramos una API pública verificada para leer el caudal por hora de estas estaciones, así que no inventamos la flecha: donde no hay dato del día anterior se lee “sin dato el día anterior”.</p>
+    <p><b>Ríos: última hora y día anterior:</b> cada tarjeta separa la última hora de PHISIS (SENAMHI), con su fecha y hora, del informe diario del GORE, con su valor, su cambio frente al informe anterior (↑ creció / ↓ bajó / → igual) y la fecha del informe. Los ríos sin estación PHISIS muestran solo el informe diario; los que no están en el informe GORE, solo la última hora. Si el informe anterior no trae dato para un punto, no hay comparación: no se inventa.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes diarios del CDC-MINSA (hoy, ayer y anteayer). El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
     <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
     <p><b>Animación rápida del radar:</b> el GIF original de 3 h de la UDEP (91 imágenes, 1 por segundo) se aceleró a ~140 ms por imagen, unas 7 veces más rápido. Si el archivo acelerado no está disponible, se muestra el GIF original. La animación rápida se regenera cada 15 minutos a partir del GIF actual de la UDEP, para que no quede fosilizada. La etiqueta bajo el radar muestra la última actualización de cada imagen según la UDEP, en hora local de Perú. Cada imagen lleva además la hora de su versión en la dirección, para que el navegador no muestre una copia guardada antigua.</p>
@@ -759,19 +768,73 @@ let FORECAST_ZONE = "piura";
 let FORECAST_DEPT = "Piura";
 let FORECAST_PROV = "piura";
 const fmt = v => (v===null||v===undefined) ? "sin dato" : (Math.round(v*10)/10).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " mm";
-/* En las fichas SENAMHI, lo que no hay se lee "No hay datos" (a pedido de
-   Renzo), no "sin dato" como en la UDEP. */
-const fmtSen = v => (v===null||v===undefined) ? "No hay datos" : fmt(v);
+/* En las fichas SENAMHI, una estación del bloque sin total reportado
+   se lee "sin reportar", no "sin dato" como en la UDEP. */
+const fmtSen = v => (v===null||v===undefined) ? "sin reportar" : fmt(v);
+/* Decimales con coma a mano para los mm/h en vivo: toLocaleString
+   ("es-PE") da punto en estos navegadores. */
+const fmtH = v => (Math.round(v*10)/10).toFixed(1).replace(".", ",");
+/* Provincia de un punto de ahora: la de su zona de pronóstico
+   (FORECAST_ZONES). También la usa fillRainProv. */
+const provOfZone = p => normProv(provOf((FORECAST_ZONES[p.zone]||{}).loc||""));
 function renderRain(){
-  /* UDEP en vivo (solo Piura) + SENAMHI de ayer (departamento actual),
-     en la misma cuadrícula y con la misma ficha, más la lluvia por hora
-     ("¿Llueve ahora?") fusionada en la ficha diaria del mismo lugar
-     (a pedido de Renzo, 6 dic 2026): todo en un solo bloque. Orden:
-     UDEP Piura (con la lluvia de ahora de Piura) y Miraflores primero,
-     el resto por nombre de estación (A-Z, sin distinguir tildes ni
-     mayúsculas). El filtro de provincia (RAIN_PROV) se aplica a todas:
-     en `loc` ("distrito, provincia"), la provincia es la parte después
-     de la coma. */
+  /* Dos bloques separados (rediseño 7 dic 2026): "Lluvia ahora (en
+     vivo)" con la intensidad instantánea (mm/h) de la estación
+     automática más cercana, y "Lluvia acumulada" con los totales. La
+     UDEP publica 4 ventanas en vivo (6 h, 24 h, 7 d, 30 d); el
+     SENAMHI solo un total diario (07:00–07:00) y la intensidad
+     instantánea. Cada fuente va en su propia tarjeta, con lo que
+     realmente publica: nunca se mezclan intensidad y acumulados en
+     la misma tarjeta, ni se fuerza el molde UDEP a datos SENAMHI. */
+  renderNow();
+  renderDaily();
+  updateShareLluvia();
+}
+function renderNow(){
+  /* Bloque "Lluvia ahora (en vivo)": solo intensidad instantánea
+     (mm/h), temperatura, estación automática + distancia y hora de
+     lectura. Solo los puntos con estación cercana (near=true)
+     muestran valor; sin estación cercana, el estado dice cuál es la
+     más próxima y a qué distancia. Sin acumulados: la intensidad de
+     ahora no dice cuánto llovió en las últimas 6 horas. */
+  const pts = (DATA.senamhi_now && DATA.senamhi_now.points ? DATA.senamhi_now.points : []).filter(p=>p.dept===RAIN_DEPT && provOfZone(p)===RAIN_PROV).sort((a,b)=>a.name.localeCompare(b.name,"es",{sensitivity:"base"}));
+  const grid = document.getElementById("nowGrid");
+  const ns = document.getElementById("rainNowSource");
+  if(!pts.length){
+    const provName = (document.getElementById("rainProv").selectedOptions[0]||{}).textContent || RAIN_PROV;
+    grid.innerHTML = `<p><b>Sin dato en vivo en ${provName} (${RAIN_DEPT}).</b> Ningún punto de esta provincia tiene estación automática cercana que reporte ahora.</p>`;
+    if(ns) ns.style.display = "none";
+    return;
+  }
+  if(ns) ns.style.display = "";
+  grid.innerHTML = pts.map(p=>{
+    const loc = (FORECAST_ZONES[p.zone]||{}).loc || p.dept;
+    if(!p.near) return `<div class="card station" style="margin:0"><h3>📍 ${p.name} (${loc})</h3>
+    <p><b>Sin estación cercana.</b></p>
+    <p>La estación automática más próxima es ${p.station}, a ${fmtH(p.distance_km)} km. El dato en vivo solo se muestra si está a menos de 10 km.</p></div>`;
+    if(p.mm_h === null || p.mm_h === undefined) return `<div class="card station" style="margin:0"><h3>📍 ${p.name} (${loc})</h3>
+    <p><b>Sin dato en vivo.</b></p>
+    <p>Estación ${p.station}, a ${fmtH(p.distance_km)} km · lectura ${p.time}, ${p.date}.</p></div>`;
+    const raining = p.mm_h > 0;
+    const temp = (p.temp_c!==null && p.temp_c!==undefined) ? `🌡️ ${fmtH(p.temp_c)} °C · ` : "";
+    return `<div class="card station${raining?" wet":""}" style="margin:0"><h3>📍 ${p.name} (${loc})</h3>
+    <p><span class="big">${fmtH(p.mm_h)} mm/h</span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
+    <p>${temp}Estación ${p.station}, a ${fmtH(p.distance_km)} km · lectura ${p.time}, ${p.date}.</p>
+    <p>${raining?"🌧️ Llueve ahora.":"☁️ No llueve ahora."}</p></div>`;
+  }).join("");
+}
+function renderDaily(){
+  /* Bloque "Lluvia acumulada": tarjetas UDEP con sus 4 ventanas
+     (6 h en grande, 24 h / 7 d / 30 d) y tarjetas SENAMHI solo con
+     lo que el SENAMHI publica: total del día (07:00–07:00) con su
+     fecha, y acumulados de 7 y 30 días. Sin número grande de 6 h,
+     sin línea "Ahora" dentro. Si un acumulado no se puede calcular
+     (faltan días en el historial), ese cuadro no aparece: no se
+     muestra un "No hay datos" en su lugar. Un 0,0 medido es "no
+     llovió", no falta de dato. Orden: UDEP Piura primero, el resto
+     por nombre de estación (A-Z). El filtro de provincia (RAIN_PROV)
+     se aplica a todas: en `loc` ("distrito, provincia"), la
+     provincia es la parte después de la coma. */
   const provOk = s => !RAIN_PROV || normProv(provOf(s.loc)) === RAIN_PROV;
   const byName = (a,b) => a.name.localeCompare(b.name, "es", {sensitivity:"base"});
   const cards = [];
@@ -783,65 +846,22 @@ function renderRain(){
       <div><b>${fmt(s.h24)}</b><span>últimas 24 h</span></div>
       <div><b>${fmt(s.d7)}</b><span>última semana (7 d)</span></div>
       <div><b>${fmt(s.d30)}</b><span>último mes (30 d)</span></div>
-      <div><b>${s.h6>0?"🌧️":"☁️"}</b><span>${s.h6>0?"ha llovido":"sin lluvia reciente"}</span></div>
+      <div class="rain-ind"><b>${s.h6>0?"🌧️":"☁️"}</b><span>${s.h6>0?"ha llovido":"sin lluvia reciente"}</span></div>
     </div>`}
     </div>`}));
-  /* Decimales con coma a mano para los mm/h en vivo: toLocaleString
-     ("es-PE") da punto en estos navegadores. */
-  const fmtH = v => (Math.round(v*10)/10).toFixed(1).replace(".", ",");
-  /* Ficha SENAMHI: mismo formato exacto que la UDEP (a pedido de Renzo,
-     7 dic 2026; revierte el "Ahora en grande" del 6 dic). El número
-     grande es el valor de últimas 6 h y, como el SENAMHI no publica
-     lluvia por horas, sale "No hay datos". Los tres cuadros son 24 h
-     (total del día publicado), 7 d y 30 d (desde el historial que
-     guarda sync.py; "No hay datos" si falta algún día). Sin subtítulo
-     de fecha en la tarjeta: la fecha del total diario está en la
-     cabecera de la sección y en la línea de fuentes. El color y el
-     indicador siguen el total diario (ha llovido / sin lluvia), como
-     en la UDEP. La línea "Ahora" va aparte, tras el título, igual que
-     en la UDEP; si ningún punto de ahora coincide con la tarjeta, la
-     línea dice "sin dato en vivo". */
-  (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk).forEach(s=>cards.push({name:s.name, sen:s, now: `<p>☁️ <b>Ahora:</b> sin dato en vivo.</p>`, html:`
+  const senDate = DATA.senamhi ? DATA.senamhi.date : "";
+  const senPeriod = DATA.senamhi ? DATA.senamhi.period : "";
+  (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk).forEach(s=>{
+    const boxes = [];
+    if(s.d7!==null && s.d7!==undefined) boxes.push(`<div><b>${fmtSen(s.d7)}</b><span>última semana (7 d)</span></div>`);
+    if(s.d30!==null && s.d30!==undefined) boxes.push(`<div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>`);
+    const ind = s.mm>0 ? ["🌧️","ha llovido"] : ["☁️","no llovió"];
+    boxes.push(`<div class="rain-ind"><b>${ind[0]}</b><span>${ind[1]}</span></div>`);
+    cards.push({name:s.name, html:`
     <div class="card station${s.mm>0?" wet":""}" style="margin:0"><h3>📍 ${s.name} (${s.loc || s.dept})</h3>
-    <p><span class="big">No hay datos</span><br><span class="small">últimas 6 h</span></p>
-    <div class="rainrow">
-      <div><b>${fmtSen(s.mm)}</b><span>últimas 24 h</span></div>
-      <div><b>${fmtSen(s.d7)}</b><span>última semana (7 d)</span></div>
-      <div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>
-      <div><b>${s.mm>0?"🌧️":"☁️"}</b><span>${s.mm>0?"ha llovido":"sin lluvia"}</span></div>
-    </div></div>`}));
-  /* "¿Llueve ahora?" (SENAMHI, clima actual): la lluvia por hora se
-     fusiona como línea en la ficha diaria del mismo lugar (a pedido de
-     Renzo, 6 dic 2026; desde el 7 dic 2026 va a TODAS las tarjetas de
-     ese lugar: la UDEP por clave de zona y la SENAMHI del mismo nombre
-     normalizado). Si el lugar no tiene ficha diaria en el filtro
-     actual, queda como tarjeta aparte. UDEP Piura (con la lluvia de
-     ahora de Piura) y Miraflores van primero. */
-  const provOfZone = p => normProv(provOf((FORECAST_ZONES[p.zone]||{}).loc||""));
-  const pts = (DATA.senamhi_now && DATA.senamhi_now.points ? DATA.senamhi_now.points : []).filter(p=>p.dept===RAIN_DEPT && provOfZone(p)===RAIN_PROV);
-  let hasNow = false;
-  pts.forEach(p=>{
-    hasNow = true;
-    const line = nowLine(p, fmtH);
-    /* El punto se añade a TODAS las tarjetas de ese lugar: la UDEP por
-       clave de zona y la SENAMHI del mismo nombre normalizado (a pedido
-       de Renzo, 7 dic 2026). En ambas va como línea "Ahora:", nunca en
-       grande: el "Ahora en grande" del 6 dic quedó revertido. */
-    const targets = [];
-    if(p.zone){
-      const u = cards.find(c=>c.html.indexOf('data-key="'+p.zone+'"')>=0);
-      if(u) targets.push(u);
-    }
-    const nm = normName(p.name);
-    const se = cards.find(c=>c.sen && normName(c.name)===nm);
-    if(se && targets.indexOf(se)<0) targets.push(se);
-    if(targets.length){
-      targets.forEach(t=>{ t.now = line; if(p.name==="Miraflores") t.pin = 1; });
-    } else {
-      cards.push({name:p.name, html: nowCardHtml(p, fmtH)});
-    }
+    <p><span class="big">${fmtSen(s.mm)}</span><br><span class="small">total del ${senDate}, de ${senPeriod}</span></p>
+    <div class="rainrow">${boxes.join("")}</div></div>`});
   });
-  cards.forEach(c=>{ if(c.now) c.html = c.html.replace("</h3>", "</h3>" + c.now); });
   cards.sort((a,b)=>((a.pin===undefined?99:a.pin)-(b.pin===undefined?99:b.pin)) || byName(a,b));
   const grid = document.getElementById("rainGrid");
   if(!cards.length){
@@ -849,58 +869,22 @@ function renderRain(){
     if(RAIN_PROV && anyInDept){
       const provName = (document.getElementById("rainProv").selectedOptions[0]||{}).textContent || RAIN_PROV;
       grid.innerHTML = (DATA.senamhi && DATA.senamhi.date)
-        ? `<p><b>Sin dato en ${provName} (${RAIN_DEPT}).</b> Ninguna estación de esa provincia reportó datos el ${DATA.senamhi.date}.</p>`
-        : `<p><b>Sin dato en ${provName} (${RAIN_DEPT}).</b> Ninguna estación de esa provincia está en esta publicación.</p>`;
+        ? `<p><b>Sin reportar en ${provName} (${RAIN_DEPT}).</b> Ninguna estación de esa provincia reportó lluvia el ${DATA.senamhi.date}.</p>`
+        : `<p><b>Sin reportar en ${provName} (${RAIN_DEPT}).</b> Ninguna estación de esa provincia está en esta publicación.</p>`;
     } else {
       grid.innerHTML = (DATA.senamhi && DATA.senamhi.api)
-        ? `<p><b>Sin dato en ${RAIN_DEPT}.</b> Ninguna estación de ${RAIN_DEPT} reportó datos el ${DATA.senamhi.date}.</p>`
-        : `<p><b>Sin dato en ${RAIN_DEPT} en esta publicación.</b> El SENAMHI publica cada día solo las estaciones con más lluvia del norte; en esta publicación ninguna de ${RAIN_DEPT} está en la lista.</p>`;
+        ? `<p><b>Sin reportar en ${RAIN_DEPT}.</b> Ninguna estación de ${RAIN_DEPT} reportó lluvia el ${DATA.senamhi.date}.</p>`
+        : `<p><b>Sin reportar en ${RAIN_DEPT} en esta publicación.</b> El SENAMHI publica cada día solo las estaciones con más lluvia del norte; en esta publicación ninguna de ${RAIN_DEPT} está en la lista.</p>`;
     }
   } else {
     grid.innerHTML = cards.map(c=>c.html).join("");
   }
+  const dl = document.getElementById("dailyDateLine");
+  if(dl && DATA.senamhi) dl.textContent = "Totales del " + DATA.senamhi.date + " · periodo " + DATA.senamhi.period + ".";
   const src = document.getElementById("rainSourceSenamhi");
   if(src && DATA.senamhi) src.textContent = (RAIN_DEPT==="Piura" ? "Fuentes: UDEP / ECRMM, api/latest y api/historical (lluvia) — Paita no tiene pluviómetro: se muestra “sin dato”, no un cero falso — y " : "Fuente SENAMHI: ") + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a revisión y validación." + (DATA.senamhi.api ? " Se muestran todas las estaciones que reportaron ese día; si una estación no aparece, es que no reportó." : " El SENAMHI publica cada día solo las estaciones con más lluvia: si una estación no aparece, no significa que no lloviera.");
-  const dl = document.getElementById("rainDataSenamhi");
-  if(dl && DATA.senamhi) dl.textContent = "Datos SENAMHI: lluvia del " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
-  const ns = document.getElementById("rainNowSource");
-  if(ns) ns.style.display = hasNow ? "" : "none";
-  updateShareLluvia();
-}
-function nowLine(p, fmtH){
-  /* Línea de lluvia por hora para fusionar en la ficha diaria del
-     mismo lugar: "Ahora: X mm/h — llueve ahora / sin lluvia ahora
-     (estación …, Y km · lectura HH:MM, fecha)". Si no hay estación
-     cercana, lo dice. Los decimales van con coma a mano:
-     toLocaleString("es-PE") da punto en estos navegadores. */
-  if(!p.near) return `<p><b>Ahora:</b> sin estación cercana. <span class="small">La más próxima (${p.station}) está a ${fmtH(p.distance_km)} km.</span></p>`;
-  if(p.mm_h === null || p.mm_h === undefined) return `<p><b>Ahora:</b> sin dato. <span class="small">Estación ${p.station} (${fmtH(p.distance_km)} km) · lectura ${p.time}, ${p.date}.</span></p>`;
-  const raining = p.mm_h > 0;
-  return `<p>${raining?"🌧️":"☁️"} <b>Ahora: ${fmtH(p.mm_h)} mm/h</b> <span class="small">— ${raining?"llueve ahora":"sin lluvia ahora"} (estación ${p.station}, ${fmtH(p.distance_km)} km · lectura ${p.time}, ${p.date}).</span></p>`;
-}
-function nowCardHtml(p, fmtH){
-  /* Tarjeta aparte de lluvia por hora, solo para los puntos que no
-     tienen ficha diaria en el filtro actual (Sullana, Talara, Sechura,
-     Tumbes, Chiclayo, Miraflores cuando no reporta): mismo formato
-     exacto que la ficha UDEP Piura (a pedido de Renzo, 7 dic 2026).
-     La intensidad ya no es el número grande: va como línea "Ahora:",
-     la misma que nowLine pone en las fichas diarias. Como estos
-     lugares no tienen ficha diaria, no hay dato de 6 h, ni de 24 h,
-     ni de semana, ni de mes: todo "No hay datos". El indicador sigue
-     el estado en vivo (llueve ahora / sin lluvia ahora); si no hay
-     lectura en vivo, "sin dato en vivo". */
-  const loc = (FORECAST_ZONES[p.zone]||{}).loc || p.dept;
-  const raining = (p.near && p.mm_h !== null && p.mm_h !== undefined) ? p.mm_h > 0 : null;
-  const ind = raining === null ? ["☁️","sin dato en vivo"] : raining ? ["🌧️","llueve ahora"] : ["☁️","sin lluvia ahora"];
-  return `<div class="card station${raining?" wet":""}" style="margin:0"><h3>📍 ${p.name} (${loc})</h3>
-    ${nowLine(p, fmtH)}
-    <p><span class="big">No hay datos</span><br><span class="small">últimas 6 h</span></p>
-    <div class="rainrow">
-      <div><b>No hay datos</b><span>últimas 24 h</span></div>
-      <div><b>No hay datos</b><span>última semana (7 d)</span></div>
-      <div><b>No hay datos</b><span>último mes (30 d)</span></div>
-      <div><b>${ind[0]}</b><span>${ind[1]}</span></div>
-    </div></div>`;
+  const dl2 = document.getElementById("rainDataSenamhi");
+  if(dl2 && DATA.senamhi) dl2.textContent = "Datos SENAMHI: lluvia del " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
 }
 /* Tarjeta de temperatura: la misma plantilla para UDEP y SENAMHI
    (a pedido de Renzo, 7 dic 2026). */
@@ -962,7 +946,7 @@ function renderAirportTemp(dept){
     const hum = metarHumidity(m.t, m.dew);
     const wind = metarWindKmh(m.wind);
     return `
-    <div class="card station" style="margin:0"><h3>📍 ${m.city} (${m.code}) — aeropuerto</h3>
+    <div class="card station" style="margin:0"><h3>📍 ${m.city} (${m.code}) — Aeropuerto (METAR)</h3>
     <p><span class="big">${m.t} °C</span><br><span class="small">último dato: ${m.obs?fmtPeru(m.obs):"sin dato"} en Perú</span></p>
     <p>Humedad ${hum===null?"sin dato":hum+"%"} · Punto de rocío ${m.dew} °C<br>Viento ${wind===null?"sin dato":wind+" km/h"} · Lluvia actual ${metarRaining(m)?"llueve ahora":"sin lluvia"}</p>
     </div>`;
@@ -975,14 +959,6 @@ function renderMetar(){
     <h3>${m.city} (${m.code})</h3><p><b>${m.label}</b><br>${m.t} °C · Rocío ${m.dew} °C · Viento ${m.wind} · ${m.q}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p></div>`).join("");
 }
 const fmtFlow = v => v.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
-function trendHTML(r){
-  const u = r.unit||"m³/s";
-  if(r.prev===null||r.prev===undefined) return `<p class="flow-trend nodata">Tendencia 24 h: sin dato el día anterior${r.src==="phisis"?" (PHISIS publica por hora)":" (el informe GORE es diario)"}</p>`;
-  const d = r.value - r.prev, p = r.prev ? d/r.prev*100 : 0;
-  if(d===0) return `<p class="flow-trend flat">Tendencia 24 h: → igual que ayer (0 ${u})</p>`;
-  const arrow = d>0 ? "↑ creció" : "↓ bajó", cls = d>0 ? "up" : "down";
-  return `<p class="flow-trend ${cls}">Tendencia 24 h: ${arrow} ${fmtFlow(Math.abs(d))} ${u} (${p>0?"+":""}${p.toFixed(1)}% vs 2 dic)</p>`;
-}
 function niceStep(raw){
   if(!(raw>0)) return 1;
   const p = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -1068,23 +1044,58 @@ function chartHTML(r){
   const what = u==="MMC" ? "del volumen guardado" : (isM ? "del nivel" : "del caudal");
   return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución ${what} en ${isDaily ? "los últimos 7 días" : "las últimas 24 horas"}">${grid}${xticks}${shapes}${tlines}</svg></div>`;
 }
+/* Fecha del informe diario GORE vigente, leída de la línea de fecha de
+   la tarjeta del río Piura (la actualiza el control GORE con cada
+   informe nuevo). Si no se lee, el sub-bloque GORE sale sin fecha:
+   nunca se inventa. */
+function goreReportDate(){
+  const el = document.getElementById("goreReportDate");
+  if(!el) return "";
+  const m = el.textContent.match(/\d{1,2} [a-z]{3} \d{4}/i);
+  return m ? m[0] : "";
+}
 function flowCard(r){
   const u = r.unit||"m³/s";
   const hasPhisis = !!r.phisis;
-  // Donde hay dato PHISIS, el número grande es la última hora de PHISIS
-  // (con su fecha y hora); el dato diario del GORE queda como etiqueta.
-  const val = hasPhisis ? r.phisis.value : r.value;
+  const isPhisisSrc = r.src==="phisis";
   const legend = r.lines.length ? `<p class="flow-legend">${r.lines.map(l=>`<span class="chip ${l.k}">${l.l}</span>`).join(" ")}</p>` : "";
   const yellow = r.lines.find(l=>l.k==="y");
-  if(val===null||val===undefined){
-    return `<div class="flow-card"><h3>${r.name}</h3>
-  <p class="flow-big">Sin dato</p>
-  ${legend}
-  ${chartHTML(r)}
-  <p class="flow-explain">${r.explain}</p>
-  <p class="flow-date">${r.src==="phisis" ? "Sin dato en PHISIS hoy." : "Sin dato en el informe GORE de hoy."}</p></div>`;
+  /* Dos sub-bloques separados (rediseño 7 dic 2026): "Última hora
+     (PHISIS)" e "Informe diario (GORE)", cada uno con su fecha. El
+     número grande es siempre la última hora de PHISIS cuando existe;
+     el dato diario del GORE va en su propio sub-bloque, no como
+     etiqueta debajo del grande. */
+  let phisisBlock = "";
+  if(hasPhisis){
+    phisisBlock = `<div class="flow-sub"><h4>Última hora (PHISIS)</h4>
+    <p class="flow-big">${fmtFlow(r.phisis.value)} <small>${u}</small></p>
+    <p class="small">${r.phisis.time} · PHISIS / SENAMHI${r.phisis.station?` (${r.phisis.station})`:""}</p></div>`;
+  } else if(isPhisisSrc){
+    phisisBlock = `<div class="flow-sub"><h4>Última hora (PHISIS)</h4>
+    <p class="flow-big">${fmtFlow(r.value)} <small>${u}</small></p>
+    <p class="small">${r.date||""}</p></div>`;
+  } else {
+    phisisBlock = `<div class="flow-sub"><h4>Última hora (PHISIS)</h4>
+    <p>PHISIS no publica datos por hora de este punto.</p></div>`;
   }
-  const status = (yellow && val<yellow.v) ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
+  let goreBlock = "";
+  if(!isPhisisSrc){
+    if(r.value===null||r.value===undefined){
+      goreBlock = `<div class="flow-sub"><h4>Informe diario (GORE)</h4>
+      <p>Sin dato en el informe de hoy.</p></div>`;
+    } else {
+      const d = (r.prev!==null&&r.prev!==undefined) ? r.value - r.prev : null;
+      const tr = d===null ? "" : (d===0 ? " · → igual que ayer" : ` · ${d>0?"↑":"↓"} ${fmtFlow(Math.abs(d))} ${u} vs ayer`);
+      const gd = goreReportDate();
+      goreBlock = `<div class="flow-sub"><h4>Informe diario (GORE)</h4>
+      <p><b>${fmtFlow(r.value)} ${u}</b>${tr}${gd?` · informe del ${gd}`:""}</p></div>`;
+    }
+  } else {
+    goreBlock = `<div class="flow-sub"><h4>Informe diario (GORE)</h4>
+    <p>Sin informe diario GORE para este río.</p></div>`;
+  }
+  const val = hasPhisis ? r.phisis.value : r.value;
+  const status = (yellow && val!==null && val!==undefined && val<yellow.v) ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
   // Explicación dinámica Sullana vs La Ardilla: se calcula con los números del
   // informe vigente, no queda fosilizada la interpretación de un día concreto.
   let dynamic = "";
@@ -1098,27 +1109,12 @@ function flowCard(r){
       dynamic = ` Hoy no es mayor que en La Ardilla (${fmtFlow(ard.value)} m³/s): la presa no está soltando más agua de la que entra.`;
     }
   }
-  const bigTime = hasPhisis ? `<p class="small">${r.phisis.time} · PHISIS / SENAMHI${r.phisis.station?` (${r.phisis.station})`:""}</p>` : "";
-  let foot = "";
-  if(hasPhisis){
-    if(r.group==="piura"){
-      const d = (r.prev!==null&&r.prev!==undefined) ? r.value - r.prev : null;
-      const tr = d===null ? "" : (d===0 ? " · → igual que ayer" : ` · ${d>0?"↑":"↓"} ${fmtFlow(Math.abs(d))} ${u} vs ayer`);
-      foot = `<p class="flow-date">Dato diario GORE: ${fmtFlow(r.value)} ${u}${tr}</p>`;
-    } else if(r.series){
-      foot = `<p class="flow-date">Dato: ${r.date||""}</p>`;
-    }
-  } else if(r.series){
-    foot = `<p class="flow-date">Dato: ${r.date||""}</p>`;
-  } else {
-    foot = `${trendHTML(r)}<p class="flow-date">Dato: ${r.date||"7 dic 2026, informe diario GORE (hora no publicada)."}</p>`;
-  }
   return `<div class="flow-card"><h3>${r.name}</h3>
-  <p class="flow-big">${fmtFlow(val)} <small>${u}</small></p>${bigTime}
+  ${phisisBlock}
+  ${goreBlock}
   ${legend}${status}
   ${chartHTML(r)}
-  <p class="flow-explain">${r.explain}${dynamic}</p>
-  ${foot}</div>`;
+  <p class="flow-explain">${r.explain}${dynamic}</p></div>`;
 }
 function poechosVolumeChart(){
   // Gráfico de Poechos: el sedimento ocupa el fondo de la presa y el agua
@@ -1326,8 +1322,8 @@ function renderForecast(){
     const now = DATA.temp[key];
     const met = !now && z.metar ? (DATA.metar||[]).find(m=>m.code===z.metar) : null;
     const t = now ? now.t.toLocaleString("es-PE")+" °C" : (met && met.t!==null && met.t!==undefined ? met.t.toLocaleString("es-PE")+" °C" : "sin dato");
-    const when = now && now.time ? " (último dato: " + now.time + " en Perú)" : (met && met.obs ? " (último dato: " + fmtPeru(met.obs) + " en Perú)" : "");
-    return `Ahora en <b>${key==="piura"?"Piura":z.name}</b>, según ${met?"METAR":"UDEP"}: <b>${t}</b>${when}.`;
+    const when = now && now.time ? "último dato: " + now.time + " en Perú" : (met && met.obs ? "último dato: " + fmtPeru(met.obs) + " en Perú" : "sin hora de lectura");
+    return `Dato en vivo ahora en <b>${key==="piura"?"Piura":z.name}</b> — ${met?"METAR":"UDEP"}, ${when}: <b>${t}</b>.`;
   };
   const rowsHTML = key => {
     const rows = DATA.forecasts[key];
@@ -1454,13 +1450,15 @@ function pickDefault(map, preferred){
 }
 function fillRainProv(){
   /* Provincias de las estaciones que se ven en el departamento actual
-     (UDEP solo en Piura + SENAMHI diaria). Si una provincia llega en
-     dos formas (Morropon / Morropón), se muestra la forma con tilde. */
+     (UDEP solo en Piura + SENAMHI diaria + puntos en vivo). Si una
+     provincia llega en dos formas (Morropon / Morropón), se muestra
+     la forma con tilde. */
   const hasAccent = s => /[\u00C0-\u017F]/.test(s);
   const map = new Map();
   const add = loc => { const pr = provOf(loc); if(!pr) return; const k = normProv(pr); const cur = map.get(k); if(!cur || (!hasAccent(cur) && hasAccent(pr))) map.set(k, pr); };
   if(RAIN_DEPT==="Piura") STATION_ORDER.filter(k=>DATA.rain[k]).forEach(k=>add(DATA.rain[k].loc));
   (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).forEach(s=>add(s.loc));
+  ((DATA.senamhi_now||{}).points||[]).filter(p=>p.dept===RAIN_DEPT).forEach(p=>add((FORECAST_ZONES[p.zone]||{}).loc));
   if(!RAIN_PROV || !map.has(RAIN_PROV)) RAIN_PROV = pickDefault(map, normProv(RAIN_DEPT));
   document.getElementById("rainProv").innerHTML = [...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${k===RAIN_PROV?" selected":""}>${v}</option>`).join("");
 }
