@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 04:47",
-  "updated": "7 dic 2026, 04:47 en Perú",
+  "generated_at_peru": "2026-12-07 05:02",
+  "updated": "7 dic 2026, 05:02 en Perú",
   "rain": {
     "piura": {
       "d30": 238.2,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 602.2,
+      "d30": 601.4,
       "d7": 114.4,
       "h24": 54.6,
-      "h6": 0.4,
+      "h6": 0.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -47,7 +47,7 @@
       "d30": 107.4,
       "d7": 62.6,
       "h24": 3.8,
-      "h6": 2.8,
+      "h6": 2.6,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -127,12 +127,12 @@
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 25,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 26,
       "dew": 24,
-      "obs": "2026-12-07T09:00:00.000Z",
-      "wind": "100° a 2 kt",
+      "obs": "2026-12-07T10:00:00.000Z",
+      "wind": "140° a 2 kt",
       "q": "Q1009"
     },
     {
@@ -164,9 +164,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-07T09:00:00.000Z",
-      "wind": "360° a 5 kt",
-      "q": "Q1008"
+      "obs": "2026-12-07T10:00:00.000Z",
+      "wind": "10° a 4 kt",
+      "q": "Q1009"
     },
     {
       "city": "Trujillo",
@@ -175,7 +175,7 @@
       "label": "Soleado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-07T09:00:00.000Z",
+      "obs": "2026-12-07T10:00:00.000Z",
       "wind": "130° a 4 kt",
       "q": "Q1008"
     }
@@ -2141,7 +2141,7 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
+    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
     "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
