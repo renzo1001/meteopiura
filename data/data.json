@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 04:04",
-  "updated": "7 dic 2026, 04:04 en Perú",
+  "generated_at_peru": "2026-12-07 04:18",
+  "updated": "7 dic 2026, 04:18 en Perú",
   "rain": {
     "piura": {
       "d30": 238.2,
@@ -75,11 +75,11 @@
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
       "t": 23.93,
-      "hum": 99.5,
-      "dew": 23.88,
+      "hum": 99.6,
+      "dew": 23.9,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:30"
+      "time": "04:00"
     },
     "paita": {
       "name": "Paita",
@@ -97,7 +97,7 @@
       "loc": "Morropón, Morropón",
       "t": 24.1,
       "hum": 97.5,
-      "dew": 23.69,
+      "dew": 23.71,
       "wind": 0.0,
       "rain": 0.0,
       "time": "04:00"
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.38,
-      "hum": 96.08,
-      "dew": 15.77,
+      "t": 16.31,
+      "hum": 96.37,
+      "dew": 15.75,
       "wind": 0.0,
-      "rain": 0.2,
-      "time": "03:30"
+      "rain": 0.0,
+      "time": "04:00"
     }
   },
   "metar": [
@@ -2148,7 +2148,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
+    "radar_fast_gif": "sin cambios",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2772,5 +2772,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-07T09:09:07+00:00",
-  "radar_png_updated": "2026-12-07T09:08:01+00:00"
+  "radar_png_updated": "2026-12-07T09:21:31+00:00"
 }
