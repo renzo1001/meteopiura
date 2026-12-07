@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 17:20",
-  "updated": "7 dic 2026, 17:20 en Perú",
+  "generated_at_peru": "2026-12-07 17:35",
+  "updated": "7 dic 2026, 17:35 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 601.6,
       "d7": 111.6,
-      "h24": 53.8,
+      "h24": 53.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -44,10 +44,10 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 107.4,
-      "d7": 61.0,
-      "h24": 3.8,
-      "h6": 0.0,
+      "d30": 107.8,
+      "d7": 61.4,
+      "h24": 4.2,
+      "h6": 0.4,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 30.49,
-      "hum": 77.11,
-      "dew": 26.05,
-      "wind": 10.82,
+      "t": 29.46,
+      "hum": 79.22,
+      "dew": 25.51,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "16:40"
+      "time": "17:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.47,
+      "t": 31.13,
       "hum": 76.1,
-      "dew": 25.81,
-      "wind": 6.01,
+      "dew": 26.45,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "17:00"
+      "time": "17:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.6,
-      "hum": 83.98,
-      "dew": 25.66,
-      "wind": 13.23,
+      "t": 28.43,
+      "hum": 83.6,
+      "dew": 25.42,
+      "wind": 14.43,
       "rain": 0.0,
-      "time": "16:50"
+      "time": "17:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -177,17 +177,6 @@
       "obs": "2026-12-07T22:00:00.000Z",
       "wind": "210° a 13 kt",
       "q": "Q1006"
-    },
-    {
-      "city": "Trujillo",
-      "code": "SPRU",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 29,
-      "dew": 25,
-      "obs": "2026-12-07T22:00:00.000Z",
-      "wind": "160° a 12 kt",
-      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -2102,6 +2091,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T22:22:39+00:00",
-  "radar_png_updated": "2026-12-07T22:26:50+00:00"
+  "radar_gif_updated": "2026-12-07T22:37:54+00:00",
+  "radar_png_updated": "2026-12-07T22:41:11+00:00"
 }
