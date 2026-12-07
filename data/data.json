@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 05:17",
-  "updated": "7 dic 2026, 05:17 en Perú",
+  "generated_at_peru": "2026-12-07 05:32",
+  "updated": "7 dic 2026, 05:32 en Perú",
   "rain": {
     "piura": {
       "d30": 238.2,
@@ -36,10 +36,10 @@
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 78.6,
-      "d7": 51.6,
-      "h24": 14.6,
-      "h6": 14.0,
+      "d30": 93.0,
+      "d7": 66.0,
+      "h24": 29.0,
+      "h6": 28.4,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -47,7 +47,7 @@
       "d30": 107.4,
       "d7": 62.6,
       "h24": 3.8,
-      "h6": 2.6,
+      "h6": 2.4,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.58,
-      "hum": 95.27,
-      "dew": 24.8,
-      "wind": 0.0,
+      "t": 25.56,
+      "hum": 95.17,
+      "dew": 24.76,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "04:40"
+      "time": "05:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.15,
-      "hum": 97.6,
-      "dew": 23.77,
+      "t": 24.05,
+      "hum": 97.7,
+      "dew": 23.7,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "05:00"
+      "time": "05:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.94,
-      "hum": 94.26,
-      "dew": 24.98,
-      "wind": 8.42,
-      "rain": 0.6,
-      "time": "04:50"
+      "t": 25.62,
+      "hum": 95.41,
+      "dew": 24.87,
+      "wind": 3.61,
+      "rain": 15.0,
+      "time": "05:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -2771,6 +2771,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T10:10:09+00:00",
-  "radar_png_updated": "2026-12-07T10:21:31+00:00"
+  "radar_gif_updated": "2026-12-07T10:25:24+00:00",
+  "radar_png_updated": "2026-12-07T10:35:01+00:00"
 }
