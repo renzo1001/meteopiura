@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 15:20",
-  "updated": "7 dic 2026, 15:20 en Perú",
+  "generated_at_peru": "2026-12-07 15:34",
+  "updated": "7 dic 2026, 15:34 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 32.68,
-      "hum": 69.19,
-      "dew": 26.32,
-      "wind": 7.21,
+      "t": 31.61,
+      "hum": 75.2,
+      "dew": 26.71,
+      "wind": 12.02,
       "rain": 0.0,
-      "time": "14:40"
+      "time": "15:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.61,
-      "hum": 80.58,
-      "dew": 25.95,
-      "wind": 12.02,
+      "t": 29.2,
+      "hum": 82.03,
+      "dew": 25.85,
+      "wind": 13.23,
       "rain": 0.0,
-      "time": "14:50"
+      "time": "15:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -1245,16 +1245,16 @@
         "zone": "paita",
         "name": "Paita",
         "dept": "Piura",
-        "station": "El Chira",
-        "distance_km": 31.3,
+        "station": "San Miguel",
+        "distance_km": 41.1,
         "near": false,
         "mm_h": null,
-        "temp_c": 31.2,
-        "tmax_c": 34.4,
-        "tmin_c": 25.3,
-        "humidity_pct": 79.0,
-        "wind_kmh": 18.0,
-        "wind_dir": "ONO",
+        "temp_c": 33.9,
+        "tmax_c": 33.9,
+        "tmin_c": 25.5,
+        "humidity_pct": 62.0,
+        "wind_kmh": null,
+        "wind_dir": null,
         "time": "15:00",
         "date": "7 dic 2026",
         "date_iso": "2026-12-07"
@@ -2102,6 +2102,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T20:20:35+00:00",
-  "radar_png_updated": "2026-12-07T20:26:09+00:00"
+  "radar_gif_updated": "2026-12-07T20:35:50+00:00",
+  "radar_png_updated": "2026-12-07T20:39:40+00:00"
 }
