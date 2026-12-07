@@ -1594,7 +1594,7 @@ fetch("https://ecrmm.udep.edu.pe/api/latest").then(r=>r.json()).then(latest=>{
     if(s.lluvia!==undefined) DATA.temp[key].rain = s.lluvia;
     if(s.ts) DATA.temp[key].time = new Intl.DateTimeFormat("es-PE",{timeZone:"America/Lima",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(s.ts));
   });
-  renderTemp();
+  renderTemp(); renderForecast(); /* la línea "Ahora en" de Pronóstico lee DATA.temp: si no se redibuja, queda con el valor de data.json mientras Temperatura ya muestra el vivo de la UDEP */
 }).catch(()=>{});
 fetchForecastZone("piura");
 </script>
