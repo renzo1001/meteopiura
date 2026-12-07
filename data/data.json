@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-07 02:02",
-  "updated": "7 dic 2026, 02:02 en Perú",
+  "generated_at_peru": "2026-12-07 02:17",
+  "updated": "7 dic 2026, 02:17 en Perú",
   "rain": {
     "piura": {
       "d30": 238.2,
       "d7": 62.6,
       "h24": 1.0,
-      "h6": 0.8,
+      "h6": 0.6,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -14,7 +14,7 @@
       "d30": 602.2,
       "d7": 114.4,
       "h24": 54.6,
-      "h6": 11.2,
+      "h6": 6.8,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -44,10 +44,10 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 105.8,
-      "d7": 61.0,
-      "h24": 2.2,
-      "h6": 2.2,
+      "d30": 106.2,
+      "d7": 61.4,
+      "h24": 2.6,
+      "h6": 2.6,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.83,
-      "hum": 99.2,
-      "dew": 23.73,
+      "t": 23.86,
+      "hum": 99.3,
+      "dew": 23.77,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "01:30"
+      "time": "02:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.9,
-      "hum": 91.9,
-      "dew": 26.49,
+      "t": 27.95,
+      "hum": 93.2,
+      "dew": 26.78,
       "wind": null,
       "rain": null,
-      "time": "01:30",
+      "time": "02:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
       "t": 24.05,
-      "hum": 97.2,
-      "dew": 23.61,
-      "wind": 1.2,
+      "hum": 97.3,
+      "dew": 23.63,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "01:40"
+      "time": "02:00"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.19,
-      "hum": 93.22,
-      "dew": 16.11,
-      "wind": 2.4,
-      "rain": 0.8,
-      "time": "01:30"
+      "t": 16.96,
+      "hum": 93.39,
+      "dew": 15.9,
+      "wind": 1.2,
+      "rain": 0.4,
+      "time": "02:00"
     }
   },
   "metar": [
@@ -2148,7 +2148,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "sin cambios",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2771,6 +2771,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T06:51:48+00:00",
-  "radar_png_updated": "2026-12-07T07:06:30+00:00"
+  "radar_gif_updated": "2026-12-07T07:07:03+00:00",
+  "radar_png_updated": "2026-12-07T07:20:00+00:00"
 }
