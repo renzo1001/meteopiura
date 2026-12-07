@@ -546,6 +546,9 @@ def fetch_senamhi_now(prev_points):
     GET /api/station/stations/current-weather?latitude=&longitude=
     Devuelve la estación automática más cercana con su lectura horaria
     (temperatura, precipitación en mm/h, humedad, viento, fecha y hora).
+    También se guardan temperatura actual, máx/mín, humedad y viento
+    (pestaña Temperatura, "Solo actual en vivo", 7 dic 2026); el viento
+    viene en km/h, como lo sirve la API.
     Verificado el 5 dic 2026: lecturas cada hora, con ~10 min a ~1 h de
     retraso. No hay endpoint masivo: una llamada por punto clave.
     Esto es intensidad ahora (mm/h), NO el acumulado del día: el
@@ -554,6 +557,11 @@ def fetch_senamhi_now(prev_points):
     muestra su valor (no sería local). Si la llamada de un punto falla,
     se conserva su último valor bueno; si no hay, se omite el punto.
     """
+    def _num(v):
+        try:
+            return round(float(v), 1) if v is not None else None
+        except (TypeError, ValueError):
+            return None
     points = []
     for key in FORECAST_ZONES:
         lat, lon = FORECAST_ZONES[key]
@@ -577,20 +585,40 @@ def fetch_senamhi_now(prev_points):
                 dist = None
             near = bool(data.get("available")) and dist is not None \
                 and dist <= SENAMHI_NOW_MAX_KM
-            # Fecha "05/12/2026" -> "5 dic 2026".
+            # Temperatura actual, máx/mín, humedad y viento (pestaña
+            # Temperatura): la API los da en el mismo objeto data.
+            temp = data.get("temperature") or {}
+            tmax = data.get("maxTemperature") or {}
+            tmin = data.get("minTemperature") or {}
+            hum = data.get("humidity") or {}
+            wind = data.get("windSpeed") or {}
+            wdir = data.get("windDirection") or {}
+            # Fecha "05/12/2026" -> "5 dic 2026" (y "2026-12-05" para
+            # saber en la web si el dato es de hoy).
             date_es = ""
+            date_iso = ""
             try:
                 dd, mm, yy = (int(x) for x in str(data.get("date", "")).split("/"))
                 date_es = f"{dd} {MESES_ES[mm - 1]} {yy}"
+                date_iso = f"{yy:04d}-{mm:02d}-{dd:02d}"
             except (ValueError, IndexError):
                 date_es = str(data.get("date", ""))
+                date_iso = ""
             points.append({
                 "zone": key, "name": name, "dept": dept,
                 "station": (st.get("name") or "").strip().replace("?", "Ñ").title() or None,
                 "distance_km": dist, "near": near,
                 "mm_h": mm_h if near else None,
+                "temp_c": _num(temp.get("value")),
+                "tmax_c": _num(tmax.get("value")),
+                "tmin_c": _num(tmin.get("value")),
+                "humidity_pct": _num(hum.get("value")),
+                "wind_kmh": _num(wind.get("value")),
+                "wind_dir": (wdir.get("abbreviation")
+                             or wdir.get("name") or None),
                 "time": str(data.get("time", "")),
                 "date": date_es,
+                "date_iso": date_iso,
             })
         except Exception:
             old = prev_points.get(key)
