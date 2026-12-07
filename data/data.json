@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 04:18",
-  "updated": "7 dic 2026, 04:18 en Perú",
+  "generated_at_peru": "2026-12-07 04:32",
+  "updated": "7 dic 2026, 04:32 en Perú",
   "rain": {
     "piura": {
       "d30": 238.2,
@@ -14,7 +14,7 @@
       "d30": 602.2,
       "d7": 114.4,
       "h24": 54.6,
-      "h6": 0.8,
+      "h6": 0.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -47,7 +47,7 @@
       "d30": 107.4,
       "d7": 62.6,
       "h24": 3.8,
-      "h6": 3.8,
+      "h6": 2.8,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -65,11 +65,11 @@
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
       "t": 25.69,
-      "hum": 95.72,
-      "dew": 24.99,
+      "hum": 95.18,
+      "dew": 24.89,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:40"
+      "time": "04:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.99,
-      "hum": 94.26,
-      "dew": 25.03,
-      "wind": 0.0,
-      "rain": 11.6,
-      "time": "03:50"
+      "t": 26.14,
+      "hum": 93.99,
+      "dew": 25.13,
+      "wind": 6.01,
+      "rain": 0.0,
+      "time": "04:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -2148,7 +2148,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "sin cambios",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2771,6 +2771,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T09:09:07+00:00",
-  "radar_png_updated": "2026-12-07T09:21:31+00:00"
+  "radar_gif_updated": "2026-12-07T09:24:23+00:00",
+  "radar_png_updated": "2026-12-07T09:35:01+00:00"
 }
