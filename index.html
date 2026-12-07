@@ -767,13 +767,25 @@ let FORECAST_ZONE = "piura";
 /* Departamento y provincia del pronóstico. Por defecto, Piura/Piura. */
 let FORECAST_DEPT = "Piura";
 let FORECAST_PROV = "piura";
-const fmt = v => (v===null||v===undefined) ? "sin dato" : (Math.round(v*10)/10).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " mm";
+/* Formato de números en español, determinista y sin depender de ICU:
+   toLocaleString("es-PE") da punto decimal en estos navegadores, por
+   eso los números dibujados por el JS se veían con punto mientras los
+   textos estáticos usan coma. Miles con "." y decimal con ","
+   (1.174,27; 542,62; 0,0). */
+function fmtES(n, dec){
+  if(n===null||n===undefined||!isFinite(n)) return "sin dato";
+  const d = (dec===undefined||dec===null) ? 2 : dec;
+  const fixed = Number(n).toFixed(d);
+  const parts = fixed.split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return parts.length > 1 ? parts[0] + "," + parts[1] : parts[0];
+}
+const fmt = v => (v===null||v===undefined) ? "sin dato" : fmtES(v, 1) + " mm";
 /* En las fichas SENAMHI, una estación del bloque sin total reportado
    se lee "sin reportar", no "sin dato" como en la UDEP. */
 const fmtSen = v => (v===null||v===undefined) ? "sin reportar" : fmt(v);
-/* Decimales con coma a mano para los mm/h en vivo: toLocaleString
-   ("es-PE") da punto en estos navegadores. */
-const fmtH = v => (Math.round(v*10)/10).toFixed(1).replace(".", ",");
+/* Intensidad en vivo (mm/h), temperatura y distancia: 1 decimal con coma. */
+const fmtH = v => fmtES(v, 1);
 /* Provincia de un punto de ahora: la de su zona de pronóstico
    (FORECAST_ZONES). También la usa fillRainProv. */
 const provOfZone = p => normProv(provOf((FORECAST_ZONES[p.zone]||{}).loc||""));
@@ -891,8 +903,8 @@ function renderDaily(){
 function tempCardHtml(s){
   return `
     <div class="card station" style="margin:0"${s.sen?` data-senamhi="1" data-t="${s.t}"`:""}><h3>📍 ${s.name} (${s.loc})</h3>
-    <p><span class="big">${s.t.toLocaleString("es-PE")} °C</span><br><span class="small">último dato: ${s.time} en Perú</span></p>
-    <p>Humedad ${s.hum===null||s.hum===undefined?"sin dato":s.hum+"%"} · Punto de rocío ${s.dew===null||s.dew===undefined?"sin dato":s.dew+" °C"}<br>Viento ${s.wind===null||s.wind===undefined?"sin dato":s.wind+" km/h"} · Lluvia actual ${s.rain===null||s.rain===undefined?"sin dato":s.rain+" mm/h"}${s.note?"<br>"+s.note:""}</p>
+    <p><span class="big">${fmtES(s.t, 2)} °C</span><br><span class="small">último dato: ${s.time} en Perú</span></p>
+    <p>Humedad ${s.hum===null||s.hum===undefined?"sin dato":fmtES(s.hum, 2)+"%"} · Punto de rocío ${s.dew===null||s.dew===undefined?"sin dato":fmtES(s.dew, 2)+" °C"}<br>Viento ${s.wind===null||s.wind===undefined?"sin dato":fmtES(s.wind, 2)+" km/h"} · Lluvia actual ${s.rain===null||s.rain===undefined?"sin dato":fmtES(s.rain, 1)+" mm/h"}${s.note?"<br>"+s.note:""}</p>
     </div>`;
 }
 /* Tarjetas SENAMHI de temperatura en vivo ("Solo actual en vivo",
@@ -947,8 +959,8 @@ function renderAirportTemp(dept){
     const wind = metarWindKmh(m.wind);
     return `
     <div class="card station" style="margin:0"><h3>📍 ${m.city} (${m.code}) — Aeropuerto (METAR)</h3>
-    <p><span class="big">${m.t} °C</span><br><span class="small">último dato: ${m.obs?fmtPeru(m.obs):"sin dato"} en Perú</span></p>
-    <p>Humedad ${hum===null?"sin dato":hum+"%"} · Punto de rocío ${m.dew} °C<br>Viento ${wind===null?"sin dato":wind+" km/h"} · Lluvia actual ${metarRaining(m)?"llueve ahora":"sin lluvia"}</p>
+    <p><span class="big">${fmtES(m.t, 1)} °C</span><br><span class="small">último dato: ${m.obs?fmtPeru(m.obs):"sin dato"} en Perú</span></p>
+    <p>Humedad ${hum===null?"sin dato":fmtES(hum, 0)+"%"} · Punto de rocío ${m.dew===null||m.dew===undefined?"sin dato":fmtES(m.dew, 1)+" °C"}<br>Viento ${wind===null?"sin dato":fmtES(wind, 0)+" km/h"} · Lluvia actual ${metarRaining(m)?"llueve ahora":"sin lluvia"}</p>
     </div>`;
   }).join("") + sen.map(s=>tempCardHtml(s)).join("");
 }
@@ -956,9 +968,9 @@ function renderMetar(){
   const METAR_DEPT = {SPUR:"Piura", SPYL:"Piura", SPME:"Tumbes", SPHI:"Lambayeque"};
   document.getElementById("metarGrid").innerHTML = DATA.metar.filter(m=>m.code!=="SPRU" && METAR_DEPT[m.code]===RAIN_DEPT).map(m=>`
     <div class="card station" style="margin:0"><span class="emoji-big">${m.emoji}</span>
-    <h3>${m.city} (${m.code})</h3><p><b>${m.label}</b><br>${m.t} °C · Rocío ${m.dew} °C · Viento ${m.wind} · ${m.q}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p></div>`).join("");
+    <h3>${m.city} (${m.code})</h3><p><b>${m.label}</b><br>${fmtES(m.t, 1)} °C · Rocío ${fmtES(m.dew, 1)} °C · Viento ${m.wind} · ${m.q}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p></div>`).join("");
 }
-const fmtFlow = v => v.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtFlow = v => fmtES(v, 2);
 function niceStep(raw){
   if(!(raw>0)) return 1;
   const p = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -983,7 +995,7 @@ function chartHTML(r){
   if(pts.length < 2) return "";
   const u = r.unit||"m³/s";
   const isM = u==="m";
-  const fmtY = v => isM ? v.toFixed(2) : Math.round(v).toLocaleString("es-PE");
+  const fmtY = v => isM ? fmtES(v, 2) : fmtES(Math.round(v), 0);
   const vals = pts.map(p=>p.v);
   const tcol = {y:"#EAB308", o:"#F97316", r:"#DC2626"};
   const tname = {y:"Amarillo", o:"Naranja", r:"Rojo"};
@@ -1016,7 +1028,10 @@ function chartHTML(r){
   let xticks = "";
   ticks.forEach(i=>{
     const hour = s[i][0].split(", ")[1] || s[i][0];
-    xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#5b6b82">${hour}</text>`;
+    /* La última etiqueta va anclada a la derecha: centrada se cortaba
+       ("12:0", "7 di") porque el texto se salía del ancho del SVG. */
+    const anchor = (i===s.length-1) ? "end" : "middle";
+    xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}" font-size="9.5" fill="#5b6b82">${hour}</text>`;
   });
   // Tramos continuos sin huecos (null corta la línea y el área).
   let runs = [], cur = [];
@@ -1132,14 +1147,16 @@ function poechosVolumeChart(){
   const PW = W-ML-MR, PH = H-MT-MB;
   const X = i => ML + i*(PW/(s.length-1));
   const Y = v => MT + PH - v/y1*PH;
-  const fmtY = v => Math.round(v).toLocaleString("es-PE");
+  const fmtY = v => fmtES(Math.round(v), 0);
   let grid = "";
   [0,250,500,750].forEach(v=>{
     grid += `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#e5e7eb" stroke-width="1"/><text x="${ML-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#5b6b82">${fmtY(v)}</text>`;
   });
   let xticks = "";
   s.forEach((p,i)=>{
-    xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#5b6b82">${p[0]}</text>`;
+    /* Última etiqueta anclada a la derecha: centrada se cortaba ("7 di"). */
+    const anchor = (i===s.length-1) ? "end" : "middle";
+    xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}" font-size="9.5" fill="#5b6b82">${p[0]}</text>`;
   });
   /* Sedimento: banda en el fondo, de 0 a 458,7 MMC. */
   const sed = `<rect x="${ML}" y="${Y(SED).toFixed(1)}" width="${PW}" height="${(Y(0)-Y(SED)).toFixed(1)}" fill="#d8c3a5"/><text x="${ML+4}" y="${(Y(SED)+15).toFixed(1)}" font-size="10" font-weight="600" fill="#7a5c3e">Sedimento acumulado (~459 MMC)</text>`;
@@ -1150,7 +1167,7 @@ function poechosVolumeChart(){
   const lines = [[CAP_U,"Capacidad útil de diseño 885 MMC"],[CAP_T,"Capacidad total de diseño 1.025 MMC"]].map(([v,label])=>
     `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(v)+11).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">${label}</text>`).join("");
   const last = s[s.length-1];
-  const today = `<text x="${X(s.length-1).toFixed(1)}" y="${(Y(SED+last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${last[1].toLocaleString("es-PE")} MMC</text>`;
+  const today = `<text x="${X(s.length-1).toFixed(1)}" y="${(Y(SED+last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${fmtES(last[1], 2)} MMC</text>`;
   return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en Poechos en los últimos 7 días, con el sedimento en el fondo y las líneas de capacidad">${grid}${xticks}${sed}${water}${lines}${today}</svg></div>`;
 }
 function reservoirChart(daily, cap, name){
@@ -1166,7 +1183,7 @@ function reservoirChart(daily, cap, name){
   const y1 = Math.max(cap*1.1, maxVal*1.2);
   const X = i => ML + i*(PW/(daily.length-1));
   const Y = v => MT + PH - v/y1*PH;
-  const fmtY = v => Math.round(v).toLocaleString("es-PE");
+  const fmtY = v => fmtES(Math.round(v), 0);
   const step = niceStep(y1/4);
   let grid = "";
   for(let v=0; v<=y1+1e-9; v+=step){
@@ -1174,13 +1191,15 @@ function reservoirChart(daily, cap, name){
   }
   let xticks = "";
   daily.forEach((p,i)=>{
-    xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#5b6b82">${p[0]}</text>`;
+    /* Última etiqueta anclada a la derecha: centrada se cortaba ("7 di"). */
+    const anchor = (i===daily.length-1) ? "end" : "middle";
+    xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}" font-size="9.5" fill="#5b6b82">${p[0]}</text>`;
   });
   const surf = daily.map((p,i)=>X(i).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ");
   const water = `<polygon points="${X(0).toFixed(1)},${Y(0).toFixed(1)} ${surf} ${X(daily.length-1).toFixed(1)},${Y(0).toFixed(1)}" fill="rgba(43,95,199,0.18)"/><polyline points="${surf}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const capLine = `<line x1="${ML}" y1="${Y(cap).toFixed(1)}" x2="${W-MR}" y2="${Y(cap).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(cap)+11).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">Capacidad útil ${cap.toLocaleString("es-PE")} MMC</text>`;
+  const capLine = `<line x1="${ML}" y1="${Y(cap).toFixed(1)}" x2="${W-MR}" y2="${Y(cap).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(cap)+11).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">Capacidad útil ${fmtES(cap, 1)} MMC</text>`;
   const last = daily[daily.length-1];
-  const today = `<text x="${X(daily.length-1).toFixed(1)}" y="${(Y(last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${last[1].toLocaleString("es-PE")} MMC</text>`;
+  const today = `<text x="${X(daily.length-1).toFixed(1)}" y="${(Y(last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${fmtES(last[1], 2)} MMC</text>`;
   return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en ${name} en los últimos 7 días, con la línea de capacidad útil">${grid}${xticks}${water}${capLine}${today}</svg></div>`;
 }
 function renderRivers(){
@@ -1199,7 +1218,7 @@ function renderRivers(){
   const pr = document.getElementById("poechosRelease");
   if(pr && DATA.poechosReleased) pr.innerHTML = chartHTML({unit:"m³/s", daily:DATA.poechosReleased, lines:[]});
 }
-const fmtInt = v => (v===null||v===undefined) ? "sin dato" : v.toLocaleString("es-PE");
+const fmtInt = v => (v===null||v===undefined) ? "sin dato" : fmtES(v, 0);
 function dengueCard(d,label){
   const fallec = (d.fallecidosInv===null||d.fallecidosInv===undefined)
     ? `${fmtInt(d.fallecidosConf)} confirmados`
@@ -1222,7 +1241,7 @@ function renderDengue(){
     let ch = "sin dato";
     if(a!==null&&a!==undefined&&b!==null&&b!==undefined){
       const d=a-b, p=b?d/b*100:0;
-      ch = d===0 ? "→ igual" : `${d>0?"↑ +":"↓ −"}${fmtInt(Math.abs(d))} (${p>0?"+":""}${p.toFixed(1)}%)`;
+      ch = d===0 ? "→ igual" : `${d>0?"↑ +":"↓ −"}${fmtInt(Math.abs(d))} (${p>0?"+":""}${fmtES(p, 1)}%)`;
     }
     return `<tr><td data-label="Lugar"><b>${name}</b></td><td data-label="Hoy (t)">${fmtInt(a)}</td><td data-label="Ayer (t-1)">${fmtInt(b)}</td><td data-label="Cambio">${ch}</td></tr>`;
   }).join("");
@@ -1286,7 +1305,7 @@ function renderDengueMap(rows){
       const geoms = f.geometry.type==="MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates];
       const d = geoms.map(poly=>poly.map(ring=>"M"+ring.map(pt=>X(pt[0]).toFixed(1)+","+Y(pt[1]).toFixed(1)).join(" L")+" Z").join(" ")).join(" ");
       const disp = (DATA.dengue.departamentos.find(x=>normName(x.name)===normName(f.properties.NOMBDEP))||{}).name || f.properties.NOMBDEP;
-      return `<path d="${d}" fill="${dengueColor(cases)}" stroke="#ffffff" stroke-width="0.8" onclick="dengueMapPick('${disp.replace(/'/g,"")}')"><title>${disp}: ${cases.toLocaleString("es-PE")} casos</title></path>`;
+      return `<path d="${d}" fill="${dengueColor(cases)}" stroke="#ffffff" stroke-width="0.8" onclick="dengueMapPick('${disp.replace(/'/g,"")}')"><title>${disp}: ${fmtES(cases, 0)} casos</title></path>`;
     }).join("");
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto" role="img" aria-label="Mapa del Perú con casos de dengue por departamento">${paths}</svg>`;
     document.getElementById("dengueMapLegend").innerHTML = [["#eef2f7","0 casos"],["#fde9c8","1–99"],["#f6c88f","100–499"],["#e89a5f","500–1.999"],["#c65a35","2.000–9.999"],["#8f2f1d","10.000 o más"]].map(([c,l])=>`<span class="map-chip"><i style="background:${c}"></i>${l}</span>`).join("");
@@ -1296,7 +1315,7 @@ function renderDengueMap(rows){
 }
 function dengueMapPick(name){
   const cases = dengueCasesFor(name, dengueWindow);
-  document.getElementById("dengueMapDetail").innerHTML = `<b>${name}:</b> ${cases.toLocaleString("es-PE")} casos · ${DENGUE_WINDOWS[dengueWindow].label}.`;
+  document.getElementById("dengueMapDetail").innerHTML = `<b>${name}:</b> ${fmtES(cases, 0)} casos · ${DENGUE_WINDOWS[dengueWindow].label}.`;
 }
 function fmtDay(d){
   if(!d) return "sin dato";
@@ -1306,7 +1325,7 @@ function fmtDay(d){
   const dm = new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short"}).format(dt).replace(".","");
   return wd.charAt(0).toUpperCase() + wd.slice(1) + " " + dm;
 }
-function fmtVal(v, unit){ return (v===null||v===undefined) ? "sin dato" : v + " " + unit; }
+function fmtVal(v, unit){ return (v===null||v===undefined) ? "sin dato" : fmtES(v, 1) + " " + unit; }
 function renderForecast(){
   /* Pronóstico por provincia: una sección por ciudad de la provincia
      (en el orden fijo de Renzo), cada una con su "Ahora en..." y su
@@ -1321,7 +1340,7 @@ function renderForecast(){
     const z = FORECAST_ZONES[key];
     const now = DATA.temp[key];
     const met = !now && z.metar ? (DATA.metar||[]).find(m=>m.code===z.metar) : null;
-    const t = now ? now.t.toLocaleString("es-PE")+" °C" : (met && met.t!==null && met.t!==undefined ? met.t.toLocaleString("es-PE")+" °C" : "sin dato");
+    const t = now ? fmtES(now.t, 2)+" °C" : (met && met.t!==null && met.t!==undefined ? fmtES(met.t, 1)+" °C" : "sin dato");
     const when = now && now.time ? "último dato: " + now.time + " en Perú" : (met && met.obs ? "último dato: " + fmtPeru(met.obs) + " en Perú" : "sin hora de lectura");
     return `Dato en vivo ahora en <b>${key==="piura"?"Piura":z.name}</b> — ${met?"METAR":"UDEP"}, ${when}: <b>${t}</b>.`;
   };
@@ -1523,7 +1542,7 @@ function updateShareDengue(){
 function updateSharePronostico(){
   const rows=DATA.forecasts && DATA.forecasts[FORECAST_ZONE];
   const z=FORECAST_ZONES[FORECAST_ZONE]; if(!z) return;
-  const mm=v=>(v===null||v===undefined)?"sin dato":v.toLocaleString("es-PE",{maximumFractionDigits:1})+" mm";
+  const mm=v=>(v===null||v===undefined)?"sin dato":fmtES(v, 1)+" mm";
   let txt;
   if(rows && rows.length){
     const f=rows[1]||rows[0];
