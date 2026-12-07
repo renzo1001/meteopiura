@@ -319,11 +319,11 @@ nav.tabs button .ico{display:block;font-size:1.35rem;line-height:1.3}
     <div id="tempUdepBlock">
       <p class="small">Datos: <span class="temp-updated">foto del 3 dic 2026, 17:30–18:00 en Perú</span>. Al abrir la página se intenta actualizar en vivo desde la UDEP.</p>
       <div class="grid" id="tempGrid"></div>
-      <p class="source">Fuente: UDEP / ECRMM, api/latest. El viento es en km/h. Chávez: carretera Piura–Chulucanas, km 35, cerca de Recreo, CP 20300.</p>
+      <p class="source">Fuente: UDEP / ECRMM, api/latest. El viento es en km/h. Chávez: carretera Piura–Chulucanas, km 35, cerca de Recreo, CP 20300. · SENAMHI — API Observatorio, clima actual.</p>
     </div>
     <div id="tempAirportBlock" style="display:none">
       <div class="grid" id="airportTempGrid"></div>
-      <p class="source">Fuente: NOAA Aviation Weather Center, METAR (observación horaria). La humedad se calcula con la temperatura y el punto de rocío; el viento viene en nudos en el METAR y se pasa a km/h. La lluvia en el aeropuerto solo se indica como llueve o no llueve: el METAR no da milímetros por hora.</p>
+      <p class="source">Fuente: NOAA Aviation Weather Center, METAR (observación horaria). La humedad se calcula con la temperatura y el punto de rocío; el viento viene en nudos en el METAR y se pasa a km/h. La lluvia en el aeropuerto solo se indica como llueve o no llueve: el METAR no da milímetros por hora. · SENAMHI — API Observatorio, clima actual.</p>
     </div>
   </div>
 </section>
@@ -902,17 +902,49 @@ function nowCardHtml(p, fmtH){
       <div><b>${ind[0]}</b><span>${ind[1]}</span></div>
     </div></div>`;
 }
-function renderTemp(){
-  document.getElementById("tempGrid").innerHTML = STATION_ORDER.filter(k=>DATA.temp[k]).filter(k=>!TEMP_PROV || normProv(provOf(DATA.temp[k].loc))===TEMP_PROV).map(k=>DATA.temp[k]).map(s=>`
-    <div class="card station" style="margin:0"><h3>📍 ${s.name} (${s.loc})</h3>
+/* Tarjeta de temperatura: la misma plantilla para UDEP y SENAMHI
+   (a pedido de Renzo, 7 dic 2026). */
+function tempCardHtml(s){
+  return `
+    <div class="card station" style="margin:0"${s.sen?` data-senamhi="1" data-t="${s.t}"`:""}><h3>📍 ${s.name} (${s.loc})</h3>
     <p><span class="big">${s.t.toLocaleString("es-PE")} °C</span><br><span class="small">último dato: ${s.time} en Perú</span></p>
-    <p>Humedad ${s.hum}% · Punto de rocío ${s.dew} °C<br>Viento ${s.wind===null?"sin dato":s.wind+" km/h"} · Lluvia actual ${s.rain===null?"sin dato":s.rain+" mm/h"}${s.note?"<br>"+s.note:""}</p>
-    </div>`).join("");
+    <p>Humedad ${s.hum===null||s.hum===undefined?"sin dato":s.hum+"%"} · Punto de rocío ${s.dew===null||s.dew===undefined?"sin dato":s.dew+" °C"}<br>Viento ${s.wind===null||s.wind===undefined?"sin dato":s.wind+" km/h"} · Lluvia actual ${s.rain===null||s.rain===undefined?"sin dato":s.rain+" mm/h"}${s.note?"<br>"+s.note:""}</p>
+    </div>`;
+}
+/* Tarjetas SENAMHI de temperatura en vivo ("Solo actual en vivo",
+   a pedido de Renzo, 7 dic 2026): solo los puntos con estación
+   automática cercana y temperatura. Se devuelven con el mismo objeto
+   que la UDEP para reutilizar su plantilla. Sin máx/mín: la tarjeta
+   UDEP no las lleva. */
+function senamhiTempCards(){
+  const pts = ((DATA.senamhi_now||{}).points||[]).filter(p=>p.near && p.temp_c!==null && p.temp_c!==undefined);
+  return pts.map(p=>{
+    const z = FORECAST_ZONES[p.zone]||{};
+    const loc = z.loc || p.dept;
+    const t = p.temp_c, hum = p.humidity_pct;
+    const time = p.time + (p.date_iso && p.date_iso!==todayIsoLima() ? ", "+p.date : "");
+    return {zone:p.zone, sen:true, name:p.station||p.name, loc:loc, dept:z.dept||p.dept,
+      prov:normProv(provOf(loc)), t:t, time:time, hum:hum, dew:dewPoint(t,hum),
+      wind:p.wind_kmh, rain:p.mm_h};
+  });
+}
+function renderTemp(){
+  const udep = STATION_ORDER.filter(k=>DATA.temp[k]).filter(k=>!TEMP_PROV || normProv(provOf(DATA.temp[k].loc))===TEMP_PROV).map(k=>DATA.temp[k]);
+  const sen = senamhiTempCards().filter(s=>s.dept.toLowerCase()===TEMP_DEPT && (!TEMP_PROV || s.prov===TEMP_PROV)).sort((a,b)=>a.name.localeCompare(b.name,"es",{sensitivity:"base"}));
+  document.getElementById("tempGrid").innerHTML = [...udep, ...sen].map(s=>tempCardHtml(s)).join("");
 }
 function fmtPeru(iso){ if(!iso) return ""; try{ return new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date(iso)); }catch(e){ return ""; } }
 /* Humedad relativa (%) a partir de temperatura y punto de rocío (fórmula de Magnus).
    El METAR no trae humedad: se calcula, no se inventa. */
 function metarHumidity(t, dew){ if(t===null||t===undefined||dew===null||dew===undefined) return null; const es = x => Math.exp((17.625*x)/(243.04+x)); return Math.round(100*es(dew)/es(t)); }
+/* Punto de rocío (°C) a partir de temperatura y humedad relativa
+   (fórmula de Magnus invertida, con las mismas constantes que
+   metarHumidity: 17,625 y 243,04, para que el cálculo sea coherente
+   con el del sitio). */
+function dewPoint(t, hum){ if(t===null||t===undefined||hum===null||hum===undefined) return null; const a=17.625, b=243.04; const al=Math.log(hum/100)+a*t/(b+t); return Math.round(b*al/(a-al)*100)/100; }
+/* Fecha ISO de hoy en Perú (America/Lima): la fecha del dato solo se
+   añade al subtítulo si no es de hoy. */
+function todayIsoLima(){ return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Lima",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }
 /* Viento del METAR ("220° a 9 kt") a km/h. Sin nudos en el texto, sin dato. */
 function metarWindKmh(windStr){ if(!windStr) return null; const m = String(windStr).match(/(\d+(?:[.,]\d+)?)\s*kt/); if(!m) return null; return Math.round(parseFloat(m[1].replace(",","."))*1.852); }
 /* El METAR no da mm/h: solo si llueve o no en ese momento.
@@ -922,6 +954,10 @@ function metarRaining(m){ if(/sin lluvia/i.test(m.label||"")) return false; retu
 function renderAirportTemp(dept){
   const code = dept==="tumbes" ? "SPME" : "SPHI";
   const list = (DATA.metar||[]).filter(m=>m.code===code);
+  /* SENAMHI en vivo del departamento (Tumbes o Chiclayo), con la misma
+     plantilla UDEP que la rejilla de Piura. */
+  const senZone = dept==="tumbes" ? "tumbes" : "chiclayo";
+  const sen = senamhiTempCards().filter(s=>s.zone===senZone);
   document.getElementById("airportTempGrid").innerHTML = list.map(m=>{
     const hum = metarHumidity(m.t, m.dew);
     const wind = metarWindKmh(m.wind);
@@ -930,7 +966,7 @@ function renderAirportTemp(dept){
     <p><span class="big">${m.t} °C</span><br><span class="small">último dato: ${m.obs?fmtPeru(m.obs):"sin dato"} en Perú</span></p>
     <p>Humedad ${hum===null?"sin dato":hum+"%"} · Punto de rocío ${m.dew} °C<br>Viento ${wind===null?"sin dato":wind+" km/h"} · Lluvia actual ${metarRaining(m)?"llueve ahora":"sin lluvia"}</p>
     </div>`;
-  }).join("");
+  }).join("") + sen.map(s=>tempCardHtml(s)).join("");
 }
 function renderMetar(){
   const METAR_DEPT = {SPUR:"Piura", SPYL:"Piura", SPME:"Tumbes", SPHI:"Lambayeque"};
@@ -1373,14 +1409,15 @@ let TEMP_DEPT = "piura";
 let TEMP_PROV = "piura";
 function fillTempProv(){
   /* Provincias con temperatura en el departamento actual: en Piura, las
-     de las estaciones UDEP; en Tumbes, Tumbes (aeropuerto SPME); en
-     Lambayeque, Chiclayo (aeropuerto SPHI). Sin "Todas": si la provincia
-     elegida ya no existe en el departamento nuevo, se elige la del mismo
-     nombre y si no la primera en orden alfabético. */
+     de las estaciones UDEP y las de las SENAMHI en vivo; en Tumbes,
+     Tumbes (aeropuerto SPME); en Lambayeque, Chiclayo (aeropuerto SPHI).
+     Sin "Todas": si la provincia elegida ya no existe en el departamento
+     nuevo, se elige la del mismo nombre y si no la primera en orden
+     alfabético. */
   const hasAccent = s => /[\u00C0-\u017F]/.test(s);
   const map = new Map();
   const add = pr => { if(!pr) return; const k = normProv(pr); const cur = map.get(k); if(!cur || (!hasAccent(cur) && hasAccent(pr))) map.set(k, pr); };
-  if(TEMP_DEPT==="piura") STATION_ORDER.filter(k=>DATA.temp[k]).forEach(k=>add(provOf(DATA.temp[k].loc)));
+  if(TEMP_DEPT==="piura"){ STATION_ORDER.filter(k=>DATA.temp[k]).forEach(k=>add(provOf(DATA.temp[k].loc))); senamhiTempCards().filter(s=>s.dept.toLowerCase()===TEMP_DEPT).forEach(s=>add(provOf(s.loc))); }
   else if(TEMP_DEPT==="tumbes") add("Tumbes");
   else if(TEMP_DEPT==="lambayeque") add("Chiclayo");
   if(!TEMP_PROV || !map.has(TEMP_PROV)) TEMP_PROV = pickDefault(map, TEMP_DEPT);
@@ -1568,17 +1605,31 @@ fetchForecastZone("piura");
       });
     });
   }
+  /* Barra termómetro y cuadros de una tarjeta de temperatura. La guarda
+     evita decorar dos veces una tarjeta que no se reconstruyó (las
+     SENAMHI del bloque de aeropuerto, que solo se redibuja al cambiar
+     de departamento). */
+  function decorateTempCard(c, t){
+    if(c.querySelector(".thermo")) return;
+    const col = t>=32?"#ef4444":t>=28?"#fb923c":t>=23?"#facc15":t>=18?"#4ade80":"#38bdf8";
+    c.style.setProperty("--t",col);
+    const pct=Math.max(2,Math.min(98,(t-10)/30*100));
+    const p=$$(":scope>p",c);
+    p[0].insertAdjacentHTML("afterend",`<div class="thermo" aria-hidden="true"><i style="left:${pct}%"></i></div>`);
+    const parts=p[1].innerHTML.split(/<br>| · /);
+    p[1].outerHTML=`<div class="tiles">${parts.map((x,j)=>`<span${j>3?' class="wide"':""}>${x}</span>`).join("")}</div>`;
+  }
   function temp(){
     const st=STATION_ORDER.filter(k=>DATA.temp[k] && normProv(provOf(DATA.temp[k].loc))===TEMP_PROV).map(k=>DATA.temp[k]); /* misma provincia que la rejilla */
     $$("#tempGrid .station").forEach((c,i)=>{
       const s=st[i]; if(!s||!Number.isFinite(s.t)) return;
-      const col = s.t>=32?"#ef4444":s.t>=28?"#fb923c":s.t>=23?"#facc15":s.t>=18?"#4ade80":"#38bdf8";
-      c.style.setProperty("--t",col);
-      const pct=Math.max(2,Math.min(98,(s.t-10)/30*100));
-      const p=$$(":scope>p",c);
-      p[0].insertAdjacentHTML("afterend",`<div class="thermo" aria-hidden="true"><i style="left:${pct}%"></i></div>`);
-      const parts=p[1].innerHTML.split(/<br>| · /);
-      p[1].outerHTML=`<div class="tiles">${parts.map((x,j)=>`<span${j>3?' class="wide"':""}>${x}</span>`).join("")}</div>`;
+      decorateTempCard(c, s.t);
+    });
+    /* SENAMHI en vivo: se decoran igual que la UDEP, leyendo la
+       temperatura de su propio data-t (no van por índice UDEP). */
+    $$("#tempGrid .station[data-senamhi], #airportTempGrid .station[data-senamhi]").forEach(c=>{
+      const t=parseFloat(c.dataset.t); if(!Number.isFinite(t)) return;
+      decorateTempCard(c, t);
     });
   }
   const COL={g:"#86d8a4",y:"#fbd34d",o:"#fb923c",r:"#ef4444"};
