@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-07 01:48",
-  "updated": "7 dic 2026, 01:48 en Perú",
+  "generated_at_peru": "2026-12-07 02:02",
+  "updated": "7 dic 2026, 02:02 en Perú",
   "rain": {
     "piura": {
       "d30": 238.2,
       "d7": 62.6,
       "h24": 1.0,
-      "h6": 1.0,
+      "h6": 0.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -14,7 +14,7 @@
       "d30": 602.2,
       "d7": 114.4,
       "h24": 54.6,
-      "h6": 11.4,
+      "h6": 11.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -28,7 +28,7 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 6.4,
+      "d30": 6.2,
       "d7": 0.0,
       "h24": 0.0,
       "h6": 0.0,
@@ -37,7 +37,7 @@
     },
     "negritos": {
       "d30": 65.2,
-      "d7": 38.2,
+      "d7": 37.8,
       "h24": 0.8,
       "h6": 0.8,
       "loc": "La Brea, Talara",
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.12,
-      "hum": 95.77,
-      "dew": 25.42,
+      "t": 25.88,
+      "hum": 96.54,
+      "dew": 25.32,
       "wind": 1.2,
-      "rain": 0.2,
-      "time": "01:10"
+      "rain": 0.0,
+      "time": "01:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.3,
-      "hum": 90.13,
-      "dew": 25.57,
+      "t": 27.19,
+      "hum": 89.66,
+      "dew": 25.37,
       "wind": 4.81,
-      "rain": 0.2,
-      "time": "01:20"
+      "rain": 0.0,
+      "time": "01:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -131,8 +131,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-07T06:00:00.000Z",
-      "wind": "110° a 4 kt",
+      "obs": "2026-12-07T07:00:00.000Z",
+      "wind": "110° a 3 kt",
       "q": "Q1009"
     },
     {
@@ -160,13 +160,13 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌧️",
-      "label": "Lluvia · -RA",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-07T06:00:00.000Z",
-      "wind": "70° a 3 kt",
-      "q": ""
+      "obs": "2026-12-07T07:00:00.000Z",
+      "wind": "30° a 4 kt",
+      "q": "Q1009"
     },
     {
       "city": "Trujillo",
@@ -175,9 +175,9 @@
       "label": "Soleado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "obs": "2026-12-07T06:00:00.000Z",
-      "wind": "140° a 7 kt",
-      "q": "Q1009"
+      "obs": "2026-12-07T07:00:00.000Z",
+      "wind": "140° a 8 kt",
+      "q": "Q1008"
     }
   ],
   "senamhi": {
@@ -2148,7 +2148,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
+    "radar_fast_gif": "sin cambios",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2772,5 +2772,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-07T06:51:48+00:00",
-  "radar_png_updated": "2026-12-07T06:51:29+00:00"
+  "radar_png_updated": "2026-12-07T07:06:30+00:00"
 }
