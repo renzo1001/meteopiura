@@ -1874,7 +1874,7 @@
         "distance_km": 1.1,
         "near": true,
         "mm_h": 0.0,
-        "time": "18:00",
+        "time": "19:00",
         "date": "6 dic 2026"
       },
       {
@@ -1885,7 +1885,7 @@
         "distance_km": 0.0,
         "near": true,
         "mm_h": 0.0,
-        "time": "18:00",
+        "time": "19:00",
         "date": "6 dic 2026"
       },
       {
@@ -1903,11 +1903,11 @@
         "zone": "paita",
         "name": "Paita",
         "dept": "Piura",
-        "station": "San Miguel",
-        "distance_km": 41.1,
+        "station": "El Chira",
+        "distance_km": 31.3,
         "near": false,
         "mm_h": null,
-        "time": "18:00",
+        "time": "19:00",
         "date": "6 dic 2026"
       },
       {
@@ -1918,18 +1918,18 @@
         "distance_km": 6.9,
         "near": true,
         "mm_h": 0.0,
-        "time": "17:00",
+        "time": "18:00",
         "date": "6 dic 2026"
       },
       {
         "zone": "negritos",
         "name": "Negritos",
         "dept": "Piura",
-        "station": "Lancones",
-        "distance_km": 84.1,
+        "station": "El Chira",
+        "distance_km": 67.1,
         "near": false,
         "mm_h": null,
-        "time": "17:00",
+        "time": "19:00",
         "date": "6 dic 2026"
       },
       {
@@ -1940,7 +1940,7 @@
         "distance_km": 20.7,
         "near": false,
         "mm_h": null,
-        "time": "17:00",
+        "time": "18:00",
         "date": "6 dic 2026"
       },
       {
@@ -1958,22 +1958,22 @@
         "zone": "sullana",
         "name": "Sullana",
         "dept": "Piura",
-        "station": "Lancones",
-        "distance_km": 31.6,
-        "near": false,
-        "mm_h": null,
-        "time": "17:00",
+        "station": "El Chira",
+        "distance_km": 6.5,
+        "near": true,
+        "mm_h": 0.0,
+        "time": "19:00",
         "date": "6 dic 2026"
       },
       {
         "zone": "talara",
         "name": "Talara",
         "dept": "Piura",
-        "station": "Lancones",
-        "distance_km": 80.6,
+        "station": "El Chira",
+        "distance_km": 66.9,
         "near": false,
         "mm_h": null,
-        "time": "17:00",
+        "time": "19:00",
         "date": "6 dic 2026"
       },
       {
@@ -2006,7 +2006,7 @@
         "distance_km": 2.3,
         "near": true,
         "mm_h": 0.0,
-        "time": "18:00",
+        "time": "19:00",
         "date": "6 dic 2026"
       }
     ]
@@ -2068,7 +2068,7 @@
     "radar_gif": "ok",
     "radar_png": "ok",
     "radar_fast_gif": "regenerado (91 imágenes) y publicado",
-    "senamhi_now": "ok (6 de 13 puntos con estación cercana)"
+    "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
