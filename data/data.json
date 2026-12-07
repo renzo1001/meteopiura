@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 13:19",
-  "updated": "7 dic 2026, 13:19 en Perú",
+  "generated_at_peru": "2026-12-07 13:35",
+  "updated": "7 dic 2026, 13:35 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -55,7 +55,7 @@
       "d30": 156.8,
       "d7": 145.0,
       "h24": 23.8,
-      "h6": 0.2,
+      "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
     }
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 31.46,
-      "hum": 71.9,
-      "dew": 25.8,
-      "wind": 2.4,
+      "t": 31.63,
+      "hum": 73.01,
+      "dew": 26.23,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "12:40"
+      "time": "13:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.36,
-      "hum": 87.9,
-      "dew": 27.18,
+      "t": 30.14,
+      "hum": 86.5,
+      "dew": 27.67,
       "wind": null,
       "rain": null,
-      "time": "13:00",
+      "time": "13:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -105,32 +105,32 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.93,
-      "hum": 84.05,
-      "dew": 25.99,
-      "wind": 10.82,
+      "t": 28.97,
+      "hum": 83.98,
+      "dew": 26.02,
+      "wind": 13.23,
       "rain": 0.0,
-      "time": "12:50"
+      "time": "13:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 27.02,
-      "hum": 51.62,
-      "dew": 16.22,
-      "wind": 6.01,
+      "t": 27.36,
+      "hum": 51.05,
+      "dew": 16.37,
+      "wind": 12.02,
       "rain": 0.0,
-      "time": "13:00"
+      "time": "13:30"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 27.0,
-      "hum": 85.57,
-      "dew": 24.4,
-      "wind": 3.61,
+      "t": 26.46,
+      "hum": 88.93,
+      "dew": 24.52,
+      "wind": 18.03,
       "rain": 0.0,
-      "time": "11:30"
+      "time": "13:20"
     }
   },
   "metar": [
@@ -2102,6 +2102,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T18:18:33+00:00",
-  "radar_png_updated": "2026-12-07T18:24:38+00:00"
+  "radar_gif_updated": "2026-12-07T18:33:48+00:00",
+  "radar_png_updated": "2026-12-07T18:41:08+00:00"
 }
