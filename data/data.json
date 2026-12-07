@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 07:47",
-  "updated": "7 dic 2026, 07:47 en Perú",
+  "generated_at_peru": "2026-12-07 08:02",
+  "updated": "7 dic 2026, 08:02 en Perú",
   "rain": {
     "piura": {
       "d30": 238.2,
@@ -28,7 +28,7 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 6.0,
+      "d30": 5.8,
       "d7": 0.0,
       "h24": 0.0,
       "h6": 0.0,
@@ -127,24 +127,24 @@
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 24,
-      "obs": "2026-12-07T12:00:00.000Z",
-      "wind": "160° a 2 kt",
-      "q": "Q1010"
+      "obs": "2026-12-07T13:00:00.000Z",
+      "wind": "150° a 3 kt",
+      "q": "Q1011"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 25,
+      "t": 26,
       "dew": 25,
-      "obs": "2026-12-07T12:00:00.000Z",
-      "wind": "160° a 5 kt",
-      "q": "Q1009"
+      "obs": "2026-12-07T13:00:00.000Z",
+      "wind": "170° a 4 kt",
+      "q": "Q1010"
     },
     {
       "city": "Talara",
@@ -152,32 +152,32 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 26,
-      "dew": 24,
-      "obs": "2026-12-07T12:00:00.000Z",
-      "wind": "180° a 3 kt",
-      "q": "Q1010"
+      "dew": 25,
+      "obs": "2026-12-07T13:00:00.000Z",
+      "wind": "250° a 6 kt",
+      "q": "Q1011"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌫️",
-      "label": "Neblina · VCFG",
-      "t": 25,
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 26,
       "dew": 24,
-      "obs": "2026-12-07T12:00:00.000Z",
+      "obs": "2026-12-07T13:00:00.000Z",
       "wind": "VRB° a 2 kt",
       "q": "Q1010"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 26,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 27,
       "dew": 25,
-      "obs": "2026-12-07T12:00:00.000Z",
+      "obs": "2026-12-07T13:00:00.000Z",
       "wind": "130° a 5 kt",
-      "q": "Q1010"
+      "q": "Q1011"
     }
   ],
   "senamhi": {
@@ -1462,8 +1462,8 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "udep_rain": "ok (3 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
@@ -2092,6 +2092,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T12:42:49+00:00",
-  "radar_png_updated": "2026-12-07T12:53:03+00:00"
+  "radar_gif_updated": "2026-12-07T12:58:04+00:00",
+  "radar_png_updated": "2026-12-07T13:08:03+00:00"
 }
