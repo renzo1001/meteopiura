@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 11:02",
-  "updated": "7 dic 2026, 11:02 en Perú",
+  "generated_at_peru": "2026-12-07 11:19",
+  "updated": "7 dic 2026, 11:19 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -39,7 +39,7 @@
       "d30": 126.4,
       "d7": 98.0,
       "h24": 62.4,
-      "h6": 45.2,
+      "h6": 42.8,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 31.97,
-      "hum": 85.3,
-      "dew": 29.23,
+      "t": 29.77,
+      "hum": 80.9,
+      "dew": 26.16,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.11,
-      "hum": 87.8,
-      "dew": 26.92,
+      "t": 28.89,
+      "hum": 86.5,
+      "dew": 26.44,
       "wind": null,
       "rain": null,
-      "time": "10:30",
+      "time": "11:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.67,
-      "hum": 92.4,
-      "dew": 29.34,
-      "wind": 3.61,
+      "t": 29.66,
+      "hum": 82.3,
+      "dew": 26.36,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "10:40"
+      "time": "11:10"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.96,
-      "hum": 64.91,
-      "dew": 16.03,
+      "t": 24.06,
+      "hum": 61.07,
+      "dew": 16.11,
       "wind": 3.61,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     }
   },
   "metar": [
@@ -129,11 +129,11 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
-      "dew": 24,
-      "obs": "2026-12-07T15:00:00.000Z",
-      "wind": "160° a 6 kt",
-      "q": "Q1011"
+      "t": 30,
+      "dew": 25,
+      "obs": "2026-12-07T16:00:00.000Z",
+      "wind": "230° a 4 kt",
+      "q": "Q1010"
     },
     {
       "city": "Tumbes",
@@ -160,12 +160,12 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 25,
-      "obs": "2026-12-07T15:00:00.000Z",
-      "wind": "VRB° a 4 kt",
+      "obs": "2026-12-07T16:00:00.000Z",
+      "wind": "260° a 5 kt",
       "q": "Q1010"
     },
     {
@@ -2092,6 +2092,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T16:01:14+00:00",
-  "radar_png_updated": "2026-12-07T16:08:06+00:00"
+  "radar_gif_updated": "2026-12-07T16:16:30+00:00",
+  "radar_png_updated": "2026-12-07T16:24:37+00:00"
 }
