@@ -1,7 +1,7 @@
 # Instalación de MeteoPiura
 
 Instrucciones técnicas (movidas desde el README). La web es estática:
-`index.html` + `data/` + `scripts/` + `.github/workflows/`.
+`index.html` + `css/` + `data/` + `scripts/` + `.github/workflows/`.
 
 ## 1. Crear el repo
 
@@ -18,8 +18,8 @@ Opción A — desde la web de GitHub (la más fácil, sin instalar nada):
 
 1. En el repo vacío, pulsa **"uploading an existing file"**.
 2. Arrastra **todos** los archivos y carpetas de este paquete:
-   `index.html`, `README.md`, `LICENSE`, `data/data.json`,
-   `data/rios.json`, `data/enso.json`, `data/peru_departamentos.geojson`,
+   `index.html`, `css/styles.css`, `README.md`, `LICENSE`, `data/data.json`,
+   `data/peru_departamentos.geojson`,
    `scripts/sync.py`, `.github/workflows/update.yml`, `docs/instalacion.md`.
    > Ojo: la carpeta `.github` es oculta; si el navegador no la sube,
    > créala a mano en GitHub: **Add file → Create new file** y escribe
@@ -45,8 +45,8 @@ git push -u origin main
 3. **Branch:** `main` y carpeta **/ (root)**. Pulsa **Save**.
 4. Espera 1–2 minutos. Arriba en la misma página aparecerá:
    **"Your site is live at https://renzo1001.github.io/meteopiura/"**.
-5. Abre ese enlace en el celular y comprueba las 4 pestañas:
-   Ahora, 5 días, El Niño, Más.
+5. Abre ese enlace en el celular y comprueba las 7 pestañas:
+   Lluvia, Temp., Ríos, Dengue, 5 días, Fuentes, Legal.
 
 ## 4. Comprobar la actualización cada 15 minutos
 
@@ -81,16 +81,17 @@ Cloudflare ya está conectado con GitHub:
 - **UDEP `api/latest`:** temperatura, humedad, rocío, viento y lluvia actual.
 - **UDEP `api/historical`:** lluvia 6 h / 24 h / 7 d / 30 d por estación
   (suma de bloques; verificado: Piura 7 d = 149,6 mm y 30 d = 199,4 mm).
-- **Open-Meteo:** pronóstico ECMWF IFS + GFS, 5 días, para las 7 zonas (Piura por defecto en el desplegable).
-- **METAR (NOAA):** Piura (SPUR), Tumbes (SPME), Talara (SPYL),
-  Chiclayo (SPHI) y Trujillo (SPRU).
+- **Open-Meteo:** pronóstico ECMWF IFS + GFS, 5 días, para las 13 zonas
+  (Piura por defecto en el desplegable).
+- **METAR (NOAA):** Piura (SPUR), Tumbes (SPME), Talara (SPYL) y
+  Chiclayo (SPHI).
 - **Ríos (GORE datosh):** informe diario, no tiene API estable.
   El sincronizador **no** inventa caudales: los ríos solo cambian cuando
-  hay un informe nuevo verificado y se edita `index.html` /
-  `data/rios.json`.
-- **Ambiand:** publica en imagen en X, sin API. Tampoco se inventa:
-  la tabla de la web es la del post del 3 dic 2026, 22:43, y se actualiza
-  a mano con cada post nuevo.
+  hay un informe nuevo verificado y se edita `index.html`.
+- **Dengue (CDC-MINSA):** Sala Situacional Diaria; se actualiza a mano
+  cada día laborable.
+- **ENFEN:** comunicado oficial; se actualiza a mano con cada comunicado
+  nuevo.
 
 ## Animación rápida del radar
 
