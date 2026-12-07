@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 16:47",
-  "updated": "7 dic 2026, 16:47 en Perú",
+  "generated_at_peru": "2026-12-07 17:02",
+  "updated": "7 dic 2026, 17:02 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -45,7 +45,7 @@
     },
     "huancabamba": {
       "d30": 107.4,
-      "d7": 61.6,
+      "d7": 61.0,
       "h24": 3.8,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
@@ -53,7 +53,7 @@
     },
     "bayovar": {
       "d30": 156.8,
-      "d7": 68.6,
+      "d7": 67.0,
       "h24": 23.8,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 30.45,
-      "hum": 77.45,
-      "dew": 26.09,
-      "wind": 12.02,
+      "t": 30.49,
+      "hum": 77.11,
+      "dew": 26.05,
+      "wind": 10.82,
       "rain": 0.0,
-      "time": "16:10"
+      "time": "16:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.82,
-      "hum": 81.7,
-      "dew": 25.41,
+      "t": 28.6,
+      "hum": 83.98,
+      "dew": 25.66,
       "wind": 13.23,
       "rain": 0.0,
-      "time": "16:20"
+      "time": "16:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -137,57 +137,57 @@
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 31,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-07T21:00:00.000Z",
-      "wind": "230° a 11 kt",
+      "obs": "2026-12-07T22:00:00.000Z",
+      "wind": "210° a 12 kt",
       "q": "Q1006"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 31,
-      "dew": 26,
-      "obs": "2026-12-07T21:00:00.000Z",
-      "wind": "280° a 5 kt",
-      "q": "Q1005"
+      "emoji": "☀️",
+      "label": "Soleado · Sin lluvia",
+      "t": 30,
+      "dew": 25,
+      "obs": "2026-12-07T22:00:00.000Z",
+      "wind": "290° a 8 kt",
+      "q": "Q1006"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
-      "dew": 25,
-      "obs": "2026-12-07T21:00:00.000Z",
-      "wind": "270° a 10 kt",
+      "t": 28,
+      "dew": 24,
+      "obs": "2026-12-07T22:00:00.000Z",
+      "wind": "240° a 9 kt",
       "q": "Q1006"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
-      "t": 31,
-      "dew": 23,
-      "obs": "2026-12-07T21:00:00.000Z",
-      "wind": "230° a 10 kt",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 29,
+      "dew": 24,
+      "obs": "2026-12-07T22:00:00.000Z",
+      "wind": "210° a 13 kt",
       "q": "Q1006"
     },
     {
       "city": "Trujillo",
       "code": "SPRU",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 25,
-      "obs": "2026-12-07T21:00:00.000Z",
-      "wind": "170° a 13 kt",
-      "q": "Q1006"
+      "obs": "2026-12-07T22:00:00.000Z",
+      "wind": "160° a 12 kt",
+      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -2102,6 +2102,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-07T21:52:08+00:00",
-  "radar_png_updated": "2026-12-07T21:53:29+00:00"
+  "radar_gif_updated": "2026-12-07T22:07:23+00:00",
+  "radar_png_updated": "2026-12-07T22:08:11+00:00"
 }
