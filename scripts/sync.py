@@ -7,7 +7,7 @@ Descarga:
   - UDEP api/latest (temperatura, humedad, rocío, viento, lluvia actual)
   - UDEP api/historical?id=<estación>&type=Rain&preset=24h|7d|30d (lluvia acumulada)
   - Open-Meteo pronóstico ECMWF IFS + GFS para Piura (-5,19, -80,63)
-  - METAR aviationweather.gov (SPUR, SPME, SPYL, SPHI, SPRU)
+  - METAR aviationweather.gov (SPUR, SPME, SPYL, SPHI)
 Escribe data/data.json con fecha/hora en Perú y fuente por dato.
 Si una fuente falla, conserva el último dato bueno y marca
 "sin dato nuevo" con su hora. Nunca inventa un dato.
@@ -73,8 +73,8 @@ NOW_ZONES = {
 # como dato local: más lejos, se dice "sin estación cercana" y no se
 # muestra su valor (Paita y Talara caen en El Chira, a 49–67 km).
 SENAMHI_NOW_MAX_KM = 10
-METAR_IDS = ["SPUR", "SPME", "SPYL", "SPHI", "SPRU"]
-METAR_CITY = {"SPUR": "Piura", "SPME": "Tumbes", "SPYL": "Talara", "SPHI": "Chiclayo", "SPRU": "Trujillo"}
+METAR_IDS = ["SPUR", "SPME", "SPYL", "SPHI"]
+METAR_CITY = {"SPUR": "Piura", "SPME": "Tumbes", "SPYL": "Talara", "SPHI": "Chiclayo"}
 # SENAMHI — API pública del Observatorio, sin clave.
 # Lluvia diaria acumulada (el "date" es el día 07:00–07:00) de todas las
 # estaciones que reportaron. Verificado el 5 dic 2026: los valores coinciden
