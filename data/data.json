@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 19:19",
-  "updated": "7 dic 2026, 19:19 en Perú",
+  "generated_at_peru": "2026-12-07 19:34",
+  "updated": "7 dic 2026, 19:34 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 28.56,
-      "hum": 82.19,
-      "dew": 25.26,
-      "wind": 4.81,
+      "t": 28.37,
+      "hum": 81.77,
+      "dew": 24.98,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "18:40"
+      "time": "19:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,33 +84,33 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.25,
-      "hum": 87.3,
+      "t": 28.2,
+      "hum": 87.6,
       "dew": 25.97,
       "wind": null,
       "rain": null,
-      "time": "19:00",
+      "time": "19:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 29.11,
-      "hum": 78.4,
-      "dew": 25.0,
+      "t": 28.57,
+      "hum": 79.1,
+      "dew": 24.62,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "19:00"
+      "time": "19:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.3,
-      "hum": 81.39,
-      "dew": 24.84,
-      "wind": 13.23,
+      "t": 28.28,
+      "hum": 82.76,
+      "dew": 25.1,
+      "wind": 12.02,
       "rain": 0.0,
-      "time": "18:50"
+      "time": "19:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -125,12 +125,12 @@
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 27.25,
-      "hum": 78.54,
-      "dew": 23.22,
-      "wind": 21.64,
+      "t": 26.91,
+      "hum": 82.05,
+      "dew": 23.61,
+      "wind": 24.05,
       "rain": 0.0,
-      "time": "18:10"
+      "time": "19:20"
     }
   },
   "metar": [
@@ -1463,7 +1463,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
-    "openmeteo": "ok (13 de 13 zonas)",
+    "openmeteo": "ok (12 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
@@ -2091,6 +2091,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T00:24:54+00:00",
-  "radar_png_updated": "2026-12-08T00:25:54+00:00"
+  "radar_gif_updated": "2026-12-08T00:40:14+00:00",
+  "radar_png_updated": "2026-12-08T00:41:13+00:00"
 }
