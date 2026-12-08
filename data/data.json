@@ -1,11 +1,11 @@
 {
-  "generated_at_peru": "2026-12-07 20:33",
-  "updated": "7 dic 2026, 20:33 en Perú",
+  "generated_at_peru": "2026-12-07 20:52",
+  "updated": "7 dic 2026, 20:52 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
       "d7": 105.6,
-      "h24": 0.6,
+      "h24": 0.4,
       "h6": 0.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 593.6,
       "d7": 111.6,
-      "h24": 3.8,
+      "h24": 2.4,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -44,10 +44,10 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 107.2,
-      "d7": 49.8,
-      "h24": 4.2,
-      "h6": 0.4,
+      "d30": 107.6,
+      "d7": 50.2,
+      "h24": 4.6,
+      "h6": 0.8,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -65,31 +65,31 @@
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
       "t": 27.79,
-      "hum": 87.05,
-      "dew": 25.47,
-      "wind": 4.81,
+      "hum": 87.32,
+      "dew": 25.52,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "20:10"
+      "time": "20:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 26.4,
-      "hum": 89.1,
-      "dew": 24.49,
-      "wind": 0.0,
+      "t": 26.52,
+      "hum": 89.2,
+      "dew": 24.63,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "20:00"
+      "time": "20:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.2,
-      "hum": 87.6,
-      "dew": 25.97,
+      "t": 28.27,
+      "hum": 86.8,
+      "dew": 25.89,
       "wind": null,
       "rain": null,
-      "time": "20:00",
+      "time": "20:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 18.72,
-      "hum": 83.95,
-      "dew": 15.97,
-      "wind": 2.4,
-      "rain": 0.0,
-      "time": "20:00"
+      "t": 17.94,
+      "hum": 91.03,
+      "dew": 16.48,
+      "wind": 1.2,
+      "rain": 0.4,
+      "time": "20:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2091,6 +2091,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T01:26:00+00:00",
-  "radar_png_updated": "2026-12-08T01:39:43+00:00"
+  "radar_gif_updated": "2026-12-08T01:56:31+00:00",
+  "radar_png_updated": "2026-12-08T01:57:44+00:00"
 }
