@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 10:47",
-  "updated": "8 dic 2026, 10:47 en Perú",
+  "generated_at_peru": "2026-12-08 11:03",
+  "updated": "8 dic 2026, 11:03 en Perú",
   "rain": {
     "piura": {
       "d30": 297.0,
@@ -47,7 +47,7 @@
       "d30": 116.2,
       "d7": 53.8,
       "h24": 9.4,
-      "h6": 8.4,
+      "h6": 8.2,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 30.32,
-      "hum": 75.4,
-      "dew": 25.51,
-      "wind": 1.2,
+      "t": 30.68,
+      "hum": 77.73,
+      "dew": 26.38,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "10:10"
+      "time": "10:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,22 +95,22 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 27.38,
-      "hum": 92.6,
-      "dew": 26.11,
-      "wind": 3.61,
+      "t": 29.46,
+      "hum": 91.3,
+      "dew": 27.93,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "10:20"
+      "time": "10:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.4,
-      "hum": 75.08,
-      "dew": 24.55,
-      "wind": 16.83,
+      "t": 29.85,
+      "hum": 76.38,
+      "dew": 25.27,
+      "wind": 14.43,
       "rain": 0.0,
-      "time": "10:20"
+      "time": "10:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -125,12 +125,12 @@
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 27.9,
-      "hum": 80.34,
-      "dew": 24.23,
-      "wind": 26.45,
+      "t": 28.52,
+      "hum": 77.87,
+      "dew": 24.31,
+      "wind": 24.05,
       "rain": 0.0,
-      "time": "09:50"
+      "time": "10:50"
     }
   },
   "metar": [
@@ -2618,7 +2618,7 @@
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
-    "metar": "ok",
+    "metar": "sin dato nuevo: HTTP Error 502: Bad Gateway",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
@@ -3245,6 +3245,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T15:40:34+00:00",
-  "radar_png_updated": "2026-12-08T15:53:52+00:00"
+  "radar_gif_updated": "2026-12-08T15:55:49+00:00",
+  "radar_png_updated": "2026-12-08T16:09:58+00:00"
 }
