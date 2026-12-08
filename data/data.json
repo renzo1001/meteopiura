@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 17:47",
-  "updated": "8 dic 2026, 17:47 en Perú",
+  "generated_at_peru": "2026-12-08 18:02",
+  "updated": "8 dic 2026, 18:02 en Perú",
   "rain": {
     "piura": {
       "d30": 297.0,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 32.83,
-      "hum": 68.85,
-      "dew": 26.38,
-      "wind": 7.21,
+      "t": 31.67,
+      "hum": 73.13,
+      "dew": 26.29,
+      "wind": 8.42,
       "rain": 0.0,
-      "time": "17:10"
+      "time": "17:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.68,
-      "hum": 81.06,
-      "dew": 26.11,
+      "t": 29.33,
+      "hum": 80.87,
+      "dew": 25.74,
       "wind": 18.03,
       "rain": 0.0,
-      "time": "17:20"
+      "time": "17:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -125,12 +125,12 @@
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 26.93,
-      "hum": 87.59,
-      "dew": 24.73,
+      "t": 27.83,
+      "hum": 79.1,
+      "dew": 23.9,
       "wind": 24.05,
       "rain": 0.0,
-      "time": "16:40"
+      "time": "17:50"
     }
   },
   "metar": [
@@ -139,11 +139,11 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 33,
-      "dew": 24,
-      "obs": "2026-12-08T22:00:00.000Z",
-      "wind": "200° a 10 kt",
-      "q": "Q1005"
+      "t": 31,
+      "dew": 25,
+      "obs": "2026-12-08T23:00:00.000Z",
+      "wind": "210° a 13 kt",
+      "q": "Q1006"
     },
     {
       "city": "Tumbes",
@@ -151,9 +151,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 29,
-      "dew": 26,
-      "obs": "2026-12-08T22:00:00.000Z",
-      "wind": "280° a 4 kt",
+      "dew": 25,
+      "obs": "2026-12-08T23:00:00.000Z",
+      "wind": "210° a 5 kt",
       "q": "Q1006"
     },
     {
@@ -161,21 +161,21 @@
       "code": "SPYL",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 30,
-      "dew": 24,
-      "obs": "2026-12-08T22:00:00.000Z",
-      "wind": "240° a 9 kt",
-      "q": "Q1006"
+      "t": 29,
+      "dew": 25,
+      "obs": "2026-12-08T23:00:00.000Z",
+      "wind": "220° a 9 kt",
+      "q": "Q1007"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
+      "t": 29,
       "dew": 24,
-      "obs": "2026-12-08T22:00:00.000Z",
-      "wind": "190° a 17 kt",
+      "obs": "2026-12-08T23:00:00.000Z",
+      "wind": "190° a 15 kt",
       "q": "Q1006"
     }
   ],
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T22:47:52+00:00",
-  "radar_png_updated": "2026-12-08T22:53:03+00:00"
+  "radar_gif_updated": "2026-12-08T23:03:09+00:00",
+  "radar_png_updated": "2026-12-08T23:08:53+00:00"
 }
