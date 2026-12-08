@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 04:49",
-  "updated": "8 dic 2026, 04:49 en Perú",
+  "generated_at_peru": "2026-12-08 05:05",
+  "updated": "8 dic 2026, 05:05 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 126.4,
       "d7": 89.0,
-      "h24": 47.8,
+      "h24": 45.2,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -54,7 +54,7 @@
     "bayovar": {
       "d30": 156.8,
       "d7": 66.8,
-      "h24": 0.6,
+      "h24": 0.4,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -65,11 +65,11 @@
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
       "t": 26.82,
-      "hum": 91.22,
-      "dew": 25.3,
+      "hum": 90.91,
+      "dew": 25.25,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:10"
+      "time": "04:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.14,
-      "hum": 96.3,
-      "dew": 26.53,
+      "t": 27.28,
+      "hum": 95.1,
+      "dew": 26.47,
       "wind": null,
       "rain": null,
-      "time": "04:30",
+      "time": "05:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.39,
-      "hum": 88.41,
-      "dew": 24.36,
-      "wind": 12.02,
+      "t": 26.18,
+      "hum": 89.17,
+      "dew": 24.29,
+      "wind": 7.21,
       "rain": 0.0,
-      "time": "04:20"
+      "time": "04:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -137,12 +137,12 @@
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "obs": "2026-12-08T09:00:00.000Z",
-      "wind": "140° a 2 kt",
+      "obs": "2026-12-08T10:00:00.000Z",
+      "wind": "90° a 3 kt",
       "q": "Q1009"
     },
     {
@@ -174,7 +174,7 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 23,
-      "obs": "2026-12-08T09:00:00.000Z",
+      "obs": "2026-12-08T10:00:00.000Z",
       "wind": "90° a 3 kt",
       "q": "Q1008"
     }
@@ -3210,6 +3210,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T09:49:32+00:00",
-  "radar_png_updated": "2026-12-08T09:53:20+00:00"
+  "radar_gif_updated": "2026-12-08T10:04:48+00:00",
+  "radar_png_updated": "2026-12-08T10:09:50+00:00"
 }
