@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-08 07:17",
-  "updated": "8 dic 2026, 07:17 en Perú",
+  "generated_at_peru": "2026-12-08 07:47",
+  "updated": "8 dic 2026, 07:47 en Perú",
   "rain": {
     "piura": {
-      "d30": 296.0,
-      "d7": 105.6,
-      "h24": 0.0,
-      "h6": 0.0,
+      "d30": 296.8,
+      "d7": 106.4,
+      "h24": 0.8,
+      "h6": 0.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -44,17 +44,17 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 111.2,
-      "d7": 48.8,
-      "h24": 4.4,
-      "h6": 3.4,
+      "d30": 112.4,
+      "d7": 50.0,
+      "h24": 5.6,
+      "h6": 4.6,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
     "bayovar": {
       "d30": 156.8,
       "d7": 66.8,
-      "h24": 0.2,
+      "h24": 0.0,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -64,73 +64,73 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.19,
-      "hum": 97.1,
-      "dew": 24.73,
+      "t": 25.11,
+      "hum": 98.19,
+      "dew": 24.84,
       "wind": 0.0,
-      "rain": 0.0,
-      "time": "06:40"
+      "rain": 0.8,
+      "time": "07:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.03,
-      "hum": 97.2,
-      "dew": 23.59,
+      "t": 24.44,
+      "hum": 97.4,
+      "dew": 24.03,
       "wind": 0.0,
-      "rain": 0.2,
-      "time": "07:00"
+      "rain": 0.0,
+      "time": "07:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.28,
-      "hum": 95.1,
-      "dew": 26.47,
+      "t": 26.92,
+      "hum": 95.9,
+      "dew": 26.24,
       "wind": null,
       "rain": null,
-      "time": "07:00",
+      "time": "07:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.22,
-      "hum": 94.6,
-      "dew": 23.33,
-      "wind": 2.4,
+      "t": 24.44,
+      "hum": 94.8,
+      "dew": 23.58,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "07:00"
+      "time": "07:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.22,
-      "hum": 90.55,
-      "dew": 24.59,
-      "wind": 9.62,
+      "t": 27.1,
+      "hum": 86.41,
+      "dew": 24.67,
+      "wind": 13.23,
       "rain": 0.0,
-      "time": "06:50"
+      "time": "07:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.64,
-      "hum": 93.48,
-      "dew": 15.6,
+      "t": 16.59,
+      "hum": 95.01,
+      "dew": 15.81,
       "wind": 1.2,
-      "rain": 1.4,
-      "time": "07:00"
+      "rain": 1.6,
+      "time": "07:30"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 24.81,
-      "hum": 94.53,
-      "dew": 23.9,
-      "wind": 24.05,
+      "t": 25.92,
+      "hum": 88.2,
+      "dew": 23.85,
+      "wind": 22.84,
       "rain": 0.0,
-      "time": "06:40"
+      "time": "07:40"
     }
   },
   "metar": [
@@ -2619,10 +2619,10 @@
     "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
-    "senamhi": "ok (60 estaciones, 7 dic 2026; historial 16 días)",
+    "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "sin cambios",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -3245,6 +3245,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T12:06:53+00:00",
-  "radar_png_updated": "2026-12-08T12:20:21+00:00"
+  "radar_gif_updated": "2026-12-08T12:52:39+00:00",
+  "radar_png_updated": "2026-12-08T12:53:32+00:00"
 }
