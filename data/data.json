@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 16:47",
-  "updated": "8 dic 2026, 16:47 en Perú",
+  "generated_at_peru": "2026-12-08 17:02",
+  "updated": "8 dic 2026, 17:02 en Perú",
   "rain": {
     "piura": {
       "d30": 297.0,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 33.09,
-      "hum": 63.92,
-      "dew": 25.37,
-      "wind": 9.62,
+      "t": 33.19,
+      "hum": 64.16,
+      "dew": 25.53,
+      "wind": 7.21,
       "rain": 0.0,
-      "time": "16:10"
+      "time": "16:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.89,
-      "hum": 79.04,
-      "dew": 25.89,
-      "wind": 22.84,
+      "t": 30.02,
+      "hum": 80.09,
+      "dew": 26.24,
+      "wind": 20.44,
       "rain": 0.0,
-      "time": "16:20"
+      "time": "16:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -125,12 +125,12 @@
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 29.61,
-      "hum": 76.78,
-      "dew": 25.13,
-      "wind": 8.42,
+      "t": 26.93,
+      "hum": 87.59,
+      "dew": 24.73,
+      "wind": 24.05,
       "rain": 0.0,
-      "time": "15:20"
+      "time": "16:40"
     }
   },
   "metar": [
@@ -140,20 +140,20 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 33,
-      "dew": 23,
-      "obs": "2026-12-08T21:00:00.000Z",
-      "wind": "180° a 12 kt",
-      "q": "Q1006"
+      "dew": 24,
+      "obs": "2026-12-08T22:00:00.000Z",
+      "wind": "200° a 10 kt",
+      "q": "Q1005"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
-      "dew": 25,
-      "obs": "2026-12-08T21:00:00.000Z",
-      "wind": "270° a 7 kt",
+      "t": 29,
+      "dew": 26,
+      "obs": "2026-12-08T22:00:00.000Z",
+      "wind": "280° a 4 kt",
       "q": "Q1006"
     },
     {
@@ -161,10 +161,10 @@
       "code": "SPYL",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 31,
-      "dew": 25,
-      "obs": "2026-12-08T21:00:00.000Z",
-      "wind": "230° a 10 kt",
+      "t": 30,
+      "dew": 24,
+      "obs": "2026-12-08T22:00:00.000Z",
+      "wind": "240° a 9 kt",
       "q": "Q1006"
     },
     {
@@ -172,10 +172,10 @@
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 32,
-      "dew": 23,
-      "obs": "2026-12-08T21:00:00.000Z",
-      "wind": "190° a 16 kt",
+      "t": 30,
+      "dew": 24,
+      "obs": "2026-12-08T22:00:00.000Z",
+      "wind": "190° a 17 kt",
       "q": "Q1006"
     }
   ],
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T21:46:51+00:00",
-  "radar_png_updated": "2026-12-08T21:52:25+00:00"
+  "radar_gif_updated": "2026-12-08T22:02:06+00:00",
+  "radar_png_updated": "2026-12-08T22:07:45+00:00"
 }
