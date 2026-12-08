@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 23:34",
-  "updated": "7 dic 2026, 23:34 en Perú",
+  "generated_at_peru": "2026-12-07 23:48",
+  "updated": "7 dic 2026, 23:48 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 26.04,
-      "hum": 90.9,
-      "dew": 24.47,
+      "t": 25.89,
+      "hum": 91.4,
+      "dew": 24.41,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "23:00"
+      "time": "23:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.32,
-      "hum": 90.9,
-      "dew": 26.72,
+      "t": 28.2,
+      "hum": 91.2,
+      "dew": 26.66,
       "wind": null,
       "rain": null,
-      "time": "23:00",
+      "time": "23:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.13,
-      "hum": 94.33,
-      "dew": 16.23,
+      "t": 16.94,
+      "hum": 94.16,
+      "dew": 16.01,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "23:00"
+      "time": "23:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -1462,7 +1462,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
@@ -2091,6 +2091,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T04:29:06+00:00",
-  "radar_png_updated": "2026-12-08T04:39:46+00:00"
+  "radar_gif_updated": "2026-12-08T04:44:23+00:00",
+  "radar_png_updated": "2026-12-08T04:54:46+00:00"
 }
