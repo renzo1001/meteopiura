@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 12:05",
-  "updated": "8 dic 2026, 12:05 en Perú",
+  "generated_at_peru": "2026-12-08 12:22",
+  "updated": "8 dic 2026, 12:22 en Perú",
   "rain": {
     "piura": {
       "d30": 297.0,
@@ -14,7 +14,7 @@
       "d30": 593.0,
       "d7": 112.0,
       "h24": 0.4,
-      "h6": 0.2,
+      "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -47,7 +47,7 @@
       "d30": 116.2,
       "d7": 53.8,
       "h24": 9.4,
-      "h6": 6.4,
+      "h6": 5.6,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 31.36,
-      "hum": 72.8,
-      "dew": 25.92,
+      "t": 33.16,
+      "hum": 66.4,
+      "dew": 26.08,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "11:30"
+      "time": "12:00"
     },
     "paita": {
       "name": "Paita",
@@ -96,11 +96,11 @@
       "name": "Morropón",
       "loc": "Morropón, Morropón",
       "t": 29.99,
-      "hum": 80.3,
-      "dew": 26.26,
-      "wind": 4.81,
+      "hum": 78.3,
+      "dew": 26.07,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "11:50"
+      "time": "12:10"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.6,
-      "hum": 61.63,
-      "dew": 14.88,
-      "wind": 2.4,
+      "t": 22.53,
+      "hum": 67.56,
+      "dew": 16.25,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "11:30"
+      "time": "12:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -3245,6 +3245,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T17:12:10+00:00",
-  "radar_png_updated": "2026-12-08T17:11:29+00:00"
+  "radar_gif_updated": "2026-12-08T17:27:25+00:00",
+  "radar_png_updated": "2026-12-08T17:27:59+00:00"
 }
