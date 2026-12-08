@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 19:34",
-  "updated": "7 dic 2026, 19:34 en Perú",
+  "generated_at_peru": "2026-12-07 19:49",
+  "updated": "7 dic 2026, 19:49 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 26.77,
-      "hum": 87.3,
-      "dew": 24.51,
+      "t": 26.62,
+      "hum": 88.2,
+      "dew": 24.54,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "19:00"
+      "time": "19:30"
     },
     "paita": {
       "name": "Paita",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 19.36,
-      "hum": 76.04,
-      "dew": 15.05,
-      "wind": 7.21,
+      "t": 18.78,
+      "hum": 82.09,
+      "dew": 15.68,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "19:00"
+      "time": "19:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -1463,7 +1463,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
-    "openmeteo": "ok (12 de 13 zonas)",
+    "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
@@ -2091,6 +2091,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T00:40:14+00:00",
-  "radar_png_updated": "2026-12-08T00:41:13+00:00"
+  "radar_gif_updated": "2026-12-08T00:55:29+00:00",
+  "radar_png_updated": "2026-12-08T00:54:43+00:00"
 }
