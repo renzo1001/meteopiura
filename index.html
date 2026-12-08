@@ -24,16 +24,16 @@
   <button data-view="temperatura" onclick="showView('temperatura')">🌡️ Temp.</button>
   <button data-view="rios" onclick="showView('rios')">🌊 Ríos</button>
   <button data-view="dengue" onclick="showView('dengue')">🦟 Dengue</button>
-  <button data-view="pronostico" onclick="showView('pronostico')">🔮 Pronóstico</button>
+  <button data-view="pronostico" onclick="showView('pronostico')">🔮 5 días</button>
   <button data-view="fuentes" onclick="showView('fuentes')">📚 Fuentes</button>
   <button data-view="legal" onclick="showView('legal')">⚖️ Legal</button>
 </nav></div>
 <main>
 <p id="syncStatus" class="small" style="display:none;text-align:center">Actualizando datos…</p>
+<div id="trafficLight" aria-live="polite"></div>
 
 <!-- ============ LLUVIA HOY ============ -->
 <section class="view active" id="view-lluvia">
-  <div id="trafficLight" aria-live="polite"></div>
   <div class="card">
     <h2>🌧️ Lluvia y radar</h2>
     <div class="zone-row"><label><b>Departamento:</b> <select id="rainDept" class="zone-select" onchange="setGlobalDept(this.value)" aria-label="Departamento de lluvia">
@@ -126,7 +126,7 @@
     <p>Caudal y nivel medidos en cada río, no estimados por un modelo.</p>
     <p><label><b>Departamento:</b> <select id="riverDept" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select></label></p>
   </div>
-  <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez bajó del umbral naranja y está en amarillo (956,59 m³/s, 7 dic 15:00).</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo.</p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche sigue por debajo del umbral amarillo (2,59 m en Puchaca, 7 dic 06:00) y el Chancay-Lambayeque sigue bajo (68,06 m³/s en Cirato, 7 dic 06:00).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes sigue por debajo del amarillo en El Tigre (556,84 m³/s, 7 dic 07:00) y en Cabo Inga (552,89 m³/s, 6 dic 14:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p></div>
+  <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez bajó del umbral amarillo y está dentro de lo normal (564,12 m³/s, 7 dic 19:00).</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo.</p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche sigue por debajo del umbral amarillo (2,59 m en Puchaca, 7 dic 06:00) y el Chancay-Lambayeque sigue bajo (68,06 m³/s en Cirato, 7 dic 06:00).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes sigue por debajo del amarillo en El Tigre (556,84 m³/s, 7 dic 07:00) y en Cabo Inga (552,89 m³/s, 6 dic 14:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p></div>
   <div class="card" data-dept="piura">
     <h2>🌊 Río Piura — caudal en m³/s</h2>
     <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Cada tarjeta separa dos datos: la última hora de PHISIS (SENAMHI) y el informe diario del GORE, cada uno con su fecha. En la ciudad, la estación de PHISIS se llama Puente Eguiguren, no Sánchez Cerro.</p>
@@ -292,17 +292,19 @@
   <div class="card">
     <h2>🏆 ¿Quién acertó más en el último mes? (solo Piura ciudad)</h2>
     <p>Del 4 nov al 3 dic 2026. Se compara lo que dijeron los modelos con lo que realmente llovió: el dato de la UDEP es el dato real, la base contra la que se mide a los modelos.</p>
-    <div class="table-wrap"><table class="stack compare-table">
+    <details class="meta-details"><summary>Ver detalle técnico de modelos ECMWF y GFS</summary>
+    <table class="stack">
       <thead><tr><th>Modelo</th><th>30 días</th><th>Últimos 7 días</th><th>Días con lluvia ≥1 mm</th></tr></thead>
       <tbody>
         <tr><td data-label="Modelo"><b>Dato real (base): UDEP Piura</b><br><span class="small">Lo que realmente llovió, medido en el pluviómetro. No es un modelo.</span></td><td data-label="30 días">199,4 mm</td><td data-label="Últimos 7 días">149,6 mm</td><td data-label="Días con lluvia">—</td></tr>
-        <tr class="winner-row"><td data-label="Modelo"><b>Modelo: ECMWF / ERA5</b> <span class="winner-tag">🏆 Más preciso</span><br><span class="small">Predicción (análisis del modelo).</span></td><td data-label="30 días"><b>280,4 mm</b></td><td data-label="Últimos 7 días"><b>173,6 mm</b></td><td data-label="Días con lluvia"><b>21 días</b></td></tr>
+        <tr><td data-label="Modelo"><b>Modelo: ECMWF / ERA5</b><br><span class="small">Predicción (análisis del modelo).</span></td><td data-label="30 días">280,4 mm</td><td data-label="Últimos 7 días">173,6 mm</td><td data-label="Días con lluvia">21 días</td></tr>
         <tr><td data-label="Modelo"><b>Modelo: GFS</b><br><span class="small">Predicción (análisis del modelo).</span></td><td data-label="30 días">63,7 mm</td><td data-label="Últimos 7 días">21,9 mm</td><td data-label="Días con lluvia">9 días</td></tr>
       </tbody>
-    </table></div>
-    <p><b class="winner-hl">🏆 En resumen: ganó ECMWF.</b> ECMWF sobreestima (280,4 frente a 199,4 mm), pero GFS subestima mucho más (63,7 mm) y se perdió el día fuerte: el 27 nov marcó 7,2 mm frente a 80,4 mm de ERA5. En temperatura máxima, GFS se desvía en promedio 1,3 °C de ERA5 y ECMWF 0,2 °C.</p>
+    </table>
+    <p><b>En resumen: ganó ECMWF.</b> ECMWF sobreestima (280,4 frente a 199,4 mm), pero GFS subestima mucho más (63,7 mm) y se perdió el día fuerte: el 27 nov marcó 7,2 mm frente a 80,4 mm de ERA5. En temperatura máxima, GFS se desvía en promedio 1,3 °C de ERA5 y ECMWF 0,2 °C.</p>
     <div class="note"><b>¿Para qué lugar es el dato del modelo?</b> No es por distrito ni por provincia: es para un punto en Piura ciudad (-5,19, -80,63), con una celda de unos 9 km en ECMWF y 11–27 km en GFS, que cubre Piura y alrededores. Por eso la lluvia del modelo es un promedio de esa zona y la de la UDEP es lo que cayó justo en la estación.</div>
     <p class="source">Cautela: esto compara el análisis de los modelos con lo observado, no el pronóstico emitido 24 horas antes. Para esa verificación exacta hay que guardar cada día el pronóstico. Fuentes: UDEP (observado), Open-Meteo / ERA5 y GFS (modelos), periodo 4 nov – 3 dic 2026.</p>
+    </details>
   </div>
 </section>
 
@@ -481,16 +483,16 @@ const SNAPSHOT = {
      del informe diario GORE. Para el gráfico de salidas de la presa. */
   poechosReleased: [["1 dic",1210.36],["2 dic",664.71],["3 dic",1027.16],["4 dic",647.83],["5 dic",876.94],["6 dic",1605.72],["7 dic",1659.49]],
   rivers: [
-    {group:"piura", name:"E.H. Tambogrande", value:401.43, prev:494.00, scale:2400, lines:[{v:760,k:"y",l:"Amarillo 760"},{v:1100,k:"o",l:"Naranja 1.100"},{v:1600,k:"r",l:"Rojo 1.600"}], explain:"Mide el río Piura aguas arriba, antes de la ciudad. Avisa con tiempo si viene una crecida.", phisis:{value:561.91, time:"7 dic, 16:00"}, series:[["6 dic, 17:00",408.81],["6 dic, 18:00",408.81],["6 dic, 19:00",408.81],["6 dic, 20:00",408.81],["6 dic, 21:00",408.81],["6 dic, 22:00",408.81],["6 dic, 23:00",408.81],["7 dic, 00:00",408.81],["7 dic, 01:00",408.81],["7 dic, 02:00",408.81],["7 dic, 03:00",408.81],["7 dic, 04:00",408.81],["7 dic, 05:00",406.17],["7 dic, 06:00",408.81],["7 dic, 07:00",408.81],["7 dic, 08:00",408.81],["7 dic, 09:00",408.81],["7 dic, 10:00",502.31],["7 dic, 11:00",526.88],["7 dic, 12:00",542.62],["7 dic, 13:00",558.67],["7 dic, 14:00",539.45],["7 dic, 15:00",542.62],["7 dic, 16:00",561.91]]},
-    {group:"piura", name:"E.H. Ñacara", value:295.95, prev:294.00, scale:1650, lines:[{v:647,k:"y",l:"Amarillo 647"},{v:830,k:"o",l:"Naranja 830"},{v:1100,k:"r",l:"Rojo 1.100"}], explain:"Mide el Piura entre Tambogrande y la ciudad. Confirma si la crecida sigue subiendo.", phisis:{value:242.04, time:"7 dic, 16:00"}, series:[["6 dic, 17:00",226.42],["6 dic, 18:00",232.24],["6 dic, 19:00",236.15],["6 dic, 20:00",234.19],["6 dic, 21:00",240.07],["6 dic, 22:00",null],["6 dic, 23:00",261.98],["7 dic, 00:00",284.44],["7 dic, 01:00",320.18],["7 dic, 02:00",397.47],["7 dic, 03:00",425.06],["7 dic, 04:00",448.46],["7 dic, 05:00",460.29],["7 dic, 06:00",472.22],["7 dic, 07:00",453.18],["7 dic, 08:00",418.12],["7 dic, 09:00",370.43],["7 dic, 10:00",328.77],["7 dic, 11:00",303.21],["7 dic, 12:00",284.44],["7 dic, 13:00",270.09],["7 dic, 14:00",257.96],["7 dic, 15:00",249.96],["7 dic, 16:00",242.04]]},
-    {group:"piura", name:"Pte. Sánchez Cerro", value:743.33, prev:830.00, scale:3600, lines:[{v:900,k:"y",l:"Amarillo 900"},{v:1300,k:"o",l:"Naranja 1.300"},{v:1900,k:"r",l:"Rojo 1.900"},{v:3468,k:"d",l:"Desborde 2017: 3.468"}], explain:"Punto clave en Piura ciudad. Si el caudal sube mucho, se cierran los puentes.", phisis:{value:466.43, time:"7 dic, 17:00", station:"Pte. Eguiguren"}, series:[["6 dic, 18:00",572.34],["6 dic, 19:00",549.26],["6 dic, 20:00",545.13],["6 dic, 21:00",526.77],["6 dic, 22:00",446.1],["6 dic, 23:00",508.79],["7 dic, 00:00",493.13],["7 dic, 01:00",464.56],["7 dic, 02:00",442.46],["7 dic, 03:00",426.31],["7 dic, 04:00",410.53],["7 dic, 05:00",401.92],["7 dic, 06:00",393.42],["7 dic, 07:00",393.42],["7 dic, 08:00",401.92],["7 dic, 09:00",408.8],["7 dic, 10:00",412.27],["7 dic, 11:00",412.27],["7 dic, 12:00",429.87],["7 dic, 13:00",444.28],["7 dic, 14:00",444.28],["7 dic, 15:00",449.75],["7 dic, 16:00",457.12],["7 dic, 17:00",466.43]]},
+    {group:"piura", name:"E.H. Tambogrande", value:401.43, prev:494.00, scale:2400, lines:[{v:760,k:"y",l:"Amarillo 760"},{v:1100,k:"o",l:"Naranja 1.100"},{v:1600,k:"r",l:"Rojo 1.600"}], explain:"Mide el río Piura aguas arriba, antes de la ciudad. Avisa con tiempo si viene una crecida.", phisis:{value:575.02, time:"7 dic, 18:00"}, series:[["6 dic, 19:00",408.81],["6 dic, 20:00",408.81],["6 dic, 21:00",408.81],["6 dic, 22:00",408.81],["6 dic, 23:00",408.81],["7 dic, 00:00",408.81],["7 dic, 01:00",408.81],["7 dic, 02:00",408.81],["7 dic, 03:00",408.81],["7 dic, 04:00",408.81],["7 dic, 05:00",406.17],["7 dic, 06:00",408.81],["7 dic, 07:00",408.81],["7 dic, 08:00",408.81],["7 dic, 09:00",408.81],["7 dic, 10:00",502.31],["7 dic, 11:00",526.88],["7 dic, 12:00",542.62],["7 dic, 13:00",558.67],["7 dic, 14:00",539.45],["7 dic, 15:00",542.62],["7 dic, 16:00",561.91],["7 dic, 17:00",561.91],["7 dic, 18:00",575.02]]},
+    {group:"piura", name:"E.H. Ñacara", value:295.95, prev:294.00, scale:1650, lines:[{v:647,k:"y",l:"Amarillo 647"},{v:830,k:"o",l:"Naranja 830"},{v:1100,k:"r",l:"Rojo 1.100"}], explain:"Mide el Piura entre Tambogrande y la ciudad. Confirma si la crecida sigue subiendo.", phisis:{value:228.36, time:"7 dic, 18:00"}, series:[["6 dic, 19:00",236.15],["6 dic, 20:00",234.19],["6 dic, 21:00",240.07],["6 dic, 22:00",null],["6 dic, 23:00",261.98],["7 dic, 00:00",284.44],["7 dic, 01:00",320.18],["7 dic, 02:00",397.47],["7 dic, 03:00",425.06],["7 dic, 04:00",448.46],["7 dic, 05:00",460.29],["7 dic, 06:00",472.22],["7 dic, 07:00",453.18],["7 dic, 08:00",418.12],["7 dic, 09:00",370.43],["7 dic, 10:00",328.77],["7 dic, 11:00",303.21],["7 dic, 12:00",284.44],["7 dic, 13:00",270.09],["7 dic, 14:00",257.96],["7 dic, 15:00",249.96],["7 dic, 16:00",242.04],["7 dic, 17:00",232.24],["7 dic, 18:00",228.36]]},
+    {group:"piura", name:"Pte. Sánchez Cerro", value:743.33, prev:830.00, scale:3600, lines:[{v:900,k:"y",l:"Amarillo 900"},{v:1300,k:"o",l:"Naranja 1.300"},{v:1900,k:"r",l:"Rojo 1.900"},{v:3468,k:"d",l:"Desborde 2017: 3.468"}], explain:"Punto clave en Piura ciudad. Si el caudal sube mucho, se cierran los puentes.", phisis:{value:479.67, time:"7 dic, 19:00", station:"Pte. Eguiguren"}, series:[["6 dic, 20:00",545.13],["6 dic, 21:00",526.77],["6 dic, 22:00",446.1],["6 dic, 23:00",508.79],["7 dic, 00:00",493.13],["7 dic, 01:00",464.56],["7 dic, 02:00",442.46],["7 dic, 03:00",426.31],["7 dic, 04:00",410.53],["7 dic, 05:00",401.92],["7 dic, 06:00",393.42],["7 dic, 07:00",393.42],["7 dic, 08:00",401.92],["7 dic, 09:00",408.8],["7 dic, 10:00",412.27],["7 dic, 11:00",412.27],["7 dic, 12:00",429.87],["7 dic, 13:00",444.28],["7 dic, 14:00",444.28],["7 dic, 15:00",449.75],["7 dic, 16:00",457.12],["7 dic, 17:00",466.43],["7 dic, 18:00",475.86],["7 dic, 19:00",479.67]]},
     {group:"chira", name:"E.H. Pte. Internacional", value:96.66, prev:86.00, daily:[["1 dic",36.52],["2 dic",79.83],["3 dic",130.75],["4 dic",99.44],["5 dic",219.58],["6 dic",89.38],["7 dic",96.66]], scale:1900, lines:[], explain:"Caudal del Chira que entra desde Ecuador. Es el primer aviso de lo que viene río abajo."},
     {group:"chira", name:"Paraje Grande", value:113.10, prev:184.00, daily:[["1 dic",111.1],["2 dic",77.28],["3 dic",180.7],["4 dic",77.85],["5 dic",125.64],["6 dic",189.1],["7 dic",113.1]], scale:1900, lines:[], explain:"Mide el Chira aguas arriba, en la zona de Lancones."},
     {group:"chira", name:"Ciruelo", value:131.99, prev:151.00, daily:[["1 dic",61.58],["2 dic",121.64],["3 dic",162.82],["4 dic",124.9],["5 dic",237.75],["6 dic",177.2],["7 dic",131.99]], scale:1900, lines:[{v:600,k:"y",l:"Amarillo 600"},{v:800,k:"o",l:"Naranja 800"},{v:1000,k:"r",l:"Rojo 1.000"}], explain:"Mide el Chira antes de llegar a la presa Poechos."},
     {group:"chira", name:"E.H. La Ardilla", value:395.98, prev:486.20, daily:[["1 dic",271.2],["2 dic",379.19],["3 dic",510.1],["4 dic",352.9],["5 dic",946.42],["6 dic",653.7],["7 dic",395.98]], scale:2700, lines:[{v:704,k:"y",l:"Amarillo 704"},{v:1083,k:"o",l:"Naranja 1.083"},{v:1798,k:"r",l:"Rojo 1.798"}], explain:"Mide el Chira ANTES de la presa Poechos. No es el mismo punto que el Río Chira de Sullana: río abajo la presa suelta agua y el caudal cambia."},
     {group:"chira", name:"Entrada a Poechos", value:870.14, prev:null, daily:[["1 dic",1002.03],["2 dic",819.81],["3 dic",801.47],["4 dic",499.68],["5 dic",1395.46],["6 dic",1608.04],["7 dic",870.14]], scale:1900, lines:[], explain:"Agua que entra al reservorio Poechos. Si entra mucha, la presa guarda o suelta agua."},
     {group:"chira", name:"Río Chira (Sullana)", value:1698.54, prev:1720.00, daily:[["1 dic",912.5],["2 dic",646.66],["3 dic",1002.5],["4 dic",736.25],["5 dic",808.75],["6 dic",1517.5],["7 dic",1698.54]], scale:1900, lines:[], explain:"Mide el Chira DESPUÉS de la presa Poechos, en Sullana. Es el que puede inundar campos y pueblos."},
-    {group:"chira", name:"Pte. Simón Rodríguez", value:null, prev:null, scale:1800, lines:[{v:600,k:"y",l:"Amarillo 600"},{v:1000,k:"o",l:"Naranja 1.000"},{v:1300,k:"r",l:"Rojo 1.300"}], explain:"Mide el caudal del río Chira en Amotape, aguas abajo de Sullana. Es la estación de los avisos de crecida del SENAMHI.", src:"phisis", date:"7 dic 2026, 17:00, PHISIS / SENAMHI.", phisis:{value:736.29, time:"7 dic 2026, 17:00"}, series:[["6 dic, 18:00",1553.66],["6 dic, 19:00",1515.6],["6 dic, 20:00",1478.29],["6 dic, 21:00",1441.71],["6 dic, 22:00",1405.86],["6 dic, 23:00",1359.16],["7 dic, 00:00",1359.16],["7 dic, 01:00",1302.53],["7 dic, 02:00",1291.44],["7 dic, 03:00",1280.42],["7 dic, 04:00",1280.42],["7 dic, 05:00",1291.44],["7 dic, 06:00",1291.44],["7 dic, 07:00",1313.71],["7 dic, 08:00",1324.95],["7 dic, 09:00",1336.28],["7 dic, 10:00",1336.28],["7 dic, 11:00",1313.71],["7 dic, 12:00",1247.8],["7 dic, 13:00",1174.27],["7 dic, 14:00",1065.73],["7 dic, 15:00",956.59],["7 dic, 16:00",840.71],["7 dic, 17:00",736.29]]},
+    {group:"chira", name:"Pte. Simón Rodríguez", value:null, prev:null, scale:1800, lines:[{v:600,k:"y",l:"Amarillo 600"},{v:1000,k:"o",l:"Naranja 1.000"},{v:1300,k:"r",l:"Rojo 1.300"}], explain:"Mide el caudal del río Chira en Amotape, aguas abajo de Sullana. Es la estación de los avisos de crecida del SENAMHI.", src:"phisis", date:"7 dic 2026, 19:00, PHISIS / SENAMHI.", phisis:{value:564.12, time:"7 dic 2026, 19:00"}, series:[["6 dic, 20:00",1478.29],["6 dic, 21:00",1441.71],["6 dic, 22:00",1405.86],["6 dic, 23:00",1359.16],["7 dic, 00:00",1359.16],["7 dic, 01:00",1302.53],["7 dic, 02:00",1291.44],["7 dic, 03:00",1280.42],["7 dic, 04:00",1280.42],["7 dic, 05:00",1291.44],["7 dic, 06:00",1291.44],["7 dic, 07:00",1313.71],["7 dic, 08:00",1324.95],["7 dic, 09:00",1336.28],["7 dic, 10:00",1336.28],["7 dic, 11:00",1313.71],["7 dic, 12:00",1247.8],["7 dic, 13:00",1174.27],["7 dic, 14:00",1065.73],["7 dic, 15:00",956.59],["7 dic, 16:00",840.71],["7 dic, 17:00",736.29],["7 dic, 18:00",642.47],["7 dic, 19:00",564.12]]},
     {group:"chira", name:"Check 29+900", value:40.65, prev:41.00, daily:[["1 dic",47.27],["2 dic",49.63],["3 dic",48.2],["4 dic",48.2],["5 dic",48.57],["6 dic",41.35],["7 dic",40.65]], scale:1900, lines:[], explain:"Punto de control del Chira: mide cuánta agua pasa por ese tramo del río."},
     {group:"chira", name:"C.H. Curumuy", value:35.00, prev:null, daily:[["1 dic",41.61],["2 dic",42.27],["3 dic",40.72],["4 dic",39.5],["5 dic",41.57],["6 dic",36.52],["7 dic",35.0]], scale:1900, lines:[], explain:"Central hidroeléctrica Curumuy: agua que pasa por la central para generar electricidad."},
     {group:"canal", name:"Canal Derivación", value:45.00, prev:45.00, daily:[["1 dic",50.0],["2 dic",50.0],["3 dic",50.0],["4 dic",50.0],["5 dic",47.71],["6 dic",45.0],["7 dic",45.0]], scale:60, lines:[], explain:"Canal que deriva agua del Chira hacia Sullana y los cultivos."},
@@ -498,10 +500,10 @@ const SNAPSHOT = {
     {group:"canal", name:"Miguel Checa", value:0.03, prev:0.03, daily:[["1 dic",0.03],["2 dic",0.03],["3 dic",0.03],["4 dic",0.03],["5 dic",0.03],["6 dic",0.03],["7 dic",0.03]], scale:60, lines:[], explain:"Canal pequeño que lleva agua del Chira a los cultivos."},
     {group:"canal", name:"Huaypirá", value:0.05, prev:0.05, daily:[["1 dic",0.05],["2 dic",0.05],["3 dic",0.05],["4 dic",0.05],["5 dic",0.05],["6 dic",0.05],["7 dic",0.05]], scale:60, lines:[], explain:"Canal pequeño de riego."},
     {group:"canal", name:"Canal Principal", value:null, prev:null, scale:60, lines:[], explain:"Canal principal que sale de la presa Ejidos. Lleva agua del río Piura para riego.", daily:[["1 dic",0.2],["2 dic",0.16],["3 dic",null],["4 dic",null],["5 dic",null],["6 dic",null],["7 dic",null]]},
-    {group:"lamb", name:"E.H. Cirato (Chancay)", value:62.54, prev:null, scale:450, series:[["6 dic, 17:00",71.46],["6 dic, 18:00",70.32],["6 dic, 19:00",70.32],["6 dic, 20:00",69.18],["6 dic, 21:00",68.06],["6 dic, 22:00",68.06],["6 dic, 23:00",68.06],["7 dic, 00:00",77.27],["7 dic, 01:00",71.46],["7 dic, 02:00",71.46],["7 dic, 03:00",69.18],["7 dic, 04:00",69.18],["7 dic, 05:00",69.18],["7 dic, 06:00",69.18],["7 dic, 07:00",68.06],["7 dic, 08:00",66.94],["7 dic, 09:00",66.94],["7 dic, 10:00",65.83],["7 dic, 11:00",66.94],["7 dic, 12:00",64.72],["7 dic, 13:00",64.72],["7 dic, 14:00",64.72],["7 dic, 15:00",63.63],["7 dic, 16:00",62.54]], lines:[{v:173.21,k:"y",l:"Amarillo 173,21"},{v:249.29,k:"o",l:"Naranja 249,29"},{v:283.04,k:"r",l:"Rojo 283,04"}], explain:"Mide el caudal del Chancay-Lambayeque en su cuenca alta (Cajamarca), aguas arriba de Lambayeque.", src:"phisis", date:"7 dic 2026, 16:00, PHISIS / SENAMHI."},
+    {group:"lamb", name:"E.H. Cirato (Chancay)", value:61.46, prev:null, scale:450, series:[["6 dic, 19:00",70.32],["6 dic, 20:00",69.18],["6 dic, 21:00",68.06],["6 dic, 22:00",68.06],["6 dic, 23:00",68.06],["7 dic, 00:00",77.27],["7 dic, 01:00",71.46],["7 dic, 02:00",71.46],["7 dic, 03:00",69.18],["7 dic, 04:00",69.18],["7 dic, 05:00",69.18],["7 dic, 06:00",69.18],["7 dic, 07:00",68.06],["7 dic, 08:00",66.94],["7 dic, 09:00",66.94],["7 dic, 10:00",65.83],["7 dic, 11:00",66.94],["7 dic, 12:00",64.72],["7 dic, 13:00",64.72],["7 dic, 14:00",64.72],["7 dic, 15:00",63.63],["7 dic, 16:00",62.54],["7 dic, 17:00",62.54],["7 dic, 18:00",61.46]], lines:[{v:173.21,k:"y",l:"Amarillo 173,21"},{v:249.29,k:"o",l:"Naranja 249,29"},{v:283.04,k:"r",l:"Rojo 283,04"}], explain:"Mide el caudal del Chancay-Lambayeque en su cuenca alta (Cajamarca), aguas arriba de Lambayeque.", src:"phisis", date:"7 dic 2026, 18:00, PHISIS / SENAMHI."},
     {group:"lamb", name:"E.H. Puchaca (La Leche)", value:2.59, prev:null, scale:6, unit:"m", lines:[{v:2.72,k:"y",l:"Amarillo 2,72 m"},{v:3.30,k:"o",l:"Naranja 3,30 m"},{v:3.70,k:"r",l:"Rojo 3,70 m"}], explain:"Mide el NIVEL del río La Leche en Puchaca, en metros, no el caudal. Llegó al rojo (3,70 m) el 2 dic a las 18:00.", src:"phisis", date:"7 dic 2026, 06:00, PHISIS / SENAMHI.", daily:[["28 nov",null],["29 nov",null],["30 nov",3.4],["1 dic",2.94],["2 dic",3.7],["3 dic",3.45],["4 dic",3.4],["5 dic",2.58],["6 dic",2.55],["7 dic",2.59]]},
-    {group:"tumb", name:"E.H. El Tigre (río Tumbes)", value:507.63, prev:null, scale:1500, series:[["6 dic, 17:00",643.72],["6 dic, 18:00",627.04],["6 dic, 19:00",618.78],["6 dic, 20:00",606.51],["6 dic, 21:00",598.41],["6 dic, 22:00",590.36],["6 dic, 23:00",582.38],["7 dic, 00:00",576.43],["7 dic, 01:00",568.55],["7 dic, 02:00",560.73],["7 dic, 03:00",556.84],["7 dic, 04:00",556.84],["7 dic, 05:00",560.73],["7 dic, 06:00",568.55],["7 dic, 07:00",564.63],["7 dic, 08:00",564.63],["7 dic, 09:00",556.84],["7 dic, 10:00",545.26],["7 dic, 11:00",541.43],["7 dic, 12:00",537.62],["7 dic, 13:00",530.03],["7 dic, 14:00",522.51],["7 dic, 15:00",515.04],["7 dic, 16:00",507.63]], lines:[{v:600,k:"y",l:"Amarillo 600"},{v:800,k:"o",l:"Naranja 800"},{v:1000,k:"r",l:"Rojo 1.000"}], explain:"Mide el caudal del río Tumbes en El Tigre, aguas arriba de la ciudad de Tumbes. En noviembre el caudal medio fue 385,37 m³/s, muy por encima de lo normal.", src:"phisis", date:"7 dic 2026, 16:00, PHISIS / SENAMHI."},
-    {group:"tumb", name:"E.H. Cabo Inga (río Tumbes)", value:470.99, prev:null, scale:1500, series:[["6 dic, 15:00",null],["6 dic, 16:00",null],["6 dic, 17:00",null],["6 dic, 18:00",420.53],["6 dic, 19:00",null],["6 dic, 20:00",null],["6 dic, 21:00",null],["6 dic, 22:00",null],["6 dic, 23:00",null],["7 dic, 00:00",null],["7 dic, 01:00",null],["7 dic, 02:00",null],["7 dic, 03:00",null],["7 dic, 04:00",null],["7 dic, 05:00",null],["7 dic, 06:00",594.78],["7 dic, 07:00",null],["7 dic, 08:00",null],["7 dic, 09:00",null],["7 dic, 10:00",529.42],["7 dic, 11:00",null],["7 dic, 12:00",null],["7 dic, 13:00",null],["7 dic, 14:00",470.99]], lines:[{v:600,k:"y",l:"Amarillo 600"},{v:800,k:"o",l:"Naranja 800"},{v:1000,k:"r",l:"Rojo 1.000"}], explain:"Mide el caudal del río Tumbes aguas abajo de El Tigre. PHISIS la publica cada 4 horas (06:00, 10:00, 14:00, 18:00).", src:"phisis", date:"7 dic 2026, 14:00, PHISIS / SENAMHI."},
+    {group:"tumb", name:"E.H. El Tigre (río Tumbes)", value:492.99, prev:null, scale:1500, series:[["6 dic, 19:00",618.78],["6 dic, 20:00",606.51],["6 dic, 21:00",598.41],["6 dic, 22:00",590.36],["6 dic, 23:00",582.38],["7 dic, 00:00",576.43],["7 dic, 01:00",568.55],["7 dic, 02:00",560.73],["7 dic, 03:00",556.84],["7 dic, 04:00",556.84],["7 dic, 05:00",560.73],["7 dic, 06:00",568.55],["7 dic, 07:00",564.63],["7 dic, 08:00",564.63],["7 dic, 09:00",556.84],["7 dic, 10:00",545.26],["7 dic, 11:00",541.43],["7 dic, 12:00",537.62],["7 dic, 13:00",530.03],["7 dic, 14:00",522.51],["7 dic, 15:00",515.04],["7 dic, 16:00",507.63],["7 dic, 17:00",500.28],["7 dic, 18:00",492.99]], lines:[{v:600,k:"y",l:"Amarillo 600"},{v:800,k:"o",l:"Naranja 800"},{v:1000,k:"r",l:"Rojo 1.000"}], explain:"Mide el caudal del río Tumbes en El Tigre, aguas arriba de la ciudad de Tumbes. En noviembre el caudal medio fue 385,37 m³/s, muy por encima de lo normal.", src:"phisis", date:"7 dic 2026, 18:00, PHISIS / SENAMHI."},
+    {group:"tumb", name:"E.H. Cabo Inga (río Tumbes)", value:432.38, prev:null, scale:1500, series:[["6 dic, 19:00",null],["6 dic, 20:00",null],["6 dic, 21:00",null],["6 dic, 22:00",null],["6 dic, 23:00",null],["7 dic, 00:00",null],["7 dic, 01:00",null],["7 dic, 02:00",null],["7 dic, 03:00",null],["7 dic, 04:00",null],["7 dic, 05:00",null],["7 dic, 06:00",594.78],["7 dic, 07:00",null],["7 dic, 08:00",null],["7 dic, 09:00",null],["7 dic, 10:00",529.42],["7 dic, 11:00",null],["7 dic, 12:00",null],["7 dic, 13:00",null],["7 dic, 14:00",470.99],["7 dic, 15:00",null],["7 dic, 16:00",null],["7 dic, 17:00",null],["7 dic, 18:00",432.38]], lines:[{v:600,k:"y",l:"Amarillo 600"},{v:800,k:"o",l:"Naranja 800"},{v:1000,k:"r",l:"Rojo 1.000"}], explain:"Mide el caudal del río Tumbes aguas abajo de El Tigre. PHISIS la publica cada 4 horas (06:00, 10:00, 14:00, 18:00).", src:"phisis", date:"7 dic 2026, 18:00, PHISIS / SENAMHI."},
   ],
   forecast: [
     {day:"Jue 3 dic", ecmwf:7.4, gfs:0.3, emax:31.7, emin:25.4, gmax:32.6, gmin:26.7},
@@ -575,19 +577,7 @@ const LOC = {
   "E.H. Cabo Inga (río Tumbes)": {d:"San Jacinto", p:"Tumbes", rio:"Río Tumbes"},
   "Presa Poechos": {d:"Lancones", p:"Sullana", rio:"Río Chira"},
   "Presa San Lorenzo": {d:"Las Lomas", p:"Piura", rio:"Río Chipillico"},
-  "Presa Tinajones": {d:"Chongoyape", p:"Chiclayo", rio:"Río Chancay-Lambayeque"},
-  "SPUR": {d:"Castilla", p:"Piura"},
-  "SPYL": {d:"Pariñas", p:"Talara"},
-  "SPME": {d:"Tumbes", p:"Tumbes"},
-  "SPHI": {d:"Chiclayo", p:"Chiclayo"},
-  "Piura": {d:"Piura", p:"Piura"},
-  "Miraflores": {d:"Castilla", p:"Piura"},
-  "Cañaveral": {d:"Casitas", p:"Contralmirante Villar"},
-  "Sapillica": {d:"Sapillica", p:"Ayabaca"},
-  "El Ciruelo": {d:"Suyo", p:"Ayabaca"},
-  "Lancones": {d:"Lancones", p:"Sullana"},
-  "Canchaque": {d:"Canchaque", p:"Huancabamba"},
-  "Puerto Pizarro": {d:"Tumbes", p:"Tumbes"}
+  "Presa Tinajones": {d:"Chongoyape", p:"Chiclayo", rio:"Río Chancay-Lambayeque"}
 };
 /* "Tambogrande, Piura · Río Piura" o "La Brea, Talara" (sin río) o
    "Canal Derivación" (sin distrito verificado). Vacío si no hay entrada. */
@@ -684,11 +674,10 @@ function renderRain(){
 function renderNow(){
   /* Bloque "Lluvia ahora (en vivo)": solo intensidad instantánea
      (mm/h), temperatura, estación automática + distancia y hora de
-     lectura. Si el SENAMHI no tiene estación a menos de 10 km pero la
-     UDEP sí tiene pluviómetro en vivo en ese punto (Negritos, Chávez/
-     Chulucanas, Huancabamba, Bayóvar), se muestra el dato en vivo de
-     la UDEP en lugar de "Sin estación cercana". Sin acumulados: la
-     intensidad de ahora no dice cuánto llovió en las últimas 6 horas. */
+     lectura. Solo los puntos con estación cercana (near=true)
+     muestran valor; sin estación cercana, el estado dice cuál es la
+     más próxima y a qué distancia. Sin acumulados: la intensidad de
+     ahora no dice cuánto llovió en las últimas 6 horas. */
   const pts = (DATA.senamhi_now && DATA.senamhi_now.points ? DATA.senamhi_now.points : []).filter(p=>p.dept===RAIN_DEPT && provOfZone(p)===RAIN_PROV).sort((a,b)=>a.name.localeCompare(b.name,"es",{sensitivity:"base"}));
   const grid = document.getElementById("nowGrid");
   const ns = document.getElementById("rainNowSource");
@@ -698,28 +687,10 @@ function renderNow(){
     if(ns) ns.style.display = "none";
     return;
   }
-  let usedUdep = false, usedSen = false;
+  if(ns) ns.style.display = "";
   grid.innerHTML = pts.map(p=>{
     const loc = (FORECAST_ZONES[p.zone]||{}).loc || p.dept;
     const distTxt = (p.distance_km!==null && p.distance_km!==undefined && p.distance_km<0.5) ? "en la estación" : `a ${fmtH(p.distance_km)} km`;
-    const udep = (!p.near && RAIN_DEPT==="Piura") ? DATA.temp[p.zone] : null;
-    if(!p.near && udep && udep.rain!==null && udep.rain!==undefined){
-      usedUdep = true;
-      const raining = udep.rain > 0;
-      const temp = (udep.t!==null && udep.t!==undefined) ? `🌡️ ${fmtH(udep.t)} °C · ` : "";
-      const stLbl = udep.name===p.name ? "Estación UDEP" : `Estación UDEP ${udep.name}`;
-      const when = udep.time ? ` · lectura ${udep.time} en Perú.` : ".";
-      if(!raining) return `<div class="card station" style="margin:0"><h3>${p.name}</h3>
-      <p class="loc">📍 ${loc}</p>
-      <p><b>0,0 mm/h · No llueve ahora.</b></p>
-      <p class="small">${temp}${stLbl}${when}</p></div>`;
-      return `<div class="card station wet" style="margin:0"><h3>${p.name}</h3>
-      <p class="loc">📍 ${loc}</p>
-      <p><span class="big">${fmtH(udep.rain)} mm/h</span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
-      <p>${temp}${stLbl}${when}</p>
-      <p>🌧️ Llueve ahora.</p></div>`;
-    }
-    usedSen = true;
     if(!p.near) return `<div class="card station" style="margin:0"><h3>${p.name}</h3>
     <p class="loc">📍 ${loc}</p>
     <p><b>Sin estación cercana.</b></p>
@@ -740,14 +711,6 @@ function renderNow(){
     <p>${temp}Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>
     <p>🌧️ Llueve ahora.</p></div>`;
   }).join("");
-  if(ns){
-    ns.style.display = "";
-    ns.textContent = usedUdep && usedSen
-      ? "Fuentes: SENAMHI (API Observatorio, clima actual a menos de 10 km) y UDEP / ECRMM (api/latest, lluvia por hora en vivo donde el SENAMHI no tiene estación cercana)."
-      : usedUdep
-        ? "Fuente: UDEP / ECRMM, api/latest — intensidad de lluvia en vivo (mm/h) en la estación."
-        : "Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra el valor si está a menos de 10 km.";
-  }
 }
 function renderDaily(){
   /* Bloque "Lluvia acumulada": tarjetas UDEP con sus 4 ventanas
@@ -784,7 +747,7 @@ function renderDaily(){
     const ind = rainScale(s.mm);
     boxes.push(`<div class="rain-ind"><b>${ind[0]}</b><span>${ind[1]}</span></div>`);
     cards.push({name:s.name, html:`
-    <div class="card station${s.mm>0?" wet":""}" style="margin:0"><h3>${s.name}</h3><p class="loc">📍 ${s.loc || locText(s.name) || s.dept}</p>
+    <div class="card station${s.mm>0?" wet":""}" style="margin:0"><h3>${s.name}</h3><p class="loc">📍 ${s.loc || s.dept}</p>
     <p><span class="big">${fmtSen(s.mm)}</span><br><span class="small">total del ${senDate}, de ${senPeriod}</span></p>
     <div class="rainrow">${boxes.join("")}</div>${(s.d30===null||s.d30===undefined)?`<p class="small">Mes en curso: el acumulado de 30 días aparece cuando se completen 30 días de historial.</p>`:""}</div>`});
   });
@@ -815,8 +778,7 @@ function renderDaily(){
    (a pedido de Renzo, 7 dic 2026). */
 function tempCardHtml(s){
   return `
-    <div class="card station" style="margin:0"${s.sen?` data-senamhi="1" data-t="${s.t}"`:""}><h3>${s.name}</h3>
-    <p class="loc">📍 ${s.loc}</p>
+    <div class="card station" style="margin:0"${s.sen?` data-senamhi="1" data-t="${s.t}"`:""}><h3>📍 ${s.name} (${s.loc})</h3>
     <p><span class="big">${fmtES(s.t, 2)} °C</span><br><span class="small">último dato: ${s.time} en Perú</span></p>
     <p>Humedad ${s.hum===null||s.hum===undefined?"sin dato":fmtES(s.hum, 2)+"%"} · Punto de rocío ${s.dew===null||s.dew===undefined?"sin dato":fmtES(s.dew, 2)+" °C"}<br>Viento ${s.wind===null||s.wind===undefined?"sin dato":fmtES(s.wind, 2)+" km/h"} · Lluvia actual ${s.rain===null||s.rain===undefined?"sin dato":fmtES(s.rain, 1)+" mm/h"}${s.note?"<br>"+s.note:""}</p>
     </div>`;
@@ -879,8 +841,7 @@ function renderAirportTemp(dept){
     const hum = metarHumidity(m.t, m.dew);
     const wind = metarWindKmh(m.wind);
     return `
-    <div class="card station" style="margin:0"><h3>${m.city} (${m.code}) — Aeropuerto (METAR)</h3>
-    ${locLine(m.code)}
+    <div class="card station" style="margin:0"><h3>📍 ${m.city} (${m.code}) — Aeropuerto (METAR)</h3>
     <p><span class="big">${fmtES(m.t, 1)} °C</span><br><span class="small">último dato: ${m.obs?fmtPeru(m.obs):"sin dato"} en Perú</span></p>
     <p>Humedad ${hum===null?"sin dato":fmtES(hum, 0)+"%"} · Punto de rocío ${m.dew===null||m.dew===undefined?"sin dato":fmtES(m.dew, 1)+" °C"}<br>Viento ${wind===null?"sin dato":fmtES(wind, 0)+" km/h"} · Lluvia actual ${metarRaining(m)?"llueve ahora":"sin lluvia"}</p>
     </div>`;
@@ -890,7 +851,7 @@ function renderMetar(){
   const METAR_DEPT = {SPUR:"Piura", SPYL:"Piura", SPME:"Tumbes", SPHI:"Lambayeque"};
   document.getElementById("metarGrid").innerHTML = DATA.metar.filter(m=>m.code!=="SPRU" && METAR_DEPT[m.code]===RAIN_DEPT).map(m=>`
     <div class="card station" style="margin:0"><span class="emoji-big">${m.emoji}</span>
-    <div class="metar-body"><h3>${m.city}</h3>${locLine(m.code)}<p><b>${m.label}</b><br>${fmtES(m.t, 1)} °C · Rocío ${fmtES(m.dew, 1)} °C · ${metarWindText(m.wind)}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p></div>
+    <h3>${m.city}</h3><p><b>${m.label}</b><br>${fmtES(m.t, 1)} °C · Rocío ${fmtES(m.dew, 1)} °C · ${metarWindText(m.wind)}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p>
     <details class="meta-details"><summary>ⓘ Código y presión</summary><p class="small">Código OACI: ${m.code} · Presión: ${m.q||"sin dato"}</p></details></div>`).join("");
 }
 const fmtFlow = v => fmtES(v, 2);
@@ -1335,34 +1296,42 @@ function renderForecast(){
     const z = FORECAST_ZONES[key];
     const now = DATA.temp[key];
     const met = !now && z.metar ? (DATA.metar||[]).find(m=>m.code===z.metar) : null;
-    const t = now ? fmtES(now.t, 1)+" °C" : (met && met.t!==null && met.t!==undefined ? fmtES(met.t, 1)+" °C" : "sin dato");
+    const t = now ? fmtES(now.t, 2)+" °C" : (met && met.t!==null && met.t!==undefined ? fmtES(met.t, 1)+" °C" : "sin dato");
     const when = now && now.time ? "último dato: " + now.time + " en Perú" : (met && met.obs ? "último dato: " + fmtPeru(met.obs) + " en Perú" : "sin hora de lectura");
     return `Dato en vivo ahora en <b>${key==="piura"?"Piura":z.name}</b> — ${met?"METAR":"UDEP"}, ${when}: <b>${t}</b>.`;
   };
   const rowsHTML = key => {
     const rows = DATA.forecasts[key];
+    const z = FORECAST_ZONES[key];
     if(!rows || !rows.length) return `<tr><td data-label="Día" colspan="5"><b>Sin pronóstico guardado para esta zona todavía.</b> Elige otra zona o vuelve a intentarlo más tarde; no se muestra un dato inventado.</td></tr>`;
     return rows.map(f=>{
-      return `<tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF (lluvia)">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS (lluvia)">${fmtVal(f.gfs,"mm")}</td>
-      <td data-label="Máx / mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx / mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`;
+      return `<tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS">${fmtVal(f.gfs,"mm")}</td>
+      <td data-label="Máx/mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx/mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`;
     }).join("");
   };
-  const fcSig = key => {
+  const summaryHTML = key => {
     const rows = DATA.forecasts[key];
-    return (rows && rows.length) ? JSON.stringify(rows) : "";
+    if(!rows || !rows.length) return `<p class="small"><b>Sin pronóstico guardado para esta zona todavía.</b></p>`;
+    return rows.map(f=>{
+      const vals=[f.ecmwf,f.gfs].filter(v=>v!==null&&v!==undefined);
+      const tmax=[f.emax,f.gmax].filter(v=>v!==null&&v!==undefined);
+      const tmin=[f.emin,f.gmin].filter(v=>v!==null&&v!==undefined);
+      if(!vals.length) return `<p class="small"><b>${fmtDay(f.day)}:</b> sin dato de lluvia.</p>`;
+      const lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
+      const lbl = rainScale(hi)[1];
+      const rainTxt = lo===hi ? fmtES(lo,1)+" mm" : "entre "+fmtES(lo,1)+" y "+fmtES(hi,1)+" mm";
+      const tempTxt = (tmax.length&&tmin.length) ? (" · máx "+fmtES(Math.min.apply(null,tmax),1)+"–"+fmtES(Math.max.apply(null,tmax),1)+" °C, mín "+fmtES(Math.min.apply(null,tmin),1)+"–"+fmtES(Math.max.apply(null,tmin),1)+" °C") : "";
+      return `<p class="small"><b>${fmtDay(f.day)}:</b> lluvia ${rainTxt} · ${lbl}${tempTxt}</p>`;
+    }).join("");
   };
-  const seenSigs = new Map();
   box.innerHTML = zones.map(key=>{
     const z = FORECAST_ZONES[key];
-    const sig = fcSig(key);
-    const sameAs = (sig && seenSigs.has(sig)) ? seenSigs.get(sig) : null;
-    if(sig && !seenSigs.has(sig)) seenSigs.set(sig, key);
-    const sameNote = sameAs ? `<p class="small fc-same-cell">ℹ️ Misma celda de pronóstico que ${FORECAST_ZONES[sameAs].name}; cambia la estación en vivo.</p>` : "";
-    return `<h3>${z.name}</h3>
-    <p class="loc">📍 ${z.loc}</p>
-    <p>${nowLine(key)}</p>${sameNote}
-    <div class="table-wrap"><table class="stack"><thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
-    <tbody class="forecastBody" data-zone="${key}">${rowsHTML(key)}</tbody></table></div>`;
+    return `<h3>📍 ${z.name}</h3>
+    <p>${nowLine(key)}</p>
+    <div class="fc-summary">${summaryHTML(key)}</div>
+    <details class="meta-details"><summary>Ver detalle técnico de modelos ECMWF y GFS</summary>
+    <table class="stack"><thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
+    <tbody class="forecastBody" data-zone="${key}">${rowsHTML(key)}</tbody></table></details>`;
   }).join("");
   const src = document.getElementById("forecastSource");
   src.textContent = "Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Pronóstico por punto para cada ciudad de la provincia (coordenada de la estación en Piura, Miraflores y Chulucanas; punto de la ciudad, aproximado, en las demás), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.";
@@ -1583,7 +1552,7 @@ function deptHasRain(dept){
 function rainAlertLevel(mm){
   if(mm===null||mm===undefined) return null;
   if(mm>60) return "o";
-  if(mm>=30) return "y";
+  if(mm>30) return "y";
   return null;
 }
 /* "7 dic 2026, 17:35 en Perú" o "7 dic, 16:00" → "7 dic, 17:35". */
@@ -1627,23 +1596,18 @@ function tlRiverShortName(name){
   const rio = (LOC[name]||{}).rio || name;
   return rio.replace(/^Río /,"río ");
 }
-function tlRiverLabel(name){
-  const rio = (LOC[name]||{}).rio;
-  const clean = name.replace(/\s*\([^)]*\)/,"").trim();
-  return rio ? `El ${rio.replace(/^Río /,"río ")} en ${clean}` : `La estación ${name}`;
-}
 /* Titular, frase y 2 acciones según la causa real activa. Sin frases
    con "o": cada caso nombra su fenómeno (río, lluvia o ambos). */
 function tlContent(k, wr, wn, D){
   if(k==="n") return {title:`⚪ Sin datos suficientes en ${D}`, sentence:"No hay lecturas vigentes de ríos ni de lluvia para esta zona.", a1:"Consulta el pronóstico y las fuentes oficiales antes de salir.", a2:"Si ves el río crecer o el agua subir, aléjate y avisa a las autoridades."};
   if(k==="g") return {title:`🟢 Sin alertas activas en ${D}`, sentence:"Los ríos están dentro de lo normal y no llovió fuerte hoy.", a1:"Sigue tu día con normalidad, pero revisa el pronóstico si vas a salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
-  if(wr && wr.k==="r") return {title:`🔴 Alerta alta en ríos de ${D}`, sentence:`${tlRiverLabel(wr.name)} superó el umbral rojo (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Aléjate de las riberas y de las quebradas; no intentes cruzar el agua.", a2:"Sigue las indicaciones oficiales de SENAMHI, INDECI y COER y, si te lo indican, evacúa."};
-  if(wr && wr.k==="o" && wn && wn.k==="o") return {title:`🟠 Peligro en ríos de ${D} y lluvia intensa`, sentence:`${tlRiverLabel(wr.name)} está en peligro (${fmtFlow(wr.v)} ${wr.u}) y además llovió de forma intensa en ${wn.name}.`, a1:"No cruces ríos ni zonas inundadas; busca rutas altas.", a2:"Prepara una mochila de emergencia y sigue los avisos de SENAMHI, INDECI y COER."};
-  if(wr && wr.k==="o") return {title:`🟠 Peligro en ríos de ${D}`, sentence:`${tlRiverLabel(wr.name)} está en peligro (${fmtFlow(wr.v)} ${wr.u}).` + (wn ? ` Además llovió fuerte en ${wn.name}.` : ""), a1:"Vigila el río si vives cerca de la ribera y no cruces badenes ni zonas inundadas.", a2:"Prepara tu mochila de emergencia y tu plan familiar, y sigue los avisos de SENAMHI, INDECI y COER."};
+  if(wr && wr.k==="r") return {title:`🔴 Alerta alta en ríos de ${D}`, sentence:`El río ${wr.name} superó el umbral rojo (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Aléjate de las riberas y de las quebradas; no intentes cruzar el agua.", a2:"Sigue las indicaciones oficiales de SENAMHI, INDECI y COER y, si te lo indican, evacúa."};
+  if(wr && wr.k==="o" && wn && wn.k==="o") return {title:`🟠 Peligro en ríos de ${D} y lluvia intensa`, sentence:`El río ${wr.name} está en peligro (${fmtFlow(wr.v)} ${wr.u}) y además llovió de forma intensa en ${wn.name}.`, a1:"No cruces ríos ni zonas inundadas; busca rutas altas.", a2:"Prepara una mochila de emergencia y sigue los avisos de SENAMHI, INDECI y COER."};
+  if(wr && wr.k==="o") return {title:`🟠 Peligro en ríos de ${D}`, sentence:`El río ${wr.name} está en peligro (${fmtFlow(wr.v)} ${wr.u}).` + (wn ? ` Además llovió fuerte en ${wn.name}.` : ""), a1:"Vigila el río si vives cerca de la ribera y no cruces badenes ni zonas inundadas.", a2:"Prepara tu mochila de emergencia y tu plan familiar, y sigue los avisos de SENAMHI, INDECI y COER."};
   if(wn && wn.k==="o" && wr && wr.k==="y") return {title:`🟠 Lluvia intensa en ${provOf(wn.loc) || wn.loc || D} y ${tlRiverShortName(wr.name)} en vigilancia`, sentence:`En ${wn.name} cayeron ${fmt(wn.mm)} en 24 h y el ${tlRiverShortName(wr.name)} va en ${fmtFlow(wr.v)} ${wr.u}. Son dos fenómenos distintos.`, a1:`En ${wn.name}, revisa techos y canaletas y evita las calles bajas que se anegan.`, a2:`Sigue los avisos de SENAMHI y COER sobre el ${tlRiverShortName(wr.name)}, que está en vigilancia.`};
   if(wn && wn.k==="o") return {title:`🟠 Precaución localizada en ${D}`, sentence:`Lluvia intensa (orientativa) en ${wn.name}: ${fmt(wn.mm)} en 24 h. Los ríos están normales.`, a1:"Revisa techos y canaletas y evita las calles bajas que se anegan.", a2:"No cruces badenes con agua; espera a que baje el nivel."};
-  if(wr && wr.k==="y" && wn && wn.k==="y") return {title:`🟡 Vigilancia en ${D}: río y lluvia`, sentence:`${tlRiverLabel(wr.name)} está en vigilancia y llovió fuerte en ${wn.name}.`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"Evita cruzar badenes y revisa el pronóstico antes de salir."};
-  if(wr && wr.k==="y") return {title:`🟡 Río en vigilancia en ${D}`, sentence:`${tlRiverLabel(wr.name)} está en vigilancia (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"No cruces badenes ni zonas que se inundan."};
+  if(wr && wr.k==="y" && wn && wn.k==="y") return {title:`🟡 Vigilancia en ${D}: río y lluvia`, sentence:`El río ${wr.name} está en vigilancia y llovió fuerte en ${wn.name}.`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"Evita cruzar badenes y revisa el pronóstico antes de salir."};
+  if(wr && wr.k==="y") return {title:`🟡 Río en vigilancia en ${D}`, sentence:`El río ${wr.name} está en vigilancia (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"No cruces badenes ni zonas que se inundan."};
   if(wn && wn.k==="y") return {title:`🟡 Vigilancia por lluvia en ${D}`, sentence:`Lluvia fuerte (orientativa) en ${wn.name}: ${fmt(wn.mm)} en 24 h. Los ríos están normales.`, a1:"Evita cruzar badenes y revisa el pronóstico antes de salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
   return {title:`🟢 Sin alertas activas en ${D}`, sentence:"Los ríos están dentro de lo normal y no llovió fuerte hoy.", a1:"Sigue tu día con normalidad, pero revisa el pronóstico si vas a salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
 }
@@ -1672,27 +1636,23 @@ function renderTrafficLight(){
   if(!anyRiver && !anyRain) k = "n";
   const c = tlContent(k, worstRiver, worstRain, D);
   const cls = k==="g" ? "" : (k==="n" ? "lv-n" : "lv-"+k);
-  const alerts = [...rivers, ...rains].sort((a,b)=> (TL_RANK[b.k]-TL_RANK[a.k]) || ((a.kind==="river"?0:1)-(b.kind==="river"?0:1)) || ((b.mm||b.v||0)-(a.mm||a.v||0)) || a.name.localeCompare(b.name,"es"));
-  let detailBody = "";
+  const alerts = [...rivers, ...rains].sort((a,b)=> (TL_RANK[b.k]-TL_RANK[a.k]) || ((a.kind==="river"?0:1)-(b.kind==="river"?0:1)) || a.name.localeCompare(b.name,"es"));
+  let listHtml = "";
   if(k!=="n"){
     if(!alerts.length){
-      detailBody = `<p class="small">Todas las estaciones monitoreadas en ${D} se encuentran en nivel normal.</p>`;
+      listHtml = `<p>Todas las estaciones monitoreadas en ${D} se encuentran en nivel normal.</p>`;
     } else {
       const shown = alerts.slice(0,5), rest = alerts.slice(5);
-      detailBody = `<p class="small"><b>Estaciones con alerta activa:</b></p><ul class="tl-list">${shown.map(tlAlertItem).join("")}</ul>` +
+      listHtml = `<p><b>Estaciones con alerta activa:</b></p><ul class="tl-list">${shown.map(tlAlertItem).join("")}</ul>` +
         (rest.length ? `<details class="meta-details"><summary>Ver ${rest.length} ${rest.length>1?"estaciones":"estación"} más en alerta</summary><ul class="tl-list">${rest.map(tlAlertItem).join("")}</ul></details>` : "");
     }
   }
-  const previewNames = alerts.slice(0,2).map(a=>a.name).join(", ") + (alerts.length>2 ? "…" : "");
-  const summaryLabel = alerts.length
-    ? `📋 Ver ${alerts.length} ${alerts.length>1?"estaciones":"estación"} en alerta (${previewNames}) · ⓘ Cálculo`
-    : `ⓘ Cómo se calcula este semáforo · Avisos oficiales`;
-  el.innerHTML = `<div class="alert-ok tl ${cls}"><p class="tl-head"><b>${c.title}</b> — ${c.sentence}</p>
-  <p class="tl-actions">✅ ${c.a1}<br>✅ ${c.a2}</p>
-  <details class="tl-more"><summary>${summaryLabel}</summary>
-  ${detailBody}
+  el.innerHTML = `<div class="alert-ok tl ${cls}"><p><b>${c.title}</b> — ${c.sentence}</p>
+  <p>✅ ${c.a1}<br>✅ ${c.a2}</p>
+  ${listHtml}
   <p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p>
-  <p class="small"><b>Cómo se calcula:</b> El nivel es el máximo entre los ríos con umbral oficial del departamento y la lluvia diaria. Solo un río que supere su umbral rojo puede llevar el semáforo a rojo; la lluvia es orientativa y está topada en naranja (más de 60 mm: peligro; 30–60 mm: vigilancia; menos de 30 mm: normal) y nunca genera alarma de desborde. Umbrales oficiales PHISIS / SENAMHI: Tambogrande 760 / 1.100 / 1.600 m³/s y Ñacara 647 / 830 / 1.100 m³/s (actualizados el 7 dic 2026); los demás, los publicados por PHISIS para cada estación. Los datos de PHISIS llegan con 6–7 h de retraso; el informe diario del GORE es del día anterior. Poechos, San Lorenzo y Tinajones no entran en este semáforo: miden agua guardada (abastecimiento), no desborde.</p></details></div>`;
+  <details class="meta-details"><summary>ⓘ Cómo se calcula este semáforo</summary>
+  <p class="small">El nivel es el máximo entre los ríos con umbral oficial del departamento y la lluvia diaria. Solo un río que supere su umbral rojo puede llevar el semáforo a rojo; la lluvia es orientativa y está topada en naranja (más de 60 mm: peligro; 30–60 mm: vigilancia; menos de 30 mm: normal) y nunca genera alarma de desborde. Umbrales oficiales PHISIS / SENAMHI: Tambogrande 760 / 1.100 / 1.600 m³/s y Ñacara 647 / 830 / 1.100 m³/s (actualizados el 7 dic 2026); los demás, los publicados por PHISIS para cada estación. Los datos de PHISIS llegan con 6–7 h de retraso; el informe diario del GORE es del día anterior. Poechos, San Lorenzo y Tinajones no entran en este semáforo: miden agua guardada (abastecimiento), no desborde.</p></details></div>`;
 }
 function renderAll(){ renderRain(); renderTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); showDept(document.getElementById("riverDept").value); showTempDept(document.getElementById("tempDept").value); showRainDept(document.getElementById("rainDept").value); renderTrafficLight(); }
 function showView(v){
@@ -1817,7 +1777,7 @@ fetch("https://ecrmm.udep.edu.pe/api/latest").then(r=>r.json()).then(latest=>{
     if(s.lluvia!==undefined) DATA.temp[key].rain = s.lluvia;
     if(s.ts) DATA.temp[key].time = new Intl.DateTimeFormat("es-PE",{timeZone:"America/Lima",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(s.ts));
   });
-  renderNow(); renderTemp(); renderForecast(); /* Lluvia ahora (UDEP en vivo) y "Ahora en" de Pronóstico leen DATA.temp: si no se redibujan, quedan con data.json mientras Temperatura ya muestra el vivo de la UDEP */
+  renderTemp(); renderForecast(); /* la línea "Ahora en" de Pronóstico lee DATA.temp: si no se redibuja, queda con el valor de data.json mientras Temperatura ya muestra el vivo de la UDEP */
 }).catch(()=>{});
 fetchForecastZone("piura");
 </script>
@@ -1854,7 +1814,7 @@ fetchForecastZone("piura");
     const col = t>=32?"#ef4444":t>=28?"#fb923c":t>=23?"#facc15":t>=18?"#4ade80":"#38bdf8";
     c.style.setProperty("--t",col);
     const pct=Math.max(2,Math.min(98,(t-10)/30*100));
-    const p=$$(":scope>p:not(.loc)",c);
+    const p=$$(":scope>p",c);
     p[0].insertAdjacentHTML("afterend",`<div class="thermo" aria-hidden="true"><i style="left:${pct}%"></i></div>`);
     const parts=p[1].innerHTML.split(/<br>| · /);
     p[1].outerHTML=`<div class="tiles">${parts.map((x,j)=>`<span${j>3?' class="wide"':""}>${x}</span>`).join("")}</div>`;
