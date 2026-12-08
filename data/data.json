@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 14:05",
-  "updated": "8 dic 2026, 14:05 en Perú",
+  "generated_at_peru": "2026-12-08 14:19",
+  "updated": "8 dic 2026, 14:19 en Perú",
   "rain": {
     "piura": {
       "d30": 297.0,
@@ -47,7 +47,7 @@
       "d30": 116.2,
       "d7": 53.8,
       "h24": 9.4,
-      "h6": 1.6,
+      "h6": 1.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -2696,7 +2696,7 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
+    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
     "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
