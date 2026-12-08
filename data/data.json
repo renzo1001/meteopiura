@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 03:47",
-  "updated": "8 dic 2026, 03:47 en Perú",
+  "generated_at_peru": "2026-12-08 04:02",
+  "updated": "8 dic 2026, 04:02 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -54,7 +54,7 @@
     "bayovar": {
       "d30": 156.8,
       "d7": 66.8,
-      "h24": 2.0,
+      "h24": 1.6,
       "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.04,
-      "hum": 89.53,
-      "dew": 25.2,
+      "t": 27.0,
+      "hum": 89.89,
+      "dew": 25.23,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:10"
+      "time": "03:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.69,
-      "hum": 88.66,
-      "dew": 24.7,
-      "wind": 12.02,
+      "t": 26.59,
+      "hum": 88.6,
+      "dew": 24.58,
+      "wind": 13.23,
       "rain": 0.0,
-      "time": "03:20"
+      "time": "03:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -125,12 +125,12 @@
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 25.26,
-      "hum": 93.9,
-      "dew": 24.24,
-      "wind": 12.02,
+      "t": 25.06,
+      "hum": 94.25,
+      "dew": 24.11,
+      "wind": 20.44,
       "rain": 0.0,
-      "time": "02:50"
+      "time": "03:50"
     }
   },
   "metar": [
@@ -141,8 +141,8 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "obs": "2026-12-08T08:00:00.000Z",
-      "wind": "160° a 3 kt",
+      "obs": "2026-12-08T09:00:00.000Z",
+      "wind": "140° a 2 kt",
       "q": "Q1009"
     },
     {
@@ -172,10 +172,10 @@
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
-      "dew": 24,
-      "obs": "2026-12-08T08:00:00.000Z",
-      "wind": "180° a 3 kt",
+      "t": 26,
+      "dew": 23,
+      "obs": "2026-12-08T09:00:00.000Z",
+      "wind": "90° a 3 kt",
       "q": "Q1008"
     }
   ],
@@ -3210,6 +3210,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T08:48:29+00:00",
-  "radar_png_updated": "2026-12-08T08:50:18+00:00"
+  "radar_gif_updated": "2026-12-08T09:03:45+00:00",
+  "radar_png_updated": "2026-12-08T09:05:19+00:00"
 }
