@@ -182,22 +182,22 @@
   <div class="card" data-dept="piura">
     <h2>🏞️ Presa San Lorenzo — agua guardada</h2>
     <p class="loc">📍 Las Lomas, Piura · Río Chipillico</p>
-    <p><span class="big">142,10 MMC</span><br><span class="small">volumen guardado en la presa · 72,6 % de su capacidad útil (195,6 MMC)</span></p>
-    <p><b>Cambio: −1,10 MMC vs ayer.</b> La presa tiene 1,10 millones de metros cúbicos menos que ayer.</p>
+    <p><span class="big">147,50 MMC</span><br><span class="small">volumen guardado en la presa · 75,4 % de su capacidad útil (195,6 MMC)</span></p>
+    <p><b>Cambio: −0,09 MMC vs ayer.</b> La presa tiene 0,09 millones de metros cúbicos menos que ayer.</p>
     <p>San Lorenzo está en el río Chipillico, afluente del Chira. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
     <div id="sanLorenzoChart"></div>
     <!-- La fecha de la fuente se escribe desde DATA.sanLorenzoDaily (última entrada) al renderizar; el control de reservorios actualiza ese array. -->
-    <p class="source" id="sanLorenzoSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 4 dic 2026. Capacidad útil máxima 195,6 MMC (SENAMHI).</p>
+    <p class="source" id="sanLorenzoSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 7 dic 2026. Capacidad útil máxima 195,6 MMC (SENAMHI).</p>
   </div>
   <div class="card" data-dept="lamb" style="display:none">
     <h2>🏞️ Presa Tinajones — agua guardada</h2>
     <p class="loc">📍 Chongoyape, Chiclayo · Río Chancay-Lambayeque</p>
-    <p><span class="big">155,60 MMC</span><br><span class="small">volumen guardado en la presa · 46,9 % de su capacidad útil (331,6 MMC)</span></p>
-    <p><b>Cambio: +2,90 MMC vs ayer.</b> La presa tiene 2,90 millones de metros cúbicos más que ayer.</p>
+    <p><span class="big">173,40 MMC</span><br><span class="small">volumen guardado en la presa · 52,3 % de su capacidad útil (331,6 MMC)</span></p>
+    <p><b>Cambio: +11,38 MMC vs ayer.</b> La presa tiene 11,38 millones de metros cúbicos más que ayer.</p>
     <p>Tinajones está en el río Chancay-Lambayeque, en Chongoyape, y lo gestiona el PEOT. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
     <div id="tinajonesChart"></div>
     <!-- La fecha de la fuente se escribe desde DATA.tinajonesDaily (última entrada) al renderizar; el control de reservorios actualiza ese array. -->
-    <p class="source" id="tinajonesSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 4 dic 2026. Capacidad útil máxima 331,6 MMC (SENAMHI).</p>
+    <p class="source" id="tinajonesSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 7 dic 2026. Capacidad útil máxima 331,6 MMC (SENAMHI).</p>
   </div>
   <div class="card">
     <h2>📏 ¿Qué significan los colores?</h2>
@@ -477,8 +477,8 @@ const SNAPSHOT = {
      (columna VOLUMEN): para el gráfico de la presa. Se actualiza con cada
      informe nuevo, igual que `daily` de los ríos. */
   poechosDaily: [["1 dic",76.1],["2 dic",89.5],["3 dic",70.0],["4 dic",57.2],["5 dic",102.0],["6 dic",102.2],["7 dic",34.0]],
-  sanLorenzoDaily: [["28 nov",140.205],["29 nov",139.785],["30 nov",141.3],["1 dic",142.5],["2 dic",144.3],["3 dic",143.2],["4 dic",142.1]],
-  tinajonesDaily: [["28 nov",138.063],["29 nov",141.052],["30 nov",143.8],["1 dic",147.5],["2 dic",150.7],["3 dic",152.7],["4 dic",155.6]],
+  sanLorenzoDaily: [["1 dic",142.5],["2 dic",144.3],["3 dic",143.2],["4 dic",142.1],["5 dic",147.532],["6 dic",147.594],["7 dic",147.5]],
+  tinajonesDaily: [["30 nov",143.8],["1 dic",147.5],["2 dic",150.7],["3 dic",152.7],["4 dic",155.6],["5 dic",162.019],["7 dic",173.4]],
   /* Agua liberada por Poechos (m³/s, promedio diario): columna TOTAL SALIDA
      del informe diario GORE. Para el gráfico de salidas de la presa. */
   poechosReleased: [["1 dic",1210.36],["2 dic",664.71],["3 dic",1027.16],["4 dic",647.83],["5 dic",876.94],["6 dic",1605.72],["7 dic",1659.49]],
