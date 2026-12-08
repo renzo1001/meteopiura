@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 22:36",
-  "updated": "7 dic 2026, 22:36 en Perú",
+  "generated_at_peru": "2026-12-07 22:50",
+  "updated": "7 dic 2026, 22:50 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 593.6,
       "d7": 111.6,
-      "h24": 0.8,
+      "h24": 0.4,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 107.8,
       "d7": 48.8,
-      "h24": 3.8,
+      "h24": 3.6,
       "h6": 1.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 26.33,
-      "hum": 90.7,
-      "dew": 24.72,
+      "t": 26.18,
+      "hum": 91.0,
+      "dew": 24.63,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "22:00"
+      "time": "22:30"
     },
     "paita": {
       "name": "Paita",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.75,
-      "hum": 92.52,
-      "dew": 16.54,
+      "t": 17.69,
+      "hum": 92.82,
+      "dew": 16.53,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "22:00"
+      "time": "22:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -1468,7 +1468,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "sin cambios",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2091,6 +2091,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T03:28:04+00:00",
-  "radar_png_updated": "2026-12-08T03:41:15+00:00"
+  "radar_gif_updated": "2026-12-08T03:43:19+00:00",
+  "radar_png_updated": "2026-12-08T03:56:15+00:00"
 }
