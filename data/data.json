@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 06:34",
-  "updated": "8 dic 2026, 06:34 en Perú",
+  "generated_at_peru": "2026-12-08 06:49",
+  "updated": "8 dic 2026, 06:49 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 592.8,
-      "d7": 111.8,
-      "h24": 0.2,
-      "h6": 0.2,
+      "d30": 593.0,
+      "d7": 112.0,
+      "h24": 0.4,
+      "h6": 0.4,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -38,16 +38,16 @@
     "negritos": {
       "d30": 126.4,
       "d7": 89.0,
-      "h24": 2.4,
+      "h24": 1.6,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 109.8,
-      "d7": 47.4,
-      "h24": 3.0,
-      "h6": 2.0,
+      "d30": 110.8,
+      "d7": 48.4,
+      "h24": 4.0,
+      "h6": 3.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -75,18 +75,18 @@
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
       "t": 23.76,
-      "hum": 97.0,
-      "dew": 23.29,
+      "hum": 97.1,
+      "dew": 23.3,
       "wind": 0.0,
-      "rain": 0.2,
-      "time": "06:00"
+      "rain": 0.4,
+      "time": "06:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
       "t": 27.19,
       "hum": 95.7,
-      "dew": 26.19,
+      "dew": 26.47,
       "wind": null,
       "rain": null,
       "time": "06:30",
@@ -115,22 +115,22 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.36,
-      "hum": 95.47,
-      "dew": 15.65,
-      "wind": 2.4,
-      "rain": 1.8,
-      "time": "06:00"
+      "t": 16.31,
+      "hum": 96.25,
+      "dew": 15.74,
+      "wind": 0.0,
+      "rain": 2.2,
+      "time": "06:30"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 25.28,
-      "hum": 91.38,
-      "dew": 23.8,
-      "wind": 21.64,
+      "t": 24.81,
+      "hum": 94.53,
+      "dew": 23.9,
+      "wind": 24.05,
       "rain": 0.0,
-      "time": "05:40"
+      "time": "06:40"
     }
   },
   "metar": [
@@ -140,10 +140,10 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 27,
-      "dew": 24,
-      "obs": "2026-12-08T11:00:00.000Z",
-      "wind": "30° a 6 kt",
-      "q": "Q1010"
+      "dew": 25,
+      "obs": "2026-12-08T10:00:00.000Z",
+      "wind": "90° a 3 kt",
+      "q": "Q1009"
     },
     {
       "city": "Tumbes",
@@ -161,22 +161,22 @@
       "code": "SPYL",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 26,
+      "t": 28,
       "dew": 24,
-      "obs": "2026-12-08T11:00:00.000Z",
-      "wind": "130° a 5 kt",
+      "obs": "2026-12-08T01:00:00.000Z",
+      "wind": "230° a 7 kt",
       "q": "Q1009"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
-      "t": 25,
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 26,
       "dew": 23,
-      "obs": "2026-12-08T11:00:00.000Z",
+      "obs": "2026-12-08T10:00:00.000Z",
       "wind": "90° a 3 kt",
-      "q": "Q1009"
+      "q": "Q1008"
     }
   ],
   "senamhi": {
@@ -3210,6 +3210,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T11:36:22+00:00",
-  "radar_png_updated": "2026-12-08T11:38:21+00:00"
+  "radar_gif_updated": "2026-12-08T11:51:38+00:00",
+  "radar_png_updated": "2026-12-08T11:54:12+00:00"
 }
