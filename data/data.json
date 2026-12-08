@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-08 12:38",
-  "updated": "8 dic 2026, 12:38 en Perú",
+  "generated_at_peru": "2026-12-08 12:52",
+  "updated": "8 dic 2026, 12:52 en Perú",
   "rain": {
     "piura": {
       "d30": 297.0,
       "d7": 106.6,
       "h24": 1.0,
-      "h6": 1.0,
+      "h6": 0.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -47,7 +47,7 @@
       "d30": 116.2,
       "d7": 53.8,
       "h24": 9.4,
-      "h6": 5.4,
+      "h6": 5.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 31.61,
+      "t": 32.27,
       "hum": 73.0,
       "dew": 26.2,
-      "wind": 7.21,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "12:10"
+      "time": "12:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,12 +95,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.62,
-      "hum": 77.6,
-      "dew": 26.29,
-      "wind": 3.61,
+      "t": 30.98,
+      "hum": 75.4,
+      "dew": 26.14,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "12:20"
+      "time": "12:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -2616,7 +2616,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
@@ -3245,6 +3245,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T17:42:41+00:00",
-  "radar_png_updated": "2026-12-08T17:44:29+00:00"
+  "radar_gif_updated": "2026-12-08T17:57:56+00:00",
+  "radar_png_updated": "2026-12-08T17:58:00+00:00"
 }
