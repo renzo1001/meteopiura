@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 21:22",
-  "updated": "7 dic 2026, 21:22 en Perú",
+  "generated_at_peru": "2026-12-07 21:37",
+  "updated": "7 dic 2026, 21:37 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 593.6,
       "d7": 111.6,
-      "h24": 1.2,
+      "h24": 1.0,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -74,63 +74,63 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 26.57,
-      "hum": 89.9,
-      "dew": 24.81,
-      "wind": 1.2,
+      "t": 26.4,
+      "hum": 90.3,
+      "dew": 24.72,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "21:00"
+      "time": "21:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.17,
-      "hum": 88.6,
-      "dew": 26.14,
+      "t": 28.32,
+      "hum": 89.3,
+      "dew": 26.42,
       "wind": null,
       "rain": null,
-      "time": "21:00",
+      "time": "21:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
       "t": 27.8,
-      "hum": 83.8,
-      "dew": 24.84,
-      "wind": 4.81,
+      "hum": 83.6,
+      "dew": 24.8,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "20:50"
+      "time": "21:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.09,
-      "hum": 81.71,
-      "dew": 24.7,
+      "t": 28.22,
+      "hum": 81.54,
+      "dew": 24.79,
       "wind": 8.42,
       "rain": 0.0,
-      "time": "20:50"
+      "time": "21:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.56,
-      "hum": 93.53,
+      "t": 17.86,
+      "hum": 91.78,
       "dew": 16.52,
-      "wind": 1.2,
-      "rain": 0.6,
-      "time": "21:00"
+      "wind": 2.4,
+      "rain": 0.2,
+      "time": "21:30"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 26.87,
-      "hum": 79.95,
-      "dew": 23.14,
-      "wind": 6.01,
+      "t": 26.44,
+      "hum": 83.86,
+      "dew": 23.52,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "20:20"
+      "time": "21:20"
     }
   },
   "metar": [
@@ -2091,6 +2091,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T02:27:02+00:00",
-  "radar_png_updated": "2026-12-08T02:29:14+00:00"
+  "radar_gif_updated": "2026-12-08T02:42:18+00:00",
+  "radar_png_updated": "2026-12-08T02:42:44+00:00"
 }
