@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-08 13:07",
-  "updated": "8 dic 2026, 13:07 en Perú",
+  "generated_at_peru": "2026-12-08 13:22",
+  "updated": "8 dic 2026, 13:22 en Perú",
   "rain": {
     "piura": {
       "d30": 297.0,
       "d7": 106.6,
       "h24": 1.0,
-      "h6": 0.4,
+      "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -47,7 +47,7 @@
       "d30": 116.2,
       "d7": 53.8,
       "h24": 9.4,
-      "h6": 5.0,
+      "h6": 4.4,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,18 +64,18 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 32.27,
-      "hum": 66.14,
-      "dew": 25.17,
-      "wind": 6.01,
+      "t": 33.43,
+      "hum": 66.83,
+      "dew": 26.44,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "12:40"
+      "time": "13:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
       "t": 33.29,
-      "hum": 64.6,
+      "hum": 64.2,
       "dew": 25.63,
       "wind": 0.0,
       "rain": 0.0,
@@ -95,12 +95,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 32.2,
-      "hum": 74.1,
-      "dew": 27.03,
-      "wind": 1.2,
+      "t": 32.77,
+      "hum": 70.0,
+      "dew": 26.6,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "12:50"
+      "time": "13:10"
     },
     "negritos": {
       "name": "Negritos",
@@ -2617,7 +2617,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
-    "openmeteo": "ok (12 de 13 zonas)",
+    "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
@@ -3245,6 +3245,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T18:13:12+00:00",
-  "radar_png_updated": "2026-12-08T18:14:16+00:00"
+  "radar_gif_updated": "2026-12-08T18:28:28+00:00",
+  "radar_png_updated": "2026-12-08T18:28:02+00:00"
 }
