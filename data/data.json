@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 11:03",
-  "updated": "8 dic 2026, 11:03 en Perú",
+  "generated_at_peru": "2026-12-08 11:18",
+  "updated": "8 dic 2026, 11:18 en Perú",
   "rain": {
     "piura": {
       "d30": 297.0,
@@ -47,7 +47,7 @@
       "d30": 116.2,
       "d7": 53.8,
       "h24": 9.4,
-      "h6": 8.2,
+      "h6": 8.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 29.77,
-      "hum": 76.8,
-      "dew": 25.28,
+      "t": 30.72,
+      "hum": 75.4,
+      "dew": 25.9,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 30.19,
+      "t": 29.71,
       "hum": 83.1,
-      "dew": 27.04,
+      "dew": 26.57,
       "wind": null,
       "rain": null,
-      "time": "10:30",
+      "time": "11:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 18.63,
-      "hum": 84.93,
-      "dew": 16.07,
+      "t": 20.39,
+      "hum": 76.19,
+      "dew": 16.08,
       "wind": 2.4,
-      "rain": 0.4,
-      "time": "10:30"
+      "rain": 0.0,
+      "time": "11:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -137,46 +137,46 @@
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 30,
-      "dew": 24,
-      "obs": "2026-12-08T15:00:00.000Z",
-      "wind": "160° a 6 kt",
-      "q": "Q1010"
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 31,
+      "dew": 25,
+      "obs": "2026-12-08T16:00:00.000Z",
+      "wind": "270° a 6 kt",
+      "q": "Q1009"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☀️",
       "label": "Soleado · Sin lluvia",
-      "t": 28,
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-08T15:00:00.000Z",
-      "wind": "320° a 3 kt",
+      "obs": "2026-12-08T16:00:00.000Z",
+      "wind": "320° a 5 kt",
       "q": "Q1009"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
-      "t": 30,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 31,
       "dew": 23,
-      "obs": "2026-12-08T15:00:00.000Z",
-      "wind": "170° a 10 kt",
-      "q": "Q1010"
+      "obs": "2026-12-08T16:00:00.000Z",
+      "wind": "170° a 7 kt",
+      "q": "Q1009"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 31,
+      "t": 32,
       "dew": 23,
-      "obs": "2026-12-08T15:00:00.000Z",
-      "wind": "VRB° a 3 kt",
-      "q": "Q1010"
+      "obs": "2026-12-08T16:00:00.000Z",
+      "wind": "VRB° a 6 kt",
+      "q": "Q1009"
     }
   ],
   "senamhi": {
@@ -2618,7 +2618,7 @@
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
-    "metar": "sin dato nuevo: HTTP Error 502: Bad Gateway",
+    "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
@@ -3245,6 +3245,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T15:55:49+00:00",
-  "radar_png_updated": "2026-12-08T16:09:58+00:00"
+  "radar_gif_updated": "2026-12-08T16:11:05+00:00",
+  "radar_png_updated": "2026-12-08T16:24:58+00:00"
 }
