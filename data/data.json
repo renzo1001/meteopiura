@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 22:22",
-  "updated": "7 dic 2026, 22:22 en Perú",
+  "generated_at_peru": "2026-12-07 22:36",
+  "updated": "7 dic 2026, 22:36 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 593.6,
       "d7": 111.6,
-      "h24": 1.0,
+      "h24": 0.8,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 107.8,
       "d7": 48.8,
-      "h24": 4.2,
+      "h24": 3.8,
       "h6": 1.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -84,33 +84,33 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.39,
-      "hum": 90.0,
-      "dew": 26.63,
+      "t": 28.37,
+      "hum": 90.7,
+      "dew": 26.74,
       "wind": null,
       "rain": null,
-      "time": "22:00",
+      "time": "22:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
       "t": 27.46,
-      "hum": 84.6,
-      "dew": 24.56,
-      "wind": 1.2,
+      "hum": 84.5,
+      "dew": 24.64,
+      "wind": 3.61,
       "rain": 0.0,
       "time": "22:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.28,
-      "hum": 82.21,
-      "dew": 24.99,
+      "t": 28.43,
+      "hum": 82.41,
+      "dew": 25.18,
       "wind": 8.42,
       "rain": 0.0,
-      "time": "21:50"
+      "time": "22:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -125,12 +125,12 @@
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 26.44,
-      "hum": 83.86,
-      "dew": 23.52,
-      "wind": 3.61,
+      "t": 26.27,
+      "hum": 87.51,
+      "dew": 24.06,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "21:20"
+      "time": "22:20"
     }
   },
   "metar": [
@@ -1468,7 +1468,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
+    "radar_fast_gif": "sin cambios",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2092,5 +2092,5 @@
     ]
   },
   "radar_gif_updated": "2026-12-08T03:28:04+00:00",
-  "radar_png_updated": "2026-12-08T03:27:45+00:00"
+  "radar_png_updated": "2026-12-08T03:41:15+00:00"
 }
