@@ -24,16 +24,16 @@
   <button data-view="temperatura" onclick="showView('temperatura')">🌡️ Temp.</button>
   <button data-view="rios" onclick="showView('rios')">🌊 Ríos</button>
   <button data-view="dengue" onclick="showView('dengue')">🦟 Dengue</button>
-  <button data-view="pronostico" onclick="showView('pronostico')">🔮 5 días</button>
+  <button data-view="pronostico" onclick="showView('pronostico')">🔮 Pronóstico</button>
   <button data-view="fuentes" onclick="showView('fuentes')">📚 Fuentes</button>
   <button data-view="legal" onclick="showView('legal')">⚖️ Legal</button>
 </nav></div>
 <main>
 <p id="syncStatus" class="small" style="display:none;text-align:center">Actualizando datos…</p>
-<div id="trafficLight" aria-live="polite"></div>
 
 <!-- ============ LLUVIA HOY ============ -->
 <section class="view active" id="view-lluvia">
+  <div id="trafficLight" aria-live="polite"></div>
   <div class="card">
     <h2>🌧️ Lluvia y radar</h2>
     <div class="zone-row"><label><b>Departamento:</b> <select id="rainDept" class="zone-select" onchange="setGlobalDept(this.value)" aria-label="Departamento de lluvia">
@@ -292,19 +292,17 @@
   <div class="card">
     <h2>🏆 ¿Quién acertó más en el último mes? (solo Piura ciudad)</h2>
     <p>Del 4 nov al 3 dic 2026. Se compara lo que dijeron los modelos con lo que realmente llovió: el dato de la UDEP es el dato real, la base contra la que se mide a los modelos.</p>
-    <details class="meta-details"><summary>Ver detalle técnico de modelos ECMWF y GFS</summary>
-    <table class="stack">
+    <div class="table-wrap"><table class="stack compare-table">
       <thead><tr><th>Modelo</th><th>30 días</th><th>Últimos 7 días</th><th>Días con lluvia ≥1 mm</th></tr></thead>
       <tbody>
         <tr><td data-label="Modelo"><b>Dato real (base): UDEP Piura</b><br><span class="small">Lo que realmente llovió, medido en el pluviómetro. No es un modelo.</span></td><td data-label="30 días">199,4 mm</td><td data-label="Últimos 7 días">149,6 mm</td><td data-label="Días con lluvia">—</td></tr>
         <tr><td data-label="Modelo"><b>Modelo: ECMWF / ERA5</b><br><span class="small">Predicción (análisis del modelo).</span></td><td data-label="30 días">280,4 mm</td><td data-label="Últimos 7 días">173,6 mm</td><td data-label="Días con lluvia">21 días</td></tr>
         <tr><td data-label="Modelo"><b>Modelo: GFS</b><br><span class="small">Predicción (análisis del modelo).</span></td><td data-label="30 días">63,7 mm</td><td data-label="Últimos 7 días">21,9 mm</td><td data-label="Días con lluvia">9 días</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p><b>En resumen: ganó ECMWF.</b> ECMWF sobreestima (280,4 frente a 199,4 mm), pero GFS subestima mucho más (63,7 mm) y se perdió el día fuerte: el 27 nov marcó 7,2 mm frente a 80,4 mm de ERA5. En temperatura máxima, GFS se desvía en promedio 1,3 °C de ERA5 y ECMWF 0,2 °C.</p>
     <div class="note"><b>¿Para qué lugar es el dato del modelo?</b> No es por distrito ni por provincia: es para un punto en Piura ciudad (-5,19, -80,63), con una celda de unos 9 km en ECMWF y 11–27 km en GFS, que cubre Piura y alrededores. Por eso la lluvia del modelo es un promedio de esa zona y la de la UDEP es lo que cayó justo en la estación.</div>
     <p class="source">Cautela: esto compara el análisis de los modelos con lo observado, no el pronóstico emitido 24 horas antes. Para esa verificación exacta hay que guardar cada día el pronóstico. Fuentes: UDEP (observado), Open-Meteo / ERA5 y GFS (modelos), periodo 4 nov – 3 dic 2026.</p>
-    </details>
   </div>
 </section>
 
@@ -577,7 +575,19 @@ const LOC = {
   "E.H. Cabo Inga (río Tumbes)": {d:"San Jacinto", p:"Tumbes", rio:"Río Tumbes"},
   "Presa Poechos": {d:"Lancones", p:"Sullana", rio:"Río Chira"},
   "Presa San Lorenzo": {d:"Las Lomas", p:"Piura", rio:"Río Chipillico"},
-  "Presa Tinajones": {d:"Chongoyape", p:"Chiclayo", rio:"Río Chancay-Lambayeque"}
+  "Presa Tinajones": {d:"Chongoyape", p:"Chiclayo", rio:"Río Chancay-Lambayeque"},
+  "SPUR": {d:"Castilla", p:"Piura"},
+  "SPYL": {d:"Pariñas", p:"Talara"},
+  "SPME": {d:"Tumbes", p:"Tumbes"},
+  "SPHI": {d:"Chiclayo", p:"Chiclayo"},
+  "Piura": {d:"Piura", p:"Piura"},
+  "Miraflores": {d:"Castilla", p:"Piura"},
+  "Cañaveral": {d:"Casitas", p:"Contralmirante Villar"},
+  "Sapillica": {d:"Sapillica", p:"Ayabaca"},
+  "El Ciruelo": {d:"Suyo", p:"Ayabaca"},
+  "Lancones": {d:"Lancones", p:"Sullana"},
+  "Canchaque": {d:"Canchaque", p:"Huancabamba"},
+  "Puerto Pizarro": {d:"Tumbes", p:"Tumbes"}
 };
 /* "Tambogrande, Piura · Río Piura" o "La Brea, Talara" (sin río) o
    "Canal Derivación" (sin distrito verificado). Vacío si no hay entrada. */
@@ -674,10 +684,11 @@ function renderRain(){
 function renderNow(){
   /* Bloque "Lluvia ahora (en vivo)": solo intensidad instantánea
      (mm/h), temperatura, estación automática + distancia y hora de
-     lectura. Solo los puntos con estación cercana (near=true)
-     muestran valor; sin estación cercana, el estado dice cuál es la
-     más próxima y a qué distancia. Sin acumulados: la intensidad de
-     ahora no dice cuánto llovió en las últimas 6 horas. */
+     lectura. Si el SENAMHI no tiene estación a menos de 10 km pero la
+     UDEP sí tiene pluviómetro en vivo en ese punto (Negritos, Chávez/
+     Chulucanas, Huancabamba, Bayóvar), se muestra el dato en vivo de
+     la UDEP en lugar de "Sin estación cercana". Sin acumulados: la
+     intensidad de ahora no dice cuánto llovió en las últimas 6 horas. */
   const pts = (DATA.senamhi_now && DATA.senamhi_now.points ? DATA.senamhi_now.points : []).filter(p=>p.dept===RAIN_DEPT && provOfZone(p)===RAIN_PROV).sort((a,b)=>a.name.localeCompare(b.name,"es",{sensitivity:"base"}));
   const grid = document.getElementById("nowGrid");
   const ns = document.getElementById("rainNowSource");
@@ -687,10 +698,28 @@ function renderNow(){
     if(ns) ns.style.display = "none";
     return;
   }
-  if(ns) ns.style.display = "";
+  let usedUdep = false, usedSen = false;
   grid.innerHTML = pts.map(p=>{
     const loc = (FORECAST_ZONES[p.zone]||{}).loc || p.dept;
     const distTxt = (p.distance_km!==null && p.distance_km!==undefined && p.distance_km<0.5) ? "en la estación" : `a ${fmtH(p.distance_km)} km`;
+    const udep = (!p.near && RAIN_DEPT==="Piura") ? DATA.temp[p.zone] : null;
+    if(!p.near && udep && udep.rain!==null && udep.rain!==undefined){
+      usedUdep = true;
+      const raining = udep.rain > 0;
+      const temp = (udep.t!==null && udep.t!==undefined) ? `🌡️ ${fmtH(udep.t)} °C · ` : "";
+      const stLbl = udep.name===p.name ? "Estación UDEP" : `Estación UDEP ${udep.name}`;
+      const when = udep.time ? ` · lectura ${udep.time} en Perú.` : ".";
+      if(!raining) return `<div class="card station" style="margin:0"><h3>${p.name}</h3>
+      <p class="loc">📍 ${loc}</p>
+      <p><b>0,0 mm/h · No llueve ahora.</b></p>
+      <p class="small">${temp}${stLbl}${when}</p></div>`;
+      return `<div class="card station wet" style="margin:0"><h3>${p.name}</h3>
+      <p class="loc">📍 ${loc}</p>
+      <p><span class="big">${fmtH(udep.rain)} mm/h</span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
+      <p>${temp}${stLbl}${when}</p>
+      <p>🌧️ Llueve ahora.</p></div>`;
+    }
+    usedSen = true;
     if(!p.near) return `<div class="card station" style="margin:0"><h3>${p.name}</h3>
     <p class="loc">📍 ${loc}</p>
     <p><b>Sin estación cercana.</b></p>
@@ -711,6 +740,14 @@ function renderNow(){
     <p>${temp}Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>
     <p>🌧️ Llueve ahora.</p></div>`;
   }).join("");
+  if(ns){
+    ns.style.display = "";
+    ns.textContent = usedUdep && usedSen
+      ? "Fuentes: SENAMHI (API Observatorio, clima actual a menos de 10 km) y UDEP / ECRMM (api/latest, lluvia por hora en vivo donde el SENAMHI no tiene estación cercana)."
+      : usedUdep
+        ? "Fuente: UDEP / ECRMM, api/latest — intensidad de lluvia en vivo (mm/h) en la estación."
+        : "Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra el valor si está a menos de 10 km.";
+  }
 }
 function renderDaily(){
   /* Bloque "Lluvia acumulada": tarjetas UDEP con sus 4 ventanas
@@ -747,7 +784,7 @@ function renderDaily(){
     const ind = rainScale(s.mm);
     boxes.push(`<div class="rain-ind"><b>${ind[0]}</b><span>${ind[1]}</span></div>`);
     cards.push({name:s.name, html:`
-    <div class="card station${s.mm>0?" wet":""}" style="margin:0"><h3>${s.name}</h3><p class="loc">📍 ${s.loc || s.dept}</p>
+    <div class="card station${s.mm>0?" wet":""}" style="margin:0"><h3>${s.name}</h3><p class="loc">📍 ${s.loc || locText(s.name) || s.dept}</p>
     <p><span class="big">${fmtSen(s.mm)}</span><br><span class="small">total del ${senDate}, de ${senPeriod}</span></p>
     <div class="rainrow">${boxes.join("")}</div>${(s.d30===null||s.d30===undefined)?`<p class="small">Mes en curso: el acumulado de 30 días aparece cuando se completen 30 días de historial.</p>`:""}</div>`});
   });
@@ -778,7 +815,8 @@ function renderDaily(){
    (a pedido de Renzo, 7 dic 2026). */
 function tempCardHtml(s){
   return `
-    <div class="card station" style="margin:0"${s.sen?` data-senamhi="1" data-t="${s.t}"`:""}><h3>📍 ${s.name} (${s.loc})</h3>
+    <div class="card station" style="margin:0"${s.sen?` data-senamhi="1" data-t="${s.t}"`:""}><h3>${s.name}</h3>
+    <p class="loc">📍 ${s.loc}</p>
     <p><span class="big">${fmtES(s.t, 2)} °C</span><br><span class="small">último dato: ${s.time} en Perú</span></p>
     <p>Humedad ${s.hum===null||s.hum===undefined?"sin dato":fmtES(s.hum, 2)+"%"} · Punto de rocío ${s.dew===null||s.dew===undefined?"sin dato":fmtES(s.dew, 2)+" °C"}<br>Viento ${s.wind===null||s.wind===undefined?"sin dato":fmtES(s.wind, 2)+" km/h"} · Lluvia actual ${s.rain===null||s.rain===undefined?"sin dato":fmtES(s.rain, 1)+" mm/h"}${s.note?"<br>"+s.note:""}</p>
     </div>`;
@@ -841,7 +879,8 @@ function renderAirportTemp(dept){
     const hum = metarHumidity(m.t, m.dew);
     const wind = metarWindKmh(m.wind);
     return `
-    <div class="card station" style="margin:0"><h3>📍 ${m.city} (${m.code}) — Aeropuerto (METAR)</h3>
+    <div class="card station" style="margin:0"><h3>${m.city} (${m.code}) — Aeropuerto (METAR)</h3>
+    ${locLine(m.code)}
     <p><span class="big">${fmtES(m.t, 1)} °C</span><br><span class="small">último dato: ${m.obs?fmtPeru(m.obs):"sin dato"} en Perú</span></p>
     <p>Humedad ${hum===null?"sin dato":fmtES(hum, 0)+"%"} · Punto de rocío ${m.dew===null||m.dew===undefined?"sin dato":fmtES(m.dew, 1)+" °C"}<br>Viento ${wind===null?"sin dato":fmtES(wind, 0)+" km/h"} · Lluvia actual ${metarRaining(m)?"llueve ahora":"sin lluvia"}</p>
     </div>`;
@@ -851,7 +890,7 @@ function renderMetar(){
   const METAR_DEPT = {SPUR:"Piura", SPYL:"Piura", SPME:"Tumbes", SPHI:"Lambayeque"};
   document.getElementById("metarGrid").innerHTML = DATA.metar.filter(m=>m.code!=="SPRU" && METAR_DEPT[m.code]===RAIN_DEPT).map(m=>`
     <div class="card station" style="margin:0"><span class="emoji-big">${m.emoji}</span>
-    <h3>${m.city}</h3><p><b>${m.label}</b><br>${fmtES(m.t, 1)} °C · Rocío ${fmtES(m.dew, 1)} °C · ${metarWindText(m.wind)}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p>
+    <div class="metar-body"><h3>${m.city}</h3>${locLine(m.code)}<p><b>${m.label}</b><br>${fmtES(m.t, 1)} °C · Rocío ${fmtES(m.dew, 1)} °C · ${metarWindText(m.wind)}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p></div>
     <details class="meta-details"><summary>ⓘ Código y presión</summary><p class="small">Código OACI: ${m.code} · Presión: ${m.q||"sin dato"}</p></details></div>`).join("");
 }
 const fmtFlow = v => fmtES(v, 2);
@@ -1296,42 +1335,34 @@ function renderForecast(){
     const z = FORECAST_ZONES[key];
     const now = DATA.temp[key];
     const met = !now && z.metar ? (DATA.metar||[]).find(m=>m.code===z.metar) : null;
-    const t = now ? fmtES(now.t, 2)+" °C" : (met && met.t!==null && met.t!==undefined ? fmtES(met.t, 1)+" °C" : "sin dato");
+    const t = now ? fmtES(now.t, 1)+" °C" : (met && met.t!==null && met.t!==undefined ? fmtES(met.t, 1)+" °C" : "sin dato");
     const when = now && now.time ? "último dato: " + now.time + " en Perú" : (met && met.obs ? "último dato: " + fmtPeru(met.obs) + " en Perú" : "sin hora de lectura");
     return `Dato en vivo ahora en <b>${key==="piura"?"Piura":z.name}</b> — ${met?"METAR":"UDEP"}, ${when}: <b>${t}</b>.`;
   };
   const rowsHTML = key => {
     const rows = DATA.forecasts[key];
-    const z = FORECAST_ZONES[key];
     if(!rows || !rows.length) return `<tr><td data-label="Día" colspan="5"><b>Sin pronóstico guardado para esta zona todavía.</b> Elige otra zona o vuelve a intentarlo más tarde; no se muestra un dato inventado.</td></tr>`;
     return rows.map(f=>{
-      return `<tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS">${fmtVal(f.gfs,"mm")}</td>
-      <td data-label="Máx/mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx/mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`;
+      return `<tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF (lluvia)">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS (lluvia)">${fmtVal(f.gfs,"mm")}</td>
+      <td data-label="Máx / mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx / mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`;
     }).join("");
   };
-  const summaryHTML = key => {
+  const fcSig = key => {
     const rows = DATA.forecasts[key];
-    if(!rows || !rows.length) return `<p class="small"><b>Sin pronóstico guardado para esta zona todavía.</b></p>`;
-    return rows.map(f=>{
-      const vals=[f.ecmwf,f.gfs].filter(v=>v!==null&&v!==undefined);
-      const tmax=[f.emax,f.gmax].filter(v=>v!==null&&v!==undefined);
-      const tmin=[f.emin,f.gmin].filter(v=>v!==null&&v!==undefined);
-      if(!vals.length) return `<p class="small"><b>${fmtDay(f.day)}:</b> sin dato de lluvia.</p>`;
-      const lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
-      const lbl = rainScale(hi)[1];
-      const rainTxt = lo===hi ? fmtES(lo,1)+" mm" : "entre "+fmtES(lo,1)+" y "+fmtES(hi,1)+" mm";
-      const tempTxt = (tmax.length&&tmin.length) ? (" · máx "+fmtES(Math.min.apply(null,tmax),1)+"–"+fmtES(Math.max.apply(null,tmax),1)+" °C, mín "+fmtES(Math.min.apply(null,tmin),1)+"–"+fmtES(Math.max.apply(null,tmin),1)+" °C") : "";
-      return `<p class="small"><b>${fmtDay(f.day)}:</b> lluvia ${rainTxt} · ${lbl}${tempTxt}</p>`;
-    }).join("");
+    return (rows && rows.length) ? JSON.stringify(rows) : "";
   };
+  const seenSigs = new Map();
   box.innerHTML = zones.map(key=>{
     const z = FORECAST_ZONES[key];
-    return `<h3>📍 ${z.name}</h3>
-    <p>${nowLine(key)}</p>
-    <div class="fc-summary">${summaryHTML(key)}</div>
-    <details class="meta-details"><summary>Ver detalle técnico de modelos ECMWF y GFS</summary>
-    <table class="stack"><thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
-    <tbody class="forecastBody" data-zone="${key}">${rowsHTML(key)}</tbody></table></details>`;
+    const sig = fcSig(key);
+    const sameAs = (sig && seenSigs.has(sig)) ? seenSigs.get(sig) : null;
+    if(sig && !seenSigs.has(sig)) seenSigs.set(sig, key);
+    const sameNote = sameAs ? `<p class="small fc-same-cell">ℹ️ Misma celda de pronóstico que ${FORECAST_ZONES[sameAs].name}; cambia la estación en vivo.</p>` : "";
+    return `<h3>${z.name}</h3>
+    <p class="loc">📍 ${z.loc}</p>
+    <p>${nowLine(key)}</p>${sameNote}
+    <div class="table-wrap"><table class="stack"><thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
+    <tbody class="forecastBody" data-zone="${key}">${rowsHTML(key)}</tbody></table></div>`;
   }).join("");
   const src = document.getElementById("forecastSource");
   src.textContent = "Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Pronóstico por punto para cada ciudad de la provincia (coordenada de la estación en Piura, Miraflores y Chulucanas; punto de la ciudad, aproximado, en las demás), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.";
@@ -1552,7 +1583,7 @@ function deptHasRain(dept){
 function rainAlertLevel(mm){
   if(mm===null||mm===undefined) return null;
   if(mm>60) return "o";
-  if(mm>30) return "y";
+  if(mm>=30) return "y";
   return null;
 }
 /* "7 dic 2026, 17:35 en Perú" o "7 dic, 16:00" → "7 dic, 17:35". */
@@ -1596,18 +1627,23 @@ function tlRiverShortName(name){
   const rio = (LOC[name]||{}).rio || name;
   return rio.replace(/^Río /,"río ");
 }
+function tlRiverLabel(name){
+  const rio = (LOC[name]||{}).rio;
+  const clean = name.replace(/\s*\([^)]*\)/,"").trim();
+  return rio ? `El ${rio.replace(/^Río /,"río ")} en ${clean}` : `La estación ${name}`;
+}
 /* Titular, frase y 2 acciones según la causa real activa. Sin frases
    con "o": cada caso nombra su fenómeno (río, lluvia o ambos). */
 function tlContent(k, wr, wn, D){
   if(k==="n") return {title:`⚪ Sin datos suficientes en ${D}`, sentence:"No hay lecturas vigentes de ríos ni de lluvia para esta zona.", a1:"Consulta el pronóstico y las fuentes oficiales antes de salir.", a2:"Si ves el río crecer o el agua subir, aléjate y avisa a las autoridades."};
   if(k==="g") return {title:`🟢 Sin alertas activas en ${D}`, sentence:"Los ríos están dentro de lo normal y no llovió fuerte hoy.", a1:"Sigue tu día con normalidad, pero revisa el pronóstico si vas a salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
-  if(wr && wr.k==="r") return {title:`🔴 Alerta alta en ríos de ${D}`, sentence:`El río ${wr.name} superó el umbral rojo (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Aléjate de las riberas y de las quebradas; no intentes cruzar el agua.", a2:"Sigue las indicaciones oficiales de SENAMHI, INDECI y COER y, si te lo indican, evacúa."};
-  if(wr && wr.k==="o" && wn && wn.k==="o") return {title:`🟠 Peligro en ríos de ${D} y lluvia intensa`, sentence:`El río ${wr.name} está en peligro (${fmtFlow(wr.v)} ${wr.u}) y además llovió de forma intensa en ${wn.name}.`, a1:"No cruces ríos ni zonas inundadas; busca rutas altas.", a2:"Prepara una mochila de emergencia y sigue los avisos de SENAMHI, INDECI y COER."};
-  if(wr && wr.k==="o") return {title:`🟠 Peligro en ríos de ${D}`, sentence:`El río ${wr.name} está en peligro (${fmtFlow(wr.v)} ${wr.u}).` + (wn ? ` Además llovió fuerte en ${wn.name}.` : ""), a1:"Vigila el río si vives cerca de la ribera y no cruces badenes ni zonas inundadas.", a2:"Prepara tu mochila de emergencia y tu plan familiar, y sigue los avisos de SENAMHI, INDECI y COER."};
+  if(wr && wr.k==="r") return {title:`🔴 Alerta alta en ríos de ${D}`, sentence:`${tlRiverLabel(wr.name)} superó el umbral rojo (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Aléjate de las riberas y de las quebradas; no intentes cruzar el agua.", a2:"Sigue las indicaciones oficiales de SENAMHI, INDECI y COER y, si te lo indican, evacúa."};
+  if(wr && wr.k==="o" && wn && wn.k==="o") return {title:`🟠 Peligro en ríos de ${D} y lluvia intensa`, sentence:`${tlRiverLabel(wr.name)} está en peligro (${fmtFlow(wr.v)} ${wr.u}) y además llovió de forma intensa en ${wn.name}.`, a1:"No cruces ríos ni zonas inundadas; busca rutas altas.", a2:"Prepara una mochila de emergencia y sigue los avisos de SENAMHI, INDECI y COER."};
+  if(wr && wr.k==="o") return {title:`🟠 Peligro en ríos de ${D}`, sentence:`${tlRiverLabel(wr.name)} está en peligro (${fmtFlow(wr.v)} ${wr.u}).` + (wn ? ` Además llovió fuerte en ${wn.name}.` : ""), a1:"Vigila el río si vives cerca de la ribera y no cruces badenes ni zonas inundadas.", a2:"Prepara tu mochila de emergencia y tu plan familiar, y sigue los avisos de SENAMHI, INDECI y COER."};
   if(wn && wn.k==="o" && wr && wr.k==="y") return {title:`🟠 Lluvia intensa en ${provOf(wn.loc) || wn.loc || D} y ${tlRiverShortName(wr.name)} en vigilancia`, sentence:`En ${wn.name} cayeron ${fmt(wn.mm)} en 24 h y el ${tlRiverShortName(wr.name)} va en ${fmtFlow(wr.v)} ${wr.u}. Son dos fenómenos distintos.`, a1:`En ${wn.name}, revisa techos y canaletas y evita las calles bajas que se anegan.`, a2:`Sigue los avisos de SENAMHI y COER sobre el ${tlRiverShortName(wr.name)}, que está en vigilancia.`};
   if(wn && wn.k==="o") return {title:`🟠 Precaución localizada en ${D}`, sentence:`Lluvia intensa (orientativa) en ${wn.name}: ${fmt(wn.mm)} en 24 h. Los ríos están normales.`, a1:"Revisa techos y canaletas y evita las calles bajas que se anegan.", a2:"No cruces badenes con agua; espera a que baje el nivel."};
-  if(wr && wr.k==="y" && wn && wn.k==="y") return {title:`🟡 Vigilancia en ${D}: río y lluvia`, sentence:`El río ${wr.name} está en vigilancia y llovió fuerte en ${wn.name}.`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"Evita cruzar badenes y revisa el pronóstico antes de salir."};
-  if(wr && wr.k==="y") return {title:`🟡 Río en vigilancia en ${D}`, sentence:`El río ${wr.name} está en vigilancia (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"No cruces badenes ni zonas que se inundan."};
+  if(wr && wr.k==="y" && wn && wn.k==="y") return {title:`🟡 Vigilancia en ${D}: río y lluvia`, sentence:`${tlRiverLabel(wr.name)} está en vigilancia y llovió fuerte en ${wn.name}.`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"Evita cruzar badenes y revisa el pronóstico antes de salir."};
+  if(wr && wr.k==="y") return {title:`🟡 Río en vigilancia en ${D}`, sentence:`${tlRiverLabel(wr.name)} está en vigilancia (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"No cruces badenes ni zonas que se inundan."};
   if(wn && wn.k==="y") return {title:`🟡 Vigilancia por lluvia en ${D}`, sentence:`Lluvia fuerte (orientativa) en ${wn.name}: ${fmt(wn.mm)} en 24 h. Los ríos están normales.`, a1:"Evita cruzar badenes y revisa el pronóstico antes de salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
   return {title:`🟢 Sin alertas activas en ${D}`, sentence:"Los ríos están dentro de lo normal y no llovió fuerte hoy.", a1:"Sigue tu día con normalidad, pero revisa el pronóstico si vas a salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
 }
@@ -1636,23 +1672,27 @@ function renderTrafficLight(){
   if(!anyRiver && !anyRain) k = "n";
   const c = tlContent(k, worstRiver, worstRain, D);
   const cls = k==="g" ? "" : (k==="n" ? "lv-n" : "lv-"+k);
-  const alerts = [...rivers, ...rains].sort((a,b)=> (TL_RANK[b.k]-TL_RANK[a.k]) || ((a.kind==="river"?0:1)-(b.kind==="river"?0:1)) || a.name.localeCompare(b.name,"es"));
-  let listHtml = "";
+  const alerts = [...rivers, ...rains].sort((a,b)=> (TL_RANK[b.k]-TL_RANK[a.k]) || ((a.kind==="river"?0:1)-(b.kind==="river"?0:1)) || ((b.mm||b.v||0)-(a.mm||a.v||0)) || a.name.localeCompare(b.name,"es"));
+  let detailBody = "";
   if(k!=="n"){
     if(!alerts.length){
-      listHtml = `<p>Todas las estaciones monitoreadas en ${D} se encuentran en nivel normal.</p>`;
+      detailBody = `<p class="small">Todas las estaciones monitoreadas en ${D} se encuentran en nivel normal.</p>`;
     } else {
       const shown = alerts.slice(0,5), rest = alerts.slice(5);
-      listHtml = `<p><b>Estaciones con alerta activa:</b></p><ul class="tl-list">${shown.map(tlAlertItem).join("")}</ul>` +
+      detailBody = `<p class="small"><b>Estaciones con alerta activa:</b></p><ul class="tl-list">${shown.map(tlAlertItem).join("")}</ul>` +
         (rest.length ? `<details class="meta-details"><summary>Ver ${rest.length} ${rest.length>1?"estaciones":"estación"} más en alerta</summary><ul class="tl-list">${rest.map(tlAlertItem).join("")}</ul></details>` : "");
     }
   }
-  el.innerHTML = `<div class="alert-ok tl ${cls}"><p><b>${c.title}</b> — ${c.sentence}</p>
-  <p>✅ ${c.a1}<br>✅ ${c.a2}</p>
-  ${listHtml}
+  const previewNames = alerts.slice(0,2).map(a=>a.name).join(", ") + (alerts.length>2 ? "…" : "");
+  const summaryLabel = alerts.length
+    ? `📋 Ver ${alerts.length} ${alerts.length>1?"estaciones":"estación"} en alerta (${previewNames}) · ⓘ Cálculo`
+    : `ⓘ Cómo se calcula este semáforo · Avisos oficiales`;
+  el.innerHTML = `<div class="alert-ok tl ${cls}"><p class="tl-head"><b>${c.title}</b> — ${c.sentence}</p>
+  <p class="tl-actions">✅ ${c.a1}<br>✅ ${c.a2}</p>
+  <details class="tl-more"><summary>${summaryLabel}</summary>
+  ${detailBody}
   <p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p>
-  <details class="meta-details"><summary>ⓘ Cómo se calcula este semáforo</summary>
-  <p class="small">El nivel es el máximo entre los ríos con umbral oficial del departamento y la lluvia diaria. Solo un río que supere su umbral rojo puede llevar el semáforo a rojo; la lluvia es orientativa y está topada en naranja (más de 60 mm: peligro; 30–60 mm: vigilancia; menos de 30 mm: normal) y nunca genera alarma de desborde. Umbrales oficiales PHISIS / SENAMHI: Tambogrande 760 / 1.100 / 1.600 m³/s y Ñacara 647 / 830 / 1.100 m³/s (actualizados el 7 dic 2026); los demás, los publicados por PHISIS para cada estación. Los datos de PHISIS llegan con 6–7 h de retraso; el informe diario del GORE es del día anterior. Poechos, San Lorenzo y Tinajones no entran en este semáforo: miden agua guardada (abastecimiento), no desborde.</p></details></div>`;
+  <p class="small"><b>Cómo se calcula:</b> El nivel es el máximo entre los ríos con umbral oficial del departamento y la lluvia diaria. Solo un río que supere su umbral rojo puede llevar el semáforo a rojo; la lluvia es orientativa y está topada en naranja (más de 60 mm: peligro; 30–60 mm: vigilancia; menos de 30 mm: normal) y nunca genera alarma de desborde. Umbrales oficiales PHISIS / SENAMHI: Tambogrande 760 / 1.100 / 1.600 m³/s y Ñacara 647 / 830 / 1.100 m³/s (actualizados el 7 dic 2026); los demás, los publicados por PHISIS para cada estación. Los datos de PHISIS llegan con 6–7 h de retraso; el informe diario del GORE es del día anterior. Poechos, San Lorenzo y Tinajones no entran en este semáforo: miden agua guardada (abastecimiento), no desborde.</p></details></div>`;
 }
 function renderAll(){ renderRain(); renderTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); showDept(document.getElementById("riverDept").value); showTempDept(document.getElementById("tempDept").value); showRainDept(document.getElementById("rainDept").value); renderTrafficLight(); }
 function showView(v){
@@ -1777,7 +1817,7 @@ fetch("https://ecrmm.udep.edu.pe/api/latest").then(r=>r.json()).then(latest=>{
     if(s.lluvia!==undefined) DATA.temp[key].rain = s.lluvia;
     if(s.ts) DATA.temp[key].time = new Intl.DateTimeFormat("es-PE",{timeZone:"America/Lima",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(s.ts));
   });
-  renderTemp(); renderForecast(); /* la línea "Ahora en" de Pronóstico lee DATA.temp: si no se redibuja, queda con el valor de data.json mientras Temperatura ya muestra el vivo de la UDEP */
+  renderNow(); renderTemp(); renderForecast(); /* Lluvia ahora (UDEP en vivo) y "Ahora en" de Pronóstico leen DATA.temp: si no se redibujan, quedan con data.json mientras Temperatura ya muestra el vivo de la UDEP */
 }).catch(()=>{});
 fetchForecastZone("piura");
 </script>
@@ -1814,7 +1854,7 @@ fetchForecastZone("piura");
     const col = t>=32?"#ef4444":t>=28?"#fb923c":t>=23?"#facc15":t>=18?"#4ade80":"#38bdf8";
     c.style.setProperty("--t",col);
     const pct=Math.max(2,Math.min(98,(t-10)/30*100));
-    const p=$$(":scope>p",c);
+    const p=$$(":scope>p:not(.loc)",c);
     p[0].insertAdjacentHTML("afterend",`<div class="thermo" aria-hidden="true"><i style="left:${pct}%"></i></div>`);
     const parts=p[1].innerHTML.split(/<br>| · /);
     p[1].outerHTML=`<div class="tiles">${parts.map((x,j)=>`<span${j>3?' class="wide"':""}>${x}</span>`).join("")}</div>`;
