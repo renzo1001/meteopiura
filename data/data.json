@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 15:47",
-  "updated": "8 dic 2026, 15:47 en Perú",
+  "generated_at_peru": "2026-12-08 16:02",
+  "updated": "8 dic 2026, 16:02 en Perú",
   "rain": {
     "piura": {
       "d30": 297.0,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 33.71,
-      "hum": 63.78,
-      "dew": 25.92,
-      "wind": 3.61,
+      "t": 33.0,
+      "hum": 65.44,
+      "dew": 25.68,
+      "wind": 8.42,
       "rain": 0.0,
-      "time": "15:10"
+      "time": "15:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.93,
-      "hum": 79.32,
-      "dew": 25.99,
-      "wind": 18.03,
+      "t": 30.08,
+      "hum": 77.92,
+      "dew": 25.84,
+      "wind": 21.64,
       "rain": 0.0,
-      "time": "15:20"
+      "time": "15:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -139,10 +139,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 34,
-      "dew": 24,
-      "obs": "2026-12-08T20:00:00.000Z",
-      "wind": "200° a 6 kt",
+      "t": 33,
+      "dew": 23,
+      "obs": "2026-12-08T21:00:00.000Z",
+      "wind": "180° a 12 kt",
       "q": "Q1006"
     },
     {
@@ -152,8 +152,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 30,
       "dew": 25,
-      "obs": "2026-12-08T20:00:00.000Z",
-      "wind": "290° a 9 kt",
+      "obs": "2026-12-08T21:00:00.000Z",
+      "wind": "270° a 7 kt",
       "q": "Q1006"
     },
     {
@@ -163,8 +163,8 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 31,
       "dew": 25,
-      "obs": "2026-12-08T20:00:00.000Z",
-      "wind": "230° a 9 kt",
+      "obs": "2026-12-08T21:00:00.000Z",
+      "wind": "230° a 10 kt",
       "q": "Q1006"
     },
     {
@@ -174,8 +174,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 32,
       "dew": 23,
-      "obs": "2026-12-08T20:00:00.000Z",
-      "wind": "200° a 15 kt",
+      "obs": "2026-12-08T21:00:00.000Z",
+      "wind": "190° a 16 kt",
       "q": "Q1006"
     }
   ],
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T20:45:49+00:00",
-  "radar_png_updated": "2026-12-08T20:53:45+00:00"
+  "radar_gif_updated": "2026-12-08T21:01:05+00:00",
+  "radar_png_updated": "2026-12-08T21:07:15+00:00"
 }
