@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-07 21:07",
-  "updated": "7 dic 2026, 21:07 en Perú",
+  "generated_at_peru": "2026-12-07 21:22",
+  "updated": "7 dic 2026, 21:22 en Perú",
   "rain": {
     "piura": {
       "d30": 296.0,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 593.6,
       "d7": 111.6,
-      "h24": 2.2,
+      "h24": 1.2,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 126.4,
       "d7": 89.0,
-      "h24": 62.0,
+      "h24": 61.8,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.79,
-      "hum": 87.32,
-      "dew": 25.52,
-      "wind": 1.2,
+      "t": 27.85,
+      "hum": 86.83,
+      "dew": 25.49,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "20:40"
+      "time": "21:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -170,12 +170,12 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "obs": "2026-12-08T01:00:00.000Z",
-      "wind": "170° a 10 kt",
+      "obs": "2026-12-08T02:00:00.000Z",
+      "wind": "170° a 8 kt",
       "q": "Q1009"
     }
   ],
@@ -2091,6 +2091,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T02:11:46+00:00",
-  "radar_png_updated": "2026-12-08T02:12:44+00:00"
+  "radar_gif_updated": "2026-12-08T02:27:02+00:00",
+  "radar_png_updated": "2026-12-08T02:29:14+00:00"
 }
