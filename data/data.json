@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-09 17:10",
-  "updated": "9 dic 2026, 17:10 en Perú",
+  "generated_at_peru": "2026-12-09 17:40",
+  "updated": "9 dic 2026, 17:40 en Perú",
   "rain": {
     "piura": {
       "d30": 300.0,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 609.4,
       "d7": 111.6,
-      "h24": 16.4,
+      "h24": 12.0,
       "h6": 2.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -36,10 +36,10 @@
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 127.0,
-      "d7": 89.6,
-      "h24": 0.6,
-      "h6": 0.0,
+      "d30": 127.2,
+      "d7": 89.8,
+      "h24": 0.8,
+      "h6": 0.2,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,73 +64,73 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 28.41,
-      "hum": 87.14,
-      "dew": 26.1,
+      "t": 27.77,
+      "hum": 89.18,
+      "dew": 25.86,
       "wind": 6.01,
       "rain": 0.0,
-      "time": "16:40"
+      "time": "17:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 28.1,
-      "hum": 89.2,
-      "dew": 26.18,
+      "t": 27.7,
+      "hum": 89.9,
+      "dew": 25.93,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "17:00"
+      "time": "17:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.41,
-      "hum": 86.8,
-      "dew": 27.02,
+      "t": 29.74,
+      "hum": 86.5,
+      "dew": 27.28,
       "wind": null,
       "rain": null,
-      "time": "17:00",
+      "time": "17:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 31.2,
-      "hum": 77.0,
-      "dew": 26.72,
+      "t": 29.36,
+      "hum": 78.3,
+      "dew": 25.22,
       "wind": 3.61,
       "rain": 0.0,
-      "time": "16:40"
+      "time": "17:10"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.32,
-      "hum": 86.96,
-      "dew": 25.98,
-      "wind": 12.02,
-      "rain": 0.0,
-      "time": "16:50"
+      "t": 28.43,
+      "hum": 87.24,
+      "dew": 26.14,
+      "wind": 10.82,
+      "rain": 0.2,
+      "time": "17:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 20.95,
-      "hum": 68.41,
-      "dew": 14.93,
+      "t": 20.52,
+      "hum": 68.48,
+      "dew": 14.54,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "17:00"
+      "time": "17:30"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 27.32,
-      "hum": 85.6,
-      "dew": 24.72,
+      "t": 27.45,
+      "hum": 83.64,
+      "dew": 24.46,
       "wind": 16.83,
       "rain": 0.0,
-      "time": "16:00"
+      "time": "17:10"
     }
   },
   "metar": [
@@ -149,11 +149,11 @@
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "🌧️",
-      "label": "Lluvia · -RA VCSH",
-      "t": 26,
+      "label": "Lluvia · +RA",
+      "t": 25,
       "dew": 25,
-      "obs": "2026-12-09T22:00:00.000Z",
-      "wind": "150° a 3 kt",
+      "obs": "2026-12-09T22:26:00.000Z",
+      "wind": "110° a 3 kt",
       "q": "Q1007"
     },
     {
@@ -3261,6 +3261,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T22:08:42+00:00",
-  "radar_png_updated": "2026-12-09T22:16:44+00:00"
+  "radar_gif_updated": "2026-12-09T22:39:11+00:00",
+  "radar_png_updated": "2026-12-09T22:47:46+00:00"
 }
