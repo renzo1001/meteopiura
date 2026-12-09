@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-08 20:38",
-  "updated": "8 dic 2026, 20:38 en Perú",
+  "generated_at_peru": "2026-12-08 20:52",
+  "updated": "8 dic 2026, 20:52 en Perú",
   "rain": {
     "piura": {
-      "d30": 298.2,
-      "d7": 108.0,
-      "h24": 2.4,
-      "h6": 1.4,
+      "d30": 298.8,
+      "d7": 108.6,
+      "h24": 3.0,
+      "h6": 2.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 116.2,
       "d7": 45.6,
-      "h24": 8.8,
+      "h24": 8.6,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.48,
-      "hum": 94.6,
-      "dew": 25.58,
-      "wind": 3.61,
-      "rain": 1.4,
-      "time": "20:10"
+      "t": 26.74,
+      "hum": 93.94,
+      "dew": 25.72,
+      "wind": 1.2,
+      "rain": 1.8,
+      "time": "20:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -2697,11 +2697,13 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "sin cambios",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -3323,5 +3325,7 @@
         "gmin": 26.4
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-09T01:17:36+00:00",
+  "radar_png_updated": "2026-12-09T01:59:36+00:00"
 }
