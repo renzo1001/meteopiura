@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-09 02:02",
-  "updated": "9 dic 2026, 02:02 en Perú",
+  "generated_at_peru": "2026-12-09 02:17",
+  "updated": "9 dic 2026, 02:17 en Perú",
   "rain": {
     "piura": {
       "d30": 299.8,
       "d7": 102.0,
       "h24": 4.0,
-      "h6": 1.8,
+      "h6": 1.6,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.33,
-      "hum": 96.2,
-      "dew": 24.72,
+      "t": 25.36,
+      "hum": 96.3,
+      "dew": 24.76,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "01:30"
+      "time": "02:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.31,
-      "hum": 95.6,
-      "dew": 26.58,
+      "t": 27.06,
+      "hum": 97.2,
+      "dew": 26.62,
       "wind": null,
       "rain": null,
-      "time": "01:30",
+      "time": "02:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -116,11 +116,11 @@
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
       "t": 16.81,
-      "hum": 93.58,
-      "dew": 15.79,
-      "wind": 2.4,
+      "hum": 93.91,
+      "dew": 15.84,
+      "wind": 1.2,
       "rain": 0.4,
-      "time": "01:30"
+      "time": "02:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2697,7 +2697,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T06:52:57+00:00",
-  "radar_png_updated": "2026-12-09T07:05:59+00:00"
+  "radar_gif_updated": "2026-12-09T07:08:13+00:00",
+  "radar_png_updated": "2026-12-09T07:20:59+00:00"
 }
