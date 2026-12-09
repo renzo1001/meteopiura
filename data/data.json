@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-09 02:32",
-  "updated": "9 dic 2026, 02:32 en Perú",
+  "generated_at_peru": "2026-12-09 02:48",
+  "updated": "9 dic 2026, 02:48 en Perú",
   "rain": {
     "piura": {
       "d30": 299.8,
       "d7": 102.0,
       "h24": 4.0,
-      "h6": 1.2,
+      "h6": 1.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -44,10 +44,10 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 116.6,
-      "d7": 43.2,
-      "h24": 8.8,
-      "h6": 0.4,
+      "d30": 116.8,
+      "d7": 43.4,
+      "h24": 9.0,
+      "h6": 0.6,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.36,
-      "hum": 96.3,
-      "dew": 24.76,
+      "t": 25.28,
+      "hum": 96.4,
+      "dew": 24.7,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "02:00"
+      "time": "02:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.06,
-      "hum": 97.2,
-      "dew": 26.62,
+      "t": 25.89,
+      "hum": 97.5,
+      "dew": 25.5,
       "wind": null,
       "rain": null,
-      "time": "02:00",
+      "time": "02:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.45,
-      "hum": 88.2,
-      "dew": 24.37,
-      "wind": 1.2,
+      "t": 26.26,
+      "hum": 88.9,
+      "dew": 24.31,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "02:10"
+      "time": "02:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -116,11 +116,11 @@
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
       "t": 16.81,
-      "hum": 93.91,
-      "dew": 15.84,
+      "hum": 94.27,
+      "dew": 15.9,
       "wind": 1.2,
-      "rain": 0.4,
-      "time": "02:00"
+      "rain": 0.2,
+      "time": "02:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T07:23:28+00:00",
-  "radar_png_updated": "2026-12-09T07:35:59+00:00"
+  "radar_gif_updated": "2026-12-09T07:38:44+00:00",
+  "radar_png_updated": "2026-12-09T07:52:33+00:00"
 }
