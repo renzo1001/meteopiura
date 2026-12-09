@@ -1,11 +1,11 @@
 {
-  "generated_at_peru": "2026-12-09 06:47",
-  "updated": "9 dic 2026, 06:47 en Perú",
+  "generated_at_peru": "2026-12-09 07:03",
+  "updated": "9 dic 2026, 07:03 en Perú",
   "rain": {
     "piura": {
       "d30": 300.0,
       "d7": 102.2,
-      "h24": 4.2,
+      "h24": 3.6,
       "h6": 0.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 117.4,
       "d7": 43.0,
-      "h24": 6.4,
+      "h24": 6.2,
       "h6": 1.2,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -65,11 +65,11 @@
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
       "t": 24.87,
-      "hum": 98.37,
-      "dew": 24.63,
-      "wind": 1.2,
+      "hum": 98.0,
+      "dew": 24.57,
+      "wind": 0.0,
       "rain": 0.2,
-      "time": "06:10"
+      "time": "06:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.49,
-      "hum": 95.92,
-      "dew": 24.83,
-      "wind": 12.02,
+      "t": 25.47,
+      "hum": 94.88,
+      "dew": 24.62,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "06:20"
+      "time": "06:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -148,12 +148,12 @@
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "🌧️",
-      "label": "Lluvia · -RA",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 25,
       "dew": 25,
-      "obs": "2026-12-09T03:00:00.000Z",
-      "wind": "160° a 3 kt",
+      "obs": "2026-12-09T12:00:00.000Z",
+      "wind": "130° a 3 kt",
       "q": "Q1009"
     },
     {
@@ -163,8 +163,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 24,
-      "obs": "2026-12-09T11:00:00.000Z",
-      "wind": "140° a 11 kt",
+      "obs": "2026-12-09T12:00:00.000Z",
+      "wind": "150° a 6 kt",
       "q": "Q1009"
     },
     {
@@ -2816,7 +2816,7 @@
       "gfs_24h": 5.5
     },
     "2026-12-09": {
-      "udep_h24": 4.2
+      "udep_h24": 3.6
     }
   },
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
@@ -3453,6 +3453,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T11:42:46+00:00",
-  "radar_png_updated": "2026-12-09T11:51:05+00:00"
+  "radar_gif_updated": "2026-12-09T11:58:01+00:00",
+  "radar_png_updated": "2026-12-09T12:07:35+00:00"
 }
