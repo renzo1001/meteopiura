@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-09 17:40",
-  "updated": "9 dic 2026, 17:40 en Perú",
+  "generated_at_peru": "2026-12-09 18:11",
+  "updated": "9 dic 2026, 18:11 en Perú",
   "rain": {
     "piura": {
       "d30": 300.0,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 609.4,
       "d7": 111.6,
-      "h24": 12.0,
+      "h24": 3.2,
       "h6": 2.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -64,63 +64,63 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.77,
-      "hum": 89.18,
-      "dew": 25.86,
-      "wind": 6.01,
+      "t": 28.24,
+      "hum": 88.18,
+      "dew": 26.13,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "17:10"
+      "time": "17:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 27.7,
-      "hum": 89.9,
-      "dew": 25.93,
+      "t": 27.23,
+      "hum": 91.4,
+      "dew": 25.74,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "17:30"
+      "time": "18:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.74,
-      "hum": 86.5,
-      "dew": 27.28,
+      "t": 29.11,
+      "hum": 87.4,
+      "dew": 26.84,
       "wind": null,
       "rain": null,
-      "time": "17:30",
+      "time": "18:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 29.36,
-      "hum": 78.3,
-      "dew": 25.22,
-      "wind": 3.61,
+      "t": 29.16,
+      "hum": 79.7,
+      "dew": 25.33,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "17:10"
+      "time": "17:40"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.43,
-      "hum": 87.24,
-      "dew": 26.14,
-      "wind": 10.82,
+      "t": 28.35,
+      "hum": 83.97,
+      "dew": 25.41,
+      "wind": 16.83,
       "rain": 0.2,
-      "time": "17:20"
+      "time": "17:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 20.52,
-      "hum": 68.48,
-      "dew": 14.54,
-      "wind": 1.2,
+      "t": 19.0,
+      "hum": 77.26,
+      "dew": 14.94,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "17:30"
+      "time": "18:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -137,34 +137,34 @@
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
+      "emoji": "⛈️",
+      "label": "Tormenta · VCTS",
       "t": 28,
-      "dew": 25,
-      "obs": "2026-12-09T22:00:00.000Z",
-      "wind": "220° a 7 kt",
+      "dew": 26,
+      "obs": "2026-12-09T23:00:00.000Z",
+      "wind": "230° a 5 kt",
       "q": "Q1007"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "🌧️",
-      "label": "Lluvia · +RA",
-      "t": 25,
+      "label": "Lluvia · -RA BR",
+      "t": 26,
       "dew": 25,
-      "obs": "2026-12-09T22:26:00.000Z",
+      "obs": "2026-12-09T23:00:00.000Z",
       "wind": "110° a 3 kt",
       "q": "Q1007"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "🌧️",
-      "label": "Lluvia · -RA",
-      "t": 27,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 28,
       "dew": 26,
-      "obs": "2026-12-09T22:00:00.000Z",
-      "wind": "220° a 6 kt",
+      "obs": "2026-12-09T23:00:00.000Z",
+      "wind": "200° a 8 kt",
       "q": "Q1007"
     },
     {
@@ -172,10 +172,10 @@
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
+      "t": 29,
       "dew": 24,
-      "obs": "2026-12-09T22:00:00.000Z",
-      "wind": "180° a 14 kt",
+      "obs": "2026-12-09T23:00:00.000Z",
+      "wind": "180° a 15 kt",
       "q": "Q1007"
     }
   ],
@@ -2630,7 +2630,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
@@ -3261,6 +3261,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T22:39:11+00:00",
-  "radar_png_updated": "2026-12-09T22:47:46+00:00"
+  "radar_gif_updated": "2026-12-09T23:09:41+00:00",
+  "radar_png_updated": "2026-12-09T23:17:20+00:00"
 }
