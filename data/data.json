@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-09 03:47",
-  "updated": "9 dic 2026, 03:47 en Perú",
+  "generated_at_peru": "2026-12-09 04:02",
+  "updated": "9 dic 2026, 04:02 en Perú",
   "rain": {
     "piura": {
       "d30": 299.8,
@@ -45,7 +45,7 @@
     },
     "huancabamba": {
       "d30": 117.0,
-      "d7": 43.0,
+      "d7": 42.6,
       "h24": 9.2,
       "h6": 0.8,
       "loc": "Huancabamba, Huancabamba",
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.03,
-      "hum": 98.7,
-      "dew": 25.85,
+      "t": 25.67,
+      "hum": 98.56,
+      "dew": 25.46,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:10"
+      "time": "03:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.69,
-      "hum": 87.74,
-      "dew": 24.52,
-      "wind": 14.43,
+      "t": 26.29,
+      "hum": 89.48,
+      "dew": 24.45,
+      "wind": 13.23,
       "rain": 0.0,
-      "time": "03:20"
+      "time": "03:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,8 +141,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-09T08:00:00.000Z",
-      "wind": "VRB° a 1 kt",
+      "obs": "2026-12-09T09:00:00.000Z",
+      "wind": "340° a 5 kt",
       "q": "Q1008"
     },
     {
@@ -174,9 +174,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-09T08:00:00.000Z",
-      "wind": "180° a 8 kt",
-      "q": "Q1008"
+      "obs": "2026-12-09T09:00:00.000Z",
+      "wind": "160° a 8 kt",
+      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T08:39:44+00:00",
-  "radar_png_updated": "2026-12-09T08:51:03+00:00"
+  "radar_gif_updated": "2026-12-09T08:54:59+00:00",
+  "radar_png_updated": "2026-12-09T09:06:03+00:00"
 }
