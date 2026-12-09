@@ -1,9 +1,9 @@
 {
-  "generated_at_peru": "2026-12-08 18:49",
-  "updated": "8 dic 2026, 18:49 en Perú",
+  "generated_at_peru": "2026-12-08 19:08",
+  "updated": "8 dic 2026, 19:08 en Perú",
   "rain": {
     "piura": {
-      "d30": 297.0,
+      "d30": 296.8,
       "d7": 106.6,
       "h24": 1.0,
       "h6": 0.0,
@@ -45,7 +45,7 @@
     },
     "huancabamba": {
       "d30": 116.2,
-      "d7": 53.8,
+      "d7": 50.4,
       "h24": 9.0,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
@@ -64,73 +64,73 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 30.68,
-      "hum": 77.38,
-      "dew": 26.3,
-      "wind": 9.62,
+      "t": 30.28,
+      "hum": 77.25,
+      "dew": 25.88,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "18:10"
+      "time": "18:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.82,
-      "hum": 91.8,
-      "dew": 24.41,
+      "t": 25.91,
+      "hum": 93.5,
+      "dew": 24.82,
       "wind": 0.0,
-      "rain": 13.8,
-      "time": "18:30"
+      "rain": 0.6,
+      "time": "19:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.07,
-      "hum": 85.0,
-      "dew": 26.32,
+      "t": 28.82,
+      "hum": 84.8,
+      "dew": 26.03,
       "wind": null,
       "rain": null,
-      "time": "18:30",
+      "time": "19:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.02,
-      "hum": 72.9,
-      "dew": 24.65,
+      "t": 29.49,
+      "hum": 73.5,
+      "dew": 24.28,
       "wind": 6.01,
       "rain": 0.0,
-      "time": "18:30"
+      "time": "19:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.1,
-      "hum": 83.63,
-      "dew": 26.07,
-      "wind": 15.63,
+      "t": 29.12,
+      "hum": 83.07,
+      "dew": 25.98,
+      "wind": 14.43,
       "rain": 0.0,
-      "time": "18:20"
+      "time": "18:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 20.82,
-      "hum": 67.86,
-      "dew": 14.68,
-      "wind": 4.81,
+      "t": 19.4,
+      "hum": 75.82,
+      "dew": 15.05,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "18:30"
+      "time": "19:00"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 27.83,
-      "hum": 79.1,
-      "dew": 23.9,
-      "wind": 24.05,
+      "t": 27.3,
+      "hum": 82.36,
+      "dew": 24.05,
+      "wind": 25.25,
       "rain": 0.0,
-      "time": "17:50"
+      "time": "18:50"
     }
   },
   "metar": [
@@ -139,32 +139,32 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 31,
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-08T23:00:00.000Z",
-      "wind": "210° a 13 kt",
-      "q": "Q1006"
+      "obs": "2026-12-09T00:00:00.000Z",
+      "wind": "210° a 8 kt",
+      "q": "Q1007"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
+      "t": 27,
       "dew": 25,
-      "obs": "2026-12-08T23:00:00.000Z",
-      "wind": "210° a 5 kt",
-      "q": "Q1006"
+      "obs": "2026-12-09T00:00:00.000Z",
+      "wind": "170° a 4 kt",
+      "q": "Q1007"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 29,
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 28,
       "dew": 25,
-      "obs": "2026-12-08T23:00:00.000Z",
-      "wind": "220° a 9 kt",
+      "obs": "2026-12-09T00:00:00.000Z",
+      "wind": "220° a 8 kt",
       "q": "Q1007"
     },
     {
@@ -174,9 +174,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 24,
-      "obs": "2026-12-08T23:00:00.000Z",
-      "wind": "190° a 15 kt",
-      "q": "Q1006"
+      "obs": "2026-12-09T00:00:00.000Z",
+      "wind": "180° a 10 kt",
+      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-08T23:49:02+00:00",
-  "radar_png_updated": "2026-12-08T23:54:48+00:00"
+  "radar_gif_updated": "2026-12-09T00:04:21+00:00",
+  "radar_png_updated": "2026-12-09T00:13:50+00:00"
 }
