@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-09 11:41",
-  "updated": "9 dic 2026, 11:41 en Perú",
+  "generated_at_peru": "2026-12-09 12:11",
+  "updated": "9 dic 2026, 12:11 en Perú",
   "rain": {
     "piura": {
       "d30": 300.0,
       "d7": 102.2,
       "h24": 3.2,
-      "h6": 0.2,
+      "h6": 0.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -55,7 +55,7 @@
       "d30": 156.8,
       "d7": 66.8,
       "h24": 0.0,
-      "h6": null,
+      "h6": 0.0,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
     }
@@ -64,73 +64,73 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 29.12,
-      "hum": 79.92,
-      "dew": 25.33,
-      "wind": 2.4,
+      "t": 29.91,
+      "hum": 80.43,
+      "dew": 26.21,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "11:10"
+      "time": "11:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 28.22,
-      "hum": 88.7,
-      "dew": 26.21,
+      "t": 28.57,
+      "hum": 88.3,
+      "dew": 26.48,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "11:30"
+      "time": "12:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.72,
-      "hum": 89.4,
-      "dew": 26.83,
+      "t": 27.28,
+      "hum": 90.8,
+      "dew": 25.68,
       "wind": null,
       "rain": null,
-      "time": "11:30",
+      "time": "12:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 28.69,
-      "hum": 93.7,
-      "dew": 27.61,
-      "wind": 3.61,
+      "t": 29.46,
+      "hum": 92.6,
+      "dew": 28.18,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "11:20"
+      "time": "11:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.48,
-      "hum": 78.26,
-      "dew": 25.33,
-      "wind": 8.42,
+      "t": 30.02,
+      "hum": 75.72,
+      "dew": 25.29,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "11:20"
+      "time": "11:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 20.69,
-      "hum": 65.09,
-      "dew": 13.92,
+      "t": 21.18,
+      "hum": 62.32,
+      "dew": 13.71,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "11:30"
+      "time": "12:00"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 27.04,
-      "hum": 83.3,
-      "dew": 23.99,
-      "wind": 6.01,
+      "t": 28.84,
+      "hum": 80.22,
+      "dew": 25.12,
+      "wind": 8.42,
       "rain": 0.0,
-      "time": "21:40"
+      "time": "11:40"
     }
   },
   "metar": [
@@ -139,21 +139,21 @@
       "code": "SPUR",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 28,
-      "dew": 25,
-      "obs": "2026-12-09T16:00:00.000Z",
-      "wind": "130° a 5 kt",
-      "q": "Q1011"
+      "t": 29,
+      "dew": 24,
+      "obs": "2026-12-09T17:00:00.000Z",
+      "wind": "170° a 3 kt",
+      "q": "Q1010"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-09T16:00:00.000Z",
-      "wind": "40° a 3 kt",
+      "obs": "2026-12-09T17:00:00.000Z",
+      "wind": "250° a 3 kt",
       "q": "Q1010"
     },
     {
@@ -161,22 +161,22 @@
       "code": "SPYL",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
-      "dew": 24,
-      "obs": "2026-12-09T16:00:00.000Z",
-      "wind": "150° a 9 kt",
-      "q": "Q1011"
+      "t": 31,
+      "dew": 23,
+      "obs": "2026-12-09T17:00:00.000Z",
+      "wind": "130° a 6 kt",
+      "q": "Q1010"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
-      "dew": 24,
-      "obs": "2026-12-09T16:00:00.000Z",
-      "wind": "170° a 11 kt",
-      "q": "Q1010"
+      "t": 31,
+      "dew": 23,
+      "obs": "2026-12-09T17:00:00.000Z",
+      "wind": "200° a 13 kt",
+      "q": "Q1009"
     }
   ],
   "senamhi": {
@@ -2587,6 +2587,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T16:48:00+00:00",
-  "radar_png_updated": "2026-12-09T16:46:40+00:00"
+  "radar_gif_updated": "2026-12-09T17:03:15+00:00",
+  "radar_png_updated": "2026-12-09T17:17:39+00:00"
 }
