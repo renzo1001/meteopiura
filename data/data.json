@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-09 10:53",
-  "updated": "9 dic 2026, 10:53 en Perú",
+  "generated_at_peru": "2026-12-09 11:11",
+  "updated": "9 dic 2026, 11:11 en Perú",
   "rain": {
     "piura": {
       "d30": 300.0,
@@ -74,53 +74,53 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 28.54,
-      "hum": 90.8,
-      "dew": 26.93,
+      "t": 28.99,
+      "hum": 88.4,
+      "dew": 26.91,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.02,
-      "hum": 88.1,
-      "dew": 26.88,
+      "t": 28.82,
+      "hum": 88.9,
+      "dew": 26.84,
       "wind": null,
       "rain": null,
-      "time": "10:30",
+      "time": "11:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 28.62,
-      "hum": 94.8,
-      "dew": 27.74,
-      "wind": 2.4,
+      "t": 29.02,
+      "hum": 94.3,
+      "dew": 28.04,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "10:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.92,
-      "hum": 85.26,
-      "dew": 25.24,
+      "t": 28.99,
+      "hum": 81.68,
+      "dew": 25.57,
       "wind": 13.23,
       "rain": 0.0,
-      "time": "10:20"
+      "time": "10:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 20.37,
-      "hum": 64.94,
-      "dew": 13.57,
-      "wind": 7.21,
+      "t": 20.39,
+      "hum": 64.21,
+      "dew": 13.42,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -139,10 +139,10 @@
       "code": "SPUR",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 29,
+      "t": 28,
       "dew": 25,
-      "obs": "2026-12-09T15:00:00.000Z",
-      "wind": "150° a 1 kt",
+      "obs": "2026-12-09T16:00:00.000Z",
+      "wind": "130° a 5 kt",
       "q": "Q1011"
     },
     {
@@ -152,19 +152,19 @@
       "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 25,
-      "obs": "2026-12-09T15:00:00.000Z",
-      "wind": "20° a 3 kt",
-      "q": "Q1011"
+      "obs": "2026-12-09T16:00:00.000Z",
+      "wind": "40° a 3 kt",
+      "q": "Q1010"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "t": 29,
       "dew": 24,
-      "obs": "2026-12-09T15:00:00.000Z",
-      "wind": "190° a 5 kt",
+      "obs": "2026-12-09T16:00:00.000Z",
+      "wind": "150° a 9 kt",
       "q": "Q1011"
     },
     {
@@ -172,10 +172,10 @@
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
+      "t": 30,
       "dew": 24,
-      "obs": "2026-12-09T15:00:00.000Z",
-      "wind": "180° a 11 kt",
+      "obs": "2026-12-09T16:00:00.000Z",
+      "wind": "170° a 11 kt",
       "q": "Q1010"
     }
   ],
@@ -1956,14 +1956,12 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_gif": "regenerado (46 imágenes) y publicado",
+    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
   },
@@ -2586,7 +2584,5 @@
         "gmin": 26.1
       }
     ]
-  },
-  "radar_gif_updated": "2026-12-09T15:46:58+00:00",
-  "radar_png_updated": "2026-12-09T16:00:07+00:00"
+  }
 }
