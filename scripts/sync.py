@@ -637,6 +637,118 @@ MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun",
             "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
+def _fmt_es1(val):
+    return f"{float(val):.1f}".replace(".", ",")
+
+
+def update_forecast_verify(prev, out, now):
+    """Actualiza automáticamente la verificación mensual de modelos
+    (ECMWF vs GFS frente al pluviómetro real UDEP Piura) una vez al día,
+    y guarda cada día el pronóstico emitido a 24 h en forecast_verify_history.
+    Si falla la consulta, conserva el último bloque bueno sin inventar datos."""
+    today_iso = now.date().isoformat()
+    hist = dict(prev.get("forecast_verify_history") or {})
+    piura_fc = out.get("forecast") or []
+    piura_rain = (out.get("rain") or {}).get("piura") or {}
+
+    # Guarda el pronóstico emitido hoy para mañana (24 h antes) para archivo exacto.
+    if len(piura_fc) >= 2 and piura_fc[1].get("day"):
+        target = piura_fc[1]["day"]
+        entry = dict(hist.get(target) or {})
+        entry.setdefault("ecmwf_24h", piura_fc[1].get("ecmwf"))
+        entry.setdefault("gfs_24h", piura_fc[1].get("gfs"))
+        hist[target] = entry
+    if piura_rain.get("h24") is not None:
+        entry = dict(hist.get(today_iso) or {})
+        entry["udep_h24"] = piura_rain.get("h24")
+        hist[today_iso] = entry
+    # Recorta a los últimos 40 días para mantener data.json liviano.
+    for old_k in sorted(hist.keys())[:-40]:
+        hist.pop(old_k, None)
+    out["forecast_verify_history"] = hist
+
+    prev_fv = prev.get("forecast_verify")
+    if isinstance(prev_fv, dict) and prev_fv.get("date_iso") == today_iso:
+        out["forecast_verify"] = prev_fv
+        return "ok (vigente hoy)"
+
+    real_30d = piura_rain.get("d30")
+    real_7d = piura_rain.get("d7")
+    if real_30d is None or real_7d is None:
+        if prev_fv:
+            out["forecast_verify"] = prev_fv
+        return "sin dato UDEP 30d/7d"
+
+    end_d = now.date() - timedelta(days=1)
+    start_d = end_d - timedelta(days=29)
+    lat, lon = FORECAST_ZONES["piura"]
+    url = (
+        f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
+        "&daily=precipitation_sum&models=ecmwf_ifs,gfs_seamless"
+        "&timezone=America%2FLima&past_days=31&forecast_days=1"
+    )
+    j = fetch_json(url, timeout=30)
+    daily = j.get("daily") or {}
+    times = daily.get("time") or []
+    ec_all = daily.get("precipitation_sum_ecmwf_ifs") or []
+    gf_all = daily.get("precipitation_sum_gfs_seamless") or []
+    rows = [
+        (t, e, g) for t, e, g in zip(times, ec_all, gf_all)
+        if start_d.isoformat() <= t <= end_d.isoformat()
+    ]
+    ec_vals = [float(e) for _, e, _ in rows if e is not None]
+    gf_vals = [float(g) for _, _, g in rows if g is not None]
+    if len(ec_vals) < 25 or len(gf_vals) < 25:
+        if prev_fv:
+            out["forecast_verify"] = prev_fv
+        return "serie incompleta"
+
+    ec_30 = round(sum(ec_vals), 1)
+    ec_7 = round(sum(ec_vals[-7:]), 1)
+    ec_days = sum(1 for v in ec_vals if v >= 1.0)
+    gf_30 = round(sum(gf_vals), 1)
+    gf_7 = round(sum(gf_vals[-7:]), 1)
+    gf_days = sum(1 for v in gf_vals if v >= 1.0)
+    err_ec = abs(ec_30 - float(real_30d))
+    err_gf = abs(gf_30 - float(real_30d))
+    winner = "ecmwf" if err_ec <= err_gf else "gfs"
+    period = (f"{start_d.day} {MESES_ES[start_d.month - 1]} al "
+              f"{end_d.day} {MESES_ES[end_d.month - 1]} {end_d.year}")
+
+    if winner == "ecmwf":
+        e_dir = "sobreestimó" if ec_30 > real_30d else "subestimó"
+        g_dir = "sobreestimó" if gf_30 > real_30d else "subestimó"
+        summary = (
+            f"ECMWF quedó más cerca del pluviómetro UDEP ({_fmt_es1(ec_30)} frente a "
+            f"{_fmt_es1(real_30d)} mm en 30 días, {e_dir} {_fmt_es1(err_ec)} mm), "
+            f"mientras GFS {g_dir} más ({_fmt_es1(gf_30)} mm)."
+        )
+    else:
+        g_dir = "sobreestimó" if gf_30 > real_30d else "subestimó"
+        e_dir = "sobreestimó" if ec_30 > real_30d else "subestimó"
+        summary = (
+            f"GFS quedó más cerca del pluviómetro UDEP ({_fmt_es1(gf_30)} frente a "
+            f"{_fmt_es1(real_30d)} mm en 30 días, {g_dir} {_fmt_es1(err_gf)} mm), "
+            f"mientras ECMWF {e_dir} más ({_fmt_es1(ec_30)} mm)."
+        )
+
+    out["forecast_verify"] = {
+        "date_iso": today_iso,
+        "period": period,
+        "real_30d": round(float(real_30d), 1),
+        "real_7d": round(float(real_7d), 1),
+        "ecmwf_30d": ec_30,
+        "ecmwf_7d": ec_7,
+        "ecmwf_days": ec_days,
+        "gfs_30d": gf_30,
+        "gfs_7d": gf_7,
+        "gfs_days": gf_days,
+        "winner": winner,
+        "summary": summary,
+    }
+    return f"ok ({period}, ganador: {winner.upper()})"
+
+
 def main():
     now = now_lima()
     now_ms = int(time.time() * 1000)
@@ -654,6 +766,8 @@ def main():
         "senamhi_history": prev.get("senamhi_history", {}),
         "senamhi_now": prev.get("senamhi_now"),
         "forecast": prev.get("forecast", []),
+        "forecast_verify": prev.get("forecast_verify"),
+        "forecast_verify_history": prev.get("forecast_verify_history", {}),
         "rivers_note": ("Ríos: informe diario GORE Piura datosh, hora no publicada. "
                         "El sincronizador no inventa caudales: los ríos solo se "
                         "actualizan cuando hay un informe nuevo verificado."),
@@ -761,6 +875,14 @@ def main():
         out["forecast"] = forecasts["piura"]  # compatibilidad: Piura por defecto
     status["openmeteo"] = (f"ok ({len(fc_ok)} de {len(FORECAST_ZONES)} zonas)"
                            if fc_ok else "sin dato nuevo")
+
+    # ---- 3b) Verificación automática últimos 30 días (Piura ciudad) ----
+    try:
+        status["forecast_verify"] = update_forecast_verify(prev, out, now)
+    except Exception as e:  # noqa: BLE001
+        if prev.get("forecast_verify"):
+            out["forecast_verify"] = prev["forecast_verify"]
+        status["forecast_verify"] = f"sin dato nuevo: {e}"
 
     # ---- 4) METAR: aeropuertos ----
     try:
