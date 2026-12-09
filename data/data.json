@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 21:22",
-  "updated": "8 dic 2026, 21:22 en Perú",
+  "generated_at_peru": "2026-12-08 21:37",
+  "updated": "8 dic 2026, 21:37 en Perú",
   "rain": {
     "piura": {
       "d30": 299.0,
@@ -74,53 +74,53 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.74,
-      "hum": 95.9,
-      "dew": 25.07,
+      "t": 25.77,
+      "hum": 96.1,
+      "dew": 25.13,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "21:00"
+      "time": "21:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.69,
-      "hum": 88.2,
-      "dew": 26.58,
+      "t": 28.64,
+      "hum": 88.4,
+      "dew": 26.57,
       "wind": null,
       "rain": null,
-      "time": "21:00",
+      "time": "21:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 28.2,
-      "hum": 79.3,
-      "dew": 24.3,
-      "wind": 0.0,
+      "t": 27.83,
+      "hum": 80.3,
+      "dew": 24.15,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "21:00"
+      "time": "21:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.88,
-      "hum": 82.24,
-      "dew": 25.58,
-      "wind": 18.03,
+      "t": 28.82,
+      "hum": 81.87,
+      "dew": 25.44,
+      "wind": 16.83,
       "rain": 0.0,
-      "time": "20:50"
+      "time": "21:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 18.89,
-      "hum": 76.17,
-      "dew": 14.62,
-      "wind": 2.4,
+      "t": 17.99,
+      "hum": 84.03,
+      "dew": 15.27,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "21:00"
+      "time": "21:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2697,7 +2697,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T02:18:29+00:00",
-  "radar_png_updated": "2026-12-09T02:28:58+00:00"
+  "radar_gif_updated": "2026-12-09T02:33:43+00:00",
+  "radar_png_updated": "2026-12-09T02:43:22+00:00"
 }
