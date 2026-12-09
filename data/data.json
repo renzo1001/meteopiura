@@ -1,18 +1,18 @@
 {
-  "generated_at_peru": "2026-12-08 22:50",
-  "updated": "8 dic 2026, 22:50 en Perú",
+  "generated_at_peru": "2026-12-08 23:04",
+  "updated": "8 dic 2026, 23:04 en Perú",
   "rain": {
     "piura": {
-      "d30": 299.0,
-      "d7": 105.0,
-      "h24": 3.2,
-      "h6": 2.2,
+      "d30": 299.4,
+      "d7": 103.2,
+      "h24": 3.6,
+      "h6": 2.6,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
       "d30": 606.8,
-      "d7": 125.8,
+      "d7": 124.2,
       "h24": 14.2,
       "h6": 13.8,
       "loc": "Chulucanas, Morropón",
@@ -64,11 +64,11 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.06,
-      "hum": 91.62,
-      "dew": 25.61,
+      "t": 25.19,
+      "hum": 94.14,
+      "dew": 24.22,
       "wind": 8.42,
-      "rain": 0.0,
+      "rain": 0.4,
       "time": "22:40"
     },
     "chavez": {
@@ -84,33 +84,33 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.57,
+      "t": 28.42,
       "hum": 88.5,
-      "dew": 26.51,
+      "dew": 26.37,
       "wind": null,
       "rain": null,
-      "time": "22:30",
+      "time": "23:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 27.55,
-      "hum": 82.3,
-      "dew": 24.3,
-      "wind": 4.81,
+      "t": 27.48,
+      "hum": 83.3,
+      "dew": 24.42,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "22:20"
+      "time": "22:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.75,
-      "hum": 83.24,
-      "dew": 25.66,
-      "wind": 12.02,
+      "t": 28.78,
+      "hum": 83.2,
+      "dew": 25.67,
+      "wind": 13.23,
       "rain": 0.0,
-      "time": "22:20"
+      "time": "22:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -139,10 +139,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
-      "dew": 25,
-      "obs": "2026-12-09T03:00:00.000Z",
-      "wind": "180° a 10 kt",
+      "t": 26,
+      "dew": 24,
+      "obs": "2026-12-09T04:00:00.000Z",
+      "wind": "230° a 8 kt",
       "q": "Q1010"
     },
     {
@@ -174,8 +174,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "obs": "2026-12-09T03:00:00.000Z",
-      "wind": "170° a 10 kt",
+      "obs": "2026-12-09T04:00:00.000Z",
+      "wind": "180° a 12 kt",
       "q": "Q1009"
     }
   ],
@@ -2701,9 +2701,7 @@
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_gif": "regenerado (90 imágenes) y publicado",
+    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -3325,7 +3323,5 @@
         "gmin": 26.4
       }
     ]
-  },
-  "radar_gif_updated": "2026-12-09T03:49:58+00:00",
-  "radar_png_updated": "2026-12-09T03:55:23+00:00"
+  }
 }
