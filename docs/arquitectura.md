@@ -10,7 +10,7 @@ Repositorio: `renzo1001/meteopiura`, rama `main`.
 |---|---|---|
 | `index.html` | ~156 KB | Toda la web: HTML de las 7 pestañas + todo el JavaScript + datos incrustados (SNAPSHOT, ríos, dengue, LOC). |
 | `css/styles.css` | ~21 KB | Todo el CSS, incluida la capa visual `#skin`. Extraído de `index.html` el 7 dic 2026. |
-| `scripts/sync.py` | ~49 KB | Sincronizador cada 15 min (UDEP, Open-Meteo, METAR, radar). Sin claves ni tokens. |
+| `scripts/sync.py` | ~49 KB | Sincronizador cada 30 min (UDEP, Open-Meteo, METAR, radar). Sin claves ni tokens. |
 | `data/data.json` | ~49 KB | Datos vivos (lluvia, temperatura, METAR, pronóstico). Se lee en tiempo de ejecución; no se empaqueta. |
 | `data/peru_departamentos.geojson` | ~140 KB | Límites departamentales para el mapa de dengue. Carga diferida: solo al abrir ese bloque. |
 | `.github/workflows/update.yml` | ~3 KB | Workflow «Actualizar datos MeteoPiura» (dispatch, schedule de respaldo, push de `sync.py`). |
@@ -58,7 +58,7 @@ Eliminados el 7 dic 2026 (la página no los leía): `data/rios.json`, `data/enso
   Lo actualizan los controles PHISIS (2 h), PECHP (4 h), GORE (9×/día) y
   reservorios (2×/día) con `[CF-Pages-Skip]`; la página lo lee en paralelo
   con `data.json` desde `raw.githubusercontent.com`, por lo que nunca choca
-  con `sync.py` (15 min) ni con la VM SENAMHI (30 min). Una línea por entrada
+  con `sync.py` (30 min) ni con la VM SENAMHI (30 min). Una línea por entrada
   de río y una por serie, para que el diff sea mínimo.
 - **Ríos (en `data/rivers.json`; SNAPSHOT solo como respaldo)**: cada entrada
   lleva `phisis` (valor y hora), `series` (24 h), `daily`, `lines` (umbrales
@@ -125,7 +125,7 @@ Eliminados el 7 dic 2026 (la página no los leía): `data/rios.json`, `data/enso
 
 | Origen | Frecuencia | Qué toca | Publica |
 |---|---|---|---|
-| Dispatch externo (Coco) → workflow | cada 15 min | `data/data.json` (vía `sync.py`) | `[CF-Pages-Skip]` |
+| Dispatch externo (Coco) → workflow | cada 30 min | `data/data.json` (vía `sync.py`) | `[CF-Pages-Skip]` |
 | Schedule GitHub (respaldo) | `7,22,37,52 * * * *`, guarda 17 min | `data/data.json` | `[CF-Pages-Skip]` |
 | Push de `scripts/sync.py` | al cambiar el script | dispara el workflow | — |
 | SENAMHI desde la computadora de Coco | cada 30 min | `data/data.json` (bloque diario e intensidades; el corredor de GitHub no llega a esos endpoints) | `[CF-Pages-Skip]` |
