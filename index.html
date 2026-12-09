@@ -129,7 +129,10 @@
   <div class="card">
     <h2>🌊 Ríos hoy</h2>
     <p>Caudal y nivel medidos en cada río, no estimados por un modelo.</p>
-    <p><label><b>Departamento:</b> <select id="riverDept" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select></label></p>
+    <div class="rmap-top-row">
+      <p style="margin:0"><label><b>Departamento:</b> <select id="riverDept" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select></label></p>
+      <a class="rmap-jump-btn" href="#riverMapCard" onclick="scrollToRiverMap(event)">🗺️ Ver en mapa ↓</a>
+    </div>
   </div>
   <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez está en alerta alta (1.553,66 m³/s, 9 dic 03:00), por encima del umbral rojo; el río Piura en Tambogrande está en vigilancia (1.075,13 m³/s, 9 dic 02:00), por encima del umbral amarillo, y el puente Sánchez Cerro también está en vigilancia según el PECHP (1.224 m³/s, 9 dic 02:00), por encima del amarillo y subiendo.</b></p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche en Puchaca está en 2,54 m (8 dic 18:00), por debajo del umbral amarillo, y el Chancay-Lambayeque sigue bajo (68,06 m³/s en Cirato, 9 dic 02:00).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes está en vigilancia en El Tigre (719,56 m³/s, 9 dic 02:00), por encima del umbral amarillo, y sigue por debajo del amarillo en Cabo Inga (368,69 m³/s, 8 dic 18:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p></div>
   <div class="card" data-dept="piura">
@@ -168,6 +171,22 @@
     <p>El río Tumbes, con datos por hora de PHISIS (SENAMHI). El río Zarumilla no tiene estación pública en PHISIS. Cabo Inga volvió a transmitir hoy (PHISIS la publica cada 4 horas).</p>
     <div class="river-grid" id="tumbRivers"></div>
     <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. El Tigre: 9 dic 2026, 04:00. Cabo Inga: 8 dic 2026, 18:00.</p>
+  </div>
+  <div class="card" id="riverMapCard">
+    <h2 id="riverMapTitle">🗺️ Mapa de ríos y canales — Piura</h2>
+    <p class="small" id="riverMapSubtitle" style="margin:0 0 6px">Todos los ríos (en celeste) y canales (línea punteada) monitoreados en el departamento. Toca cualquier pin para ver la variación, fecha, hora y volver a su gráfico.</p>
+    <div class="rmap-filters" id="riverMapFilters"></div>
+    <div id="riverMap" class="rmap-canvas"><div class="rmap-loading">Cargando mapa interactivo…</div></div>
+    <div class="rmap-legend">
+      <span class="rmap-lg-item"><span class="rmap-lg-river"></span>Río</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-canal"></span>Canal</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#dc2626"></span>Rojo</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#ea580c"></span>Naranja</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#d97706"></span>Amarillo</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#16a34a"></span>Normal</span>
+      <span class="rmap-lg-item"><b>▲</b> subió · <b>▼</b> bajó · <b>►</b> igual</span>
+    </div>
+    <p class="source">Mapa base: Esri World Topo · Cauces: OpenStreetMap · Estaciones: PHISIS (SENAMHI), PECHP / COER y GORE Piura.</p>
   </div>
   <div class="card" data-dept="piura">
     <h2>🏞️ Presa Poechos — agua guardada</h2>
@@ -1193,6 +1212,7 @@ function renderRivers(){
   if(pr && DATA.poechosReleased) pr.innerHTML = chartHTML({unit:"m³/s", daily:DATA.poechosReleased, lines:[]});
   updateReservoirSources();
   syncRiverAlertsSummary();
+  if(typeof refreshRiverMapIfVisible === "function") refreshRiverMapIfVisible();
 }
 /* Sincroniza en tiempo de ejecución el resumen superior de #view-rios con
    las lecturas reales de DATA.rivers (PHISIS, PECHP y GORE), conservando
@@ -1890,6 +1910,7 @@ function showView(v){
   document.getElementById("view-"+v).classList.add("active");
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
   window.scrollTo({top:0});
+  if(v==="rios" && typeof maybeRenderRiverMap==="function") maybeRenderRiverMap();
 }
 function showDept(d){
   /* El selector usa el nombre del departamento; las tarjetas y las
@@ -1899,6 +1920,330 @@ function showDept(d){
   document.querySelectorAll("#view-rios .alert-dept").forEach(p=>{ p.style.display = p.dataset.dept===code ? "" : "none"; });
   applyRiverAlertBoxColor(code);
   updateShare();
+  if(typeof refreshRiverMapIfVisible==="function"){ RIVER_MAP_FILTER="all"; refreshRiverMapIfVisible(); }
+}
+
+/* ============ MAPA DEPARTAMENTAL DE RÍOS Y CANALES (LEAFLET, LAZY LOAD) ============ */
+let RIVER_GEO = null, RIVER_GEO_PROM = null, LEAFLET_PROM = null;
+let RIVER_MAP = null, RIVER_MAP_LAYERS = null, RIVER_MAP_FILTER = "all";
+let RIVER_MAP_STATE = { dept: "Piura", activeGroups: ["piura","chira","canal"] };
+
+function scrollToRiverMap(e){
+  if(e) e.preventDefault();
+  const card = document.getElementById("riverMapCard");
+  if(card){ card.scrollIntoView({behavior:"smooth", block:"start"}); }
+  maybeRenderRiverMap();
+}
+function ensureLeaflet(){
+  if(window.L) return Promise.resolve(window.L);
+  if(LEAFLET_PROM) return LEAFLET_PROM;
+  LEAFLET_PROM = new Promise((resolve, reject)=>{
+    if(!document.getElementById("leaflet-css")){
+      const link = document.createElement("link");
+      link.id = "leaflet-css"; link.rel = "stylesheet";
+      link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      document.head.appendChild(link);
+    }
+    const sc = document.createElement("script");
+    sc.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    sc.async = true;
+    sc.onload = ()=> window.L ? resolve(window.L) : reject(new Error("Leaflet no cargó"));
+    sc.onerror = ()=> reject(new Error("Sin conexión a Leaflet"));
+    document.head.appendChild(sc);
+  });
+  return LEAFLET_PROM;
+}
+function ensureRiverGeo(){
+  if(RIVER_GEO) return Promise.resolve(RIVER_GEO);
+  if(RIVER_GEO_PROM) return RIVER_GEO_PROM;
+  RIVER_GEO_PROM = fetch("data/rios_geo.json").then(r=>{
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(g=>{ RIVER_GEO = g; return g; });
+  return RIVER_GEO_PROM;
+}
+function riverMapReading(r){
+  const u = r.unit || "m³/s";
+  const drv = riverDriving(r);
+  const gd = goreReportDate();
+  const gm = String(gd||"").match(/(\d{1,2})\s+([a-z]{3})/i);
+  const gdShort = gm ? gm[1]+" "+gm[2] : (gd||"diario");
+  let k = "g", v = null, whenShort = "", src = "";
+  if(drv){
+    k = drv.k; v = drv.v; whenShort = drv.whenShort; src = drv.src;
+  } else if(r.pechp && Number.isFinite(r.pechp.value)){
+    v = r.pechp.value; whenShort = shortDateTime(r.pechp.time); src = "PECHP";
+  } else if(r.phisis && Number.isFinite(r.phisis.value)){
+    v = r.phisis.value; whenShort = shortDateTime(r.phisis.time); src = "PHISIS";
+  } else if(r.src==="phisis" && Number.isFinite(r.value)){
+    v = r.value; whenShort = shortDateTime(r.date); src = "PHISIS";
+  } else if(Number.isFinite(r.value)){
+    v = r.value; whenShort = gdShort; src = "GORE";
+  } else {
+    k = "n"; whenShort = "sin dato"; src = "GORE";
+  }
+  // Tendencia comparando último dato válido contra el dato inmediatamente anterior
+  let dir = "flat", prevTxt = "";
+  const lastTwo = arr => {
+    const pts = (arr||[]).filter(p=>p && p[1]!==null && p[1]!==undefined && Number.isFinite(p[1]));
+    return pts.length >= 2 ? [pts[pts.length-2], pts[pts.length-1]] : null;
+  };
+  if(src === "PECHP" && r.pechp){
+    const pair = lastTwo(r.pechp.series);
+    if(pair){
+      const d = pair[1][1] - pair[0][1];
+      dir = d > 0 ? "up" : (d < 0 ? "down" : "flat");
+      prevTxt = `${fmtFlow(pair[0][1])} ${u} (${shortDateTime(pair[0][0])})`;
+    } else if(r.pechp.trend){
+      dir = r.pechp.trend==="up" ? "up" : (r.pechp.trend==="down" ? "down" : "flat");
+      prevTxt = dir==="up" ? "en aumento (COER)" : (dir==="down" ? "en descenso (COER)" : "estable (COER)");
+    }
+  } else if(src === "PHISIS"){
+    const pair = lastTwo(r.series) || lastTwo(r.daily);
+    if(pair){
+      const d = pair[1][1] - pair[0][1];
+      dir = d > 0 ? "up" : (d < 0 ? "down" : "flat");
+      prevTxt = `${fmtFlow(pair[0][1])} ${u} (${shortDateTime(pair[0][0])})`;
+    }
+  } else if(src === "GORE" && Number.isFinite(v)){
+    const pair = lastTwo(r.daily);
+    if(pair){
+      const d = pair[1][1] - pair[0][1];
+      dir = d > 0 ? "up" : (d < 0 ? "down" : "flat");
+      prevTxt = `${fmtFlow(pair[0][1])} ${u} (${pair[0][0]})`;
+    } else if(Number.isFinite(r.prev)){
+      const d = v - r.prev;
+      dir = d > 0 ? "up" : (d < 0 ? "down" : "flat");
+      prevTxt = `${fmtFlow(r.prev)} ${u} (día anterior)`;
+    }
+  }
+  const sym = dir==="up" ? "▲" : (dir==="down" ? "▼" : "►");
+  const dirTxt = dir==="up" ? "Subió" : (dir==="down" ? "Bajó" : "Sin cambio");
+  return {k, v, u, whenShort, src, dir, sym, dirTxt, prevTxt};
+}
+function shortStationLabel(name){
+  const map = {
+    "Pte. Simón Rodríguez":"Simón Rod.",
+    "Pte. Sánchez Cerro":"Sánchez Cerro",
+    "E.H. Tambogrande":"Tambogrande",
+    "E.H. Ñacara":"Ñácara",
+    "E.H. Pte. Internacional":"Pte. Internac.",
+    "E.H. La Ardilla":"La Ardilla",
+    "Entrada a Poechos":"Poechos (ent.)",
+    "Río Chira (Sullana)":"Chira Sullana",
+    "Canal Derivación":"C. Derivación",
+    "Canal Principal":"C. Principal",
+    "E.H. Cirato (Chancay)":"Cirato",
+    "E.H. Puchaca (La Leche)":"Puchaca",
+    "E.H. El Tigre (río Tumbes)":"El Tigre",
+    "E.H. Cabo Inga (río Tumbes)":"Cabo Inga"
+  };
+  return map[name] || name;
+}
+function jumpFromMapToRiver(name){
+  const card = [...document.querySelectorAll("#view-rios .flow-card")].find(c=>c.dataset.river===name);
+  if(!card) return;
+  card.scrollIntoView({behavior:"smooth", block:"center"});
+  card.classList.remove("jump-flash");
+  void card.offsetWidth;
+  card.classList.add("jump-flash");
+}
+function setRiverMapFilter(f){
+  RIVER_MAP_FILTER = f;
+  renderRiverMap();
+}
+function refreshRiverMapIfVisible(){
+  const view = document.getElementById("view-rios");
+  if(view && view.classList.contains("active")) maybeRenderRiverMap();
+}
+function maybeRenderRiverMap(){
+  const el = document.getElementById("riverMap");
+  if(!el) return;
+  Promise.all([ensureLeaflet(), ensureRiverGeo()]).then(()=>{
+    renderRiverMap();
+  }).catch(()=>{
+    el.innerHTML = `<div class="rmap-loading">No se pudo cargar el mapa interactivo en este momento. Revisa tu conexión; los gráficos de arriba siguen disponibles.</div>`;
+  });
+}
+function renderRiverMap(){
+  if(!window.L || !RIVER_GEO) return;
+  const el = document.getElementById("riverMap");
+  if(!el) return;
+  const sel = document.getElementById("riverDept");
+  const dept = sel ? sel.value : "Piura";
+  const deptGroups = dept==="Piura" ? ["piura","chira","canal"] : (dept==="Tumbes" ? ["tumb"] : ["lamb"]);
+
+  // Título y filtros del departamento
+  const titleEl = document.getElementById("riverMapTitle");
+  if(titleEl) titleEl.textContent = dept==="Piura" ? "🗺️ Mapa de ríos y canales — Piura" : `🗺️ Mapa de ríos — ${dept}`;
+  const filtEl = document.getElementById("riverMapFilters");
+  if(filtEl){
+    if(dept==="Piura"){
+      const opts = [["all","Todos (ríos y canales)"],["piura","Río Piura"],["chira","Río Chira"],["canal","Canales"]];
+      filtEl.style.display = "";
+      filtEl.innerHTML = opts.map(([k,lb])=>`<button type="button" class="rmap-fbtn${RIVER_MAP_FILTER===k?" active":""}" onclick="setRiverMapFilter('${k}')">${lb}</button>`).join("");
+    } else {
+      filtEl.style.display = "none";
+      filtEl.innerHTML = "";
+      RIVER_MAP_FILTER = "all";
+    }
+  }
+
+  if(!RIVER_MAP){
+    el.innerHTML = "";
+    RIVER_MAP = L.map(el, { zoomControl: false, scrollWheelZoom: false, tap: true, zoomSnap: 0.5 });
+    L.control.zoom({ position: "bottomleft" }).addTo(RIVER_MAP);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Esri · OSM",
+      maxZoom: 17
+    }).addTo(RIVER_MAP);
+    RIVER_MAP_LAYERS = L.layerGroup().addTo(RIVER_MAP);
+    RIVER_MAP.on("zoomend", ()=> drawRiverMapMarkers(RIVER_MAP_STATE.dept, RIVER_MAP_STATE.activeGroups));
+  }
+
+  RIVER_MAP.invalidateSize();
+  const activeGroups = (dept==="Piura" && RIVER_MAP_FILTER!=="all") ? [RIVER_MAP_FILTER] : deptGroups;
+  RIVER_MAP_STATE = { dept, activeGroups };
+
+  // Guardar referencias y dibujar cauces + pines
+  drawRiverMapWaterwaysAndFit(dept, activeGroups);
+}
+let RIVER_MAP_WATERWAYS = null, RIVER_MAP_MARKERS = null;
+function drawRiverMapWaterwaysAndFit(dept, activeGroups){
+  if(!RIVER_MAP || !RIVER_GEO) return;
+  if(!RIVER_MAP_WATERWAYS) RIVER_MAP_WATERWAYS = L.layerGroup().addTo(RIVER_MAP);
+  if(!RIVER_MAP_MARKERS) RIVER_MAP_MARKERS = L.layerGroup().addTo(RIVER_MAP);
+  RIVER_MAP_WATERWAYS.clearLayers();
+
+  const boundsPts = [];
+  (RIVER_GEO.waterways || []).filter(w=>w.dept===dept && activeGroups.includes(w.group)).forEach(w=>{
+    const isCanal = w.kind === "canal";
+    w.lines.forEach(line=>{
+      const ll = line.map(p=>[p[1], p[0]]);
+      ll.forEach(pt=>boundsPts.push(pt));
+      if(isCanal){
+        L.polyline(ll, { color:"#ccfbf1", weight:6, opacity:0.85, lineCap:"round" }).addTo(RIVER_MAP_WATERWAYS);
+        L.polyline(ll, { color:"#0d9488", weight:3, opacity:0.95, dashArray:"6 5", lineCap:"round" }).bindTooltip(w.name, {sticky:true}).addTo(RIVER_MAP_WATERWAYS);
+      } else {
+        L.polyline(ll, { color:"#bae6fd", weight:10, opacity:0.82, lineCap:"round" }).addTo(RIVER_MAP_WATERWAYS);
+        L.polyline(ll, { color:"#0284c7", weight:4.5, opacity:0.96, lineCap:"round" }).bindTooltip(w.name, {sticky:true}).addTo(RIVER_MAP_WATERWAYS);
+      }
+    });
+  });
+
+  // Incluir las estaciones visibles en los límites del encuadre
+  DATA.rivers.filter(r=>activeGroups.includes(r.group)).forEach(r=>{
+    const pos = RIVER_GEO.stations && RIVER_GEO.stations[r.name];
+    if(pos) boundsPts.push(pos);
+  });
+
+  if(boundsPts.length){
+    const isMob = window.innerWidth <= 560;
+    RIVER_MAP.fitBounds(L.latLngBounds(boundsPts), {
+      padding: isMob ? [18, 18] : [30, 38],
+      maxZoom: dept==="Tumbes" ? 10 : (RIVER_MAP_FILTER!=="all" ? 10 : 9.5)
+    });
+  }
+  drawRiverMapMarkers(dept, activeGroups);
+}
+function drawRiverMapMarkers(dept, activeGroups){
+  if(!RIVER_MAP || !RIVER_MAP_MARKERS || !RIVER_GEO) return;
+  RIVER_MAP_MARKERS.clearLayers();
+  const zoom = RIVER_MAP.getZoom();
+  const isMob = window.innerWidth <= 640;
+  // Compacto en vista amplia de Piura (muchas estaciones) para evitar solapes; completo al acercar o en Tumbes/Lambayeque
+  const useCompact = (dept==="Piura" && (zoom < 10 || (isMob && zoom < 11)));
+
+  const colPin = {r:"#dc2626", o:"#ea580c", y:"#d97706", g:"#16a34a", n:"#64748b"};
+  const zRank = {n:100, g:200, y:500, o:700, r:900};
+  const badgeTxt = {r:"🔴 Alerta alta (rojo)", o:"🟠 Peligro (naranja)", y:"🟡 Vigilancia (amarillo)", g:"🟢 Normal", n:"⚪ Sin dato"};
+  // Desplazamientos suaves para separar estaciones vecinas en vista completa
+  const offsets = {
+    "Chulucanas": [10, -52],
+    "E.H. Ñacara": [10, 8],
+    "E.H. Tambogrande": [-142, -32],
+    "Pte. Sánchez Cerro": [-148, 8],
+    "Pte. Simón Rodríguez": [-20, -60],
+    "Río Chira (Sullana)": [12, 10],
+    "Entrada a Poechos": [-142, -46],
+    "E.H. La Ardilla": [14, -18],
+    "Ciruelo": [-128, -22],
+    "E.H. Pte. Internacional": [-14, 14],
+    "Paraje Grande": [14, -16],
+    "E.H. El Tigre (río Tumbes)": [-148, -26],
+    "E.H. Cabo Inga (río Tumbes)": [14, -22],
+    "E.H. Puchaca (La Leche)": [-148, -28],
+    "E.H. Cirato (Chancay)": [-148, 10]
+  };
+
+  const stations = DATA.rivers.filter(r=>activeGroups.includes(r.group) && RIVER_GEO.stations && RIVER_GEO.stations[r.name]);
+  stations.forEach(r=>{
+    const pos = RIVER_GEO.stations[r.name];
+    const info = riverMapReading(r);
+    const pinColor = colPin[info.k] || "#16a34a";
+    const valStr = Number.isFinite(info.v) ? `${fmtFlow(info.v)} ${info.u}` : "Sin dato";
+    const valShort = Number.isFinite(info.v) ? fmtES(info.v, info.v >= 100 ? 0 : 1) : "—";
+    const locStr = locText(r.name);
+    const locTxt = locStr ? `📍 ${locStr}` : "";
+
+    // Construir popup completo con todas las fuentes + variación + botón a su gráfico
+    let extraSrc = "";
+    if(r.phisis && Number.isFinite(r.phisis.value) && info.src !== "PHISIS"){
+      extraSrc += `<div class="rmap-pop-meta">PHISIS${r.phisis.station?" ("+r.phisis.station+")":""}: <b>${fmtFlow(r.phisis.value)} ${info.u}</b> · ${shortDateTime(r.phisis.time)}</div>`;
+    }
+    if(r.pechp && Number.isFinite(r.pechp.value) && info.src !== "PECHP"){
+      extraSrc += `<div class="rmap-pop-meta">PECHP / COER: <b>${fmtFlow(r.pechp.value)} ${info.u}</b> · ${shortDateTime(r.pechp.time)}</div>`;
+    }
+    const safeName = r.name.replace(/'/g, "\\'");
+    const popupHTML = `<div class="rmap-pop">
+      <div class="rmap-pop-title">${r.name}</div>
+      ${locTxt ? `<div class="rmap-pop-loc">${locTxt}</div>` : ""}
+      <div><span class="tl-badge tl-${info.k}">${badgeTxt[info.k]}</span></div>
+      <div class="rmap-pop-val" style="color:${pinColor}">${valStr} <span class="rmap-tr ${info.dir}">${info.sym} ${info.dirTxt}</span></div>
+      <div class="rmap-pop-meta">📅 ${info.whenShort} · <b>${info.src}</b></div>
+      ${info.prevTxt ? `<div class="rmap-pop-meta">Dato anterior: ${info.prevTxt}</div>` : ""}
+      ${extraSrc}
+      <button type="button" class="rmap-pop-btn" onclick="jumpFromMapToRiver('${safeName}')">📈 Ver gráfico de esta estación ↑</button>
+    </div>`;
+
+    // Punto exacto en el río/canal
+    const popOpts = { autoPanPaddingTopLeft: [16, 16], autoPanPaddingBottomRight: [16, 16] };
+    L.circleMarker(pos, {
+      radius: info.k==="r" ? 7.5 : (info.k==="y"||info.k==="o" ? 6.5 : (r.group==="canal" ? 4.8 : 5.5)),
+      color: "#ffffff", weight: 2,
+      fillColor: pinColor, fillOpacity: 1
+    }).bindPopup(popupHTML, popOpts).addTo(RIVER_MAP_MARKERS);
+
+    // En vista departamental amplia de Piura ("Todos"), los canales muestran su punto interactivo
+    // y revelan su caja de texto al acercar (zoom >= 10) o al elegir el filtro "Canales".
+    if(useCompact && RIVER_MAP_FILTER==="all" && (r.group==="canal" || r.name==="Check 29+900" || r.name==="C.H. Curumuy" || r.name==="Chulucanas")) return;
+
+    // Cuadro de etiqueta (compacto en vista amplia de Piura; completo al acercar o en Tumbes/Lambayeque)
+    let htmlBox = "", anchor = [0, 0];
+    const isAlert = (info.k==="r" || info.k==="o" || info.k==="y");
+    if(useCompact){
+      const miniName = isAlert ? `<span class="rmap-name-mini">${shortStationLabel(r.name)}</span>` : "";
+      htmlBox = `<div class="rmap-box compact lv-${info.k}"><div class="rmap-row">${miniName}<span class="rmap-val">${valShort}</span><span class="rmap-tr ${info.dir}">${info.sym}</span></div></div>`;
+      const compactAnchors = {
+        "Pte. Simón Rodríguez": [48, 28],
+        "E.H. Tambogrande": [-10, 24],
+        "Pte. Sánchez Cerro": [42, -8],
+        "Río Chira (Sullana)": [12, -10],
+        "Entrada a Poechos": [62, 16]
+      };
+      anchor = compactAnchors[r.name] || [-8, 10];
+    } else {
+      const off = offsets[r.name] || [10, -24];
+      anchor = [-off[0], -off[1]];
+      htmlBox = `<div class="rmap-box lv-${info.k}">
+        <div class="rmap-name">${shortStationLabel(r.name)}</div>
+        <div class="rmap-row"><span class="rmap-val">${valStr}</span><span class="rmap-tr ${info.dir}">${info.sym}</span></div>
+        <div class="rmap-time">${info.whenShort} · ${info.src}</div>
+      </div>`;
+    }
+    const icon = L.divIcon({ className:"rmap-pin-wrap", iconSize:[0,0], iconAnchor:anchor, html:htmlBox });
+    L.marker(pos, { icon, zIndexOffset: (zRank[info.k]||200) + (r.group==="canal"?-50:0) }).bindPopup(popupHTML, popOpts).addTo(RIVER_MAP_MARKERS);
+  });
 }
 function updateShare(){
   const sel=document.getElementById("riverDept");
