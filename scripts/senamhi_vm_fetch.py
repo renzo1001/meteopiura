@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""MeteoPiura — jalar el bloque diario SENAMHI y la lluvia de ahora
+desde esta computadora.
+
+El corredor de GitHub no recibe respuesta de /meteorology/* (timeout),
+aunque la API del SENAMHI responde bien desde aquí (<1 s). Este script
+descarga el data.json actual del repo, llama a fetch_senamhi_rain() y a
+fetch_senamhi_now() de sync.py (reutilizados por importación, sin
+duplicar la lógica) desde esta VM y fusiona lo obtenido en data.json,
+exactamente como hace main() de sync.py: el bloque diario se reemplaza
+cuando el día es nuevo (con historial recortado a 30 días, d7 y d30
+recalculados), y los puntos de ahora se fusionan por zona quedándose el
+más reciente (fecha, hora). También jala los avisos oficiales con
+fetch_senamhi_avisos() de sync.py (misma fuente que main() de sync.py:
+main.php?dp=<dept>&p=aviso-meteorologico, variable AVMET_FILAS; la URL
+site/descarga-datos/data/aviso.json da 404, verificado 9 dic 2026) y los
+guarda en data.json como `senamhi_avisos` (mismo formato: {source,
+by_dept, count}), solo avisos vigentes/emitidos de Piura, Tumbes y
+Lambayeque. Solo se escribe si el día obtenido es más reciente que el
+del repo, si el mismo día trae más estaciones que el bloque del repo
+(la cobertura se completa durante el día: el 6 dic 2026 se publicó con
+14 estaciones y llegó a 59), si algún punto de ahora es más reciente o
+si los avisos cambiaron (idempotente); ante un fallo de la API no se
+escribe nada de esa parte y se sale con código distinto de 0 solo si
+fallaron las tres. Nunca inventa valores.
+Uso: python3 scripts/senamhi_vm_fetch.py
+"""
+import base64
+import copy
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sync  # noqa: E402  (fetch_senamhi_rain, fetch_senamhi_now y helpers)
+
+GH_PY = "/home/hatch/workspace/custom-connectors/custom.github/bin/gh.py"
+REPO_PATH = "data/data.json"
+LOG_PATH = ("/home/hatch/workspace/goals/meteopiura-primera-actualizaci-n-autom-tica"
+            "/hidden_files/auto-sync-hourly-log.md")
+MAX_PUT_ATTEMPTS = 3
+
+MESES_NUM = {"ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6,
+             "jul": 7, "ago": 8, "sep": 9, "set": 9, "oct": 10, "nov": 11,
+             "dic": 12}
+
+
+def now_madrid():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Europe/Madrid"))
+    except Exception:
+        return datetime.now(timezone(timedelta(hours=1)))  # CET en diciembre
+
+
+def log_line(text):
+    line = f"- {now_madrid().strftime('%Y-%m-%d %H:%M')} CET | SENAMHI VM: {text}\n"
+    with open(LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(line)
+    return line.strip()
+
+
+def gh_get(path):
+    """Contenido JSON de un archivo del repo (gh.py get, content base64)."""
+    proc = subprocess.run([sys.executable, GH_PY, "get", path],
+                          capture_output=True, text=True, timeout=120)
+    if proc.returncode != 0:
+        raise RuntimeError(f"gh.py get {path} falló (rc={proc.returncode}): "
+                           f"{proc.stderr.strip()[-300:]}")
+    meta = json.loads(proc.stdout)
+    return json.loads(base64.b64decode(meta["content"]).decode("utf-8"))
+
+
+def gh_put(path, localfile, msg):
+    """Escribe un archivo en el repo (gh.py put). Devuelve (rc, stdout, stderr)."""
+    proc = subprocess.run([sys.executable, GH_PY, "put", path, localfile, msg],
+                          capture_output=True, text=True, timeout=180)
+    return proc.returncode, proc.stdout, proc.stderr
+
+
+def merge_senamhi_block(data, sen):
+    """Fusiona el bloque SENAMHI obtenido en data.json, igual que main()
+    de sync.py cuando el día es nuevo (reemplaza el bloque entero).
+    También se usa para completar la cobertura del mismo día: el
+    llamador escribe cuando el día es más reciente o cuando el mismo día
+    trae más estaciones que el bloque del repo."""
+    hist = sync.merge_senamhi_history(data.get("senamhi_history"),
+                                      sen.get("history"), sen["date_iso"])
+    for s in sen["stations"]:
+        if s.get("key"):
+            hist.setdefault(sen["date_iso"], {})[s["key"]] = s["mm"]
+    data["senamhi"] = sen
+    data["senamhi_history"] = hist
+    for s in data["senamhi"]["stations"]:
+        if s.get("d7") is None:
+            s["d7"] = sync.history_window_total(hist, s.get("key") or "",
+                                                sen["date_iso"], s["mm"], 7)
+        s["d30"] = sync.senamhi_month_total(hist, s.get("key") or "",
+                                            sen["date_iso"])
+    status = data.get("status") or {}
+    status["senamhi"] = (f"ok ({len(sen['stations'])} estaciones, "
+                         f"{sen['date']}; historial {len(hist)} días)")
+    data["status"] = status
+    return data
+
+
+def now_point_key(p):
+    """Clave comparable (fecha ISO, hora) de un punto senamhi_now.
+    Fecha '6 dic 2026' -> '2026-12-06'. Si no se puede leer, queda como
+    la más vieja posible para que nunca gane a un punto con fecha válida."""
+    try:
+        dd, mon, yy = str(p.get("date", "")).split()
+        iso = (f"{int(yy):04d}-{MESES_NUM[mon.lower().strip('.')]:02d}-"
+               f"{int(dd):02d}")
+    except Exception:
+        iso = "0000-00-00"
+    return (iso, str(p.get("time", "")))
+
+
+def merge_senamhi_now(data, now_data):
+    """Fusiona los puntos de ahora obtenidos en data.json, por zona: se
+    queda el punto más reciente (fecha, hora) entre el del repo y el
+    obtenido. Devuelve True si algún punto cambió (y actualiza
+    status.senamhi_now); si no, deja data intacto y devuelve False."""
+    repo_now = data.get("senamhi_now") or {}
+    repo_pts = {p["zone"]: p for p in repo_now.get("points", [])
+                if p.get("zone")}
+    fresh_pts = {p["zone"]: p for p in (now_data.get("points") or [])
+                 if p.get("zone")}
+    merged = {}
+    changed = False
+    for z, old in repo_pts.items():
+        new = fresh_pts.get(z)
+        if new is not None and now_point_key(new) >= now_point_key(old):
+            merged[z] = new
+            if new != old:
+                changed = True
+        else:
+            merged[z] = old
+    for z, new in fresh_pts.items():
+        if z not in merged:
+            merged[z] = new
+            changed = True
+    if not changed:
+        return False
+    pts = list(merged.values())
+    data["senamhi_now"] = {
+        "source": (now_data.get("source") or repo_now.get("source")
+                   or "SENAMHI — API Observatorio, clima actual"),
+        "points": pts,
+    }
+    n_near = sum(1 for p in pts if p.get("near"))
+    status = data.get("status") or {}
+    status["senamhi_now"] = (f"ok ({n_near} de {len(pts)} puntos con "
+                             "estación cercana)")
+    data["status"] = status
+    return True
+
+
+def summarize(data, sen):
+    summary = {}
+    if sen:
+        stations = sen["stations"]
+        hist = data.get("senamhi_history") or {}
+        summary.update({
+            "day_iso": sen["date_iso"],
+            "date": sen["date"],
+            "stations": len(stations),
+            "history_days": len(hist),
+            "d7": sum(1 for s in stations if s.get("d7") is not None),
+            "d30": sum(1 for s in stations if s.get("d30") is not None),
+            "status_senamhi": (data.get("status") or {}).get("senamhi"),
+        })
+    now_pts = (data.get("senamhi_now") or {}).get("points", [])
+    if now_pts:
+        summary["now_points"] = len(now_pts)
+        summary["now_near"] = sum(1 for p in now_pts if p.get("near"))
+        newest = max((now_point_key(p) for p in now_pts), default=None)
+        summary["now_newest"] = newest
+        summary["status_senamhi_now"] = (data.get("status") or {}).get(
+            "senamhi_now")
+    return summary
+
+
+def main():
+    # ---- 1) data.json actual del repo ----
+    try:
+        data = gh_get(REPO_PATH)
+    except Exception as e:
+        log_line(f"ERROR al descargar data.json: {e}; no se escribió nada.")
+        print(json.dumps({"ok": False, "error": f"descarga data.json: {e}"},
+                         ensure_ascii=False))
+        return 1
+    prev_day_iso = (data.get("senamhi") or {}).get("date_iso")
+    prev_hist = data.get("senamhi_history") or {}
+    prev_now_points = {p["zone"]: p for p in
+                       (data.get("senamhi_now") or {}).get("points", [])
+                       if p.get("zone")}
+
+    # ---- 2) bloque diario SENAMHI desde esta VM ----
+    sen = None
+    try:
+        sen = sync.fetch_senamhi_rain(prev_hist, prev_day_iso)
+    except Exception as e:
+        log_line(f"ERROR: la API diaria del SENAMHI falló desde esta VM: {e}; "
+                 "se sigue con la lluvia de ahora.")
+
+    # ---- 2b) lluvia de ahora (mm/h) desde esta VM ----
+    # El corredor tampoco actualiza ya estos puntos (quedaron en 5 dic
+    # aunque la API devuelve 6 dic desde aquí): se jalan desde la VM con
+    # la misma lógica de sync.py, que conserva el último valor bueno por
+    # punto si una llamada falla.
+    now_data = None
+    try:
+        now_data = sync.fetch_senamhi_now(prev_now_points)
+    except Exception as e:
+        log_line(f"ERROR: el clima actual del SENAMHI falló desde esta VM: {e}; "
+                 "se sigue solo con el bloque diario.")
+
+    # ---- 2c) avisos oficiales del SENAMHI desde esta VM ----
+    # GitHub Actions no llega a senamhi.gob.pe (timeout) y senamhi_avisos
+    # queda en null en data.json; desde aquí sí responde. Misma función
+    # que main() de sync.py (AVMET_FILAS); aviso.json da 404 (9 dic 2026).
+    avisos = None
+    try:
+        avisos = sync.fetch_senamhi_avisos()
+    except Exception as e:
+        log_line(f"ERROR: los avisos del SENAMHI fallaron desde esta VM: {e}; "
+                 "se sigue sin avisos.")
+    if sen is None and now_data is None and avisos is None:
+        print(json.dumps({"ok": False,
+                          "error": "API SENAMHI diaria, de ahora y avisos fallaron"},
+                         ensure_ascii=False))
+        return 2
+
+    # ---- 3) decidir si el bloque diario debe escribirse ----
+    def daily_should_write(d):
+        day_iso = (d.get("senamhi") or {}).get("date_iso")
+        if not sen or not sen.get("date_iso"):
+            return False
+        if not day_iso or sen["date_iso"] > day_iso:
+            return True
+        # Mismo día, más estaciones: el SENAMHI publica el día por la
+        # mañana con pocas estaciones y las demás reportan durante el
+        # día (el 6 dic 2026 se publicó con 14 y llegó a 59). Sin esto
+        # el bloque queda congelado en la foto de la mañana.
+        if sen["date_iso"] == day_iso:
+            prev_n = len((d.get("senamhi") or {}).get("stations") or [])
+            return len(sen.get("stations") or []) > prev_n
+        return False
+
+    # ---- 4) fusionar y publicar, con reintento ante conflicto de SHA ----
+    for attempt in range(1, MAX_PUT_ATTEMPTS + 1):
+        if attempt > 1:
+            # El repo se movió mientras tanto: re-descargar y re-fusionar
+            # lo MISMO ya obtenido, sin volver a llamar a la API.
+            try:
+                data = gh_get(REPO_PATH)
+            except Exception as e:
+                log_line(f"ERROR al re-descargar data.json (intento {attempt}): "
+                         f"{e}; no se escribió nada.")
+                return 1
+        merged = copy.deepcopy(data)
+        wrote_daily = False
+        if daily_should_write(merged):
+            merged = merge_senamhi_block(merged, sen)
+            wrote_daily = True
+        wrote_now = False
+        if now_data is not None:
+            wrote_now = merge_senamhi_now(merged, now_data)
+        wrote_avisos = False
+        if avisos is not None and avisos != merged.get("senamhi_avisos"):
+            merged["senamhi_avisos"] = avisos
+            status = merged.get("status") or {}
+            status["senamhi_avisos"] = (f"ok ({avisos['count']} avisos en "
+                                        "norte)")
+            merged["status"] = status
+            wrote_avisos = True
+        if not wrote_daily and not wrote_now and not wrote_avisos:
+            msg = ("sin cambio: día obtenido "
+                   f"{sen.get('date_iso') if sen else '—'} no es más reciente que "
+                   f"{(data.get('senamhi') or {}).get('date_iso')} del repo, no trae "
+                   "más estaciones ese día, ningún punto de ahora es más reciente "
+                   "y los avisos no cambiaron; no se escribe.")
+            log_line(msg)
+            print(json.dumps({"ok": True, "written": False,
+                              "day_iso": sen.get("date_iso") if sen else None,
+                              "prev_day_iso": (data.get("senamhi") or {}).get("date_iso")},
+                             ensure_ascii=False))
+            return 0
+        put_msg = "[CF-Pages-Skip] SENAMHI desde la computadora de Coco"
+        if wrote_daily:
+            put_msg += f" {sen['date_iso']}"
+        elif wrote_now:
+            put_msg += " (ahora)"
+        if wrote_avisos:
+            put_msg += " + avisos"
+        tmp = tempfile.mkstemp(prefix="senamhi_vm_data_", suffix=".json")[1]
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(merged, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            rc, out, err = gh_put(REPO_PATH, tmp, put_msg)
+        finally:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+        if rc == 0:
+            summary = summarize(merged, sen if wrote_daily else None)
+            summary.update({"ok": True, "written": True, "attempt": attempt,
+                            "wrote_daily": wrote_daily,
+                            "wrote_now": wrote_now,
+                            "wrote_avisos": wrote_avisos})
+            bits = []
+            if wrote_daily:
+                bits.append(f"día {sen['date_iso']} ({sen['date']}), "
+                            f"{summary['stations']} estaciones, historial "
+                            f"{summary['history_days']} días, d7 en "
+                            f"{summary['d7']}/{summary['stations']}, d30 en "
+                            f"{summary['d30']}/{summary['stations']}")
+            if wrote_now:
+                bits.append(f"ahora: {summary['now_near']}/"
+                            f"{summary['now_points']} puntos con estación "
+                            f"cercana, lectura más reciente {summary['now_newest']}")
+            if wrote_avisos:
+                bits.append(f"avisos: {avisos['count']} activos en norte")
+            log_line("; ".join(bits) + f"; publicado en data.json "
+                     f"(intento {attempt}).")
+            print(json.dumps(summary, ensure_ascii=False))
+            return 0
+        if "409" in (out + err):
+            log_line(f"conflicto de SHA en el put (intento {attempt}/{MAX_PUT_ATTEMPTS}); "
+                     "se re-descarga y se reintenta.")
+            continue
+        log_line(f"ERROR en gh.py put (intento {attempt}, rc={rc}): "
+                 f"{(err or out).strip()[-300:]}; no se escribió nada.")
+        print(json.dumps({"ok": False, "error": f"gh.py put rc={rc}: {(err or out).strip()[-300:]}"},
+                         ensure_ascii=False))
+        return 3
+    log_line(f"ERROR: {MAX_PUT_ATTEMPTS} intentos con conflicto de SHA; "
+             "no se escribió nada.")
+    print(json.dumps({"ok": False, "error": "conflicto de SHA tras 3 intentos"},
+                     ensure_ascii=False))
+    return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
