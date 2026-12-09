@@ -43,7 +43,7 @@ Eliminados el 7 dic 2026 (la página no los leía): `data/rios.json`, `data/enso
 
 - **SNAPSHOT (incrustado, foto del 3 dic 2026)**: `rain`, `temp`, `metar`,
   `dengue` (`t`/`t1`/`t2` + tabla de 25 departamentos + series semanales),
-  `rivers` (22 entradas: Piura 4, Chira 9, Lambayeque 2, Tumbes 2, canales 5),
+  `rivers` (24 entradas: Piura 5, Chira 10, Lambayeque 2, Tumbes 2, canales 5),
   `forecast`, `senamhi`, `senamhi_now`, `aliviadero`, `goreReportDate`,
   horas del radar. Es el respaldo: la página pinta desde aquí si `data.json`
   o `rivers.json` no llegan.
@@ -64,12 +64,20 @@ Eliminados el 7 dic 2026 (la página no los leía): `data/rios.json`, `data/enso
   lleva `phisis` (valor y hora), `series` (24 h), `daily`, `lines` (umbrales
   amarillo/naranja/rojo), campos GORE (`value`, `prev`) y `pechp` (Chulucanas,
   Tambogrande, Sánchez Cerro). Los umbrales vigentes: Tambogrande 760/1.100/
-  1.600 y Ñacara 647/830/1.100 (PHISIS, 7 dic 2026). Las frases de alerta por
+  1.600 y Ñacara 647/830/1.100 (PHISIS, 7 dic 2026). El 9 dic 2026 se
+  incorporaron 5 EHA (auditoría PHISIS 15:15 CET, commit a030bf8):
+  La Ardilla (714,00 m³/s, umbrales 704/1.083/1.798), Ciruelo (183,60,
+  600/800/1.000) y Pte. Internacional (85,47, sin umbrales) con `phisis` +
+  `series` y el GORE diario como respaldo; Alamor (193,28, umbrales
+  205/310/423, `scale: 600`) y Salitral (nivel 1,38 m, umbrales 3,50/4,00/
+  4,50 m, forma Puchaca) como entradas nuevas. Sus entradas LOC y sus
+  coordenadas en `data/rios_geo.json` las añadió Renzo el mismo día
+  (commits b71ca2a y 0d235b0). Las frases de alerta por
   departamento ya no son texto fijo: `syncRiverAlertsSummary()` las genera en
   vivo desde `DATA.rivers`; los volúmenes grandes de las presas los escribe
   `updateReservoirBigs()` desde los arrays diarios, y las líneas de fecha
   GORE las sincroniza `syncGoreDateLines()` desde `goreReportDate`.
-- **LOC (diccionario centralizado, 36 entradas)**: distrito, provincia y río
+- **LOC (diccionario centralizado, 41 entradas a 9 dic 2026)**: distrito, provincia y río
   (cuando corresponde) de ríos, canales, presas, estaciones de lluvia,
   aeropuertos (SPUR/SPYL/SPME/SPHI) y estaciones diarias SENAMHI. Es
   aditivo: no toca los campos que editan los crons.
