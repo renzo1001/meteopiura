@@ -1,18 +1,18 @@
 {
-  "generated_at_peru": "2026-12-09 02:48",
-  "updated": "9 dic 2026, 02:48 en Perú",
+  "generated_at_peru": "2026-12-09 03:03",
+  "updated": "9 dic 2026, 03:03 en Perú",
   "rain": {
     "piura": {
       "d30": 299.8,
       "d7": 102.0,
       "h24": 4.0,
-      "h6": 1.0,
+      "h6": 0.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
       "d30": 606.8,
-      "d7": 109.8,
+      "d7": 109.0,
       "h24": 14.2,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -45,7 +45,7 @@
     },
     "huancabamba": {
       "d30": 116.8,
-      "d7": 43.4,
+      "d7": 42.8,
       "h24": 9.0,
       "h6": 0.6,
       "loc": "Huancabamba, Huancabamba",
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.6,
-      "hum": 98.02,
-      "dew": 25.3,
+      "t": 25.9,
+      "hum": 98.4,
+      "dew": 25.67,
       "wind": 0.0,
-      "rain": 0.2,
-      "time": "02:10"
+      "rain": 0.0,
+      "time": "02:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -105,12 +105,12 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.83,
-      "hum": 85.02,
-      "dew": 25.11,
-      "wind": 12.02,
+      "t": 27.51,
+      "hum": 86.35,
+      "dew": 25.06,
+      "wind": 10.82,
       "rain": 0.0,
-      "time": "02:20"
+      "time": "02:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
@@ -141,9 +141,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-09T07:00:00.000Z",
-      "wind": "330° a 3 kt",
-      "q": "Q1009"
+      "obs": "2026-12-09T08:00:00.000Z",
+      "wind": "VRB° a 1 kt",
+      "q": "Q1008"
     },
     {
       "city": "Tumbes",
@@ -172,10 +172,10 @@
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
+      "t": 27,
       "dew": 24,
-      "obs": "2026-12-09T07:00:00.000Z",
-      "wind": "160° a 9 kt",
+      "obs": "2026-12-09T08:00:00.000Z",
+      "wind": "180° a 8 kt",
       "q": "Q1008"
     }
   ],
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T07:38:44+00:00",
-  "radar_png_updated": "2026-12-09T07:52:33+00:00"
+  "radar_gif_updated": "2026-12-09T07:53:58+00:00",
+  "radar_png_updated": "2026-12-09T08:07:33+00:00"
 }
