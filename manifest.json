@@ -1,0 +1,25 @@
+{
+  "name": "MeteoPiura — Lluvia, ríos y alertas",
+  "short_name": "MeteoPiura",
+  "description": "Lluvia, temperatura, ríos, dengue y pronóstico en Tumbes, Piura y Lambayeque.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f8",
+  "theme_color": "#14264A",
+  "lang": "es-PE",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
