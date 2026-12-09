@@ -1218,10 +1218,20 @@ function syncRiverAlertsSummary(){
       p.innerHTML = `<b>Hoy en ${label}: ${parts.join("; ")}.</b>`;
     } else {
       const parts = list.slice(0,3).map(({r,d})=>`${r.name.replace(/\s*\([^)]*\)/,"")} (${fmtFlow(d.v)} ${r.unit||"m³/s"}, ${d.whenShort})`);
-      p.innerHTML = `En ${label}, los ríos monitoreados están por debajo del umbral amarillo: ${parts.join(" · ")}.`;
+      p.innerHTML = `<b>En ${label}, los ríos monitoreados están por debajo del umbral amarillo: ${parts.join(" · ")}.</b>`;
     }
   });
+  const sel = document.getElementById("riverDept");
+  if(sel) applyRiverAlertBoxColor({Piura:"piura", Tumbes:"tumb", Lambayeque:"lamb"}[sel.value] || sel.value);
   updateShare();
+}
+function applyRiverAlertBoxColor(code){
+  const box = document.querySelector("#view-rios .alert-ok"); if(!box) return;
+  const groups = code==="piura" ? ["piura","chira"] : [code];
+  const ks = DATA.rivers.filter(r=>groups.includes(r.group)).map(riverLevel).filter(Boolean);
+  const worst = ["r","o","y"].find(x=>ks.includes(x));
+  box.classList.remove("lv-y","lv-o","lv-r");
+  if(worst) box.classList.add("lv-"+worst);
 }
 /* Fechas de fuente de San Lorenzo y Tinajones: se escriben desde la
    última entrada del array diario (que actualiza el control de
@@ -1887,6 +1897,7 @@ function showDept(d){
   const code = {Piura:"piura", Tumbes:"tumb", Lambayeque:"lamb"}[d] || d;
   document.querySelectorAll("#view-rios .card[data-dept]").forEach(c=>{ c.style.display = c.dataset.dept===code ? "" : "none"; });
   document.querySelectorAll("#view-rios .alert-dept").forEach(p=>{ p.style.display = p.dataset.dept===code ? "" : "none"; });
+  applyRiverAlertBoxColor(code);
   updateShare();
 }
 function updateShare(){
