@@ -125,13 +125,13 @@
     <p>Caudal y nivel medidos en cada río, no estimados por un modelo.</p>
     <p><label><b>Departamento:</b> <select id="riverDept" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select></label></p>
   </div>
-  <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez está en alerta alta (1.592,48 m³/s, 9 dic 01:00), por encima del umbral rojo, y el río Piura en Tambogrande está en vigilancia (1.075,13 m³/s, 9 dic 00:00), por encima del umbral amarillo.</b><br>El río Piura en el puente Sánchez Cerro está muy por debajo del umbral amarillo.</p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche en Puchaca está en 2,54 m (8 dic 18:00), por debajo del umbral amarillo, y el Chancay-Lambayeque sigue bajo (69,18 m³/s en Cirato, 9 dic 00:00).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes está en vigilancia en El Tigre (604,48 m³/s, 9 dic 00:00), por encima del umbral amarillo, y sigue por debajo del amarillo en Cabo Inga (368,69 m³/s, 8 dic 18:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p></div>
+  <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez está en alerta alta (1.592,48 m³/s, 9 dic 01:00), por encima del umbral rojo; el río Piura en Tambogrande está en vigilancia (1.075,13 m³/s, 9 dic 00:00), por encima del umbral amarillo, y el puente Sánchez Cerro también está en vigilancia según el PECHP (1.155 m³/s, 8 dic 22:00), por encima del amarillo y subiendo.</b></p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche en Puchaca está en 2,54 m (8 dic 18:00), por debajo del umbral amarillo, y el Chancay-Lambayeque sigue bajo (69,18 m³/s en Cirato, 9 dic 00:00).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes está en vigilancia en El Tigre (604,48 m³/s, 9 dic 00:00), por encima del umbral amarillo, y sigue por debajo del amarillo en Cabo Inga (368,69 m³/s, 8 dic 18:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p></div>
   <div class="card" data-dept="piura">
     <h2>🌊 Río Piura — caudal en m³/s</h2>
-    <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Cada tarjeta separa dos datos: la última hora de PHISIS (SENAMHI) y el informe diario del GORE, cada uno con su fecha. En la ciudad, la estación de PHISIS se llama Puente Eguiguren, no Sánchez Cerro.</p>
+    <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Cada tarjeta separa los datos por fuente y fecha: la última hora de PHISIS (SENAMHI), el informe diario del GORE y, en Chulucanas, Tambogrande y Sánchez Cerro, la última lectura del PECHP (vía COER Piura). En la ciudad, la estación de PHISIS se llama Puente Eguiguren, no Sánchez Cerro: el dato del PECHP sí se mide en el puente Sánchez Cerro.</p>
     <p class="small" id="goreReportDate">Dato del informe del lunes 7 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
     <div class="river-grid" id="piuraRivers"></div>
-    <p class="source">Fuente: GORE Piura, datosh.</p>
+    <p class="source">Fuente: GORE Piura, datosh. PECHP (Proyecto Especial Chira Piura), vía COER Piura.</p>
   </div>
   <div class="card" data-dept="piura">
     <h2>🌊 Río Chira — caudal en m³/s</h2>
@@ -488,9 +488,10 @@ const SNAPSHOT = {
      del informe diario GORE. Para el gráfico de salidas de la presa. */
   poechosReleased: [["1 dic",1210.36],["2 dic",664.71],["3 dic",1027.16],["4 dic",647.83],["5 dic",876.94],["6 dic",1605.72],["7 dic",1659.49]],
   rivers: [
-    {group:"piura", name:"E.H. Tambogrande", value:401.43, prev:494.00, scale:2400, lines:[{v:760,k:"y",l:"Amarillo 760"},{v:1100,k:"o",l:"Naranja 1.100"},{v:1600,k:"r",l:"Rojo 1.600"}], explain:"Mide el río Piura aguas arriba, antes de la ciudad. Avisa con tiempo si viene una crecida.", phisis:{value:1075.13, time:"9 dic, 00:00"}, series:[["8 dic, 01:00",575.02],["8 dic, 02:00",575.02],["8 dic, 03:00",575.02],["8 dic, 04:00",575.02],["8 dic, 05:00",575.02],["8 dic, 06:00",575.02],["8 dic, 07:00",575.02],["8 dic, 08:00",575.02],["8 dic, 09:00",575.02],["8 dic, 10:00",575.02],["8 dic, 11:00",1125.36],["8 dic, 12:00",1115.2],["8 dic, 13:00",1115.2],["8 dic, 14:00",1085.06],["8 dic, 15:00",1075.13],["8 dic, 16:00",1075.13],["8 dic, 17:00",1075.13],["8 dic, 18:00",1075.13],["8 dic, 19:00",1075.13],["8 dic, 20:00",1075.13],["8 dic, 21:00",1075.13],["8 dic, 22:00",1075.13],["8 dic, 23:00",1075.13],["9 dic, 00:00",1075.13]]},
+    {group:"piura", name:"Chulucanas", value:null, prev:null, scale:2400, lines:[], explain:"Mide el río Piura aguas arriba de Tambogrande, en la zona de Chulucanas. Es el primer aviso de lo que baja de la sierra hacia Tambogrande y la ciudad.", pechp:{value:402.0, time:"8 dic, 22:00", trend:"down"}},
+    {group:"piura", name:"E.H. Tambogrande", value:401.43, prev:494.00, scale:2400, lines:[{v:760,k:"y",l:"Amarillo 760"},{v:1100,k:"o",l:"Naranja 1.100"},{v:1600,k:"r",l:"Rojo 1.600"}], explain:"Mide el río Piura aguas arriba, antes de la ciudad. Avisa con tiempo si viene una crecida.", phisis:{value:1075.13, time:"9 dic, 00:00"}, series:[["8 dic, 01:00",575.02],["8 dic, 02:00",575.02],["8 dic, 03:00",575.02],["8 dic, 04:00",575.02],["8 dic, 05:00",575.02],["8 dic, 06:00",575.02],["8 dic, 07:00",575.02],["8 dic, 08:00",575.02],["8 dic, 09:00",575.02],["8 dic, 10:00",575.02],["8 dic, 11:00",1125.36],["8 dic, 12:00",1115.2],["8 dic, 13:00",1115.2],["8 dic, 14:00",1085.06],["8 dic, 15:00",1075.13],["8 dic, 16:00",1075.13],["8 dic, 17:00",1075.13],["8 dic, 18:00",1075.13],["8 dic, 19:00",1075.13],["8 dic, 20:00",1075.13],["8 dic, 21:00",1075.13],["8 dic, 22:00",1075.13],["8 dic, 23:00",1075.13],["9 dic, 00:00",1075.13]], pechp:{value:742.5, time:"8 dic, 22:00", trend:"same", level:"o", note:"El COER lo clasifica en naranja con sus umbrales (500/700/1.200 m³/s); la web usa los de PHISIS (760/1.100/1.600 m³/s)."}},
     {group:"piura", name:"E.H. Ñacara", value:295.95, prev:294.00, scale:1650, lines:[{v:647,k:"y",l:"Amarillo 647"},{v:830,k:"o",l:"Naranja 830"},{v:1100,k:"r",l:"Rojo 1.100"}], explain:"Mide el Piura entre Tambogrande y la ciudad. Confirma si la crecida sigue subiendo.", phisis:{value:328.77, time:"9 dic, 00:00"}, series:[["8 dic, 01:00",399.75],["8 dic, 02:00",425.06],["8 dic, 03:00",467.44],["8 dic, 04:00",484.23],["8 dic, 05:00",486.64],["8 dic, 06:00",467.44],["8 dic, 07:00",455.55],["8 dic, 08:00",450.82],["8 dic, 09:00",460.29],["8 dic, 10:00",486.64],["8 dic, 11:00",515.86],["8 dic, 12:00",523.24],["8 dic, 13:00",535.61],["8 dic, 14:00",543.07],["8 dic, 15:00",548.07],["8 dic, 16:00",545.57],["8 dic, 17:00",525.71],["8 dic, 18:00",479.41],["8 dic, 19:00",434.38],["8 dic, 20:00",395.2],["8 dic, 21:00",365.98],["8 dic, 22:00",348.32],["8 dic, 23:00",335.25],["9 dic, 00:00",328.77]]},
-    {group:"piura", name:"Pte. Sánchez Cerro", value:743.33, prev:830.00, scale:3600, lines:[{v:900,k:"y",l:"Amarillo 900"},{v:1300,k:"o",l:"Naranja 1.300"},{v:1900,k:"r",l:"Rojo 1.900"},{v:3468,k:"d",l:"Desborde 2017: 3.468"}], explain:"Punto clave en Piura ciudad. Si el caudal sube mucho, se cierran los puentes.", phisis:{value:696.59, time:"9 dic, 01:00", station:"Pte. Eguiguren"}, series:[["8 dic, 02:00",495.07],["8 dic, 03:00",495.07],["8 dic, 04:00",475.86],["8 dic, 05:00",477.76],["8 dic, 06:00",468.31],["8 dic, 07:00",451.59],["8 dic, 08:00",457.12],["8 dic, 09:00",462.7],["8 dic, 10:00",481.58],["8 dic, 11:00",504.84],["8 dic, 12:00",510.77],["8 dic, 13:00",510.77],["8 dic, 14:00",526.77],["8 dic, 15:00",553.42],["8 dic, 16:00",568.1],["8 dic, 17:00",576.6],["8 dic, 18:00",593.82],["8 dic, 19:00",600.36],["8 dic, 20:00",626.96],["8 dic, 21:00",645.09],["8 dic, 22:00",654.27],["8 dic, 23:00",668.2],["9 dic, 00:00",691.8],["9 dic, 01:00",696.59]]},
+    {group:"piura", name:"Pte. Sánchez Cerro", value:743.33, prev:830.00, scale:3600, lines:[{v:900,k:"y",l:"Amarillo 900"},{v:1300,k:"o",l:"Naranja 1.300"},{v:1900,k:"r",l:"Rojo 1.900"},{v:3468,k:"d",l:"Desborde 2017: 3.468"}], explain:"Punto clave en Piura ciudad. Si el caudal sube mucho, se cierran los puentes.", phisis:{value:696.59, time:"9 dic, 01:00", station:"Pte. Eguiguren"}, series:[["8 dic, 02:00",495.07],["8 dic, 03:00",495.07],["8 dic, 04:00",475.86],["8 dic, 05:00",477.76],["8 dic, 06:00",468.31],["8 dic, 07:00",451.59],["8 dic, 08:00",457.12],["8 dic, 09:00",462.7],["8 dic, 10:00",481.58],["8 dic, 11:00",504.84],["8 dic, 12:00",510.77],["8 dic, 13:00",510.77],["8 dic, 14:00",526.77],["8 dic, 15:00",553.42],["8 dic, 16:00",568.1],["8 dic, 17:00",576.6],["8 dic, 18:00",593.82],["8 dic, 19:00",600.36],["8 dic, 20:00",626.96],["8 dic, 21:00",645.09],["8 dic, 22:00",654.27],["8 dic, 23:00",668.2],["9 dic, 00:00",691.8],["9 dic, 01:00",696.59]], pechp:{value:1155.0, time:"8 dic, 22:00", trend:"up", level:"y"}},
     {group:"chira", name:"E.H. Pte. Internacional", value:96.66, prev:86.00, daily:[["1 dic",36.52],["2 dic",79.83],["3 dic",130.75],["4 dic",99.44],["5 dic",219.58],["6 dic",89.38],["7 dic",96.66]], scale:1900, lines:[], explain:"Caudal del Chira que entra desde Ecuador. Es el primer aviso de lo que viene río abajo."},
     {group:"chira", name:"Paraje Grande", value:113.10, prev:184.00, daily:[["1 dic",111.1],["2 dic",77.28],["3 dic",180.7],["4 dic",77.85],["5 dic",125.64],["6 dic",189.1],["7 dic",113.1]], scale:1900, lines:[], explain:"Mide el Chira aguas arriba, en la zona de Lancones."},
     {group:"chira", name:"Ciruelo", value:131.99, prev:151.00, daily:[["1 dic",61.58],["2 dic",121.64],["3 dic",162.82],["4 dic",124.9],["5 dic",237.75],["6 dic",177.2],["7 dic",131.99]], scale:1900, lines:[{v:600,k:"y",l:"Amarillo 600"},{v:800,k:"o",l:"Naranja 800"},{v:1000,k:"r",l:"Rojo 1.000"}], explain:"Mide el Chira antes de llegar a la presa Poechos."},
@@ -559,6 +560,7 @@ const STATION_ORDER = ["piura","chavez","paita","morropon","negritos","huancabam
    (JICA/ANA) lo ubica en Montero, Ayabaca (río Quiroz); una tabla SIAT
    2013 lista Paimas para una estación pluviométrica del mismo nombre. */
 const LOC = {
+  "Chulucanas": {d:"Chulucanas", p:"Morropón", rio:"Río Piura"},
   "E.H. Tambogrande": {d:"Tambogrande", p:"Piura", rio:"Río Piura"},
   "E.H. Ñacara": {d:"Chulucanas", p:"Morropón", rio:"Río Piura"},
   "Pte. Sánchez Cerro": {d:"Piura", p:"Piura", rio:"Río Piura"},
@@ -998,8 +1000,22 @@ function flowCard(r){
     goreBlock = `<div class="flow-sub"><h4>Informe diario (GORE)</h4>
     <p>Sin informe diario GORE para este río.</p></div>`;
   }
-  const val = hasPhisis ? r.phisis.value : r.value;
-  const status = (yellow && val!==null && val!==undefined && val<yellow.v) ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
+  /* Tercer sub-bloque (9 dic 2026): última lectura del PECHP
+     (Proyecto Especial Chira Piura), publicada por el COER Piura en
+     Facebook varias veces al día. Es la única medición en vivo en el
+     puente Sánchez Cerro: PHISIS no tiene estación en ese puente. El
+     color entre paréntesis es la clasificación del propio COER, que
+     usa sus umbrales; `note` aclara cuando difiere de los de la web. */
+  let pechpBlock = "";
+  if(r.pechp && Number.isFinite(r.pechp.value)){
+    const tr = r.pechp.trend==="up" ? "↑ subiendo" : r.pechp.trend==="down" ? "↓ bajando" : "→ igual";
+    const dot = {y:"🟡 amarillo", o:"🟠 naranja", r:"🔴 rojo", g:"🟢 normal"}[r.pechp.level] || "";
+    pechpBlock = `<div class="flow-sub"><h4>Última hora (PECHP)</h4>
+    <p><b>${fmtFlow(r.pechp.value)} ${u}</b> · ${tr}${dot?` · ${dot} (COER)`:""}</p>
+    <p class="small">${r.pechp.time} · Proyecto Especial Chira Piura (PECHP), vía COER Piura</p>${r.pechp.note?`<p class="small">${r.pechp.note}</p>`:""}</div>`;
+  }
+  const lv = riverLevel(r);
+  const status = (yellow && lv==="g") ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
   // Explicación dinámica Sullana vs La Ardilla: se calcula con los números del
   // informe vigente, no queda fosilizada la interpretación de un día concreto.
   let dynamic = "";
@@ -1013,7 +1029,6 @@ function flowCard(r){
       dynamic = ` Hoy no es mayor que en La Ardilla (${fmtFlow(ard.value)} m³/s): la presa no está soltando más agua de la que entra.`;
     }
   }
-  const lv = riverLevel(r);
   const badge = lv ? `<p><span class="tl-badge tl-${lv}">${TL_LEVELS[lv][0]} ${TL_LEVELS[lv][1]}</span></p>` : "";
   const phTime = hasPhisis ? r.phisis.time : (isPhisisSrc ? r.date : null);
   const phMs = parseEsDateTime(phTime);
@@ -1022,6 +1037,7 @@ function flowCard(r){
   ${locLine(r.name)}${badge}${stale}
   ${phisisBlock}
   ${goreBlock}
+  ${pechpBlock}
   ${legend}${status}
   ${chartHTML(r)}
   <p class="flow-explain">${r.explain}${dynamic}</p></div>`;
@@ -1501,19 +1517,34 @@ function showRainDept(d){
    ajenos. La misma función la reutiliza flowCard para su badge. */
 const TL_LEVELS = {g:["🟢","Normal"], y:["🟡","Vigilancia"], o:["🟠","Peligro"], r:["🔴","Alerta alta"]};
 const TL_RANK = {g:0, y:1, o:2, r:3};
-function riverLevel(r){
-  const v = r.phisis ? r.phisis.value : r.value;
-  if(v===null||v===undefined||!Number.isFinite(v)) return null;
+/* Fuente que manda el nivel de la tarjeta: la de peor nivel entre sus
+   fuentes (PHISIS, GORE, PECHP), cada una contra las líneas de la
+   tarjeta; en empate, la lectura más reciente. Así el semáforo y la
+   insignia reflejan el peor dato vigente, no solo el de PHISIS. */
+function riverDriving(r){
   const L=(r.lines||[]).filter(l=>"yor".includes(l.k));
   if(!L.length) return null;
-  return L.reduce((a,l)=>v>=l.v?l.k:a,"g");
+  const rank={g:0,y:1,o:2,r:3};
+  const lvl=v=>L.reduce((a,l)=>v>=l.v?l.k:a,"g");
+  const gd=goreReportDate();
+  const gm=String(gd||"").match(/(\d{1,2})\s+([a-z]{3})/i);
+  const gdShort=gm?gm[1]+" "+gm[2]:gd;
+  const cands=[];
+  if(r.phisis && Number.isFinite(r.phisis.value)) cands.push({k:lvl(r.phisis.value), v:r.phisis.value, when:r.phisis.time+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.phisis.time), src:"PHISIS", ms:parseEsDateTime(r.phisis.time)});
+  else if(r.src==="phisis" && Number.isFinite(r.value)) cands.push({k:lvl(r.value), v:r.value, when:(r.date||"")+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.date), src:"PHISIS", ms:parseEsDateTime(r.date)});
+  if(r.src!=="phisis" && Number.isFinite(r.value)) cands.push({k:lvl(r.value), v:r.value, when:"informe diario GORE del "+gd, whenShort:gdShort, src:"GORE", ms:null});
+  if(r.pechp && Number.isFinite(r.pechp.value)) cands.push({k:lvl(r.pechp.value), v:r.pechp.value, when:r.pechp.time+" · PECHP / COER Piura", whenShort:shortDateTime(r.pechp.time), src:"PECHP", ms:parseEsDateTime(r.pechp.time)});
+  if(!cands.length) return null;
+  cands.sort((a,b)=> (rank[b.k]-rank[a.k]) || ((b.ms||0)-(a.ms||0)));
+  return cands[0];
+}
+function riverLevel(r){
+  const d=riverDriving(r); return d?d.k:null;
 }
 function riverLevelInfo(r){
-  const k = riverLevel(r); if(!k) return null;
-  const v = r.phisis ? r.phisis.value : r.value;
+  const d=riverDriving(r); if(!d) return null;
   const u = r.unit||"m³/s";
-  const when = r.phisis ? (r.phisis.time + " · PHISIS / SENAMHI") : ("informe diario GORE del " + goreReportDate());
-  return {k:k, v:v, u:u, when:when, name:r.name};
+  return {k:d.k, v:d.v, u:u, when:d.when, name:r.name};
 }
 /* Fecha y hora en español ("7 dic, 14:00" o "7 dic 2026, 15:00") como
    instante UTC: la hora es de Perú (UTC-5, sin horario de verano). Sin
@@ -1580,6 +1611,8 @@ function senWhenShort(){
    control PHISIS escribe valor y fecha), su campo date; si no, el
    informe diario del GORE. */
 function riverWhenShort(r){
+  const d=riverDriving(r);
+  if(d) return {when: d.whenShort, src:d.src};
   if(r.phisis) return {when: shortDateTime(r.phisis.time), src:"PHISIS"};
   if(r.src==="phisis") return {when: shortDateTime(r.date), src:"PHISIS"};
   const gd = goreReportDate();
@@ -1659,7 +1692,7 @@ function renderTrafficLight(){
   ${listHtml}
   <p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p>
   <details class="meta-details"><summary>ⓘ Cómo se calcula este semáforo</summary>
-  <p class="small">El nivel es el máximo entre los ríos con umbral oficial del departamento y la lluvia diaria. Solo un río que supere su umbral rojo puede llevar el semáforo a rojo; la lluvia es orientativa y está topada en naranja (más de 60 mm: peligro; 30–60 mm: vigilancia; menos de 30 mm: normal) y nunca genera alarma de desborde. Umbrales oficiales PHISIS / SENAMHI: Tambogrande 760 / 1.100 / 1.600 m³/s y Ñacara 647 / 830 / 1.100 m³/s (actualizados el 7 dic 2026); los demás, los publicados por PHISIS para cada estación. Los datos de PHISIS llegan con 6–7 h de retraso; el informe diario del GORE es del día anterior. Poechos, San Lorenzo y Tinajones no entran en este semáforo: miden agua guardada (abastecimiento), no desborde.</p></details></div>`;
+  <p class="small">El nivel es el máximo entre los ríos con umbral oficial del departamento y la lluvia diaria. Solo un río que supere su umbral rojo puede llevar el semáforo a rojo; la lluvia es orientativa y está topada en naranja (más de 60 mm: peligro; 30–60 mm: vigilancia; menos de 30 mm: normal) y nunca genera alarma de desborde. Umbrales oficiales PHISIS / SENAMHI: Tambogrande 760 / 1.100 / 1.600 m³/s y Ñacara 647 / 830 / 1.100 m³/s (actualizados el 7 dic 2026); los demás, los publicados por PHISIS para cada estación. En el puente Sánchez Cerro el dato en vivo es del PECHP (vía COER Piura), porque PHISIS no tiene estación en ese puente: su estación en la ciudad es Eguiguren. El nivel de cada tarjeta es el peor entre sus fuentes, con los umbrales de su leyenda. Los datos de PHISIS llegan con 6–7 h de retraso; el informe diario del GORE es del día anterior. Poechos, San Lorenzo y Tinajones no entran en este semáforo: miden agua guardada (abastecimiento), no desborde.</p></details></div>`;
 }
 function renderAll(){ renderRain(); renderTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); showDept(document.getElementById("riverDept").value); showTempDept(document.getElementById("tempDept").value); showRainDept(document.getElementById("rainDept").value); renderTrafficLight(); }
 function showView(v){
