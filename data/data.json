@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-09 12:41",
-  "updated": "9 dic 2026, 12:41 en Perú",
+  "generated_at_peru": "2026-12-09 13:11",
+  "updated": "9 dic 2026, 13:11 en Perú",
   "rain": {
     "piura": {
       "d30": 300.0,
@@ -14,7 +14,7 @@
       "d30": 607.2,
       "d7": 109.4,
       "h24": 14.2,
-      "h6": 0.2,
+      "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -39,7 +39,7 @@
       "d30": 127.0,
       "d7": 89.6,
       "h24": 0.6,
-      "h6": 0.6,
+      "h6": 0.2,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,63 +64,63 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 31.09,
-      "hum": 77.08,
-      "dew": 26.63,
+      "t": 30.77,
+      "hum": 78.85,
+      "dew": 26.7,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "12:10"
+      "time": "12:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 28.59,
-      "hum": 88.7,
-      "dew": 26.58,
+      "t": 27.78,
+      "hum": 89.6,
+      "dew": 25.94,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "12:30"
+      "time": "13:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.7,
-      "hum": 92.6,
-      "dew": 26.43,
+      "t": 27.55,
+      "hum": 94.4,
+      "dew": 26.61,
       "wind": null,
       "rain": null,
-      "time": "12:30",
+      "time": "13:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 29.19,
-      "hum": 90.8,
-      "dew": 27.57,
+      "t": 29.14,
+      "hum": 88.9,
+      "dew": 27.16,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "12:20"
+      "time": "12:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
       "t": 30.0,
-      "hum": 78.57,
-      "dew": 25.89,
-      "wind": 12.02,
+      "hum": 75.69,
+      "dew": 25.26,
+      "wind": 10.82,
       "rain": 0.0,
-      "time": "12:20"
+      "time": "12:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 21.08,
-      "hum": 63.63,
-      "dew": 13.93,
-      "wind": 4.81,
+      "t": 22.21,
+      "hum": 59.48,
+      "dew": 13.96,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "12:30"
+      "time": "13:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -140,43 +140,43 @@
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 29,
-      "dew": 24,
-      "obs": "2026-12-09T17:00:00.000Z",
-      "wind": "170° a 3 kt",
-      "q": "Q1010"
+      "dew": 25,
+      "obs": "2026-12-09T15:00:00.000Z",
+      "wind": "150° a 1 kt",
+      "q": "Q1011"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
+      "t": 29,
       "dew": 25,
-      "obs": "2026-12-09T17:00:00.000Z",
-      "wind": "250° a 3 kt",
-      "q": "Q1010"
+      "obs": "2026-12-09T15:00:00.000Z",
+      "wind": "20° a 3 kt",
+      "q": "Q1011"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 31,
-      "dew": 23,
-      "obs": "2026-12-09T17:00:00.000Z",
-      "wind": "130° a 6 kt",
-      "q": "Q1010"
+      "t": 27,
+      "dew": 24,
+      "obs": "2026-12-09T15:00:00.000Z",
+      "wind": "190° a 5 kt",
+      "q": "Q1011"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 31,
-      "dew": 23,
-      "obs": "2026-12-09T17:00:00.000Z",
-      "wind": "200° a 13 kt",
-      "q": "Q1009"
+      "t": 29,
+      "dew": 24,
+      "obs": "2026-12-09T15:00:00.000Z",
+      "wind": "180° a 11 kt",
+      "q": "Q1010"
     }
   ],
   "senamhi": {
@@ -2587,6 +2587,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T17:33:46+00:00",
-  "radar_png_updated": "2026-12-09T17:46:41+00:00"
+  "radar_gif_updated": "2026-12-09T18:04:16+00:00",
+  "radar_png_updated": "2026-12-09T18:16:42+00:00"
 }
