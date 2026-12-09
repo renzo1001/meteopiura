@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 23:22",
-  "updated": "8 dic 2026, 23:22 en Perú",
+  "generated_at_peru": "2026-12-08 23:36",
+  "updated": "8 dic 2026, 23:36 en Perú",
   "rain": {
     "piura": {
       "d30": 299.6,
@@ -74,53 +74,53 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.31,
+      "t": 25.26,
       "hum": 96.1,
-      "dew": 24.67,
+      "dew": 24.63,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "23:00"
+      "time": "23:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.42,
-      "hum": 88.5,
-      "dew": 26.37,
+      "t": 28.49,
+      "hum": 87.7,
+      "dew": 26.29,
       "wind": null,
       "rain": null,
-      "time": "23:00",
+      "time": "23:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 27.48,
-      "hum": 83.3,
-      "dew": 24.42,
-      "wind": 1.2,
+      "t": 27.21,
+      "hum": 84.0,
+      "dew": 24.3,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "22:50"
+      "time": "23:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.78,
-      "hum": 83.2,
-      "dew": 25.67,
+      "t": 28.71,
+      "hum": 82.9,
+      "dew": 25.55,
       "wind": 13.23,
       "rain": 0.0,
-      "time": "22:50"
+      "time": "23:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
       "t": 17.19,
-      "hum": 89.05,
-      "dew": 15.39,
+      "hum": 88.5,
+      "dew": 15.3,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "23:00"
+      "time": "23:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2703,7 +2703,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (90 imágenes) y publicado",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T04:20:27+00:00",
-  "radar_png_updated": "2026-12-09T04:28:24+00:00"
+  "radar_gif_updated": "2026-12-09T04:35:42+00:00",
+  "radar_png_updated": "2026-12-09T04:41:54+00:00"
 }
