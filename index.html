@@ -30,10 +30,9 @@
 </nav></div>
 <main>
 <p id="syncStatus" class="small" style="display:none;text-align:center">Actualizando datos…</p>
-<div id="trafficLight" aria-live="polite"></div>
-
 <!-- ============ LLUVIA HOY ============ -->
 <section class="view active" id="view-lluvia">
+<div id="trafficLight" aria-live="polite"></div>
   <div class="card">
     <h2>🌧️ Lluvia y radar</h2>
     <div class="zone-row"><label><b>Departamento:</b> <select id="rainDept" class="zone-select" onchange="setGlobalDept(this.value)" aria-label="Departamento de lluvia">
@@ -147,10 +146,16 @@
     <p class="source">Fuente: GORE Piura, datosh, 7 dic 2026.</p>
   </div>
   <div class="card" data-dept="lamb" style="display:none">
-    <h2>🌊 Ríos Lambayeque</h2>
-    <p>El Chancay-Lambayeque y el río La Leche, con datos por hora de PHISIS (SENAMHI). Motupe, Olmos y Zaña no tienen estación pública en PHISIS, por eso no aparecen. Puchaca mide nivel en metros, no caudal.</p>
-    <div class="river-grid" id="lambRivers"></div>
-    <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Cirato: 8 dic 2026, 16:00. Puchaca: 8 dic 2026, 10:00.</p>
+    <h2>🌊 Río Chancay-Lambayeque — caudal en m³/s</h2>
+    <p>El Chancay-Lambayeque, con datos por hora de PHISIS (SENAMHI). Cirato mide el caudal en su cuenca alta (Cajamarca), aguas arriba de Lambayeque. Motupe, Olmos y Zaña no tienen estación pública en PHISIS, por eso no aparecen.</p>
+    <div class="river-grid" id="chancayRivers"></div>
+    <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Cirato: 8 dic 2026, 16:00.</p>
+  </div>
+  <div class="card" data-dept="lamb" style="display:none">
+    <h2>🌊 Río La Leche — nivel en metros</h2>
+    <p>El río La Leche en Puchaca, con datos por hora de PHISIS (SENAMHI). Mide el NIVEL del río en metros, no el caudal.</p>
+    <div class="river-grid" id="lecheRivers"></div>
+    <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Puchaca: 8 dic 2026, 10:00.</p>
   </div>
   <div class="card" data-dept="tumb" style="display:none">
     <h2>🌊 Ríos Tumbes</h2>
@@ -1097,7 +1102,9 @@ function renderRivers(){
   document.getElementById("piuraRivers").innerHTML = g("piura");
   document.getElementById("chiraRivers").innerHTML = g("chira");
   document.getElementById("canalRivers").innerHTML = g("canal");
-  document.getElementById("lambRivers").innerHTML = g("lamb");
+  const gl = pred => DATA.rivers.filter(r=>r.group==="lamb" && pred(r)).map(flowCard).join("");
+  document.getElementById("chancayRivers").innerHTML = gl(r=>r.name.includes("Cirato"));
+  document.getElementById("lecheRivers").innerHTML = gl(r=>r.name.includes("Puchaca"));
   document.getElementById("tumbRivers").innerHTML = g("tumb");
   const pc = document.getElementById("poechosChart");
   if(pc) pc.innerHTML = poechosVolumeChart();
