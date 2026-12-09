@@ -345,7 +345,7 @@
       <li><b>UDEP / ECRMM — radar de lluvia.</b> Mapa de lluvia estimada, cada pocos minutos, ~70 km alrededor de Piura. <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Radar/lluvia.html</a></li>
       <li><b>GORE Piura — datosh.</b> Informe diario (imagen/mapa) de ríos Piura y Chira y de la presa Poechos. <a href="https://servicios.regionpiura.gob.pe/datosh" target="_blank" rel="noopener">servicios.regionpiura.gob.pe/datosh</a></li>
       <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora de las estaciones de Lambayeque (Cirato, Puchaca). Motupe, Olmos y Zaña no tienen estación pública en PHISIS. <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=monitoreo-hidrologico</a></li>
-      <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> Volumen guardado diario de las presas San Lorenzo (Piura) y Tinajones (Lambayeque), con su capacidad útil máxima. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica</a></li>
+      <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> Volumen guardado diario de las presas San Lorenzo (Piura) y Tinajones (Lambayeque), y de Poechos cuando su dato es más reciente que el del GORE, con su capacidad útil máxima. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica</a></li>
       <li><b>SENAMHI — Observatorio, lluvia diaria acumulada.</b> Lluvia del día (07:00–07:00) de todas las estaciones de Piura, Tumbes y Lambayeque que reportaron, con un día de retraso y la fecha real publicada. API pública del Observatorio del SENAMHI.</li>
       <li><b>SENAMHI — Observatorio, clima actual.</b> Lluvia por hora (mm/h) de la estación automática más cercana a cada punto, con la hora de la lectura; solo se muestra si la estación está a menos de 10 km. API pública del Observatorio del SENAMHI.</li>
       <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia en ese momento). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
@@ -1270,6 +1270,26 @@ function updateReservoirSources(){
   };
   apply("sanLorenzoSource", DATA.sanLorenzoDaily, 195.6);
   apply("tinajonesSource", DATA.tinajonesDaily, 331.6);
+  /* Poechos: el volumen guardado lo publican el GORE y el SENAMHI; vale la
+     fuente con el dato más reciente. Se compara la fecha del último punto
+     de poechosDaily con goreReportDate; en empate vale el GORE (el 7 dic
+     2026 coincidieron exacto: 34 MMC en ambas). La línea conserva el
+     sufijo de capacidades del texto estático. */
+  const pEl = document.getElementById("poechosGoreSource");
+  const pDaily = DATA.poechosDaily;
+  if(pEl && pDaily && pDaily.length){
+    const pLast = pDaily[pDaily.length-1];
+    const pDate = pLast[0] + " 2026";
+    const pMs = parseEsDateTime(pDate + ", 08:00");
+    const gMs = DATA.goreReportDate ? parseEsDateTime(DATA.goreReportDate + ", 08:00") : null;
+    const fromSenamhi = pMs !== null && (gMs === null || pMs > gMs);
+    const pStale = pMs !== null && (Date.now()-pMs)/3600000 > 72;
+    const caps = " Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.";
+    const rel = fromSenamhi && DATA.goreReportDate ? " Salidas diarias: GORE Piura, datosh, " + DATA.goreReportDate + "." : "";
+    pEl.textContent = fromSenamhi
+      ? "Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), " + pDate + "." + caps + rel + (pStale ? " ⚠️ Datos de hace más de 3 días." : "")
+      : "Fuente: GORE Piura, datosh, " + (DATA.goreReportDate || pDate) + "." + caps + (pStale ? " ⚠️ Datos de hace más de 3 días." : "");
+  }
 }
 /* Volúmenes grandes, porcentajes y cambios de Poechos, San Lorenzo y
    Tinajones: se escriben desde el último punto del array diario (que
@@ -1320,7 +1340,12 @@ function syncGoreDateLines(){
       .replace(/(lunes|martes|miércoles|jueves|viernes|sábado|domingo)\s+\d{1,2}\s+[a-z]{3}\s+\d{4}/i, wd+" "+dstr)
       .replace(/\d{1,2}\s+[a-z]{3}\s+\d{4}/i, dstr);
   };
-  rep("goreReportDate"); rep("chiraGoreSource"); rep("poechosGoreSource");
+  rep("goreReportDate"); rep("chiraGoreSource");
+  /* La línea de Poechos la escribe updateReservoirSources() según la fuente
+     del último dato (GORE o SENAMHI): aquí solo se actualiza su fecha si
+     sigue siendo del GORE. */
+  const pe = document.getElementById("poechosGoreSource");
+  if(pe && pe.textContent.indexOf("Fuente: SENAMHI") !== 0) rep("poechosGoreSource");
 }
 const fmtInt = v => (v===null||v===undefined) ? "sin dato" : fmtES(v, 0);
 function dengueCard(d,label){
