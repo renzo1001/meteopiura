@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-09 07:40",
-  "updated": "9 dic 2026, 07:40 en Perú",
+  "generated_at_peru": "2026-12-09 07:53",
+  "updated": "9 dic 2026, 07:53 en Perú",
   "rain": {
     "piura": {
       "d30": 300.0,
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 117.4,
       "d7": 43.0,
-      "h24": 4.0,
+      "h24": 3.4,
       "h6": 0.8,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.17,
-      "hum": 97.87,
-      "dew": 24.85,
+      "t": 25.67,
+      "hum": 97.29,
+      "dew": 25.24,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "07:10"
+      "time": "07:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -1960,7 +1960,7 @@
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
-    "senamhi": "ok (18 estaciones, 8 dic 2026; historial 17 días)",
+    "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
     "radar_fast_gif": "regenerado (46 imágenes) y publicado",
@@ -2587,6 +2587,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T12:43:52+00:00",
-  "radar_png_updated": "2026-12-09T12:45:05+00:00"
+  "radar_gif_updated": "2026-12-09T12:59:07+00:00",
+  "radar_png_updated": "2026-12-09T12:58:35+00:00"
 }
