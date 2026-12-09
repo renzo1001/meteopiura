@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-08 19:37",
-  "updated": "8 dic 2026, 19:37 en Perú",
+  "generated_at_peru": "2026-12-08 19:52",
+  "updated": "8 dic 2026, 19:52 en Perú",
   "rain": {
     "piura": {
-      "d30": 296.8,
-      "d7": 106.6,
-      "h24": 1.0,
-      "h6": 0.0,
+      "d30": 297.0,
+      "d7": 106.8,
+      "h24": 1.2,
+      "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -64,22 +64,22 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 29.27,
-      "hum": 81.21,
-      "dew": 25.74,
-      "wind": 6.01,
-      "rain": 0.0,
-      "time": "19:10"
+      "t": 28.0,
+      "hum": 88.33,
+      "dew": 25.92,
+      "wind": 7.21,
+      "rain": 0.2,
+      "time": "19:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.91,
-      "hum": 93.5,
-      "dew": 24.82,
+      "t": 25.72,
+      "hum": 95.2,
+      "dew": 24.93,
       "wind": 0.0,
-      "rain": 0.6,
-      "time": "19:00"
+      "rain": 0.0,
+      "time": "19:30"
     },
     "paita": {
       "name": "Paita",
@@ -125,12 +125,12 @@
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 27.08,
-      "hum": 81.28,
-      "dew": 23.63,
-      "wind": 26.45,
+      "t": 27.0,
+      "hum": 82.57,
+      "dew": 23.8,
+      "wind": 25.25,
       "rain": 0.0,
-      "time": "19:10"
+      "time": "19:30"
     }
   },
   "metar": [
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T00:34:54+00:00",
-  "radar_png_updated": "2026-12-09T00:43:55+00:00"
+  "radar_gif_updated": "2026-12-09T00:50:22+00:00",
+  "radar_png_updated": "2026-12-09T00:59:01+00:00"
 }
