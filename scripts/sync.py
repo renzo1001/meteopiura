@@ -371,7 +371,7 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
                 # ningún nombre geográfico peruano, así que se restaura Ñ.
                 name = (s.get("name") or "").strip().replace("?", "Ñ")
                 val = s.get("value")
-                if not name or val is None:
+                if not name or val is None or name.upper() in ("NN", "N/N", "S/N", "SIN NOMBRE"):
                     continue
                 try:
                     mm = round(float(val), 1)
@@ -380,6 +380,8 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
                 if name not in best or mm > best[name]["mm"]:
                     prov = (s.get("province") or "").strip().replace("?", "Ñ").title()
                     dist = (s.get("district") or "").strip().replace("?", "Ñ").title()
+                    if prov.upper() in ("NN", "N/N", "S/N", "SIN NOMBRE"):
+                        continue
                     loc = f"{dist}, {prov}" if dist and prov else (prov or dist or "")
                     best[name] = {
                         "name": name.title(),
