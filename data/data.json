@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-09 03:03",
-  "updated": "9 dic 2026, 03:03 en Perú",
+  "generated_at_peru": "2026-12-09 03:17",
+  "updated": "9 dic 2026, 03:17 en Perú",
   "rain": {
     "piura": {
       "d30": 299.8,
@@ -2696,14 +2696,12 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
+    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -3325,7 +3323,5 @@
         "gmin": 26.0
       }
     ]
-  },
-  "radar_gif_updated": "2026-12-09T07:53:58+00:00",
-  "radar_png_updated": "2026-12-09T08:07:33+00:00"
+  }
 }
