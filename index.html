@@ -146,7 +146,7 @@
     <h2>🌊 Río Chira — caudal en m³/s</h2>
     <p>El Chira es el río grande del norte de Piura: nace en Ecuador, pasa por Poechos y Sullana y llega al mar por Paita.</p>
     <div class="river-grid" id="chiraRivers"></div>
-    <p class="source">Fuente: GORE Piura, datosh. Informe del lunes 7 dic 2026, hora no publicada por el GORE. En el mapa quedaron en blanco E.H. El Papayo y Canal Principal: “sin dato”.</p>
+    <p class="source" id="chiraGoreSource">Fuente: GORE Piura, datosh. Informe del lunes 7 dic 2026, hora no publicada por el GORE. En el mapa quedaron en blanco E.H. El Papayo y Canal Principal: “sin dato”.</p>
   </div>
   <div class="card" data-dept="piura">
     <h2>💧 Canales — caudal en m³/s</h2>
@@ -191,8 +191,8 @@
   <div class="card" data-dept="piura">
     <h2>🏞️ Presa Poechos — agua guardada</h2>
     <p class="loc">📍 Lancones, Sullana · Río Chira</p>
-    <p><span class="big">34,00 MMC</span><br><span class="small">volumen guardado en la presa</span></p>
-    <p><b>Cambio: −68,20 MMC.</b> La presa tiene 68,20 millones de metros cúbicos menos que antes.</p>
+    <p><span class="big" id="poechosBig">34,00 MMC</span><br><span class="small">volumen guardado en la presa</span></p>
+    <p id="poechosChange"><b>Cambio: −68,20 MMC.</b> La presa tiene 68,20 millones de metros cúbicos menos que antes.</p>
     <p>Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande. El caudal es el agua que pasa por un punto; el volumen es el agua que está guardada.</p>
     <div class="river-grid">
       <div>
@@ -207,13 +207,13 @@
       </div>
     </div>
     <p>Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: diez veces más que hoy.</p>
-    <p class="source">Fuente: GORE Piura, datosh, 7 dic 2026. Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.</p>
+    <p class="source" id="poechosGoreSource">Fuente: GORE Piura, datosh, 7 dic 2026. Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.</p>
   </div>
   <div class="card" data-dept="piura">
     <h2>🏞️ Presa San Lorenzo — agua guardada</h2>
     <p class="loc">📍 Las Lomas, Piura · Río Chipillico</p>
-    <p><span class="big">153,20 MMC</span><br><span class="small">volumen guardado en la presa · 78,3 % de su capacidad útil (195,6 MMC)</span></p>
-    <p><b>Cambio: +5,70 MMC vs ayer.</b> La presa tiene 5,70 millones de metros cúbicos más que ayer.</p>
+    <p><span class="big" id="sanLorenzoBig">153,20 MMC</span><br><span class="small" id="sanLorenzoPct">volumen guardado en la presa · 78,3 % de su capacidad útil (195,6 MMC)</span></p>
+    <p id="sanLorenzoChange"><b>Cambio: +5,70 MMC vs ayer.</b> La presa tiene 5,70 millones de metros cúbicos más que ayer.</p>
     <p>San Lorenzo está en el río Chipillico, afluente del Chira. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
     <div id="sanLorenzoChart"></div>
     <!-- La fecha de la fuente se escribe desde DATA.sanLorenzoDaily (última entrada) al renderizar; el control de reservorios actualiza ese array. -->
@@ -222,8 +222,8 @@
   <div class="card" data-dept="lamb" style="display:none">
     <h2>🏞️ Presa Tinajones — agua guardada</h2>
     <p class="loc">📍 Chongoyape, Chiclayo · Río Chancay-Lambayeque</p>
-    <p><span class="big">177,70 MMC</span><br><span class="small">volumen guardado en la presa · 53,6 % de su capacidad útil (331,6 MMC)</span></p>
-    <p><b>Cambio: +4,30 MMC vs ayer.</b> La presa tiene 4,30 millones de metros cúbicos más que ayer.</p>
+    <p><span class="big" id="tinajonesBig">177,70 MMC</span><br><span class="small" id="tinajonesPct">volumen guardado en la presa · 53,6 % de su capacidad útil (331,6 MMC)</span></p>
+    <p id="tinajonesChange"><b>Cambio: +4,30 MMC vs ayer.</b> La presa tiene 4,30 millones de metros cúbicos más que ayer.</p>
     <p>Tinajones está en el río Chancay-Lambayeque, en Chongoyape, y lo gestiona el PEOT. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
     <div id="tinajonesChart"></div>
     <!-- La fecha de la fuente se escribe desde DATA.tinajonesDaily (última entrada) al renderizar; el control de reservorios actualiza ese array. -->
@@ -500,6 +500,10 @@ const SNAPSHOT = {
      Chira 0–1900, canales 0–60 m³/s. Líneas solo donde hay umbral verificado.
      "aliviadero" es el caudal del aliviadero de Poechos (m³/s) del mismo informe
      GORE: se actualiza con cada informe diario; null si no se publica. */
+  /* Fecha del informe diario GORE vigente ("7 dic 2026"): la actualiza el
+     control GORE en data/rivers.json con cada informe nuevo; las líneas de
+     fecha de la vista Ríos se escriben desde aquí al renderizar. */
+  goreReportDate: "7 dic 2026",
   aliviadero: 1566.67,
   /* Volumen guardado en Poechos (MMC) por día, del informe diario GORE
      (columna VOLUMEN): para el gráfico de la presa. Se actualiza con cada
@@ -1019,6 +1023,7 @@ function chartHTML(r){
    informe nuevo). Si no se lee, el sub-bloque GORE sale sin fecha:
    nunca se inventa. */
 function goreReportDate(){
+  if(DATA.goreReportDate) return DATA.goreReportDate;
   const el = document.getElementById("goreReportDate");
   if(!el) return "";
   const m = el.textContent.match(/\d{1,2} [a-z]{3} \d{4}/i);
@@ -1211,6 +1216,8 @@ function renderRivers(){
   const pr = document.getElementById("poechosRelease");
   if(pr && DATA.poechosReleased) pr.innerHTML = chartHTML({unit:"m³/s", daily:DATA.poechosReleased, lines:[]});
   updateReservoirSources();
+  updateReservoirBigs();
+  syncGoreDateLines();
   syncRiverAlertsSummary();
   if(typeof refreshRiverMapIfVisible === "function") refreshRiverMapIfVisible();
 }
@@ -1269,6 +1276,57 @@ function updateReservoirSources(){
   };
   apply("sanLorenzoSource", DATA.sanLorenzoDaily, 195.6);
   apply("tinajonesSource", DATA.tinajonesDaily, 331.6);
+}
+/* Volúmenes grandes, porcentajes y cambios de Poechos, San Lorenzo y
+   Tinajones: se escriben desde el último punto del array diario (que
+   actualizan los controles GORE y de reservorios en data/rivers.json), no
+   quedan como texto fijo. El HTML estático es solo el respaldo sin conexión. */
+function updateReservoirBigs(){
+  const set = (id, txt)=>{ const el=document.getElementById(id); if(el) el.textContent = txt; };
+  const setHTML = (id, html)=>{ const el=document.getElementById(id); if(el) el.innerHTML = html; };
+  const lastTwo = daily => (daily && daily.length>=2) ? [daily[daily.length-2][1], daily[daily.length-1][1]] : [null, null];
+  const changeHTML = (d, suffix, when)=>{
+    if(d===null||d===undefined||!isFinite(d)) return null;
+    const suf = suffix ? " "+suffix : "";
+    if(d===0) return "<b>Cambio: 0,00 MMC"+suf+".</b> La presa guarda lo mismo que "+when+".";
+    const a = Math.abs(d), s = d>0 ? "+" : "−", w = d>0 ? "más" : "menos";
+    return "<b>Cambio: "+s+fmtES(a,2)+" MMC"+suf+".</b> La presa tiene "+fmtES(a,2)+" millones de metros cúbicos "+w+" que "+when+".";
+  };
+  const [pPrev, pLast] = lastTwo(DATA.poechosDaily);
+  if(pLast!==null && pLast!==undefined){
+    set("poechosBig", fmtES(pLast,2)+" MMC");
+    const c = changeHTML(pPrev===null ? null : pLast-pPrev, "", "antes");
+    if(c) setHTML("poechosChange", c);
+  }
+  const res = (bigId, pctId, chId, daily, cap)=>{
+    const [pr, la] = lastTwo(daily);
+    if(la===null || la===undefined) return;
+    set(bigId, fmtES(la,2)+" MMC");
+    set(pctId, "volumen guardado en la presa · "+fmtES(la/cap*100,1)+" % de su capacidad útil ("+fmtES(cap,1)+" MMC)");
+    const c = changeHTML(pr===null ? null : la-pr, "vs ayer", "ayer");
+    if(c) setHTML(chId, c);
+  };
+  res("sanLorenzoBig", "sanLorenzoPct", "sanLorenzoChange", DATA.sanLorenzoDaily, 195.6);
+  res("tinajonesBig", "tinajonesPct", "tinajonesChange", DATA.tinajonesDaily, 331.6);
+}
+/* Fecha del informe GORE en las tres líneas de la vista Ríos: se escribe
+   desde DATA.goreReportDate (que actualiza el control GORE en
+   data/rivers.json); el día de la semana se calcula desde la fecha. */
+function syncGoreDateLines(){
+  const gd = DATA.goreReportDate; if(!gd) return;
+  const m = String(gd).match(/(\d{1,2})\s+([a-z]{3})\s+(\d{4})/i); if(!m) return;
+  const months = {ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,set:8,oct:9,nov:10,dic:11};
+  const mo = months[m[2].toLowerCase()]; if(mo===undefined) return;
+  const dt = new Date(Date.UTC(+m[3], mo, +m[1], 12));
+  const wd = new Intl.DateTimeFormat("es-PE",{weekday:"long", timeZone:"America/Lima"}).format(dt);
+  const dstr = m[1]+" "+m[2].toLowerCase()+" "+m[3];
+  const rep = (id)=>{
+    const el = document.getElementById(id); if(!el) return;
+    el.textContent = el.textContent
+      .replace(/(lunes|martes|miércoles|jueves|viernes|sábado|domingo)\s+\d{1,2}\s+[a-z]{3}\s+\d{4}/i, wd+" "+dstr)
+      .replace(/\d{1,2}\s+[a-z]{3}\s+\d{4}/i, dstr);
+  };
+  rep("goreReportDate"); rep("chiraGoreSource"); rep("poechosGoreSource");
 }
 const fmtInt = v => (v===null||v===undefined) ? "sin dato" : fmtES(v, 0);
 function dengueCard(d,label){
@@ -2330,6 +2388,13 @@ function applyDataPayload(j){
   if(j.forecast_verify) DATA.forecast_verify = j.forecast_verify;
   if(j.dengue) DATA.dengue = j.dengue;
   if(j.rivers && j.rivers.length) DATA.rivers = j.rivers;
+  if(j.riversUpdated) DATA.riversUpdated = j.riversUpdated;
+  if(j.aliviadero!==undefined) DATA.aliviadero = j.aliviadero;
+  if(j.poechosDaily && j.poechosDaily.length) DATA.poechosDaily = j.poechosDaily;
+  if(j.sanLorenzoDaily && j.sanLorenzoDaily.length) DATA.sanLorenzoDaily = j.sanLorenzoDaily;
+  if(j.tinajonesDaily && j.tinajonesDaily.length) DATA.tinajonesDaily = j.tinajonesDaily;
+  if(j.poechosReleased && j.poechosReleased.length) DATA.poechosReleased = j.poechosReleased;
+  if(j.goreReportDate) DATA.goreReportDate = j.goreReportDate;
   if(j.senamhi && j.senamhi.stations) DATA.senamhi = j.senamhi;
   if(j.senamhi_now && j.senamhi_now.points) DATA.senamhi_now = j.senamhi_now;
   if(j.senamhi_avisos && j.senamhi_avisos.by_dept) DATA.senamhi_avisos = j.senamhi_avisos;
@@ -2347,6 +2412,10 @@ let hydratedFromCache = false;
 try{
   const cachedRaw = localStorage.getItem("meteopiura_data_v1");
   if(cachedRaw){ applyDataPayload(JSON.parse(cachedRaw)); hydratedFromCache = true; }
+}catch(e){}
+try{
+  const cachedRivers = localStorage.getItem("meteopiura_rivers_v1");
+  if(cachedRivers){ applyDataPayload(JSON.parse(cachedRivers)); }
 }catch(e){}
 loadPrefs();
 tickClock(); setInterval(tickClock, 30000);
@@ -2370,6 +2439,19 @@ fetch("https://raw.githubusercontent.com/renzo1001/meteopiura/main/data/data.jso
     : "Sin conexión: mostrando la foto guardada del " + (SNAPSHOT.updated||"").split(",")[0] + ".";
   showSync(msg, true);
 });
+/* Ríos y reservorios (data/rivers.json): los actualizan cada 2 h los
+   controles PHISIS/PECHP/GORE/reservorios con [CF-Pages-Skip], por eso se
+   leen de raw.githubusercontent como data.json y no de la copia desplegada
+   en Pages (que no se reconstruye con [CF-Pages-Skip]). Si falla, queda el
+   SNAPSHOT; la caché local guarda la última lectura válida. */
+const acR = new AbortController();
+const acRTimer = setTimeout(()=>acR.abort(), 8000);
+fetch("https://raw.githubusercontent.com/renzo1001/meteopiura/main/data/rivers.json", {cache:"no-store", signal:acR.signal}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
+  clearTimeout(acRTimer);
+  applyDataPayload(j);
+  try{ localStorage.setItem("meteopiura_rivers_v1", JSON.stringify(j)); }catch(e){}
+  renderAll(); showRadar("still");
+}).catch(()=>{ clearTimeout(acRTimer); });
 fetch("https://ecrmm.udep.edu.pe/api/latest").then(r=>r.json()).then(latest=>{
   const map = {piura:"piura",chavez:"chavez",paita:"paita",morropon:"morropon",negritos:"negritos",huancabamba:"huancabamba",bayovar:"bayovar"};
   Object.entries(map).forEach(([apiKey, key])=>{
