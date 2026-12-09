@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-09 04:34",
-  "updated": "9 dic 2026, 04:34 en Perú",
+  "generated_at_peru": "2026-12-09 04:47",
+  "updated": "9 dic 2026, 04:47 en Perú",
   "rain": {
     "piura": {
       "d30": 299.8,
       "d7": 102.0,
       "h24": 4.0,
-      "h6": 0.8,
+      "h6": 0.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -44,10 +44,10 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 117.0,
-      "d7": 42.6,
-      "h24": 9.2,
-      "h6": 0.8,
+      "d30": 117.2,
+      "d7": 42.8,
+      "h24": 9.4,
+      "h6": 1.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -74,33 +74,33 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.09,
+      "t": 25.21,
       "hum": 96.6,
-      "dew": 24.54,
+      "dew": 24.66,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:00"
+      "time": "04:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.33,
-      "hum": 97.7,
-      "dew": 25.97,
+      "t": 26.6,
+      "hum": 97.0,
+      "dew": 26.12,
       "wind": null,
       "rain": null,
-      "time": "04:00",
+      "time": "04:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.01,
-      "hum": 90.6,
-      "dew": 24.39,
-      "wind": 4.81,
+      "t": 25.21,
+      "hum": 91.8,
+      "dew": 23.81,
+      "wind": 7.21,
       "rain": 0.0,
-      "time": "04:10"
+      "time": "04:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.4,
-      "hum": 95.22,
-      "dew": 15.65,
-      "wind": 1.2,
+      "t": 16.34,
+      "hum": 95.86,
+      "dew": 15.69,
+      "wind": 0.0,
       "rain": 0.2,
-      "time": "04:00"
+      "time": "04:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2694,11 +2694,35 @@
       "gmin": 26.2
     }
   ],
+  "forecast_verify": {
+    "date_iso": "2026-12-09",
+    "period": "9 nov al 8 dic 2026",
+    "real_30d": 299.8,
+    "real_7d": 102.0,
+    "ecmwf_30d": 368.5,
+    "ecmwf_7d": 127.0,
+    "ecmwf_days": 23,
+    "gfs_30d": 56.6,
+    "gfs_7d": 24.8,
+    "gfs_days": 10,
+    "winner": "ecmwf",
+    "summary": "ECMWF quedó más cerca del pluviómetro UDEP (368,5 frente a 299,8 mm en 30 días, sobreestimó 68,7 mm), mientras GFS subestimó más (56,6 mm)."
+  },
+  "forecast_verify_history": {
+    "2026-12-10": {
+      "ecmwf_24h": 53.1,
+      "gfs_24h": 5.5
+    },
+    "2026-12-09": {
+      "udep_h24": 4.0
+    }
+  },
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
+    "forecast_verify": "ok (9 nov al 8 dic 2026, ganador: ECMWF)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
@@ -3326,6 +3350,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T09:25:29+00:00",
-  "radar_png_updated": "2026-12-09T09:39:04+00:00"
+  "radar_gif_updated": "2026-12-09T09:40:45+00:00",
+  "radar_png_updated": "2026-12-09T09:51:04+00:00"
 }
