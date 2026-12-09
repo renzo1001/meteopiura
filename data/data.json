@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-08 23:36",
-  "updated": "8 dic 2026, 23:36 en Perú",
+  "generated_at_peru": "2026-12-08 23:53",
+  "updated": "8 dic 2026, 23:53 en Perú",
   "rain": {
     "piura": {
       "d30": 299.6,
@@ -14,7 +14,7 @@
       "d30": 606.8,
       "d7": 124.2,
       "h24": 14.2,
-      "h6": 13.8,
+      "h6": 3.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.19,
-      "hum": 93.59,
-      "dew": 24.12,
-      "wind": 2.4,
-      "rain": 0.6,
-      "time": "23:10"
+      "t": 25.86,
+      "hum": 94.61,
+      "dew": 24.96,
+      "wind": 0.0,
+      "rain": 0.2,
+      "time": "23:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,12 +95,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 27.21,
-      "hum": 84.0,
-      "dew": 24.3,
-      "wind": 0.0,
+      "t": 27.01,
+      "hum": 84.5,
+      "dew": 24.21,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "23:20"
+      "time": "23:50"
     },
     "negritos": {
       "name": "Negritos",
@@ -2701,9 +2701,7 @@
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
+    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -3325,7 +3323,5 @@
         "gmin": 26.4
       }
     ]
-  },
-  "radar_gif_updated": "2026-12-09T04:35:42+00:00",
-  "radar_png_updated": "2026-12-09T04:41:54+00:00"
+  }
 }
