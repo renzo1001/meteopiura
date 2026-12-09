@@ -1,18 +1,18 @@
 {
-  "generated_at_peru": "2026-12-09 01:47",
-  "updated": "9 dic 2026, 01:47 en Perú",
+  "generated_at_peru": "2026-12-09 02:02",
+  "updated": "9 dic 2026, 02:02 en Perú",
   "rain": {
     "piura": {
-      "d30": 299.6,
-      "d7": 103.2,
-      "h24": 3.8,
-      "h6": 2.6,
+      "d30": 299.8,
+      "d7": 102.0,
+      "h24": 4.0,
+      "h6": 1.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
       "d30": 606.8,
-      "d7": 117.0,
+      "d7": 109.8,
       "h24": 14.2,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -44,10 +44,10 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 116.2,
+      "d30": 116.6,
       "d7": 43.2,
-      "h24": 8.4,
-      "h6": 0.0,
+      "h24": 8.8,
+      "h6": 0.4,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.67,
-      "hum": 96.36,
-      "dew": 26.08,
+      "t": 25.64,
+      "hum": 97.63,
+      "dew": 25.28,
       "wind": 0.0,
-      "rain": 0.0,
-      "time": "01:10"
+      "rain": 0.2,
+      "time": "01:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -79,13 +79,13 @@
       "dew": 24.72,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "01:00"
+      "time": "01:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
       "t": 27.31,
-      "hum": 94.7,
+      "hum": 95.6,
       "dew": 26.58,
       "wind": null,
       "rain": null,
@@ -95,32 +95,32 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.57,
-      "hum": 87.0,
-      "dew": 24.26,
-      "wind": 2.4,
+      "t": 26.5,
+      "hum": 87.6,
+      "dew": 24.3,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "01:20"
+      "time": "01:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.24,
-      "hum": 84.7,
-      "dew": 25.45,
-      "wind": 13.23,
+      "t": 27.98,
+      "hum": 84.27,
+      "dew": 25.11,
+      "wind": 15.63,
       "rain": 0.0,
-      "time": "01:20"
+      "time": "01:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.09,
-      "hum": 92.1,
-      "dew": 15.81,
+      "t": 16.81,
+      "hum": 93.58,
+      "dew": 15.79,
       "wind": 2.4,
-      "rain": 0.0,
-      "time": "01:00"
+      "rain": 0.4,
+      "time": "01:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -139,10 +139,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "t": 26,
       "dew": 25,
-      "obs": "2026-12-09T06:00:00.000Z",
-      "wind": "0° a 0 kt",
+      "obs": "2026-12-09T07:00:00.000Z",
+      "wind": "330° a 3 kt",
       "q": "Q1009"
     },
     {
@@ -173,9 +173,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 28,
-      "dew": 25,
-      "obs": "2026-12-09T06:00:00.000Z",
-      "wind": "180° a 10 kt",
+      "dew": 24,
+      "obs": "2026-12-09T07:00:00.000Z",
+      "wind": "160° a 9 kt",
       "q": "Q1008"
     }
   ],
@@ -2696,12 +2696,14 @@
   ],
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
-    "udep_rain": "ok (3 de 7 estaciones)",
-    "openmeteo": "ok (12 de 13 zonas)",
+    "udep_latest": "ok",
+    "udep_rain": "ok (5 de 7 estaciones)",
+    "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -2950,46 +2952,46 @@
     "huancabamba": [
       {
         "day": "2026-12-09",
-        "ecmwf": 4.0,
+        "ecmwf": 3.9,
         "gfs": 14.0,
-        "emax": 14.7,
+        "emax": 14.9,
         "emin": 8.8,
         "gmax": 14.7,
         "gmin": 7.7
       },
       {
         "day": "2026-12-10",
-        "ecmwf": 10.4,
+        "ecmwf": 21.9,
         "gfs": 13.9,
-        "emax": 15.1,
-        "emin": 8.4,
+        "emax": 14.1,
+        "emin": 8.7,
         "gmax": 13.9,
         "gmin": 8.6
       },
       {
         "day": "2026-12-11",
-        "ecmwf": 8.6,
+        "ecmwf": 15.7,
         "gfs": 22.9,
-        "emax": 15.7,
-        "emin": 8.1,
+        "emax": 15.2,
+        "emin": 8.3,
         "gmax": 13.8,
         "gmin": 8.4
       },
       {
         "day": "2026-12-12",
-        "ecmwf": 1.8,
+        "ecmwf": 6.2,
         "gfs": 0.9,
-        "emax": 15.8,
-        "emin": 7.5,
+        "emax": 15.1,
+        "emin": 8.2,
         "gmax": 15.0,
         "gmin": 7.8
       },
       {
         "day": "2026-12-13",
-        "ecmwf": 1.8,
+        "ecmwf": 2.1,
         "gfs": 5.2,
-        "emax": 16.2,
-        "emin": 7.8,
+        "emax": 16.3,
+        "emin": 8.1,
         "gmax": 16.1,
         "gmin": 6.7
       }
@@ -3323,5 +3325,7 @@
         "gmin": 26.0
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-09T06:52:57+00:00",
+  "radar_png_updated": "2026-12-09T07:05:59+00:00"
 }
