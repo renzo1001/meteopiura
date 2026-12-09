@@ -59,7 +59,7 @@
     </details>
     <h3>🌧️ Lluvia ahora (en vivo)</h3>
     <div class="grid" id="nowGrid"></div>
-    <p class="share-row" id="rainShareRow"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
+    <p class="share-row" id="rainShareRow"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p>
     <p class="source" id="rainNowSource" style="display:none">Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra el valor si está a menos de 10 km.</p>
     <h3>🌧️ Lluvia acumulada — totales diarios</h3>
     <div class="grid" id="rainGrid"></div>
@@ -131,10 +131,26 @@
     <p>Caudal y nivel medidos en cada río, no estimados por un modelo.</p>
     <div class="rmap-top-row">
       <p style="margin:0"><label><b>Departamento:</b> <select id="riverDept" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select></label></p>
-      <a class="rmap-jump-btn" href="#riverMapCard" onclick="scrollToRiverMap(event)">🗺️ Ver en mapa ↓</a>
+      <a class="rmap-jump-btn" href="#piuraRivers" onclick="scrollToRiverCards(event)">📈 Ver gráficos ↓</a>
     </div>
   </div>
-  <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez está en alerta alta (1.553,66 m³/s, 9 dic 03:00), por encima del umbral rojo; el río Piura en Tambogrande está en vigilancia (1.075,13 m³/s, 9 dic 02:00), por encima del umbral amarillo, y el puente Sánchez Cerro también está en vigilancia según el PECHP (1.224 m³/s, 9 dic 02:00), por encima del amarillo y subiendo.</b></p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche en Puchaca está en 2,54 m (8 dic 18:00), por debajo del umbral amarillo, y el Chancay-Lambayeque sigue bajo (68,06 m³/s en Cirato, 9 dic 02:00).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes está en vigilancia en El Tigre (719,56 m³/s, 9 dic 02:00), por encima del umbral amarillo, y sigue por debajo del amarillo en Cabo Inga (368,69 m³/s, 8 dic 18:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p></div>
+  <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez está en alerta alta (1.553,66 m³/s, 9 dic 03:00), por encima del umbral rojo; el río Piura en Tambogrande está en vigilancia (1.075,13 m³/s, 9 dic 02:00), por encima del umbral amarillo, y el puente Sánchez Cerro también está en vigilancia según el PECHP (1.224 m³/s, 9 dic 02:00), por encima del amarillo y subiendo.</b></p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche en Puchaca está en 2,54 m (8 dic 18:00), por debajo del umbral amarillo, y el Chancay-Lambayeque sigue bajo (68,06 m³/s en Cirato, 9 dic 02:00).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes está en vigilancia en El Tigre (719,56 m³/s, 9 dic 02:00), por encima del umbral amarillo, y sigue por debajo del amarillo en Cabo Inga (368,69 m³/s, 8 dic 18:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p></div>
+  <div class="card" id="riverMapCard">
+    <h2 id="riverMapTitle">🗺️ Mapa de ríos y canales — Piura</h2>
+    <p class="small" id="riverMapSubtitle" style="margin:0 0 6px">Todos los ríos (en celeste) y canales (línea punteada) monitoreados en el departamento. Toca cualquier pin para ver la variación, fecha, hora e ir directo a su gráfico abajo.</p>
+    <div class="rmap-filters" id="riverMapFilters"></div>
+    <div id="riverMap" class="rmap-canvas"><div class="rmap-loading">Cargando mapa interactivo…</div></div>
+    <div class="rmap-legend">
+      <span class="rmap-lg-item"><span class="rmap-lg-river"></span>Río</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-canal"></span>Canal</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#dc2626"></span>Rojo</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#ea580c"></span>Naranja</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#d97706"></span>Amarillo</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#16a34a"></span>Normal</span>
+      <span class="rmap-lg-item"><b>▲</b> subió · <b>▼</b> bajó · <b>►</b> igual</span>
+    </div>
+    <p class="source">Mapa base: Esri World Topo · Cauces: OpenStreetMap · Estaciones: PHISIS (SENAMHI), PECHP / COER y GORE Piura.</p>
+  </div>
   <div class="card" data-dept="piura">
     <h2>🌊 Río Piura — caudal en m³/s</h2>
     <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Cada tarjeta separa los datos por fuente y fecha: la última hora de PHISIS (SENAMHI), el informe diario del GORE y, en Chulucanas, Tambogrande y Sánchez Cerro, la última lectura del PECHP (vía COER Piura). En la ciudad, la estación de PHISIS se llama Puente Eguiguren, no Sánchez Cerro: el dato del PECHP sí se mide en el puente Sánchez Cerro.</p>
@@ -171,22 +187,6 @@
     <p>El río Tumbes, con datos por hora de PHISIS (SENAMHI). El río Zarumilla no tiene estación pública en PHISIS. Cabo Inga volvió a transmitir hoy (PHISIS la publica cada 4 horas).</p>
     <div class="river-grid" id="tumbRivers"></div>
     <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. El Tigre: 9 dic 2026, 04:00. Cabo Inga: 8 dic 2026, 18:00.</p>
-  </div>
-  <div class="card" id="riverMapCard">
-    <h2 id="riverMapTitle">🗺️ Mapa de ríos y canales — Piura</h2>
-    <p class="small" id="riverMapSubtitle" style="margin:0 0 6px">Todos los ríos (en celeste) y canales (línea punteada) monitoreados en el departamento. Toca cualquier pin para ver la variación, fecha, hora y volver a su gráfico.</p>
-    <div class="rmap-filters" id="riverMapFilters"></div>
-    <div id="riverMap" class="rmap-canvas"><div class="rmap-loading">Cargando mapa interactivo…</div></div>
-    <div class="rmap-legend">
-      <span class="rmap-lg-item"><span class="rmap-lg-river"></span>Río</span>
-      <span class="rmap-lg-item"><span class="rmap-lg-canal"></span>Canal</span>
-      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#dc2626"></span>Rojo</span>
-      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#ea580c"></span>Naranja</span>
-      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#d97706"></span>Amarillo</span>
-      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#16a34a"></span>Normal</span>
-      <span class="rmap-lg-item"><b>▲</b> subió · <b>▼</b> bajó · <b>►</b> igual</span>
-    </div>
-    <p class="source">Mapa base: Esri World Topo · Cauces: OpenStreetMap · Estaciones: PHISIS (SENAMHI), PECHP / COER y GORE Piura.</p>
   </div>
   <div class="card" data-dept="piura">
     <h2>🏞️ Presa Poechos — agua guardada</h2>
@@ -249,7 +249,7 @@
     <p>Casos acumulados en 2026, confirmados + probables. Se actualiza cada día laborable con la Sala Situacional del CDC-MINSA.</p>
     <h3>🦟 Tumbes, Piura y Lambayeque</h3>
     <div class="dengue-grid" id="dengueCompare"></div>
-    <p class="share-row"><a id="shareWaDengue" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
+    <p class="share-row"><a id="shareWaDengue" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p>
     <div class="dengue-grid" id="dengueGrid"></div>
   </div>
 
@@ -311,7 +311,7 @@
       <option value="sullana">Sullana</option>
       <option value="talara">Talara</option>
     </select></label></div>
-    <p class="share-row"><a id="shareWaPronostico" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener">Compartir en Facebook</a></p>
+    <p class="share-row"><a id="shareWaPronostico" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p>
     <p>Los modelos no siempre están de acuerdo en la lluvia: se muestran los dos, no se esconde la diferencia.</p>
     <div id="forecastCities"></div>
     <p class="zone-status" id="forecastStatus"></p>
@@ -1699,18 +1699,19 @@ function pickDefault(map, preferred){
   const keys = [...map.keys()].sort((a,b)=>a.localeCompare(b,"es"));
   return keys[0] || "";
 }
+function isJunkGeo(s){ return /^(nn|n\/n|s\/n|sin\s*nombre|null|undefined|-)$/i.test((s||"").trim()); }
 function fillRainProv(){
   /* Provincias de las estaciones que se ven en el departamento actual
      (UDEP solo en Piura + SENAMHI diaria + puntos en vivo). Si una
      provincia llega en dos formas (Morropon / Morropón), se muestra
-     la forma con tilde. */
+     la forma con tilde. Se descartan códigos basura del SENAMHI ("Nn"). */
   const hasAccent = s => /[\u00C0-\u017F]/.test(s);
   const map = new Map();
-  const add = loc => { const pr = provOf(loc); if(!pr) return; const k = normProv(pr); const cur = map.get(k); if(!cur || (!hasAccent(cur) && hasAccent(pr))) map.set(k, pr); };
+  const add = loc => { const pr = provOf(loc); if(!pr || isJunkGeo(pr)) return; const k = normProv(pr); const cur = map.get(k); if(!cur || (!hasAccent(cur) && hasAccent(pr))) map.set(k, pr); };
   if(RAIN_DEPT==="Piura") STATION_ORDER.filter(k=>DATA.rain[k]).forEach(k=>add(DATA.rain[k].loc));
-  (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).forEach(s=>add(s.loc));
+  (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT && !isJunkGeo(s.name)).forEach(s=>add(s.loc));
   ((DATA.senamhi_now||{}).points||[]).filter(p=>p.dept===RAIN_DEPT).forEach(p=>add((FORECAST_ZONES[p.zone]||{}).loc));
-  if(!RAIN_PROV || !map.has(RAIN_PROV)) RAIN_PROV = pickDefault(map, normProv(RAIN_DEPT));
+  if(!RAIN_PROV || isJunkGeo(RAIN_PROV) || !map.has(RAIN_PROV)) RAIN_PROV = pickDefault(map, normProv(RAIN_DEPT));
   document.getElementById("rainProv").innerHTML = [...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${k===RAIN_PROV?" selected":""}>${v}</option>`).join("");
 }
 function showRainProv(v){ RAIN_PROV = v; savePrefs(); renderRain(); }
@@ -1986,11 +1987,23 @@ let RIVER_GEO = null, RIVER_GEO_PROM = null, LEAFLET_PROM = null;
 let RIVER_MAP = null, RIVER_MAP_LAYERS = null, RIVER_MAP_FILTER = "all";
 let RIVER_MAP_STATE = { dept: "Piura", activeGroups: ["piura","chira","canal"] };
 
-function scrollToRiverMap(e){
+function scrollToRiverCards(e){
   if(e) e.preventDefault();
-  const card = document.getElementById("riverMapCard");
-  if(card){ card.scrollIntoView({behavior:"smooth", block:"start"}); }
-  maybeRenderRiverMap();
+  const firstCard = [...document.querySelectorAll("#view-rios .card[data-dept]")].find(c=>c.style.display!=="none");
+  if(firstCard){ firstCard.scrollIntoView({behavior:"smooth", block:"start"}); }
+}
+function toggleRiverMapDrag(btn){
+  if(!RIVER_MAP) return;
+  const enabled = RIVER_MAP.dragging.enabled();
+  if(enabled){
+    RIVER_MAP.dragging.disable();
+    btn.classList.remove("unlocked");
+    btn.textContent = "✋ Mover mapa";
+  } else {
+    RIVER_MAP.dragging.enable();
+    btn.classList.add("unlocked");
+    btn.textContent = "🔒 Fijar scroll";
+  }
 }
 function ensureLeaflet(){
   if(window.L) return Promise.resolve(window.L);
@@ -2149,7 +2162,8 @@ function renderRiverMap(){
 
   if(!RIVER_MAP){
     el.innerHTML = "";
-    RIVER_MAP = L.map(el, { zoomControl: false, scrollWheelZoom: false, tap: true, zoomSnap: 0.5 });
+    const startLocked = window.innerWidth <= 640;
+    RIVER_MAP = L.map(el, { zoomControl: false, scrollWheelZoom: false, dragging: !startLocked, tap: true, zoomSnap: 0.5 });
     L.control.zoom({ position: "bottomleft" }).addTo(RIVER_MAP);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
       attribution: "Esri · OSM",
@@ -2157,6 +2171,12 @@ function renderRiverMap(){
     }).addTo(RIVER_MAP);
     RIVER_MAP_LAYERS = L.layerGroup().addTo(RIVER_MAP);
     RIVER_MAP.on("zoomend", ()=> drawRiverMapMarkers(RIVER_MAP_STATE.dept, RIVER_MAP_STATE.activeGroups));
+    const dragBtn = document.createElement("button");
+    dragBtn.type = "button";
+    dragBtn.className = "rmap-drag-btn";
+    dragBtn.textContent = "✋ Mover mapa";
+    dragBtn.onclick = ev => { ev.stopPropagation(); toggleRiverMapDrag(dragBtn); };
+    el.appendChild(dragBtn);
   }
 
   RIVER_MAP.invalidateSize();
@@ -2261,7 +2281,7 @@ function drawRiverMapMarkers(dept, activeGroups){
       <div class="rmap-pop-meta">📅 ${info.whenShort} · <b>${info.src}</b></div>
       ${info.prevTxt ? `<div class="rmap-pop-meta">Dato anterior: ${info.prevTxt}</div>` : ""}
       ${extraSrc}
-      <button type="button" class="rmap-pop-btn" onclick="jumpFromMapToRiver('${safeName}')">📈 Ver gráfico de esta estación ↑</button>
+      <button type="button" class="rmap-pop-btn" onclick="jumpFromMapToRiver('${safeName}')">📈 Ver gráfico de esta estación ↓</button>
     </div>`;
 
     // Punto exacto en el río/canal
@@ -2395,7 +2415,11 @@ function applyDataPayload(j){
   if(j.tinajonesDaily && j.tinajonesDaily.length) DATA.tinajonesDaily = j.tinajonesDaily;
   if(j.poechosReleased && j.poechosReleased.length) DATA.poechosReleased = j.poechosReleased;
   if(j.goreReportDate) DATA.goreReportDate = j.goreReportDate;
-  if(j.senamhi && j.senamhi.stations) DATA.senamhi = j.senamhi;
+  if(j.senamhi && j.senamhi.stations){
+    DATA.senamhi = Object.assign({}, j.senamhi, {
+      stations: j.senamhi.stations.filter(s=>s && !isJunkGeo(s.name) && !isJunkGeo(provOf(s.loc)))
+    });
+  }
   if(j.senamhi_now && j.senamhi_now.points) DATA.senamhi_now = j.senamhi_now;
   if(j.senamhi_avisos && j.senamhi_avisos.by_dept) DATA.senamhi_avisos = j.senamhi_avisos;
   if(j.radar_gif_updated) { DATA.radar_gif_updated = j.radar_gif_updated; const im=document.getElementById("radarFastImg"); if(im) im.src="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif?v="+encodeURIComponent(j.radar_gif_updated); }
