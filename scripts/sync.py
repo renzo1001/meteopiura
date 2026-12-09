@@ -148,22 +148,30 @@ def sum_rain_history(station, preset):
 
 
 def rain_6h(station, now_ms):
-    """Suma los bloques de 10 min de las últimas 6 horas (preset 24h)."""
+    """Suma los bloques de 10 min de las últimas 6 horas (preset 24h).
+    Si la estación tiene datos en las últimas 24 h pero lleva >6 h sin
+    transmitir (p. ej. Bayóvar atrasada), devuelve None en vez de fallar
+    para no descartar sus acumulados de 24 h / 7 d / 30 d."""
     url = ("https://ecrmm.udep.edu.pe/api/historical"
            f"?id={station}&type=Rain&preset=24h")
     data = fetch_json(url)
     cutoff = now_ms - 6 * 3600 * 1000
     total = 0.0
     seen = 0
+    any_24h = 0
     for sensor in data.get("sensors", []):
         for point in sensor.get("data", []):
             ts = point.get("hour_ts")
             avg = point.get("avg")
-            if ts is not None and avg is not None and ts >= cutoff:
-                total += float(avg)
-                seen += 1
+            if avg is not None:
+                any_24h += 1
+                if ts is not None and ts >= cutoff:
+                    total += float(avg)
+                    seen += 1
+    if any_24h == 0:
+        raise ValueError(f"sin bloques de lluvia para {station}")
     if seen == 0:
-        raise ValueError(f"sin bloques de lluvia 6h para {station}")
+        return None
     return round(total, 1)
 
 
@@ -749,6 +757,64 @@ def update_forecast_verify(prev, out, now):
     return f"ok ({period}, ganador: {winner.upper()})"
 
 
+def fetch_senamhi_avisos():
+    """Lee avisos meteorológicos oficiales vigentes/emitidos del SENAMHI
+    para Piura, Tumbes y Lambayeque desde main.php?dp=<dept>&p=aviso-meteorologico
+    (variable JS AVMET_FILAS). Sin clave; solo avisos con estado 'v' (vigente)
+    o 'e' (emitido)."""
+    import re
+    lvl_map = {2: "y", 3: "o", 4: "r"}
+    lvl_name = {2: "Amarillo", 3: "Naranja", 4: "Rojo"}
+    depts = [("Piura", "piura"), ("Tumbes", "tumbes"), ("Lambayeque", "lambayeque")]
+    by_dept = {}
+    total_active = 0
+    for label, dp in depts:
+        url = f"https://www.senamhi.gob.pe/main.php?dp={dp}&p=aviso-meteorologico"
+        req = urllib.request.Request(url, headers={"User-Agent": SENAMHI_UA})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            html = resp.read().decode("utf-8", "replace")
+        m = re.search(r"var\s+AVMET_FILAS\s*=\s*(\[.*?\]);", html, re.S)
+        if not m:
+            raise ValueError(f"sin AVMET_FILAS para {dp}")
+        rows = json.loads(m.group(1))
+        items = []
+        for r in rows:
+            if not isinstance(r, list) or len(r) < 10:
+                continue
+            st = str(r[0] or "").strip().lower()
+            if st not in ("v", "e"):
+                continue
+            num_lvl = int(r[9]) if r[9] is not None else 0
+            k = lvl_map.get(num_lvl)
+            if not k:
+                continue
+            aid = str(r[1])
+            yr = int(r[2])
+            title = " ".join(str(r[3] or "").split())
+            nro = r[4]
+            items.append({
+                "status": "vigente" if st == "v" else "emitido",
+                "num": nro,
+                "title": title,
+                "start": r[6],
+                "end": r[7],
+                "level": k,
+                "level_label": lvl_name.get(num_lvl, ""),
+                "url": (f"https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente"
+                        f"&a={yr}&b={aid}&c=00&d=SENA&dp={dp}"),
+            })
+        items.sort(key=lambda x: ({"r": 3, "o": 2, "y": 1}.get(x["level"], 0),
+                                  1 if x["status"] == "vigente" else 0),
+                   reverse=True)
+        by_dept[label] = items
+        total_active += len(items)
+    return {
+        "source": "SENAMHI — Avisos Meteorológicos oficiales",
+        "by_dept": by_dept,
+        "count": total_active,
+    }
+
+
 def main():
     now = now_lima()
     now_ms = int(time.time() * 1000)
@@ -765,6 +831,7 @@ def main():
         "senamhi": prev.get("senamhi"),
         "senamhi_history": prev.get("senamhi_history", {}),
         "senamhi_now": prev.get("senamhi_now"),
+        "senamhi_avisos": prev.get("senamhi_avisos"),
         "forecast": prev.get("forecast", []),
         "forecast_verify": prev.get("forecast_verify"),
         "forecast_verify_history": prev.get("forecast_verify_history", {}),
@@ -1018,17 +1085,35 @@ def main():
                 from PIL import Image  # noqa: F401
             import io
             im = Image.open(io.BytesIO(gif_bytes))
-            frames = []
+            rgb_frames = []
             try:
                 while True:
-                    frames.append(im.copy().convert("RGB").resize((800, 640)))
+                    rgb_frames.append(
+                        im.convert("RGB").resize((560, 448), Image.BILINEAR)
+                    )
                     im.seek(im.tell() + 1)
             except EOFError:
                 pass
-            if frames:
+            if rgb_frames:
+                # Paleta compartida de 64 colores + 1 de cada 2 cuadros
+                # (conservando siempre el último) para reducir el GIF de ~6-7 MB
+                # a ~0,8-1 MB y evitar inflar el historial Git cada 15 min.
+                pal = rgb_frames[-1].quantize(
+                    colors=64,
+                    method=Image.Quantize.MEDIANCUT,
+                    dither=Image.Dither.NONE,
+                )
+                picked = rgb_frames[::2]
+                if picked[-1] is not rgb_frames[-1]:
+                    picked.append(rgb_frames[-1])
+                frames = [
+                    f.quantize(palette=pal, dither=Image.Dither.NONE)
+                    for f in picked
+                ]
                 buf = io.BytesIO()
                 frames[0].save(buf, format="GIF", save_all=True,
-                               append_images=frames[1:], duration=140, loop=0)
+                               append_images=frames[1:], duration=240,
+                               loop=0, optimize=True)
                 fast_path = os.path.join(ROOT, "assets", "radar-3h-rapido.gif")
                 new_bytes = buf.getvalue()
                 old_bytes = None
@@ -1105,6 +1190,14 @@ def main():
         status["senamhi_now"] = f"ok ({n_near} de {n_now} puntos con estación cercana)"
     except Exception as e:  # noqa: BLE001 - se conserva el último bueno
         status["senamhi_now"] = f"sin dato nuevo: {e}"
+
+    # ---- 7b) SENAMHI: avisos meteorológicos oficiales vigentes ----
+    try:
+        avisos = fetch_senamhi_avisos()
+        out["senamhi_avisos"] = avisos
+        status["senamhi_avisos"] = f"ok ({avisos['count']} avisos en norte)"
+    except Exception as e:  # noqa: BLE001 - se conserva el último bueno
+        status["senamhi_avisos"] = f"sin dato nuevo: {e}"
 
     # ---- 8) Carrera con la fusión SENAMHI de la VM ----
     # senamhi_vm_fetch.py fusiona el bloque SENAMHI desde la computadora
