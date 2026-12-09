@@ -263,18 +263,16 @@
       <option value="months2">Últimos 2 meses (SE 41–48 · 11 oct–3 dic)</option>
       <option value="year">Último año (acumulado 2026)</option>
     </select></label></p>
-    <details class="meta-details" id="dengueNationalDetails"><summary>🗺️ Mapa nacional y tabla de los 25 departamentos</summary>
     <table class="stack">
       <thead><tr><th>#</th><th>Departamento</th><th>Casos</th></tr></thead>
       <tbody id="dengueDeptTable"></tbody>
     </table>
     <h3>🗺️ Mapa del Perú por casos</h3>
     <p class="small">Toca un departamento para ver sus casos en el periodo elegido.</p>
-    <div id="dengueMap"><p class="small">Abre este bloque para cargar el mapa.</p></div>
+    <div id="dengueMap"><p class="small">Cargando mapa nacional…</p></div>
     <p id="dengueMapDetail" class="small"></p>
     <div id="dengueMapLegend" class="map-legend"></div>
     <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m., 4 dic 2026. Lima 15.947 incluye DIRIS Lima Norte 7.699, Lima Sur 3.648, Lima Centro 2.769, Lima Este 960 y Lima Región 871. Huancavelica y Tacna figuran con 0 casos en el mapa del CDC; no aparecen en la tabla de la Sala, que solo lista jurisdicciones con casos. La SE 48 va parcial (corte 4 dic 08:00) y las últimas semanas pueden subir con notificaciones tardías.</p>
-    </details>
   </div>
 
   <div class="card">
@@ -587,6 +585,8 @@ const STATION_ORDER = ["piura","chavez","paita","morropon","negritos","huancabam
    (JICA/ANA) lo ubica en Montero, Ayabaca (río Quiroz); una tabla SIAT
    2013 lista Paimas para una estación pluviométrica del mismo nombre. */
 const LOC = {
+  "E.H. Salitral": {d:"Salitral", p:"Morropón", rio:"Río Piura"},
+  "Salitral": {d:"Salitral", p:"Morropón", rio:"Río Piura"},
   "Chulucanas": {d:"Chulucanas", p:"Morropón", rio:"Río Piura"},
   "E.H. Tambogrande": {d:"Tambogrande", p:"Piura", rio:"Río Piura"},
   "E.H. Ñacara": {d:"Chulucanas", p:"Morropón", rio:"Río Piura"},
@@ -595,6 +595,8 @@ const LOC = {
   "E.H. Pte. Internacional": {d:"Suyo", p:"Ayabaca", rio:"Río Chira"},
   "Paraje Grande": {d:"Montero", p:"Ayabaca", rio:"Río Quiroz"},
   "Ciruelo": {d:"Suyo", p:"Ayabaca", rio:"Río Chira"},
+  "E.H. Alamor": {d:"Lancones", p:"Sullana", rio:"Río Alamor"},
+  "Alamor": {d:"Lancones", p:"Sullana", rio:"Río Alamor"},
   "E.H. La Ardilla": {d:"Lancones", p:"Sullana", rio:"Río Chira"},
   "Entrada a Poechos": {d:"Lancones", p:"Sullana", rio:"Río Chira"},
   "Río Chira (Sullana)": {d:"Sullana", p:"Sullana", rio:"Río Chira"},
@@ -947,8 +949,19 @@ function chartHTML(r){
   // valor más alto de la serie, si no hay umbral rojo), con las
   // líneas de alerta amarilla y roja. El área azul es el nivel del agua;
   // las líneas de umbral van POR ENCIMA del área.
-  const s = r.series || (r.pechp && r.pechp.series) || r.daily;
-  const isDaily = !r.series && !(r.pechp && r.pechp.series) && !!r.daily;
+  const fresh = typeof riverFreshest === "function" ? riverFreshest(r) : {primary:null};
+  const validPts = arr => (arr||[]).filter(p=>p && p[1]!==null && p[1]!==undefined && Number.isFinite(p[1]));
+  let s = null, isDaily = false, chartSrc = "";
+  const p = fresh.primary;
+  if(p && p.series && validPts(p.series).length >= 2){
+    s = p.series; isDaily = !!p.isDaily; chartSrc = p.src;
+  } else if(r.series && validPts(r.series).length >= 2){
+    s = r.series; isDaily = false; chartSrc = "PHISIS";
+  } else if(r.pechp && r.pechp.series && validPts(r.pechp.series).length >= 2){
+    s = r.pechp.series; isDaily = false; chartSrc = "PECHP";
+  } else if(r.daily && validPts(r.daily).length >= 2){
+    s = r.daily; isDaily = true; chartSrc = r.src==="phisis" ? "PHISIS" : "GORE";
+  }
   if(!s) return "";
   const pts = s.map(p=>({t:p[0], v:p[1]})).filter(p=>p.v!==null&&p.v!==undefined);
   if(pts.length < 2) return "";
@@ -1016,7 +1029,8 @@ function chartHTML(r){
     }
   });
   const what = u==="MMC" ? "del volumen guardado" : (isM ? "del nivel" : "del caudal");
-  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución ${what} en ${isDaily ? "los últimos 7 días" : "las últimas 24 horas"}">${grid}${xticks}${shapes}${tlines}</svg></div>`;
+  const srcNote = (p && chartSrc && chartSrc !== p.src) ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: ${chartSrc} (${isDaily ? "diario" : "últimas 24 h"}).</p>` : "";
+  return `<div class="chart-wrap">${srcNote}<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución ${what} en ${isDaily ? "los últimos 7 días" : "las últimas 24 horas"}">${grid}${xticks}${shapes}${tlines}</svg></div>`;
 }
 /* Fecha del informe diario GORE vigente, leída de la línea de fecha de
    la tarjeta del río Piura (la actualiza el control GORE con cada
@@ -1031,86 +1045,66 @@ function goreReportDate(){
 }
 function flowCard(r){
   const u = r.unit||"m³/s";
-  const hasPhisis = !!r.phisis;
-  const isPhisisSrc = r.src==="phisis";
   const legend = r.lines.length ? `<p class="flow-legend">${r.lines.map(l=>`<span class="chip ${l.k}">${l.l}</span>`).join(" ")}</p>` : "";
   const yellow = r.lines.find(l=>l.k==="y");
-  /* Dos sub-bloques separados (rediseño 7 dic 2026): "Última hora
-     (PHISIS)" e "Informe diario (GORE)", cada uno con su fecha. El
-     número grande es siempre la última hora de PHISIS cuando existe;
-     el dato diario del GORE va en su propio sub-bloque, no como
-     etiqueta debajo del grande. */
-  let phisisBlock = "";
-  if(hasPhisis){
-    phisisBlock = `<div class="flow-sub"><h4>Última hora (PHISIS)</h4>
-    <p class="flow-big">${fmtFlow(r.phisis.value)} <small>${u}</small></p>
-    <p class="small">${r.phisis.time} · PHISIS / SENAMHI${r.phisis.station?` (${r.phisis.station})`:""}</p></div>`;
-  } else if(isPhisisSrc){
-    phisisBlock = `<div class="flow-sub"><h4>Última hora (PHISIS)</h4>
-    <p class="flow-big">${fmtFlow(r.value)} <small>${u}</small></p>
-    <p class="small">${r.date||""}</p></div>`;
-  } else {
-    phisisBlock = `<div class="flow-sub"><h4>Última hora (PHISIS)</h4>
-    <p>PHISIS no publica datos por hora de este punto.</p></div>`;
-  }
-  let goreBlock = "";
-  if(!isPhisisSrc){
-    if(r.value===null||r.value===undefined){
-      goreBlock = `<div class="flow-sub"><h4>Informe diario (GORE)</h4>
-      <p>Sin dato en el informe de hoy.</p></div>`;
-    } else {
-      const d = (r.prev!==null&&r.prev!==undefined) ? r.value - r.prev : null;
-      const tr = d===null ? "" : (d===0 ? " · → igual que ayer" : ` · ${d>0?"↑":"↓"} ${fmtFlow(Math.abs(d))} ${u} vs ayer`);
-      const gd = goreReportDate();
-      goreBlock = `<div class="flow-sub"><h4>Informe diario (GORE)</h4>
-      <p><b>${fmtFlow(r.value)} ${u}</b>${tr}${gd?` · informe del ${gd}`:""}</p></div>`;
+  const { primary, all } = riverFreshest(r);
+  const gd = goreReportDate();
+  /* Muestra SIEMPRE en grande (.flow-big) la fuente más fresca de la estación
+     (PHISIS, PECHP o GORE diario según su fecha/hora real), y las demás fuentes
+     debajo en formato compacto, ordenadas de más reciente a más antigua. */
+  const renderSourceBlock = (item, isMain) => {
+    if(item.src === "PHISIS"){
+      const title = "Última hora (PHISIS)";
+      const sub = `${item.time} · PHISIS / SENAMHI${item.station?` (${item.station})`:""}`;
+      return isMain
+        ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small">${sub}</p></div>`
+        : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b></p><p class="small">${sub}</p></div>`;
     }
-  } else {
-    goreBlock = `<div class="flow-sub"><h4>Informe diario (GORE)</h4>
-    <p>Sin informe diario GORE para este río.</p></div>`;
-  }
-  /* Tercer sub-bloque (9 dic 2026): última lectura del PECHP
-     (Proyecto Especial Chira Piura), publicada por el COER Piura en
-     Facebook varias veces al día. Es la única medición en vivo en el
-     puente Sánchez Cerro: PHISIS no tiene estación en ese puente. El
-     color entre paréntesis es la clasificación del propio COER, que
-     usa sus umbrales; `note` aclara cuando difiere de los de la web. */
-  let pechpBlock = "";
-  if(r.pechp && Number.isFinite(r.pechp.value)){
-    const tr = r.pechp.trend==="up" ? "↑ subiendo" : r.pechp.trend==="down" ? "↓ bajando" : "→ igual";
-    const dot = {y:"🟡 amarillo", o:"🟠 naranja", r:"🔴 rojo", g:"🟢 normal"}[r.pechp.level] || "";
-    pechpBlock = `<div class="flow-sub"><h4>Última hora (PECHP)</h4>
-    <p><b>${fmtFlow(r.pechp.value)} ${u}</b> · ${tr}${dot?` · ${dot} (COER)`:""}</p>
-    <p class="small">${r.pechp.time} · Proyecto Especial Chira Piura (PECHP), vía COER Piura</p>${r.pechp.note?`<p class="small">${r.pechp.note}</p>`:""}</div>`;
-  }
+    if(item.src === "PECHP"){
+      const title = "Última hora (PECHP)";
+      const tr = item.trend==="up" ? "↑ subiendo" : item.trend==="down" ? "↓ bajando" : "→ igual";
+      const dot = {y:"🟡 amarillo", o:"🟠 naranja", r:"🔴 rojo", g:"🟢 normal"}[item.coerLevel] || "";
+      const meta = `${tr}${dot?` · ${dot} (COER)`:""}`;
+      const sub = `${item.time} · Proyecto Especial Chira Piura (PECHP), vía COER Piura`;
+      return isMain
+        ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small"><b>${meta}</b> · ${sub}</p>${item.note?`<p class="small">${item.note}</p>`:""}</div>`
+        : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b> · ${meta}</p><p class="small">${sub}</p>${item.note?`<p class="small">${item.note}</p>`:""}</div>`;
+    }
+    const title = "Informe diario (GORE)";
+    const d = (item.prev!==null&&item.prev!==undefined) ? item.v - item.prev : null;
+    const tr = d===null ? "" : (d===0 ? " · → igual que ayer" : ` · ${d>0?"↑":"↓"} ${fmtFlow(Math.abs(d))} ${u} vs ayer`);
+    const dateLine = gd ? `informe del ${gd}` : "informe diario GORE";
+    return isMain
+      ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small">${dateLine}${tr}</p></div>`
+      : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b>${tr}${gd?` · informe del ${gd}`:""}</p></div>`;
+  };
+  const blocksHTML = all.length
+    ? all.map((item, idx) => renderSourceBlock(item, idx === 0)).join("")
+    : `<div class="flow-sub"><h4>Último dato</h4><p>Sin dato publicado en el informe vigente.</p></div>`;
   const lv = riverLevel(r);
   const status = (yellow && lv==="g") ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
-  // Explicación dinámica Sullana vs La Ardilla: se calcula con los números del
-  // informe vigente, no queda fosilizada la interpretación de un día concreto.
+  // Explicación dinámica Sullana vs La Ardilla: se calcula con los números vigentes.
   let dynamic = "";
   if(r.name==="Río Chira (Sullana)"){
     const ard = DATA.rivers.find(x=>x.name==="E.H. La Ardilla");
+    const ardP = ard ? riverFreshest(ard).primary : null;
     const al = DATA.aliviadero;
-    if(ard && r.value>ard.value){
-      dynamic = al ? ` Hoy es mayor que en La Ardilla (${fmtFlow(ard.value)} m³/s) porque la presa está soltando agua por el aliviadero (${fmtFlow(al)} m³/s en este informe).`
-                    : ` Hoy es mayor que en La Ardilla (${fmtFlow(ard.value)} m³/s): la presa está soltando agua río abajo.`;
-    } else if(ard){
-      dynamic = ` Hoy no es mayor que en La Ardilla (${fmtFlow(ard.value)} m³/s): la presa no está soltando más agua de la que entra.`;
+    if(ardP && Number.isFinite(r.value) && r.value > ardP.v){
+      dynamic = al ? ` Hoy es mayor que en La Ardilla (${fmtFlow(ardP.v)} m³/s) porque la presa está soltando agua por el aliviadero (${fmtFlow(al)} m³/s en este informe).`
+                    : ` Hoy es mayor que en La Ardilla (${fmtFlow(ardP.v)} m³/s): la presa está soltando agua río abajo.`;
+    } else if(ardP && Number.isFinite(r.value)){
+      dynamic = ` Hoy no es mayor que en La Ardilla (${fmtFlow(ardP.v)} m³/s): la presa no está soltando más agua de la que entra.`;
     }
   }
   const badge = lv ? `<p><span class="tl-badge tl-${lv}">${TL_LEVELS[lv][0]} ${TL_LEVELS[lv][1]}</span></p>` : "";
-  const phTime = hasPhisis ? r.phisis.time : (isPhisisSrc ? r.date : null);
-  const phMs = parseEsDateTime(phTime);
-  const stale = (phMs && (Date.now()-phMs)/3600000 > 24) ? `<p class="small tl-stale">⚠️ Última lectura de hace más de 24 h.</p>` : "";
+  const stale = (primary && primary.ms && primary.src!=="GORE" && (Date.now()-primary.ms)/3600000 > 24) ? `<p class="small tl-stale">⚠️ Última lectura de hace más de 24 h.</p>` : "";
   const streak = frozenPhisisStreak(r);
-  const frozen = streak >= 6 ? `<p class="small tl-stale">⚠️ Lectura repetida durante ${streak} h seguidas en PHISIS (posible sensor congelado)${r.pechp?"; contrastar con PECHP / COER abajo":""}.</p>` : "";
+  const frozen = streak >= 6 ? `<p class="small tl-stale">⚠️ Lectura repetida durante ${streak} h seguidas en PHISIS (posible sensor congelado)${r.pechp?"; contrastar con PECHP / COER":""}.</p>` : "";
   const ch = chartHTML(r);
   const chartOrNote = ch || (r.pechp && Number.isFinite(r.pechp.value) ? `<p class="small flow-nochart">📉 Sin gráfico todavía: solo se cuenta con la última lectura del PECHP; el gráfico aparecerá al acumularse 2 o más mediciones.</p>` : "");
   return `<div class="flow-card" data-river="${r.name}"><h3>${r.name}</h3>
   ${locLine(r.name)}${badge}${stale}${frozen}
-  ${phisisBlock}
-  ${goreBlock}
-  ${pechpBlock}
+  ${blocksHTML}
   ${legend}${status}
   ${chartOrNote}
   <p class="flow-explain">${r.explain}${dynamic}</p></div>`;
@@ -1395,11 +1389,11 @@ function renderDengueDept(){
   updateShareDengue();
 }
 let dengueLastRows = null;
-/* El mapa solo se descarga cuando el usuario abre el bloque nacional:
-   no en la carga inicial (son ~140 KB que casi nadie abre). */
+/* El mapa nacional de dengue se muestra siempre al abrir la pestaña Dengue,
+   pero sigue con carga diferida (no descarga peru_departamentos.geojson en Lluvia). */
 function dengueMapOpen(){
-  const d = document.getElementById("dengueNationalDetails");
-  return !!(d && d.open);
+  const v = document.getElementById("view-dengue");
+  return !!(v && v.classList.contains("active"));
 }
 /* Comparativa directa Tumbes / Piura / Lambayeque, arriba del todo,
    con el departamento del filtro global destacado. */
@@ -1735,26 +1729,49 @@ function showRainDept(d){
    ajenos. La misma función la reutiliza flowCard para su badge. */
 const TL_LEVELS = {g:["🟢","Normal"], y:["🟡","Vigilancia"], o:["🟠","Peligro"], r:["🔴","Alerta alta"]};
 const TL_RANK = {g:0, y:1, o:2, r:3};
-/* Fuente que manda el nivel de la tarjeta: la de peor nivel entre sus
-   fuentes (PHISIS, GORE, PECHP), cada una contra las líneas de la
-   tarjeta; en empate, la lectura más reciente. Así el semáforo y la
-   insignia reflejan el peor dato vigente, no solo el de PHISIS. */
+/* Fuente más fresca de cada estación (por fecha/hora real entre PHISIS, PECHP y GORE).
+   Gobierna el número grande de la tarjeta, la barra de nivel, el gráfico, el pin del mapa
+   y el semáforo para que todas las vistas muestren exactamente la misma lectura vigente. */
+function riverFreshest(r){
+  const L=(r.lines||[]).filter(l=>"yor".includes(l.k));
+  const rank={g:0,y:1,o:2,r:3};
+  const lvl=v=>L.length ? L.reduce((a,l)=>v>=l.v?l.k:a,"g") : null;
+  const gd=goreReportDate();
+  const gm=String(gd||"").match(/(\d{1,2})\s+([a-z]{3})/i);
+  const gdShort=gm?gm[1]+" "+gm[2]:(gd||"diario");
+  const gdMs=parseEsDateTime((gd||"")+", 07:00") || 0;
+  const cands=[];
+  if(r.phisis && Number.isFinite(r.phisis.value)){
+    cands.push({src:"PHISIS", v:r.phisis.value, k:lvl(r.phisis.value), time:r.phisis.time, station:r.phisis.station||"", when:r.phisis.time+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.phisis.time), ms:parseEsDateTime(r.phisis.time)||0, series:r.series||null, isDaily:false});
+  } else if(r.src==="phisis" && Number.isFinite(r.value)){
+    const hasHourly = !!(r.series && r.series.length);
+    cands.push({src:"PHISIS", v:r.value, k:lvl(r.value), time:r.date||"", station:"", when:(r.date||"")+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.date), ms:parseEsDateTime(r.date)||0, series:hasHourly?r.series:(r.daily||null), isDaily:!hasHourly});
+  }
+  if(r.pechp && Number.isFinite(r.pechp.value)){
+    cands.push({src:"PECHP", v:r.pechp.value, k:lvl(r.pechp.value), time:r.pechp.time, trend:r.pechp.trend||"", coerLevel:r.pechp.level||"", note:r.pechp.note||"", when:r.pechp.time+" · PECHP / COER Piura", whenShort:shortDateTime(r.pechp.time), ms:parseEsDateTime(r.pechp.time)||0, series:r.pechp.series||null, isDaily:false});
+  }
+  if(r.src!=="phisis" && Number.isFinite(r.value)){
+    cands.push({src:"GORE", v:r.value, prev:r.prev, k:lvl(r.value), time:gd, when:"informe diario GORE del "+gd, whenShort:gdShort, ms:gdMs, series:r.daily||null, isDaily:true});
+  }
+  const phFrozen = frozenPhisisStreak(r) >= 6;
+  cands.sort((a,b)=>{
+    if((b.ms||0) !== (a.ms||0)) return (b.ms||0) - (a.ms||0);
+    // Empate exacto de hora: si PHISIS está congelado (≥6 h repetidas), priorizar PECHP
+    if(phFrozen){
+      if(a.src==="PECHP" && b.src==="PHISIS") return -1;
+      if(b.src==="PECHP" && a.src==="PHISIS") return 1;
+    }
+    const rb = rank[b.k]||0, ra = rank[a.k]||0;
+    if(rb !== ra) return rb - ra;
+    return (a.src==="PHISIS" ? -1 : 1);
+  });
+  return { primary: cands[0] || null, all: cands };
+}
 function riverDriving(r){
   const L=(r.lines||[]).filter(l=>"yor".includes(l.k));
   if(!L.length) return null;
-  const rank={g:0,y:1,o:2,r:3};
-  const lvl=v=>L.reduce((a,l)=>v>=l.v?l.k:a,"g");
-  const gd=goreReportDate();
-  const gm=String(gd||"").match(/(\d{1,2})\s+([a-z]{3})/i);
-  const gdShort=gm?gm[1]+" "+gm[2]:gd;
-  const cands=[];
-  if(r.phisis && Number.isFinite(r.phisis.value)) cands.push({k:lvl(r.phisis.value), v:r.phisis.value, when:r.phisis.time+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.phisis.time), src:"PHISIS", ms:parseEsDateTime(r.phisis.time)});
-  else if(r.src==="phisis" && Number.isFinite(r.value)) cands.push({k:lvl(r.value), v:r.value, when:(r.date||"")+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.date), src:"PHISIS", ms:parseEsDateTime(r.date)});
-  if(r.src!=="phisis" && Number.isFinite(r.value)) cands.push({k:lvl(r.value), v:r.value, when:"informe diario GORE del "+gd, whenShort:gdShort, src:"GORE", ms:null});
-  if(r.pechp && Number.isFinite(r.pechp.value)) cands.push({k:lvl(r.pechp.value), v:r.pechp.value, when:r.pechp.time+" · PECHP / COER Piura", whenShort:shortDateTime(r.pechp.time), src:"PECHP", ms:parseEsDateTime(r.pechp.time)});
-  if(!cands.length) return null;
-  cands.sort((a,b)=> (rank[b.k]-rank[a.k]) || ((b.ms||0)-(a.ms||0)));
-  return cands[0];
+  const p = riverFreshest(r).primary;
+  return p && p.k ? p : null;
 }
 function riverLevel(r){
   const d=riverDriving(r); return d?d.k:null;
@@ -1970,6 +1987,7 @@ function showView(v){
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
   window.scrollTo({top:0});
   if(v==="rios" && typeof maybeRenderRiverMap==="function") maybeRenderRiverMap();
+  if(v==="dengue" && dengueLastRows) renderDengueMap(dengueLastRows);
 }
 function showDept(d){
   /* El selector usa el nombre del departamento; las tarjetas y las
@@ -2035,25 +2053,15 @@ function ensureRiverGeo(){
 }
 function riverMapReading(r){
   const u = r.unit || "m³/s";
-  const drv = riverDriving(r);
-  const gd = goreReportDate();
-  const gm = String(gd||"").match(/(\d{1,2})\s+([a-z]{3})/i);
-  const gdShort = gm ? gm[1]+" "+gm[2] : (gd||"diario");
-  let k = "g", v = null, whenShort = "", src = "";
-  if(drv){
-    k = drv.k; v = drv.v; whenShort = drv.whenShort; src = drv.src;
-  } else if(r.pechp && Number.isFinite(r.pechp.value)){
-    v = r.pechp.value; whenShort = shortDateTime(r.pechp.time); src = "PECHP";
-  } else if(r.phisis && Number.isFinite(r.phisis.value)){
-    v = r.phisis.value; whenShort = shortDateTime(r.phisis.time); src = "PHISIS";
-  } else if(r.src==="phisis" && Number.isFinite(r.value)){
-    v = r.value; whenShort = shortDateTime(r.date); src = "PHISIS";
-  } else if(Number.isFinite(r.value)){
-    v = r.value; whenShort = gdShort; src = "GORE";
-  } else {
-    k = "n"; whenShort = "sin dato"; src = "GORE";
+  const { primary, all } = riverFreshest(r);
+  let k = "n", v = null, whenShort = "sin dato", src = "GORE";
+  if(primary){
+    k = primary.k || "g";
+    v = primary.v;
+    whenShort = primary.whenShort;
+    src = primary.src;
   }
-  // Tendencia comparando último dato válido contra el dato inmediatamente anterior
+  // Tendencia comparando último dato válido contra el dato inmediatamente anterior de la fuente más fresca
   let dir = "flat", prevTxt = "";
   const lastTwo = arr => {
     const pts = (arr||[]).filter(p=>p && p[1]!==null && p[1]!==undefined && Number.isFinite(p[1]));
@@ -2090,10 +2098,12 @@ function riverMapReading(r){
   }
   const sym = dir==="up" ? "▲" : (dir==="down" ? "▼" : "►");
   const dirTxt = dir==="up" ? "Subió" : (dir==="down" ? "Bajó" : "Sin cambio");
-  return {k, v, u, whenShort, src, dir, sym, dirTxt, prevTxt};
+  return {k, v, u, whenShort, src, dir, sym, dirTxt, prevTxt, others: all.slice(1)};
 }
 function shortStationLabel(name){
   const map = {
+    "E.H. Salitral":"Salitral",
+    "E.H. Alamor":"Alamor",
     "Pte. Simón Rodríguez":"Simón Rod.",
     "Pte. Sánchez Cerro":"Sánchez Cerro",
     "E.H. Tambogrande":"Tambogrande",
@@ -2285,7 +2295,7 @@ function drawRiverMapMarkers(dept, activeGroups){
     </div>`;
 
     // Punto exacto en el río/canal
-    const popOpts = { autoPanPaddingTopLeft: [16, 16], autoPanPaddingBottomRight: [16, 16] };
+    const popOpts = { maxWidth: 230, autoPan: true, autoPanPaddingTopLeft: [14, 14], autoPanPaddingBottomRight: [14, 14] };
     L.circleMarker(pos, {
       radius: info.k==="r" ? 7.5 : (info.k==="y"||info.k==="o" ? 6.5 : (r.group==="canal" ? 4.8 : 5.5)),
       color: "#ffffff", weight: 2,
