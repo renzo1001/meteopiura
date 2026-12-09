@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-09 05:26",
-  "updated": "9 dic 2026, 05:26 en Perú",
+  "generated_at_peru": "2026-12-09 05:39",
+  "updated": "9 dic 2026, 05:39 en Perú",
   "rain": {
     "piura": {
       "d30": 299.8,
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.21,
-      "hum": 96.7,
-      "dew": 24.68,
+      "t": 24.6,
+      "hum": 96.8,
+      "dew": 24.1,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "05:00"
+      "time": "05:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.92,
-      "hum": 96.9,
-      "dew": 26.42,
+      "t": 27.19,
+      "hum": 96.5,
+      "dew": 26.62,
       "wind": null,
       "rain": null,
-      "time": "05:00",
+      "time": "05:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
@@ -105,22 +105,22 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.3,
-      "hum": 95.36,
-      "dew": 24.54,
+      "t": 25.41,
+      "hum": 92.87,
+      "dew": 24.2,
       "wind": 16.83,
       "rain": 0.0,
-      "time": "04:50"
+      "time": "05:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
       "t": 16.31,
-      "hum": 95.34,
-      "dew": 15.59,
-      "wind": 1.2,
-      "rain": 0.4,
-      "time": "05:00"
+      "hum": 96.0,
+      "dew": 15.7,
+      "wind": 0.0,
+      "rain": 0.2,
+      "time": "05:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2595,14 +2595,14 @@
         "zone": "sechura",
         "name": "Sechura",
         "dept": "Piura",
-        "station": "Chusis",
-        "distance_km": 4.7,
-        "near": true,
-        "mm_h": 0.0,
-        "temp_c": 26.4,
-        "tmax_c": 27.6,
-        "tmin_c": 26.1,
-        "humidity_pct": 96.0,
+        "station": "Bernal",
+        "distance_km": 14.5,
+        "near": false,
+        "mm_h": null,
+        "temp_c": 26.7,
+        "tmax_c": 27.9,
+        "tmin_c": 26.4,
+        "humidity_pct": 92.0,
         "wind_kmh": null,
         "wind_dir": null,
         "time": "05:00",
@@ -2647,108 +2647,7 @@
       }
     ]
   },
-  "senamhi_avisos": {
-    "source": "SENAMHI — Avisos Meteorológicos oficiales",
-    "by_dept": {
-      "Piura": [
-        {
-          "status": "vigente",
-          "num": 506,
-          "title": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
-          "start": "2026-12-09",
-          "end": "2026-12-11",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29437&c=00&d=SENA&dp=piura"
-        },
-        {
-          "status": "vigente",
-          "num": 504,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29435&c=00&d=SENA&dp=piura"
-        },
-        {
-          "status": "vigente",
-          "num": 503,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29434&c=00&d=SENA&dp=piura"
-        }
-      ],
-      "Tumbes": [
-        {
-          "status": "vigente",
-          "num": 506,
-          "title": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
-          "start": "2026-12-09",
-          "end": "2026-12-11",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29437&c=00&d=SENA&dp=tumbes"
-        },
-        {
-          "status": "vigente",
-          "num": 504,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29435&c=00&d=SENA&dp=tumbes"
-        },
-        {
-          "status": "vigente",
-          "num": 503,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29434&c=00&d=SENA&dp=tumbes"
-        }
-      ],
-      "Lambayeque": [
-        {
-          "status": "vigente",
-          "num": 506,
-          "title": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
-          "start": "2026-12-09",
-          "end": "2026-12-11",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29437&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "vigente",
-          "num": 504,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29435&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "vigente",
-          "num": 503,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29434&c=00&d=SENA&dp=lambayeque"
-        }
-      ]
-    },
-    "count": 9
-  },
+  "senamhi_avisos": null,
   "forecast": [
     {
       "day": "2026-12-09",
@@ -2822,7 +2721,7 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
@@ -2830,8 +2729,8 @@
     "radar_gif": "ok",
     "radar_png": "ok",
     "radar_fast_gif": "regenerado (46 imágenes) y publicado",
-    "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
-    "senamhi_avisos": "ok (9 avisos en norte)"
+    "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
+    "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -3453,6 +3352,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T10:26:31+00:00",
-  "radar_png_updated": "2026-12-09T10:30:04+00:00"
+  "radar_gif_updated": "2026-12-09T10:41:46+00:00",
+  "radar_png_updated": "2026-12-09T10:43:34+00:00"
 }
