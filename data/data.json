@@ -2647,7 +2647,108 @@
       }
     ]
   },
-  "senamhi_avisos": null,
+  "senamhi_avisos": {
+    "source": "SENAMHI — Avisos Meteorológicos oficiales",
+    "by_dept": {
+      "Piura": [
+        {
+          "status": "vigente",
+          "num": 506,
+          "title": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
+          "start": "2026-12-09",
+          "end": "2026-12-11",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29437&c=00&d=SENA&dp=piura"
+        },
+        {
+          "status": "vigente",
+          "num": 504,
+          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29435&c=00&d=SENA&dp=piura"
+        },
+        {
+          "status": "vigente",
+          "num": 503,
+          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29434&c=00&d=SENA&dp=piura"
+        }
+      ],
+      "Tumbes": [
+        {
+          "status": "vigente",
+          "num": 506,
+          "title": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
+          "start": "2026-12-09",
+          "end": "2026-12-11",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29437&c=00&d=SENA&dp=tumbes"
+        },
+        {
+          "status": "vigente",
+          "num": 504,
+          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29435&c=00&d=SENA&dp=tumbes"
+        },
+        {
+          "status": "vigente",
+          "num": 503,
+          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29434&c=00&d=SENA&dp=tumbes"
+        }
+      ],
+      "Lambayeque": [
+        {
+          "status": "vigente",
+          "num": 506,
+          "title": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
+          "start": "2026-12-09",
+          "end": "2026-12-11",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29437&c=00&d=SENA&dp=lambayeque"
+        },
+        {
+          "status": "vigente",
+          "num": 504,
+          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29435&c=00&d=SENA&dp=lambayeque"
+        },
+        {
+          "status": "vigente",
+          "num": 503,
+          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29434&c=00&d=SENA&dp=lambayeque"
+        }
+      ]
+    },
+    "count": 9
+  },
   "forecast": [
     {
       "day": "2026-12-09",
@@ -2730,7 +2831,7 @@
     "radar_png": "ok",
     "radar_fast_gif": "regenerado (46 imágenes) y publicado",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
-    "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
+    "senamhi_avisos": "ok (9 avisos en norte)"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
