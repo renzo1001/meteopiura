@@ -1091,27 +1091,34 @@ def main():
             try:
                 while True:
                     rgb_frames.append(
-                        im.convert("RGB").resize((560, 448), Image.BILINEAR)
+                        im.convert("RGB").resize((960, 768), Image.BILINEAR)
                     )
                     im.seek(im.tell() + 1)
             except EOFError:
                 pass
             if rgb_frames:
-                # Paleta compartida de 64 colores + 1 de cada 2 cuadros
-                # (conservando siempre el último) para reducir el GIF de ~6-7 MB
-                # a ~0,8-1 MB y evitar inflar el historial Git cada 15 min.
+                # 960x768 px = tamaño del contenedor en escritorio (y Retina
+                # en móvil). Paleta compartida de 256 colores + 1 de cada 2
+                # cuadros (conservando siempre el último) para conservar los
+                # colores originales del radar; el GIF queda en ~1 MB frente
+                # a los ~6-7 MB del original, sin inflar el historial Git.
                 pal = rgb_frames[-1].quantize(
-                    colors=64,
+                    colors=256,
                     method=Image.Quantize.MEDIANCUT,
                     dither=Image.Dither.NONE,
                 )
                 picked = rgb_frames[::2]
                 if picked[-1] is not rgb_frames[-1]:
                     picked.append(rgb_frames[-1])
-                frames = [
-                    f.quantize(palette=pal, dither=Image.Dither.NONE)
-                    for f in picked
-                ]
+                frames = []
+                for f in picked:
+                    q = f.quantize(palette=pal, dither=Image.Dither.NONE)
+                    # El GIF de la UDEP trae transparencia (0,255,0) heredada
+                    # por convert("RGB") en info; Pillow 10.2 la espera como
+                    # índice entero y rompe al guardar (TypeError). El fondo
+                    # del radar es casi blanco y opaco, así que se quita.
+                    q.info.pop("transparency", None)
+                    frames.append(q)
                 buf = io.BytesIO()
                 frames[0].save(buf, format="GIF", save_all=True,
                                append_images=frames[1:], duration=240,
