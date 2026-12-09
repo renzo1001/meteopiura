@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-09 04:47",
-  "updated": "9 dic 2026, 04:47 en Perú",
+  "generated_at_peru": "2026-12-09 05:12",
+  "updated": "9 dic 2026, 05:12 en Perú",
   "rain": {
     "piura": {
       "d30": 299.8,
       "d7": 102.0,
       "h24": 4.0,
-      "h6": 0.4,
+      "h6": 0.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -44,10 +44,10 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 117.2,
-      "d7": 42.8,
-      "h24": 9.4,
-      "h6": 1.0,
+      "d30": 117.4,
+      "d7": 43.0,
+      "h24": 9.2,
+      "h6": 1.2,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -55,7 +55,7 @@
       "d30": 156.8,
       "d7": 66.8,
       "h24": 0.0,
-      "h6": 0.0,
+      "h6": null,
       "loc": "Sechura, Sechura",
       "name": "Bayóvar"
     }
@@ -64,63 +64,63 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.49,
-      "hum": 98.69,
-      "dew": 25.31,
-      "wind": 1.2,
+      "t": 25.17,
+      "hum": 98.54,
+      "dew": 24.96,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "04:10"
+      "time": "04:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
       "t": 25.21,
-      "hum": 96.6,
-      "dew": 24.66,
+      "hum": 96.7,
+      "dew": 24.68,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.6,
-      "hum": 97.0,
-      "dew": 26.12,
+      "t": 26.92,
+      "hum": 96.9,
+      "dew": 26.42,
       "wind": null,
       "rain": null,
-      "time": "04:30",
+      "time": "05:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.21,
-      "hum": 91.8,
-      "dew": 23.81,
-      "wind": 7.21,
+      "t": 24.94,
+      "hum": 92.9,
+      "dew": 23.75,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "04:40"
+      "time": "05:10"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.82,
-      "hum": 91.91,
-      "dew": 24.43,
-      "wind": 21.64,
+      "t": 25.3,
+      "hum": 95.36,
+      "dew": 24.54,
+      "wind": 16.83,
       "rain": 0.0,
-      "time": "04:20"
+      "time": "04:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.34,
-      "hum": 95.86,
-      "dew": 15.69,
-      "wind": 0.0,
-      "rain": 0.2,
-      "time": "04:30"
+      "t": 16.31,
+      "hum": 95.34,
+      "dew": 15.59,
+      "wind": 1.2,
+      "rain": 0.4,
+      "time": "05:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -141,8 +141,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-09T09:00:00.000Z",
-      "wind": "340° a 5 kt",
+      "obs": "2026-12-09T10:00:00.000Z",
+      "wind": "340° a 4 kt",
       "q": "Q1008"
     },
     {
@@ -174,9 +174,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-09T09:00:00.000Z",
-      "wind": "160° a 8 kt",
-      "q": "Q1007"
+      "obs": "2026-12-09T10:00:00.000Z",
+      "wind": "150° a 5 kt",
+      "q": "Q1008"
     }
   ],
   "senamhi": {
@@ -2647,6 +2647,7 @@
       }
     ]
   },
+  "senamhi_avisos": null,
   "forecast": [
     {
       "day": "2026-12-09",
@@ -2720,15 +2721,16 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
-    "forecast_verify": "ok (9 nov al 8 dic 2026, ganador: ECMWF)",
+    "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_gif": "regenerado (91 imágenes) y publicado",
-    "senamhi_now": "ok (6 de 13 puntos con estación cercana)"
+    "radar_fast_gif": "regenerado (46 imágenes) y publicado",
+    "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
+    "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -3350,6 +3352,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T09:40:45+00:00",
-  "radar_png_updated": "2026-12-09T09:51:04+00:00"
+  "radar_gif_updated": "2026-12-09T10:11:14+00:00",
+  "radar_png_updated": "2026-12-09T10:16:34+00:00"
 }
