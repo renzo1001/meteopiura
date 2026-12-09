@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-09 00:11",
-  "updated": "9 dic 2026, 00:11 en Perú",
+  "generated_at_peru": "2026-12-09 00:27",
+  "updated": "9 dic 2026, 00:27 en Perú",
   "rain": {
     "piura": {
       "d30": 299.6,
@@ -14,7 +14,7 @@
       "d30": 606.8,
       "d7": 121.2,
       "h24": 14.2,
-      "h6": 0.6,
+      "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.86,
-      "hum": 94.61,
-      "dew": 24.96,
+      "t": 26.24,
+      "hum": 95.19,
+      "dew": 25.45,
       "wind": 0.0,
-      "rain": 0.2,
-      "time": "23:40"
+      "rain": 0.0,
+      "time": "00:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -95,12 +95,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 27.01,
-      "hum": 84.5,
-      "dew": 24.21,
-      "wind": 2.4,
+      "t": 26.96,
+      "hum": 85.3,
+      "dew": 24.32,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "23:50"
+      "time": "00:20"
     },
     "negritos": {
       "name": "Negritos",
@@ -2698,7 +2698,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
-    "openmeteo": "ok (13 de 13 zonas)",
+    "openmeteo": "ok (12 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
@@ -3326,6 +3326,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-09T05:06:12+00:00",
-  "radar_png_updated": "2026-12-09T05:14:54+00:00"
+  "radar_gif_updated": "2026-12-09T05:21:27+00:00",
+  "radar_png_updated": "2026-12-09T05:32:54+00:00"
 }
