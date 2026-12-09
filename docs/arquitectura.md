@@ -43,19 +43,32 @@ Eliminados el 7 dic 2026 (la página no los leía): `data/rios.json`, `data/enso
 
 - **SNAPSHOT (incrustado, foto del 3 dic 2026)**: `rain`, `temp`, `metar`,
   `dengue` (`t`/`t1`/`t2` + tabla de 25 departamentos + series semanales),
-  `rivers` (21 entradas: Piura 3, Chira 9, Lambayeque 2, Tumbes 2, canales 5),
-  `forecast`, `senamhi`, `senamhi_now`, `aliviadero`, horas del radar.
-  Es el respaldo: la página pinta desde aquí si `data.json` no llega.
+  `rivers` (22 entradas: Piura 4, Chira 9, Lambayeque 2, Tumbes 2, canales 5),
+  `forecast`, `senamhi`, `senamhi_now`, `aliviadero`, `goreReportDate`,
+  horas del radar. Es el respaldo: la página pinta desde aquí si `data.json`
+  o `rivers.json` no llegan.
 - **`data/data.json` (vivo)**: lluvia, temperatura, METAR, pronóstico
   (`forecast`/`forecasts`), `senamhi`, `senamhi_now`, `updated`. Sin datos de
   ríos ni de dengue. Sin hora de lectura por estación UDEP para el acumulado
   de 24 h: la hora que se muestra para la lluvia UDEP es la hora de
   actualización de `data.json`.
-- **Ríos (inline en SNAPSHOT)**: cada entrada lleva `phisis` (valor y hora),
-  `series` (24 h), `daily`, `lines` (umbrales amarillo/naranja/rojo),
-  campos GORE (`valor`, `prev`, `aliviadero`) y textos de alerta por
-  departamento (`alert-dept`, uno por departamento). Los umbrales vigentes:
-  Tambogrande 760/1.100/1.600 y Ñacara 647/830/1.100 (PHISIS, 7 dic 2026).
+- **`data/rivers.json` (vivo, desde 9 dic 2026)**: ríos y reservorios
+  (`rivers`, `riversUpdated`, `aliviadero`, `poechosDaily`,
+  `sanLorenzoDaily`, `tinajonesDaily`, `poechosReleased`, `goreReportDate`).
+  Lo actualizan los controles PHISIS (2 h), PECHP (4 h), GORE (9×/día) y
+  reservorios (2×/día) con `[CF-Pages-Skip]`; la página lo lee en paralelo
+  con `data.json` desde `raw.githubusercontent.com`, por lo que nunca choca
+  con `sync.py` (15 min) ni con la VM SENAMHI (30 min). Una línea por entrada
+  de río y una por serie, para que el diff sea mínimo.
+- **Ríos (en `data/rivers.json`; SNAPSHOT solo como respaldo)**: cada entrada
+  lleva `phisis` (valor y hora), `series` (24 h), `daily`, `lines` (umbrales
+  amarillo/naranja/rojo), campos GORE (`value`, `prev`) y `pechp` (Chulucanas,
+  Tambogrande, Sánchez Cerro). Los umbrales vigentes: Tambogrande 760/1.100/
+  1.600 y Ñacara 647/830/1.100 (PHISIS, 7 dic 2026). Las frases de alerta por
+  departamento ya no son texto fijo: `syncRiverAlertsSummary()` las genera en
+  vivo desde `DATA.rivers`; los volúmenes grandes de las presas los escribe
+  `updateReservoirBigs()` desde los arrays diarios, y las líneas de fecha
+  GORE las sincroniza `syncGoreDateLines()` desde `goreReportDate`.
 - **LOC (diccionario centralizado, 36 entradas)**: distrito, provincia y río
   (cuando corresponde) de ríos, canales, presas, estaciones de lluvia,
   aeropuertos (SPUR/SPYL/SPME/SPHI) y estaciones diarias SENAMHI. Es
@@ -66,10 +79,14 @@ Eliminados el 7 dic 2026 (la página no los leía): `data/rios.json`, `data/enso
 
 1. Pintado instantáneo desde SNAPSHOT (`renderAll()` corre antes de
    cualquier descarga).
-2. Descarga de `data.json` desde `raw.githubusercontent.com` (`cache:
-   "no-store"`, `AbortController` de 8 s). Si llega: se fusiona (conserva el
-   bloque SENAMHI más reciente) y se vuelve a renderizar. Si falla o vence:
-   aviso visible «Sin conexión: mostrando la foto guardada del [fecha]».
+2. Descarga de `data.json` y de `data/rivers.json` en paralelo desde
+   `raw.githubusercontent.com` (`cache: "no-store"`, `AbortController` de
+   8 s cada una). Si llegan: se fusionan en `applyDataPayload()` (conserva el
+   bloque SENAMHI más reciente; `rivers.json` aporta `rivers`, `aliviadero`,
+   los diarios de presas y `goreReportDate`) y se vuelve a renderizar.
+   `rivers.json` también se guarda en caché local (`meteopiura_rivers_v1`).
+   Si fallan o vencen: aviso visible «Sin conexión: mostrando la foto
+   guardada del [fecha]».
 3. Al abrir la página se intenta además el dato en vivo de la UDEP
    (`api/latest`); si llega, re-renderiza Temperatura y Pronóstico.
 4. `renderNow()`: lluvia en vivo por SENAMHI (estación a <10 km); si el
@@ -112,9 +129,10 @@ Eliminados el 7 dic 2026 (la página no los leía): `data/rios.json`, `data/enso
 | Schedule GitHub (respaldo) | `7,22,37,52 * * * *`, guarda 17 min | `data/data.json` | `[CF-Pages-Skip]` |
 | Push de `scripts/sync.py` | al cambiar el script | dispara el workflow | — |
 | SENAMHI desde la computadora de Coco | cada 30 min | `data/data.json` (bloque diario e intensidades; el corredor de GitHub no llega a esos endpoints) | `[CF-Pages-Skip]` |
-| PHISIS (navegador en la nube) | cada 2 h | `index.html`: `phisis` (valor/hora) + `series` 24 h; frase `alert-dept` SOLO si cambia el nivel | sin skip |
-| GORE Piura (navegador en la nube) | varias veces al día | `index.html`: valores GORE, `prev`, `aliviadero` | sin skip |
-| Presas San Lorenzo/Tinajones | 2 veces al día | `index.html`: volúmenes (SENAMHI) | sin skip |
+| PHISIS (navegador en la nube) | cada 2 h | `data/rivers.json`: `phisis` (valor/hora) + `series` 24 h | `[CF-Pages-Skip]` |
+| PECHP / COER (navegador en la nube) | cada 4 h | `data/rivers.json`: `pechp` (valor/hora/tendencia/nivel) + `pechp.series` de Chulucanas | `[CF-Pages-Skip]` |
+| GORE Piura (navegador en la nube) | varias veces al día | `data/rivers.json`: valores GORE, `prev`, `aliviadero`, `goreReportDate`, `poechosDaily`, `poechosReleased` | `[CF-Pages-Skip]` |
+| Presas San Lorenzo/Tinajones | 2 veces al día | `data/rivers.json`: `sanLorenzoDaily` / `tinajonesDaily` (SENAMHI) | `[CF-Pages-Skip]` |
 | Dengue (manual) | cada día laborable | `index.html`: SNAPSHOT `dengue` | sin skip |
 | Radar UDEP (GIF/PNG) | con cada sync | `assets/` (imagen) | `[CF-Pages-Skip]` |
 | Estadísticas | 06:00 y 15:00 Perú | solo informe (Cloudflare Web Analytics) | — |
@@ -124,8 +142,10 @@ false`. El guardado de `data.json` hace `pull --rebase` antes del push.
 
 ## 7. Decisiones de la nueva estructura (7–8 dic 2026)
 
-1. CSS extraído a `css/styles.css`; el JavaScript NO se divide (el contrato
-   con los crons depende de editar `index.html` por coincidencia de texto).
+1. CSS extraído a `css/styles.css`; el JavaScript NO se divide (página de un
+   solo archivo, despliegue simple). Desde el 9 dic 2026 los crons ya no
+   editan `index.html`: los datos de ríos y reservorios viven en
+   `data/rivers.json` y la página los lee en paralelo (ver §3).
 2. Semáforo solo en la vista Lluvia, compacto (antes global).
 3. Etiqueta de la pestaña: «Pronóstico» (antes «5 días»). En móvil la barra
    es flex por ancho de contenido, no rejilla de 7 columnas iguales; a
@@ -144,10 +164,10 @@ false`. El guardado de `data.json` hace `pull --rebase` antes del push.
 
 - No dividir el JavaScript fuera de `index.html`; no mover las estructuras
   de datos (`SNAPSHOT`, ríos, dengue, `LOC`).
-- No alterar marcas ni textos que editan los 10 crons de ríos ni el flujo
-  de dengue: nombres de estación, `id`, campos `phisis`/`series`/`daily`/
-  `lines`, textos `alert-dept`, estructura `dengue` del SNAPSHOT. Los
-  cambios en esas zonas son aditivos.
+- No alterar marcas ni textos que leen los 13 crons de ríos y reservorios:
+  nombres de estación, `id`, campos `phisis`/`series`/`daily`/`lines` en
+  `data/rivers.json`, estructura `dengue` del SNAPSHOT. Los cambios en esas
+  zonas son aditivos.
 - Conservar todos los `id` que actualizan los scripts.
 - `[CF-Pages-Skip]` SOLO en commits automáticos de `data/` o `assets/`.
   Nunca en un commit que cambie `index.html` o `css/styles.css`: la web
