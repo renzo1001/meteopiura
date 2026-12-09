@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-08 23:04",
-  "updated": "8 dic 2026, 23:04 en Perú",
+  "generated_at_peru": "2026-12-08 23:22",
+  "updated": "8 dic 2026, 23:22 en Perú",
   "rain": {
     "piura": {
-      "d30": 299.4,
-      "d7": 103.2,
-      "h24": 3.6,
-      "h6": 2.6,
+      "d30": 299.6,
+      "d7": 103.4,
+      "h24": 3.8,
+      "h6": 2.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -65,21 +65,21 @@
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
       "t": 25.19,
-      "hum": 94.14,
-      "dew": 24.22,
-      "wind": 8.42,
-      "rain": 0.4,
-      "time": "22:40"
+      "hum": 93.59,
+      "dew": 24.12,
+      "wind": 2.4,
+      "rain": 0.6,
+      "time": "23:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.33,
-      "hum": 96.0,
-      "dew": 24.68,
+      "t": 25.31,
+      "hum": 96.1,
+      "dew": 24.67,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "22:30"
+      "time": "23:00"
     },
     "paita": {
       "name": "Paita",
@@ -115,12 +115,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.94,
-      "hum": 85.78,
-      "dew": 15.55,
-      "wind": 1.2,
+      "t": 17.19,
+      "hum": 89.05,
+      "dew": 15.39,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "22:30"
+      "time": "23:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2701,7 +2701,9 @@
     "openmeteo": "ok (13 de 13 zonas)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (90 imágenes) y publicado",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)"
   },
   "sources": {
@@ -3323,5 +3325,7 @@
         "gmin": 26.4
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-09T04:20:27+00:00",
+  "radar_png_updated": "2026-12-09T04:28:24+00:00"
 }
