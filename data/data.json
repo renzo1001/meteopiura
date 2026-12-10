@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-10 02:40",
-  "updated": "10 dic 2026, 02:40 en Perú",
+  "generated_at_peru": "2026-12-10 03:10",
+  "updated": "10 dic 2026, 03:10 en Perú",
   "rain": {
     "piura": {
       "d30": 304.2,
       "d7": 106.4,
       "h24": 4.4,
-      "h6": 3.2,
+      "h6": 3.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -64,63 +64,63 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.64,
-      "hum": 99.5,
-      "dew": 25.6,
+      "t": 25.52,
+      "hum": 99.6,
+      "dew": 25.48,
       "wind": 0.0,
-      "rain": 0.2,
-      "time": "02:10"
+      "rain": 0.0,
+      "time": "02:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.81,
+      "t": 23.95,
       "hum": 97.7,
-      "dew": 23.46,
+      "dew": 23.6,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "02:30"
+      "time": "03:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.28,
-      "hum": 96.5,
-      "dew": 26.71,
+      "t": 27.31,
+      "hum": 96.4,
+      "dew": 26.72,
       "wind": null,
       "rain": null,
-      "time": "02:30",
+      "time": "03:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.56,
-      "hum": 96.1,
-      "dew": 23.93,
-      "wind": 0.0,
+      "t": 24.58,
+      "hum": 96.2,
+      "dew": 23.97,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "02:20"
+      "time": "02:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
       "t": 26.29,
-      "hum": 93.9,
-      "dew": 25.26,
-      "wind": 2.4,
-      "rain": 0.2,
-      "time": "02:20"
+      "hum": 93.63,
+      "dew": 25.21,
+      "wind": 3.61,
+      "rain": 0.0,
+      "time": "02:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.24,
-      "hum": 83.6,
-      "dew": 14.45,
-      "wind": 3.61,
+      "t": 16.74,
+      "hum": 85.87,
+      "dew": 14.38,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "02:30"
+      "time": "03:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -141,9 +141,9 @@
       "label": "Lluvia · -RA",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-10T07:00:00.000Z",
-      "wind": "20° a 3 kt",
-      "q": "Q1009"
+      "obs": "2026-12-10T08:00:00.000Z",
+      "wind": "10° a 3 kt",
+      "q": "Q1008"
     },
     {
       "city": "Tumbes",
@@ -174,8 +174,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-10T07:00:00.000Z",
-      "wind": "170° a 10 kt",
+      "obs": "2026-12-10T08:00:00.000Z",
+      "wind": "180° a 8 kt",
       "q": "Q1008"
     }
   ],
@@ -2640,7 +2640,9 @@
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "regenerado (46 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
   },
@@ -3263,5 +3265,7 @@
         "gmin": 26.1
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-10T08:04:19+00:00",
+  "radar_png_updated": "2026-12-10T08:15:21+00:00"
 }
