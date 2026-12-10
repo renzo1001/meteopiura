@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-10 08:42",
-  "updated": "10 dic 2026, 08:42 en Perú",
+  "generated_at_peru": "2026-12-10 09:10",
+  "updated": "10 dic 2026, 09:10 en Perú",
   "rain": {
     "piura": {
       "d30": 304.2,
@@ -64,73 +64,73 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.95,
-      "hum": 94.67,
-      "dew": 26.06,
-      "wind": 0.0,
+      "t": 28.0,
+      "hum": 89.52,
+      "dew": 26.15,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "08:10"
+      "time": "08:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 26.21,
-      "hum": 98.2,
-      "dew": 25.94,
+      "t": 27.31,
+      "hum": 97.9,
+      "dew": 26.98,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.27,
-      "hum": 93.9,
-      "dew": 27.23,
+      "t": 29.09,
+      "hum": 91.1,
+      "dew": 27.52,
       "wind": null,
       "rain": null,
-      "time": "08:30",
+      "time": "09:00",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.7,
-      "hum": 95.3,
-      "dew": 25.92,
-      "wind": 0.0,
+      "t": 27.41,
+      "hum": 95.1,
+      "dew": 26.59,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.81,
-      "hum": 85.52,
-      "dew": 25.19,
-      "wind": 12.02,
+      "t": 28.22,
+      "hum": 85.78,
+      "dew": 25.64,
+      "wind": 13.23,
       "rain": 0.0,
-      "time": "08:20"
+      "time": "08:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 19.45,
-      "hum": 85.58,
-      "dew": 16.99,
-      "wind": 2.4,
+      "t": 20.24,
+      "hum": 76.29,
+      "dew": 15.95,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 25.79,
-      "hum": 91.78,
-      "dew": 24.39,
-      "wind": 8.42,
+      "t": 26.05,
+      "hum": 91.86,
+      "dew": 24.66,
+      "wind": 12.02,
       "rain": 0.0,
-      "time": "06:40"
+      "time": "08:50"
     }
   },
   "metar": [
@@ -139,43 +139,43 @@
       "code": "SPUR",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 27,
+      "t": 28,
       "dew": 25,
-      "obs": "2026-12-10T13:00:00.000Z",
-      "wind": "VRB° a 1 kt",
-      "q": "Q1010"
+      "obs": "2026-12-10T14:00:00.000Z",
+      "wind": "120° a 3 kt",
+      "q": "Q1011"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 28,
+      "emoji": "☀️",
+      "label": "Soleado · Sin lluvia",
+      "t": 29,
       "dew": 25,
-      "obs": "2026-12-10T13:00:00.000Z",
-      "wind": "170° a 3 kt",
-      "q": "Q1009"
+      "obs": "2026-12-10T14:00:00.000Z",
+      "wind": "0° a 0 kt",
+      "q": "Q1010"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "emoji": "☀️",
+      "label": "Soleado · Sin lluvia",
+      "t": 29,
       "dew": 25,
-      "obs": "2026-12-10T13:00:00.000Z",
-      "wind": "150° a 7 kt",
+      "obs": "2026-12-10T14:00:00.000Z",
+      "wind": "150° a 10 kt",
       "q": "Q1010"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 28,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 29,
       "dew": 23,
-      "obs": "2026-12-10T13:00:00.000Z",
-      "wind": "170° a 11 kt",
+      "obs": "2026-12-10T14:00:00.000Z",
+      "wind": "160° a 11 kt",
       "q": "Q1009"
     }
   ],
@@ -2809,6 +2809,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-10T13:39:48+00:00",
-  "radar_png_updated": "2026-12-10T13:48:24+00:00"
+  "radar_gif_updated": "2026-12-10T14:10:20+00:00",
+  "radar_png_updated": "2026-12-10T14:16:54+00:00"
 }
