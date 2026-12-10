@@ -867,8 +867,6 @@ def main():
                 "dew": s.get("puntoRocio"), "wind": s.get("viento"),
                 "rain": s.get("lluvia"), "time": when,
             }
-            if key == "paita":
-                temp[key]["note"] = "Temp. del agua 28,74 °C (foto 3 dic)"
         if temp:
             out["temp"] = temp
             status["udep_latest"] = "ok"
