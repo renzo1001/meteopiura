@@ -1,10 +1,10 @@
 {
-  "generated_at_peru": "2026-12-10 01:11",
-  "updated": "10 dic 2026, 01:11 en Perú",
+  "generated_at_peru": "2026-12-10 01:41",
+  "updated": "10 dic 2026, 01:41 en Perú",
   "rain": {
     "piura": {
-      "d30": 303.8,
-      "d7": 106.0,
+      "d30": 304.0,
+      "d7": 106.2,
       "h24": 4.2,
       "h6": 3.4,
       "loc": "Piura, Piura",
@@ -36,17 +36,17 @@
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 135.8,
-      "d7": 98.4,
-      "h24": 9.4,
-      "h6": 8.6,
+      "d30": 137.0,
+      "d7": 99.6,
+      "h24": 10.6,
+      "h6": 9.8,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
     "huancabamba": {
       "d30": 117.4,
       "d7": 42.6,
-      "h24": 1.0,
+      "h24": 0.8,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -64,63 +64,63 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.73,
-      "hum": 99.08,
+      "t": 25.71,
+      "hum": 99.22,
       "dew": 25.61,
       "wind": 0.0,
       "rain": 0.4,
-      "time": "00:40"
+      "time": "01:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.95,
+      "t": 23.91,
       "hum": 97.4,
-      "dew": 23.55,
+      "dew": 23.5,
       "wind": 0.0,
-      "rain": 0.6,
-      "time": "01:00"
+      "rain": 0.2,
+      "time": "01:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.36,
-      "hum": 96.2,
-      "dew": 26.73,
+      "t": 27.21,
+      "hum": 96.7,
+      "dew": 26.68,
       "wind": null,
       "rain": null,
-      "time": "01:00",
+      "time": "01:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.22,
+      "t": 24.44,
       "hum": 96.0,
-      "dew": 23.57,
+      "dew": 23.79,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "00:50"
+      "time": "01:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.31,
-      "hum": 94.1,
-      "dew": 25.32,
+      "t": 26.24,
+      "hum": 94.18,
+      "dew": 25.27,
       "wind": 9.62,
-      "rain": 1.0,
-      "time": "00:50"
+      "rain": 2.0,
+      "time": "01:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 15.82,
-      "hum": 89.99,
-      "dew": 14.2,
+      "t": 16.4,
+      "hum": 88.5,
+      "dew": 14.51,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "01:00"
+      "time": "01:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2561,29 +2561,29 @@
     {
       "day": "2026-12-10",
       "ecmwf": 26.7,
-      "gfs": 3.5,
+      "gfs": 6.3,
       "emax": 31.5,
       "emin": 24.6,
-      "gmax": 32.6,
-      "gmin": 26.9
+      "gmax": 32.5,
+      "gmin": 26.3
     },
     {
       "day": "2026-12-11",
       "ecmwf": 48.6,
-      "gfs": 15.0,
+      "gfs": 26.2,
       "emax": 31.8,
       "emin": 24.6,
-      "gmax": 29.1,
-      "gmin": 24.1
+      "gmax": 29.9,
+      "gmin": 25.5
     },
     {
       "day": "2026-12-12",
       "ecmwf": 39.4,
-      "gfs": 0.2,
+      "gfs": 0.0,
       "emax": 30.5,
       "emin": 25.1,
-      "gmax": 32.0,
-      "gmin": 26.2
+      "gmax": 31.7,
+      "gmin": 26.3
     },
     {
       "day": "2026-12-13",
@@ -2591,17 +2591,17 @@
       "gfs": 0.0,
       "emax": 31.9,
       "emin": 24.5,
-      "gmax": 32.1,
-      "gmin": 26.5
+      "gmax": 32.2,
+      "gmin": 26.2
     },
     {
       "day": "2026-12-14",
       "ecmwf": 17.2,
-      "gfs": 0.1,
+      "gfs": 0.0,
       "emax": 32.2,
       "emin": 24.8,
-      "gmax": 32.1,
-      "gmin": 26.3
+      "gmax": 33.1,
+      "gmin": 26.4
     }
   ],
   "forecast_verify": {
@@ -2636,7 +2636,7 @@
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (6 de 7 estaciones)",
-    "openmeteo": "ok (12 de 13 zonas)",
+    "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
@@ -2658,29 +2658,29 @@
       {
         "day": "2026-12-10",
         "ecmwf": 26.7,
-        "gfs": 3.5,
+        "gfs": 6.3,
         "emax": 31.5,
         "emin": 24.6,
-        "gmax": 32.6,
-        "gmin": 26.9
+        "gmax": 32.5,
+        "gmin": 26.3
       },
       {
         "day": "2026-12-11",
         "ecmwf": 48.6,
-        "gfs": 15.0,
+        "gfs": 26.2,
         "emax": 31.8,
         "emin": 24.6,
-        "gmax": 29.1,
-        "gmin": 24.1
+        "gmax": 29.9,
+        "gmin": 25.5
       },
       {
         "day": "2026-12-12",
         "ecmwf": 39.4,
-        "gfs": 0.2,
+        "gfs": 0.0,
         "emax": 30.5,
         "emin": 25.1,
-        "gmax": 32.0,
-        "gmin": 26.2
+        "gmax": 31.7,
+        "gmin": 26.3
       },
       {
         "day": "2026-12-13",
@@ -2688,17 +2688,17 @@
         "gfs": 0.0,
         "emax": 31.9,
         "emin": 24.5,
-        "gmax": 32.1,
-        "gmin": 26.5
+        "gmax": 32.2,
+        "gmin": 26.2
       },
       {
         "day": "2026-12-14",
         "ecmwf": 17.2,
-        "gfs": 0.1,
+        "gfs": 0.0,
         "emax": 32.2,
         "emin": 24.8,
-        "gmax": 32.1,
-        "gmin": 26.3
+        "gmax": 33.1,
+        "gmin": 26.4
       }
     ],
     "chavez": [
@@ -3266,6 +3266,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-10T06:02:04+00:00",
-  "radar_png_updated": "2026-12-10T06:15:20+00:00"
+  "radar_gif_updated": "2026-12-10T06:32:35+00:00",
+  "radar_png_updated": "2026-12-10T06:45:20+00:00"
 }
