@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-10 03:10",
-  "updated": "10 dic 2026, 03:10 en Perú",
+  "generated_at_peru": "2026-12-10 03:41",
+  "updated": "10 dic 2026, 03:41 en Perú",
   "rain": {
     "piura": {
       "d30": 304.2,
       "d7": 106.4,
       "h24": 4.4,
-      "h6": 3.0,
+      "h6": 2.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -14,7 +14,7 @@
       "d30": 615.0,
       "d7": 117.2,
       "h24": 8.2,
-      "h6": 5.6,
+      "h6": 5.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 117.4,
       "d7": 42.6,
-      "h24": 0.6,
+      "h24": 0.4,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -65,62 +65,62 @@
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
       "t": 25.52,
-      "hum": 99.6,
-      "dew": 25.48,
+      "hum": 99.64,
+      "dew": 25.49,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "02:40"
+      "time": "03:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.95,
-      "hum": 97.7,
-      "dew": 23.6,
+      "t": 24.15,
+      "hum": 97.8,
+      "dew": 23.81,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:00"
+      "time": "03:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.31,
-      "hum": 96.4,
-      "dew": 26.72,
+      "t": 27.19,
+      "hum": 96.7,
+      "dew": 26.65,
       "wind": null,
       "rain": null,
-      "time": "03:00",
+      "time": "03:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.58,
+      "t": 24.48,
       "hum": 96.2,
-      "dew": 23.97,
-      "wind": 1.2,
+      "dew": 23.87,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "02:50"
+      "time": "03:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.29,
-      "hum": 93.63,
-      "dew": 25.21,
-      "wind": 3.61,
+      "t": 26.16,
+      "hum": 93.65,
+      "dew": 25.09,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "02:50"
+      "time": "03:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.74,
-      "hum": 85.87,
-      "dew": 14.38,
-      "wind": 4.81,
+      "t": 16.44,
+      "hum": 88.71,
+      "dew": 14.59,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "03:00"
+      "time": "03:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -3266,6 +3266,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-10T08:04:19+00:00",
-  "radar_png_updated": "2026-12-10T08:15:21+00:00"
+  "radar_gif_updated": "2026-12-10T08:34:49+00:00",
+  "radar_png_updated": "2026-12-10T08:45:21+00:00"
 }
