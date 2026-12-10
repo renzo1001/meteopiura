@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-09 23:11",
-  "updated": "9 dic 2026, 23:11 en Perú",
+  "generated_at_peru": "2026-12-09 23:40",
+  "updated": "9 dic 2026, 23:40 en Perú",
   "rain": {
     "piura": {
-      "d30": 302.6,
-      "d7": 104.8,
-      "h24": 3.0,
-      "h6": 2.6,
+      "d30": 303.2,
+      "d7": 105.4,
+      "h24": 3.6,
+      "h6": 3.2,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 613.4,
-      "d7": 115.6,
-      "h24": 6.6,
-      "h6": 4.0,
+      "d30": 614.2,
+      "d7": 116.4,
+      "h24": 7.4,
+      "h6": 4.8,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -64,63 +64,63 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.73,
-      "hum": 97.19,
-      "dew": 25.29,
+      "t": 25.84,
+      "hum": 98.02,
+      "dew": 25.54,
       "wind": 0.0,
       "rain": 1.2,
-      "time": "22:40"
+      "time": "23:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.15,
-      "hum": 96.9,
-      "dew": 23.65,
+      "t": 23.95,
+      "hum": 97.0,
+      "dew": 23.48,
       "wind": 0.0,
-      "rain": 3.0,
-      "time": "23:00"
+      "rain": 2.8,
+      "time": "23:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.31,
-      "hum": 96.9,
-      "dew": 26.81,
+      "t": 27.19,
+      "hum": 97.2,
+      "dew": 26.74,
       "wind": null,
       "rain": null,
-      "time": "23:00",
+      "time": "23:30",
       "note": "Temp. del agua 28,74 °C (foto 3 dic)"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.27,
+      "t": 24.32,
       "hum": 95.4,
-      "dew": 23.52,
-      "wind": 6.01,
+      "dew": 23.56,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "23:00"
+      "time": "23:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.6,
-      "hum": 90.85,
-      "dew": 26.0,
-      "wind": 7.21,
-      "rain": 6.4,
-      "time": "22:50"
+      "t": 28.13,
+      "hum": 86.95,
+      "dew": 25.79,
+      "wind": 9.62,
+      "rain": 0.4,
+      "time": "23:20"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.1,
-      "hum": 88.73,
-      "dew": 14.26,
+      "t": 16.23,
+      "hum": 87.6,
+      "dew": 14.19,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "23:00"
+      "time": "23:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2217,16 +2217,16 @@
         "zone": "paita",
         "name": "Paita",
         "dept": "Piura",
-        "station": "El Chira",
-        "distance_km": 31.3,
+        "station": "San Miguel",
+        "distance_km": 41.1,
         "near": false,
         "mm_h": null,
-        "temp_c": 26.5,
-        "tmax_c": 32.0,
-        "tmin_c": 24.3,
+        "temp_c": 26.1,
+        "tmax_c": 32.7,
+        "tmin_c": 26.1,
         "humidity_pct": 92.0,
-        "wind_kmh": 1.4,
-        "wind_dir": "SSE",
+        "wind_kmh": null,
+        "wind_dir": null,
         "time": "23:00",
         "date": "9 dic 2026",
         "date_iso": "2026-12-09"
@@ -2624,7 +2624,7 @@
       "gfs_24h": 5.5
     },
     "2026-12-09": {
-      "udep_h24": 3.0
+      "udep_h24": 3.6
     }
   },
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
@@ -3261,6 +3261,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-10T04:15:15+00:00",
-  "radar_png_updated": "2026-12-10T04:18:19+00:00"
+  "radar_gif_updated": "2026-12-10T04:45:45+00:00",
+  "radar_png_updated": "2026-12-10T04:46:49+00:00"
 }
