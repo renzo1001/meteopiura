@@ -66,13 +66,83 @@ jobs:
       - name: Guardar data/data.json solo si cambió
         if: steps.guard.outputs.run == 'true'
         run: |
-          if git status --porcelain data/data.json | grep -q .; then
-            git config user.name "MeteoPiura bot"
-            git config user.email "bot@meteopiura.local"
+          git config user.name "MeteoPiura bot"
+          git config user.email "bot@meteopiura.local"
+          # Carrera workflow/VM (runs #645 y #648, 11 dic 2026): mientras
+          # este run sincroniza, el fetch SENAMHI de la VM puede publicar
+          # su propio data.json en main. El rebase entonces choca en el
+          # mismo archivo y el run muere sin publicar. En vez de fallar,
+          # se aborta el rebase, se parte del main actual y se fusiona
+          # el data.json generado encima, conservando de main los bloques
+          # SENAMHI más recientes (diario, ahora y avisos, que son los que
+          # escribe la VM). Hasta 4 intentos; cada uno re-fusiona sobre
+          # el main de ese momento, sin volver a llamar a ninguna API.
+          for attempt in 1 2 3 4; do
+            if ! git status --porcelain data/data.json | grep -q .; then
+              echo "Sin cambios en data/data.json"
+              exit 0
+            fi
+            cp data/data.json /tmp/generated-data.json
             git add data/data.json
             git commit -m "[CF-Pages-Skip] Actualizar datos $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git pull --rebase --autostash origin main
-            git push origin HEAD:main
-          else
-            echo "Sin cambios en data/data.json"
-          fi
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push rechazado (main se movió); re-fusiono, intento $attempt"
+            else
+              git rebase --abort || true
+              echo "Conflicto de rebase en data.json; re-fusiono, intento $attempt"
+            fi
+            git fetch origin main
+            git reset --hard origin/main
+            python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0, "scripts")
+          from sync import newest_senamhi_block, newest_senamhi_now
+          with open("/tmp/generated-data.json", encoding="utf-8") as f:
+              out = json.load(f)
+          with open("data/data.json", encoding="utf-8") as f:
+              repo = json.load(f)
+          status = out.get("status") or {}
+          repo_status = repo.get("status") or {}
+          # Bloque diario: el de main si es de un día más reciente, o del
+          # mismo día con más estaciones (la VM completa la cobertura
+          # durante el día).
+          sen, hist, st = newest_senamhi_block(
+              out.get("senamhi"), out.get("senamhi_history", {}),
+              status.get("senamhi"), repo)
+          repo_sen = repo.get("senamhi") or {}
+          if (repo_sen.get("date_iso")
+                  and repo_sen.get("date_iso") == (sen or {}).get("date_iso")
+                  and len(repo_sen.get("stations") or [])
+                  > len((sen or {}).get("stations") or [])):
+              sen = repo_sen
+              hist = repo.get("senamhi_history") or {}
+              st = repo_status.get("senamhi") or st
+          out["senamhi"] = sen
+          out["senamhi_history"] = hist
+          if st:
+              status["senamhi"] = st
+          # Lluvia de ahora: por zona, el punto más reciente de los dos.
+          merged_now, now_st, adopted = newest_senamhi_now(
+              out.get("senamhi_now"), repo.get("senamhi_now"))
+          if merged_now is not None:
+              out["senamhi_now"] = merged_now
+              if adopted and now_st:
+                  status["senamhi_now"] = now_st
+          # Avisos: el corredor no llega a senamhi.gob.pe y conserva los
+          # del checkout viejo; los de main (VM) son al menos tan nuevos.
+          if repo.get("senamhi_avisos") is not None:
+              out["senamhi_avisos"] = repo["senamhi_avisos"]
+              if repo_status.get("senamhi_avisos"):
+                  status["senamhi_avisos"] = repo_status["senamhi_avisos"]
+          out["status"] = status
+          with open("data/data.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("Fusionado sobre main actual sin perder bloques SENAMHI")
+          PY
+          done
+          echo "No se pudo publicar data.json tras 4 intentos"
+          exit 1
