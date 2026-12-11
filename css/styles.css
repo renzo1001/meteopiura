@@ -72,7 +72,7 @@ nav.tabs button.active{background:#e8eefc;font-weight:700}
 }
 .card a{overflow-wrap:anywhere}
 .chart-wrap{margin-top:8px}
-.radar img{width:100%;height:auto;border-radius:10px;display:block}
+.radar img,.radar video{width:100%;height:auto;border-radius:10px;display:block}
 .radar-btns{display:flex;gap:8px;margin-bottom:8px}
 .radar-btns button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 12px;cursor:pointer}
 .radar-btns button.active{background:var(--navy);color:#fff}
@@ -116,7 +116,7 @@ main{padding-top:14px;overflow-x:clip}
 .zone-select,#riverDept,#tempDept,#dengueWindow{font:inherit;font-weight:600;padding:12px 14px;border-radius:14px;border:1.5px solid #b8c7da;background:#fff;color:var(--ink);max-width:100%}
 #riverDept,#dengueWindow{margin-top:6px;width:100%;max-width:440px}
 .radar-btns button{min-height:44px;font:inherit;font-size:.9rem;font-weight:600;padding:8px 16px}
-.radar img,iframe{box-shadow:0 0 0 1px var(--line);border-radius:14px!important}
+.radar img,.radar video,iframe{box-shadow:0 0 0 1px var(--line);border-radius:14px!important}
 .note{border-radius:14px}
 
 /* Lluvia */
