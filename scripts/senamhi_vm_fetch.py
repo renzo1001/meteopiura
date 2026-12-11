@@ -22,7 +22,12 @@ del repo, si el mismo día trae más estaciones que el bloque del repo
 14 estaciones y llegó a 59), si algún punto de ahora es más reciente o
 si los avisos cambiaron (idempotente); ante un fallo de la API no se
 escribe nada de esa parte y se sale con código distinto de 0 solo si
-fallaron las tres. Nunca inventa valores.
+fallaron las tres. Nunca inventa valores. Además registra cada lectura
+de intensidad (mm/h) de los puntos con estación cercana en
+data/intensity.json (archivo aparte que solo escribe esta VM, dedupe
+por estación+fecha+hora, recorte a 90 días) para la mini tabla «top 5
+de horas más intensas» de Lluvia ahora: la API no guarda historial de
+intensidad, el registro empieza el 11 dic 2026.
 Uso: python3 scripts/senamhi_vm_fetch.py
 """
 import base64
@@ -39,6 +44,10 @@ import sync  # noqa: E402  (fetch_senamhi_rain, fetch_senamhi_now y helpers)
 
 GH_PY = "/home/hatch/workspace/custom-connectors/custom.github/bin/gh.py"
 REPO_PATH = "data/data.json"
+INTENSITY_PATH = "data/intensity.json"
+INTENSITY_SOURCE = ("SENAMHI — API Observatorio, clima actual "
+                    "(registro propio)")
+INTENSITY_KEEP_DAYS = 90
 LOG_PATH = ("/home/hatch/workspace/goals/meteopiura-primera-actualizaci-n-autom-tica"
             "/hidden_files/auto-sync-hourly-log.md")
 MAX_PUT_ATTEMPTS = 3
@@ -160,6 +169,102 @@ def merge_senamhi_now(data, now_data):
     return True
 
 
+def serialize_intensity(reg):
+    """Texto de data/intensity.json: una línea por estación, lecturas
+    compactas en una sola línea (mismo criterio que data/rivers.json,
+    para que el diff sea mínimo)."""
+    lines = ["{",
+             f'"since":{json.dumps(reg["since"])},',
+             f'"source":{json.dumps(reg["source"], ensure_ascii=False)},',
+             '"stations":{']
+    items = []
+    for name, readings in reg["stations"].items():
+        items.append(f"{json.dumps(name, ensure_ascii=False)}:"
+                     f"{json.dumps(readings, separators=(',', ':'))}")
+    lines.append(",\n".join(items))
+    lines.append("}")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def record_intensity(now_data):
+    """Registra las lecturas de intensidad (mm/h) de los puntos con
+    estación cercana en data/intensity.json, para la mini tabla «top 5
+    de horas más intensas» de las tarjetas de Lluvia ahora (aprobado
+    por Renzo el 11 dic 2026). La API del SENAMHI no guarda historial
+    de intensidad: el registro se construye desde el 11 dic 2026 con
+    lo que este control ya lee cada 30 min. Archivo aparte que SOLO
+    escribe esta VM (el workflow de GitHub escribe data.json y ya hubo
+    carreras de rebase). Dedupe por estación+fecha+hora, incluidas las
+    lecturas de 0,0 («no llovió», no «sin dato»); recorte a 90 días.
+    Si algo falla se anota en el registro y se sigue: nunca rompe el
+    resto del script."""
+    try:
+        readings = []
+        for p in (now_data.get("points") or []):
+            if not p.get("near") or p.get("mm_h") is None:
+                continue
+            station = p.get("station")
+            date_iso = p.get("date_iso")
+            time = str(p.get("time") or "")
+            if not station or not date_iso or len(time) != 5 or time[2] != ":":
+                continue
+            readings.append((station, f"{date_iso} {time}", p["mm_h"]))
+        if not readings:
+            return
+        for attempt in range(1, 3):
+            created = False
+            try:
+                reg = gh_get(INTENSITY_PATH)
+            except Exception as e:
+                if "404" not in str(e):
+                    raise
+                reg = {"since": sync.now_lima().date().isoformat(),
+                       "source": INTENSITY_SOURCE, "stations": {}}
+                created = True
+            stations = reg.setdefault("stations", {})
+            added = 0
+            for station, ts, mm_h in readings:
+                lst = stations.setdefault(station, [])
+                if ts not in {r[0] for r in lst}:
+                    lst.append([ts, mm_h])
+                    added += 1
+            cutoff = (sync.now_lima().date()
+                      - timedelta(days=INTENSITY_KEEP_DAYS)).isoformat()
+            trimmed = 0
+            for station, lst in stations.items():
+                kept = [r for r in lst if str(r[0])[:10] >= cutoff]
+                trimmed += len(lst) - len(kept)
+                stations[station] = sorted(kept, key=lambda r: r[0])
+            if not added and not trimmed and not created:
+                return
+            tmp = tempfile.mkstemp(prefix="intensity_", suffix=".json")[1]
+            try:
+                with open(tmp, "w", encoding="utf-8") as f:
+                    f.write(serialize_intensity(reg))
+                rc, out, err = gh_put(
+                    INTENSITY_PATH, tmp,
+                    "[CF-Pages-Skip] Registrar intensidad de lluvia")
+            finally:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+            if rc == 0:
+                log_line(f"intensidad: {added} lectura(s) nueva(s)"
+                         + (f", {trimmed} recortada(s) por antigüedad"
+                            if trimmed else "")
+                         + " en data/intensity.json.")
+                return
+            if "409" in (out + err) and attempt == 1:
+                continue  # re-descargar y re-fusionar una vez
+            log_line(f"ERROR al registrar intensidad (gh.py put rc={rc}): "
+                     f"{(err or out).strip()[-300:]}; se sigue sin registro.")
+            return
+    except Exception as e:
+        log_line(f"ERROR al registrar intensidad: {e}; se sigue sin registro.")
+
+
 def summarize(data, sen):
     summary = {}
     if sen:
@@ -219,6 +324,11 @@ def main():
     except Exception as e:
         log_line(f"ERROR: el clima actual del SENAMHI falló desde esta VM: {e}; "
                  "se sigue solo con el bloque diario.")
+    # Registro propio de intensidad (data/intensity.json) para el top 5
+    # de horas más intensas: independiente del flujo de data.json, para
+    # que se registre aunque data.json no cambie en esta ejecución.
+    if now_data is not None:
+        record_intensity(now_data)
 
     # ---- 2c) avisos oficiales del SENAMHI desde esta VM ----
     # GitHub Actions no llega a senamhi.gob.pe (timeout) y senamhi_avisos
