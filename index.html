@@ -165,10 +165,12 @@
     <p class="source" id="chiraGoreSource">Fuente: GORE Piura, datosh. Informe del jueves 10 dic 2026, hora no publicada por el GORE. En el mapa quedaron en blanco E.H. El Papayo y Canal Principal: “sin dato”.</p>
   </div>
   <div class="card" data-dept="piura">
-    <h2>💧 Canales — caudal en m³/s</h2>
-    <p>Canales que sacan agua del río para riego y para las ciudades. Son caudales pequeños comparados con el río, por eso su balde usa otra escala (0–60 m³/s).</p>
-    <div class="river-grid" id="canalRivers"></div>
-    <p class="source">Fuente: GORE Piura, datosh, 10 dic 2026.</p>
+    <details class="canal-details">
+      <summary><h2>💧 Canales — caudal en m³/s</h2></summary>
+      <p>Canales que sacan agua del río para riego y para las ciudades. Son caudales pequeños comparados con el río, por eso su balde usa otra escala (0–60 m³/s).</p>
+      <div class="river-grid" id="canalRivers"></div>
+      <p class="source">Fuente: GORE Piura, datosh, 10 dic 2026.</p>
+    </details>
   </div>
   <div class="card" data-dept="lamb" style="display:none">
     <h2>🌊 Río Chancay-Lambayeque — caudal en m³/s</h2>
@@ -2183,6 +2185,8 @@ function shortStationLabel(name){
 function jumpFromMapToRiver(name){
   const card = [...document.querySelectorAll("#view-rios .flow-card")].find(c=>c.dataset.river===name);
   if(!card) return;
+  const det = card.closest("details");
+  if(det && !det.open) det.open = true;
   card.scrollIntoView({behavior:"smooth", block:"center"});
   card.classList.remove("jump-flash");
   void card.offsetWidth;
