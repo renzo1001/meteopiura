@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-11 10:40",
-  "updated": "11 dic 2026, 10:40 en Perú",
+  "generated_at_peru": "2026-12-11 11:10",
+  "updated": "11 dic 2026, 11:10 en Perú",
   "rain": {
     "piura": {
       "d30": 415.0,
       "d7": 217.2,
       "h24": 104.2,
-      "h6": 2.0,
+      "h6": 1.0,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -14,7 +14,7 @@
       "d30": 654.0,
       "d7": 156.2,
       "h24": 39.0,
-      "h6": 1.6,
+      "h6": 1.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -39,7 +39,7 @@
       "d30": 160.4,
       "d7": 122.6,
       "h24": 23.2,
-      "h6": 2.2,
+      "h6": 1.2,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,84 +64,84 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.83,
-      "hum": 87.6,
-      "dew": 25.62,
-      "wind": 0.0,
+      "t": 29.93,
+      "hum": 80.15,
+      "dew": 26.17,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "10:10"
+      "time": "10:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 30.44,
-      "hum": 84.2,
-      "dew": 27.51,
+      "t": 30.92,
+      "hum": 78.9,
+      "dew": 26.87,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.74,
-      "hum": 89.6,
-      "dew": 26.9,
+      "t": 29.51,
+      "hum": 86.5,
+      "dew": 27.06,
       "wind": null,
       "rain": null,
-      "time": "10:30"
+      "time": "11:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.32,
-      "hum": 90.1,
-      "dew": 28.55,
-      "wind": 3.61,
+      "t": 30.52,
+      "hum": 82.1,
+      "dew": 27.15,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
       "t": 27.36,
-      "hum": 89.15,
-      "dew": 25.45,
-      "wind": 13.23,
+      "hum": 87.52,
+      "dew": 25.14,
+      "wind": 15.63,
       "rain": 0.0,
-      "time": "10:20"
+      "time": "10:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 21.48,
-      "hum": 70.1,
-      "dew": 15.83,
-      "wind": 3.61,
+      "t": 21.35,
+      "hum": 68.47,
+      "dew": 15.33,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 25.71,
-      "hum": 91.63,
-      "dew": 24.28,
-      "wind": 16.83,
+      "t": 27.42,
+      "hum": 85.1,
+      "dew": 24.73,
+      "wind": 8.42,
       "rain": 0.0,
-      "time": "09:50"
+      "time": "10:50"
     }
   },
   "metar": [
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 28,
-      "dew": 25,
-      "obs": "2026-12-11T15:00:00.000Z",
-      "wind": "110° a 2 kt",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 29,
+      "dew": 24,
+      "obs": "2026-12-11T16:00:00.000Z",
+      "wind": "110° a 4 kt",
       "q": "Q1011"
     },
     {
@@ -151,31 +151,31 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 26,
-      "obs": "2026-12-11T15:00:00.000Z",
-      "wind": "90° a 3 kt",
+      "obs": "2026-12-11T16:00:00.000Z",
+      "wind": "10° a 3 kt",
       "q": "Q1009"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
+      "emoji": "🌦️",
+      "label": "Garúa · -DZ",
       "t": 27,
       "dew": 25,
-      "obs": "2026-12-11T15:00:00.000Z",
-      "wind": "110° a 5 kt",
-      "q": "Q1011"
+      "obs": "2026-12-11T16:00:00.000Z",
+      "wind": "170° a 11 kt",
+      "q": "Q1010"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 29,
-      "dew": 24,
-      "obs": "2026-12-11T15:00:00.000Z",
-      "wind": "170° a 12 kt",
-      "q": "Q1011"
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 30,
+      "dew": 23,
+      "obs": "2026-12-11T16:00:00.000Z",
+      "wind": "180° a 11 kt",
+      "q": "Q1010"
     }
   ],
   "senamhi": {
@@ -2595,9 +2595,9 @@
       "gfs_24h": 0.0
     }
   },
-  "radar_gif_updated": "2026-12-11T15:38:21+00:00",
-  "radar_png_updated": "2026-12-11T15:41:00+00:00",
-  "radar_mp4_updated": "2026-12-11T15:38:21+00:00",
+  "radar_gif_updated": "2026-12-11T16:08:48+00:00",
+  "radar_png_updated": "2026-12-11T16:09:54+00:00",
+  "radar_mp4_updated": "2026-12-11T16:08:48+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -2608,7 +2608,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (41 cuadros, 421 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (41 cuadros, 404 KB) y publicado en rama media",
     "senamhi_now": "ok (5 de 13 puntos con estación cercana)",
     "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
   },
