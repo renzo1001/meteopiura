@@ -1163,7 +1163,7 @@ function flowCard(r){
       const tr = item.trend==="up" ? "↑ subiendo" : item.trend==="down" ? "↓ bajando" : "→ igual";
       const dot = {y:"🟡 amarillo", o:"🟠 naranja", r:"🔴 rojo", g:"🟢 normal"}[item.coerLevel] || "";
       const meta = `${tr}${dot?` · ${dot} (COER)`:""}`;
-      const sub = `${item.time} · Proyecto Especial Chira Piura (PECHP), vía COER Piura`;
+      const sub = `${item.time} · Proyecto Especial Chira Piura (PECHP)`;
       return isMain
         ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small"><b>${meta}</b> · ${sub}</p>${item.note?`<p class="small">${item.note}</p>`:""}</div>`
         : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b> · ${meta}</p><p class="small">${sub}</p>${item.note?`<p class="small">${item.note}</p>`:""}</div>`;
