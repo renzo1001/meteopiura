@@ -1118,10 +1118,15 @@ function chartHTML(r){
     }
   });
   // Línea(s) de referencia histórica: discontinua morada, distinta de los
-  // umbrales amarillo/naranja/rojo, con su etiqueta.
+  // umbrales amarillo/naranja/rojo, con su etiqueta. La etiqueta va a la
+  // IZQUIERDA sobre su línea (debajo si la línea roza el borde superior):
+  // a la derecha se pisaba con la etiqueta PECHP del último punto cuando
+  // el caudal de hoy quedaba cerca de la referencia (Sullana, 11 dic 2026).
   refLines.forEach(l=>{
     if(l.v>=y0 && l.v<=y1){
-      tlines += `<line x1="${ML}" y1="${Y(l.v).toFixed(1)}" x2="${W-MR}" y2="${Y(l.v).toFixed(1)}" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W-MR-2}" y="${(Y(l.v)-3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#7C3AED">${l.short || ("Ref. histórica " + fmtY(l.v))}</text>`;
+      const ry = Y(l.v);
+      const ly = ry > MT+12 ? ry-3 : ry+12;
+      tlines += `<line x1="${ML}" y1="${ry.toFixed(1)}" x2="${W-MR}" y2="${ry.toFixed(1)}" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${ML+2}" y="${ly.toFixed(1)}" text-anchor="start" font-size="9" font-weight="600" fill="#7C3AED">${l.short || ("Ref. histórica " + fmtY(l.v))}</text>`;
     }
   });
   const what = u==="MMC" ? "del volumen guardado" : (isM ? "del nivel" : "del caudal");
@@ -1130,7 +1135,18 @@ function chartHTML(r){
   let marker = "";
   const mIdx = pechpPt>=0 ? pechpPt : s.findIndex(pt=>/PECHP$/.test(pt[0]) && Number.isFinite(pt[1]));
   if(mIdx>=0){
-    marker = `<circle cx="${X(mIdx).toFixed(1)}" cy="${Y(s[mIdx][1]).toFixed(1)}" r="4" fill="#F97316" stroke="#fff" stroke-width="1.5"/><text x="${(X(mIdx)-8).toFixed(1)}" y="${(Y(s[mIdx][1])+3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="700" fill="#EA580C">PECHP</text>`;
+    /* Etiqueta PECHP a la izquierda del marcador, apartada en vertical de
+       cualquier línea con etiqueta (umbrales y referencias) y del borde
+       superior: si el punto queda cerca de una de esas líneas, la etiqueta
+       baja debajo del marcador; si no hay sitio abajo, sube encima. */
+    const mx = X(mIdx), my = Y(s[mIdx][1]);
+    const labelLines = ["y","r"].map(k=>(r.lines||[]).find(x=>x.k===k)).concat(refLines)
+      .filter(l=>l && l.v>=y0 && l.v<=y1).map(l=>Y(l.v));
+    let ly = my+3;
+    if(my < MT+12 || labelLines.some(gy=>Math.abs(gy-my) < 13)){
+      ly = (my+16 < MT+PH-2) ? my+16 : my-10;
+    }
+    marker = `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4" fill="#F97316" stroke="#fff" stroke-width="1.5"/><text x="${(mx-8).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="700" fill="#EA580C">PECHP</text>`;
   }
   const srcNote = pechpPt>=0
     ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: promedio diario GORE + último punto PECHP del momento (${pechpTime}), marcado en naranja.</p>`
