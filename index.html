@@ -218,8 +218,9 @@
       </div>
       <div>
         <h3 style="margin-top:14px">🚰 Agua liberada por la presa</h3>
+        <p id="poechosReleaseNow"><span class="big">1.900,08 m³/s</span><br><span class="small">salida total del momento · boletín PECHP, 11 dic, 06:00 (aliviadero 1.800 + río Chira 100 + canales 0,08 m³/s)</span></p>
         <div id="poechosRelease"></div>
-        <p>El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). El gráfico de salidas es el promedio diario del GORE; el boletín PECHP trae además la salida del momento, indicada arriba con su hora.</p>
+        <p id="poechosReleaseNote">El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). El gráfico mezcla dos cosas etiquetadas: el promedio diario del GORE hasta el 10 dic y, como último punto, la salida del momento del boletín PECHP del 11 dic, 06:00, que no es un promedio diario.</p>
       </div>
     </div>
     <p>Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: casi cuatro veces más que hoy.</p>
@@ -526,7 +527,7 @@ const SNAPSHOT = {
   poechosDaily: [["5 dic",102],["6 dic",102.2],["7 dic",34],["8 dic",86],["9 dic",89.1],["10 dic",81.6],["11 dic",96.1]],
   /* Último boletín PECHP de Poechos (11 dic 2026): tercera fuente de volumen
      y aliviadero, junto a GORE y SENAMHI; vale la más reciente. */
-  poechosPechp: {volume:96.1, cota:96.2, time:"11 dic, 06:00", inflow:3011.195, outflow:1900.084, spillway:1800},
+  poechosPechp: {volume:96.1, cota:96.2, time:"11 dic, 06:00", inflow:3011.195, outflow:1900.084, spillway:1800, riverOut:100, canals:0.084},
   sanLorenzoDaily: [["3 dic",143.2],["4 dic",142.1],["5 dic",147.532],["6 dic",147.594],["7 dic",147.5],["8 dic",153.2],["9 dic",154]],
   tinajonesDaily: [["2 dic",150.7],["3 dic",152.7],["4 dic",155.6],["5 dic",162.019],["7 dic",173.4],["8 dic",177.7],["9 dic",180.6]],
   /* Agua liberada por Poechos (m³/s, promedio diario): columna TOTAL SALIDA
@@ -1307,6 +1308,40 @@ function reservoirChart(daily, cap, name){
   const today = `<text x="${X(daily.length-1).toFixed(1)}" y="${(Y(last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${fmtES(last[1], 2)} MMC</text>`;
   return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en ${name} en los últimos 7 días, con la línea de capacidad útil">${grid}${xticks}${water}${capLine}${today}</svg></div>`;
 }
+/* Bloque «🚰 Agua liberada por la presa»: sigue la fuente más reciente entre
+   el promedio diario GORE (poechosReleased) y la salida del momento del
+   boletín PECHP (poechosPechp.outflow), siempre con fecha/hora y fuente.
+   El valor PECHP es instantáneo, no un promedio diario: si entra al gráfico
+   va como último punto etiquetado «HH:MM PECHP», nunca mezclado en silencio
+   con la serie diaria GORE. */
+function updatePoechosRelease(){
+  const pr = document.getElementById("poechosRelease");
+  const now = document.getElementById("poechosReleaseNow");
+  const note = document.getElementById("poechosReleaseNote");
+  const rel = (DATA.poechosReleased||[]).filter(p=>p && Number.isFinite(p[1]));
+  const pp = DATA.poechosPechp;
+  const lastRel = rel.length ? rel[rel.length-1] : null;
+  const ppMs = (pp && Number.isFinite(pp.outflow)) ? parseEsDateTime(pp.time) : null;
+  const relMs = lastRel ? parseEsDateTime(lastRel[0] + " 2026, 23:59") : null;
+  const ppNewer = ppMs !== null && (relMs === null || ppMs > relMs);
+  const base = "El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). ";
+  if(ppNewer){
+    const parts = [];
+    if(Number.isFinite(pp.spillway)) parts.push("aliviadero " + fmtFlow(pp.spillway));
+    if(Number.isFinite(pp.riverOut)) parts.push("río Chira " + fmtFlow(pp.riverOut));
+    if(Number.isFinite(pp.canals)) parts.push("canales " + fmtES(pp.canals, 2));
+    if(now) now.innerHTML = `<span class="big">${fmtFlow(pp.outflow)} m³/s</span><br><span class="small">salida total del momento · boletín PECHP, ${pp.time}${parts.length ? " (" + parts.join(" + ") + " m³/s)" : ""}</span>`;
+    if(pr){
+      const series = rel.concat([[pp.time + " PECHP", pp.outflow]]).slice(-7);
+      pr.innerHTML = chartHTML({unit:"m³/s", daily:series, lines:[]});
+    }
+    if(note) note.textContent = base + "El gráfico mezcla dos cosas etiquetadas: el promedio diario del GORE" + (lastRel ? " hasta el " + lastRel[0] : "") + " y, como último punto, la salida del momento del boletín PECHP del " + pp.time + ", que no es un promedio diario.";
+  } else if(lastRel){
+    if(now) now.innerHTML = `<span class="big">${fmtFlow(lastRel[1])} m³/s</span><br><span class="small">promedio diario liberado · informe GORE, ${lastRel[0]}</span>`;
+    if(pr) pr.innerHTML = chartHTML({unit:"m³/s", daily:rel, lines:[]});
+    if(note) note.textContent = base + "El gráfico es el promedio diario del GORE hasta el " + lastRel[0] + "." + (ppMs !== null ? " La última salida del momento del boletín PECHP fue " + fmtFlow(pp.outflow) + " m³/s el " + pp.time + "." : "");
+  }
+}
 function renderRivers(){
   const g = grp => DATA.rivers.filter(r=>r.group===grp).map(flowCard).join("");
   document.getElementById("piuraRivers").innerHTML = g("piura");
@@ -1322,8 +1357,7 @@ function renderRivers(){
   if(sl) sl.innerHTML = reservoirChart(DATA.sanLorenzoDaily, 195.6, "San Lorenzo");
   const tj = document.getElementById("tinajonesChart");
   if(tj) tj.innerHTML = reservoirChart(DATA.tinajonesDaily, 331.6, "Tinajones");
-  const pr = document.getElementById("poechosRelease");
-  if(pr && DATA.poechosReleased) pr.innerHTML = chartHTML({unit:"m³/s", daily:DATA.poechosReleased, lines:[]});
+  updatePoechosRelease();
   updateReservoirSources();
   updateReservoirBigs();
   syncGoreDateLines();
