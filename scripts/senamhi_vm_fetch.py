@@ -128,18 +128,22 @@ def merge_senamhi_block(data, sen):
     llamador escribe cuando el día es más reciente o cuando el mismo día
     trae más estaciones que el bloque del repo."""
     hist = sync.merge_senamhi_history(data.get("senamhi_history"),
-                                      sen.get("history"), sen["date_iso"])
+                                      sen.get("history"), sen["date_iso"],
+                                      sen["stations"])
     for s in sen["stations"]:
-        if s.get("key"):
-            hist.setdefault(sen["date_iso"], {})[s["key"]] = s["mm"]
+        sid = sync.senamhi_station_id(s.get("dept"), s.get("name"))
+        if sid:
+            cur = hist.setdefault(sen["date_iso"], {}).get(sid)
+            if cur is None or s["mm"] > cur:
+                hist[sen["date_iso"]][sid] = s["mm"]
     data["senamhi"] = sen
     data["senamhi_history"] = hist
     for s in data["senamhi"]["stations"]:
+        sid = sync.senamhi_station_id(s.get("dept"), s.get("name"))
         if s.get("d7") is None:
-            s["d7"] = sync.history_window_total(hist, s.get("key") or "",
+            s["d7"] = sync.history_window_total(hist, sid,
                                                 sen["date_iso"], s["mm"], 7)
-        s["d30"] = sync.senamhi_month_total(hist, s.get("key") or "",
-                                            sen["date_iso"])
+        s["d30"] = sync.senamhi_month_total(hist, sid, sen["date_iso"])
     status = data.get("status") or {}
     status["senamhi"] = (f"ok ({len(sen['stations'])} estaciones, "
                          f"{sen['date']}; historial {len(hist)} días)")
