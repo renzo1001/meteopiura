@@ -84,7 +84,7 @@
       <button id="btnRadarFast" onclick="showRadar('fast')">Animación 3 h rápida</button>
       <button id="btnRadarStill" class="active" onclick="showRadar('still')">Foto actual</button>
     </div>
-    <div id="radarFast" style="display:none"><img id="radarFastImg" src="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif" onerror="this.onerror=null;this.src='https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif'" alt="Animación de radar de lluvia de las últimas 3 horas"></div>
+    <div id="radarFast" style="display:none"><video id="radarFastVideo" muted loop playsinline preload="none" poster="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png" aria-label="Animación de radar de lluvia de las últimas 3 horas"></video><img id="radarFastImg" style="display:none" alt="Animación de radar de lluvia de las últimas 3 horas"></div>
     <div id="radarStill"><img id="radarStillImg" src="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png" alt="Imagen actual del radar de lluvia UDEP"></div>
     <p class="small" id="radarUpdated"></p>
     <p class="source">Fuente: UDEP / ECRMM, radar. <a href="https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif" target="_blank" rel="noopener">Ver la animación original en la UDEP →</a> · <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">Página del radar UDEP →</a></p>
@@ -175,7 +175,7 @@
     <h2>🌊 Río Chira — caudal en m³/s</h2>
     <p>El Chira es el río grande del norte de Piura: nace en Ecuador, pasa por Poechos y Sullana y llega al mar por Paita.</p>
     <div class="river-grid" id="chiraRivers"></div>
-    <p class="source" id="chiraGoreSource">Fuente: GORE Piura, datosh. Informe del jueves 10 dic 2026, hora no publicada por el GORE. En el mapa quedaron en blanco E.H. El Papayo y Canal Principal: “sin dato”.</p>
+    <p class="source" id="chiraGoreSource">Fuente: GORE Piura, datosh. Informe del jueves 10 dic 2026, hora no publicada por el GORE. Canal Principal figura sin dato cuando permanece cerrado.</p>
   </div>
   <div class="card" data-dept="piura">
     <details class="canal-details">
@@ -361,10 +361,11 @@
       <li><b>UDEP / ECRMM — estaciones meteorológicas.</b> Temperatura, humedad, rocío, viento y lluvia de 7 estaciones. <a href="https://ecrmm.udep.edu.pe/Meteorologico/estaciones.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Meteorologico/estaciones.html</a> · API: <a href="https://ecrmm.udep.edu.pe/api/latest" target="_blank" rel="noopener">api/latest</a></li>
       <li><b>UDEP / ECRMM — radar de lluvia.</b> Mapa de lluvia estimada, cada pocos minutos, ~70 km alrededor de Piura. <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Radar/lluvia.html</a></li>
       <li><b>GORE Piura — datosh.</b> Informe diario (imagen/mapa) de ríos Piura y Chira y de la presa Poechos. <a href="https://servicios.regionpiura.gob.pe/datosh" target="_blank" rel="noopener">servicios.regionpiura.gob.pe/datosh</a></li>
-      <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora de las estaciones de Lambayeque (Cirato, Puchaca). Motupe, Olmos y Zaña no tienen estación pública en PHISIS. <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=monitoreo-hidrologico</a></li>
+      <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora de estaciones en Piura, Chira, Tumbes y Lambayeque (Salitral, Tambogrande, Ñacara, Eguiguren, Pte. Internacional, Ciruelo, Alamor, La Ardilla, Simón Rodríguez, El Tigre, Cabo Inga, Cirato y Puchaca). <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=monitoreo-hidrologico</a></li>
       <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> Volumen guardado diario de las presas San Lorenzo (Piura) y Tinajones (Lambayeque), y de Poechos cuando su dato es más reciente que el del GORE y el del PECHP, con su capacidad útil máxima. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica</a></li>
       <li><b>SENAMHI — Observatorio, lluvia diaria acumulada.</b> Lluvia del día (07:00–07:00) de todas las estaciones de Piura, Tumbes y Lambayeque que reportaron, con un día de retraso y la fecha real publicada. API pública del Observatorio del SENAMHI.</li>
       <li><b>SENAMHI — Observatorio, clima actual.</b> Lluvia por hora (mm/h) de la estación automática más cercana a cada punto, con la hora de la lectura; solo se muestra si la estación está a menos de 10 km. API pública del Observatorio del SENAMHI.</li>
+      <li><b>SENAMHI / NOAA / NASA — Satélite GOES-19 (infrarrojo C13).</b> Imagen y animación de las últimas 3 horas sobre la costa norte del Perú, refrescadas cada 30 minutos. <a href="https://www.senamhi.gob.pe/?p=satelites-goes19" target="_blank" rel="noopener">senamhi.gob.pe/?p=satelites-goes19</a></li>
       <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia en ese momento). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
       <li><b>Open-Meteo — ECMWF IFS y GFS.</b> Pronóstico por punto Piura ciudad. <a href="https://open-meteo.com/" target="_blank" rel="noopener">open-meteo.com</a></li>
       <li><b>Windy.com — satélite.</b> Vista de satélite (ECMWF) con Piura en el centro, incrustada gratis con el configurador oficial de Windy. La imagen es del momento y la línea de tiempo permite ver las últimas 24 horas y 1 hora adelante; el pronóstico se ve al cambiar la capa a «Nubes» o «Lluvia, truenos». <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">windy.com</a></li>
@@ -927,7 +928,18 @@ function tempCardHtml(s){
    UDEP no las lleva. */
 function senamhiTempCards(){
   const pts = ((DATA.senamhi_now||{}).points||[]).filter(p=>p.near && p.temp_c!==null && p.temp_c!==undefined);
-  return pts.map(p=>{
+  // Deduplicar por estación física en el mismo departamento (ej. zonas "piura" y "miraflores"
+  // apuntan ambas a la estación SENAMHI Miraflores): conservar el punto más cercano.
+  const best = new Map();
+  pts.forEach(p=>{
+    const z = FORECAST_ZONES[p.zone]||{};
+    const dept = z.dept || p.dept || "";
+    const stName = (p.station || p.name || "").trim();
+    const key = dept.toLowerCase() + "|" + stName.toLowerCase();
+    const cur = best.get(key);
+    if(!cur || (p.distance_km ?? 999) < (cur.distance_km ?? 999)) best.set(key, p);
+  });
+  return [...best.values()].map(p=>{
     const z = FORECAST_ZONES[p.zone]||{};
     const loc = z.loc || p.dept;
     const t = p.temp_c, hum = p.humidity_pct;
@@ -2388,6 +2400,8 @@ function renderRiverMap(){
     dragBtn.textContent = "✋ Mover mapa";
     dragBtn.onclick = ev => { ev.stopPropagation(); toggleRiverMapDrag(dragBtn); };
     el.appendChild(dragBtn);
+  } else {
+    RIVER_MAP.closePopup();
   }
 
   RIVER_MAP.invalidateSize();
@@ -2448,6 +2462,7 @@ function drawRiverMapMarkers(dept, activeGroups){
   const badgeTxt = {r:"🔴 Alerta alta (rojo)", o:"🟠 Peligro (naranja)", y:"🟡 Vigilancia (amarillo)", g:"🟢 Normal", n:"⚪ Sin dato"};
   // Desplazamientos suaves para separar estaciones vecinas en vista completa
   const offsets = {
+    "E.H. Salitral": [12, 8],
     "Chulucanas": [10, -52],
     "E.H. Ñacara": [10, 8],
     "E.H. Tambogrande": [-142, -32],
@@ -2456,7 +2471,8 @@ function drawRiverMapMarkers(dept, activeGroups){
     "Pte. Simón Rodríguez": [-20, -60],
     "Río Chira (Sullana)": [12, 10],
     "Entrada a Poechos": [-142, -46],
-    "E.H. La Ardilla": [14, -18],
+    "E.H. Alamor": [-138, -32],
+    "E.H. La Ardilla": [14, -8],
     "Ciruelo": [-128, -22],
     "E.H. Pte. Internacional": [-14, 14],
     "Paraje Grande": [14, -16],
@@ -2515,11 +2531,15 @@ function drawRiverMapMarkers(dept, activeGroups){
       const miniName = isAlert ? `<span class="rmap-name-mini">${shortStationLabel(r.name)}</span>` : "";
       htmlBox = `<div class="rmap-box compact lv-${info.k}"><div class="rmap-row">${miniName}<span class="rmap-val">${valShort}</span><span class="rmap-tr ${info.dir}">${info.sym}</span></div></div>`;
       const compactAnchors = {
-        "Pte. Simón Rodríguez": [48, 28],
+        "Pte. Simón Rodríguez": [14, 28],
         "E.H. Tambogrande": [-10, 24],
         "Pte. Eguiguren (Sánchez Cerro)": [42, -8],
+        "Presa Ejidos": [-10, 22],
         "Río Chira (Sullana)": [12, -10],
-        "Entrada a Poechos": [62, 16]
+        "Entrada a Poechos": [62, 16],
+        "E.H. Alamor": [92, 18],
+        "E.H. La Ardilla": [-10, -4],
+        "E.H. Salitral": [-8, 12]
       };
       anchor = compactAnchors[r.name] || [-8, 10];
     } else {
@@ -2598,26 +2618,60 @@ function showRadar(which){
   document.getElementById("radarStill").style.display = which==="still"?"block":"none";
   document.getElementById("btnRadarFast").classList.toggle("active", which==="fast");
   document.getElementById("btnRadarStill").classList.toggle("active", which==="still");
-  const iso = which==="fast" ? DATA.radar_gif_updated : DATA.radar_png_updated;
+  const vid = document.getElementById("radarFastVideo");
+  const img = document.getElementById("radarFastImg");
+  if(which==="fast"){
+    const mp4Stamp = DATA.radar_mp4_updated;
+    if(mp4Stamp && vid){
+      vid.style.display = "block";
+      if(img) img.style.display = "none";
+      const want = "https://raw.githubusercontent.com/renzo1001/meteopiura/media/assets/radar-3h-rapido.mp4?v=" + encodeURIComponent(mp4Stamp);
+      if(vid.dataset.src !== want){
+        vid.src = want;
+        vid.dataset.src = want;
+        vid.onerror = ()=>{
+          vid.style.display = "none";
+          if(img){ img.style.display = "block"; img.src = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif" + (DATA.radar_gif_updated ? "?v="+encodeURIComponent(DATA.radar_gif_updated) : ""); }
+        };
+      }
+      vid.play().catch(()=>{});
+    } else if(img){
+      if(vid) vid.style.display = "none";
+      img.style.display = "block";
+      const want = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif" + (DATA.radar_gif_updated ? "?v="+encodeURIComponent(DATA.radar_gif_updated) : "");
+      if(img.dataset.src !== want){
+        img.src = want;
+        img.dataset.src = want;
+        img.onerror = ()=>{ img.onerror = null; img.src = "https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif"; };
+      }
+    }
+  } else if(vid){
+    vid.pause();
+  }
+  const iso = which==="fast" ? (DATA.radar_mp4_updated || DATA.radar_gif_updated) : DATA.radar_png_updated;
   document.getElementById("radarUpdated").textContent =
     (which==="fast" ? "Animación actualizada: " : "Foto actualizada: ") +
     (iso ? fmtPeru(iso) + " (hora local)" : "sin dato");
 }
 /* Satélite GOES-19 (SENAMHI, Costa Norte, infrarrojo C13): la VM
    procesa foto y animación MP4 cada 30 min y escribe data/goes.json
-   con la hora de la imagen; la página lo lee de raw.githubusercontent
-   como intensity.json. El MP4 carga solo al tocar «Animación 3 h». */
+   con la hora de la imagen; soporta tanto rama main como rama huérfana media. */
 let GOES = null;
+function goesBaseUrl(){
+  const br = (GOES && GOES.media_branch) ? GOES.media_branch : "main";
+  return "https://raw.githubusercontent.com/renzo1001/meteopiura/" + encodeURIComponent(br) + "/assets/";
+}
 function applyGoes(j){
   if(!j || !j.image_utc) return;
   GOES = j;
+  const base = goesBaseUrl();
   const v = "?v=" + encodeURIComponent(j.image_utc);
   const im = document.getElementById("goesStillImg");
-  if(im) im.src = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.jpg" + v;
+  if(im) im.src = base + "goes-costa-norte.jpg" + v;
   const vid = document.getElementById("goesVideo");
   if(vid){
-    vid.poster = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.jpg" + v;
-    if(vid.dataset.loaded){ vid.src = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.mp4" + v; if(document.getElementById("goesAnim").style.display !== "none") vid.play().catch(()=>{}); }
+    vid.poster = base + "goes-costa-norte.jpg" + v;
+    if(vid.dataset.loaded){ vid.src = base + "goes-costa-norte.mp4" + v; if(document.getElementById("goesAnim").style.display !== "none") vid.play().catch(()=>{}); }
   }
   const hhmm = s => (s || "").slice(11, 16);
   const upd = document.getElementById("goesUpdated");
@@ -2633,7 +2687,7 @@ function showGoes(which){
   const vid = document.getElementById("goesVideo");
   if(which==="anim" && vid){
     if(!vid.dataset.loaded){
-      vid.src = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.mp4" + (GOES ? "?v=" + encodeURIComponent(GOES.image_utc) : "");
+      vid.src = goesBaseUrl() + "goes-costa-norte.mp4" + (GOES ? "?v=" + encodeURIComponent(GOES.image_utc) : "");
       vid.dataset.loaded = "1";
     }
     vid.play().catch(()=>{});
@@ -2671,13 +2725,20 @@ function applyDataPayload(j){
   }
   if(j.senamhi_now && j.senamhi_now.points) DATA.senamhi_now = j.senamhi_now;
   if(j.senamhi_avisos && j.senamhi_avisos.by_dept) DATA.senamhi_avisos = j.senamhi_avisos;
-  if(j.radar_gif_updated) { DATA.radar_gif_updated = j.radar_gif_updated; const im=document.getElementById("radarFastImg"); if(im) im.src="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif?v="+encodeURIComponent(j.radar_gif_updated); }
-  if(j.radar_png_updated) { DATA.radar_png_updated = j.radar_png_updated; const im=document.getElementById("radarStillImg"); if(im) im.src="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png?v="+encodeURIComponent(j.radar_png_updated); }
+  if(j.radar_gif_updated) DATA.radar_gif_updated = j.radar_gif_updated;
+  if(j.radar_mp4_updated) DATA.radar_mp4_updated = j.radar_mp4_updated;
+  if(j.radar_png_updated) {
+    DATA.radar_png_updated = j.radar_png_updated;
+    const im = document.getElementById("radarStillImg");
+    const want = "https://ecrmm.udep.edu.pe/Radar/src/live/radar.png?v=" + encodeURIComponent(j.radar_png_updated);
+    if(im && im.dataset.ver !== j.radar_png_updated){ im.dataset.ver = j.radar_png_updated; im.src = want; }
+  }
+  if(document.getElementById("radarFast") && document.getElementById("radarFast").style.display === "block") showRadar("fast");
   if(j.updated) document.querySelectorAll(".rain-updated,.temp-updated").forEach(e=>e.textContent=j.updated);
 }
 function saveCachedData(j){
   try{
-    const lite = {updated:j.updated, rain:j.rain, temp:j.temp, metar:j.metar, forecast:j.forecast, forecasts:j.forecasts, forecast_verify:j.forecast_verify, senamhi:j.senamhi, senamhi_now:j.senamhi_now, senamhi_avisos:j.senamhi_avisos, radar_gif_updated:j.radar_gif_updated, radar_png_updated:j.radar_png_updated};
+    const lite = {updated:j.updated, rain:j.rain, temp:j.temp, metar:j.metar, forecast:j.forecast, forecasts:j.forecasts, forecast_verify:j.forecast_verify, senamhi:j.senamhi, senamhi_now:j.senamhi_now, senamhi_avisos:j.senamhi_avisos, radar_gif_updated:j.radar_gif_updated, radar_mp4_updated:j.radar_mp4_updated, radar_png_updated:j.radar_png_updated};
     localStorage.setItem("meteopiura_data_v1", JSON.stringify(lite));
   }catch(e){}
 }
