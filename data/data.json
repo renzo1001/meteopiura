@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-11 05:41",
-  "updated": "11 dic 2026, 05:41 en Perú",
+  "generated_at_peru": "2026-12-11 06:11",
+  "updated": "11 dic 2026, 06:11 en Perú",
   "rain": {
     "piura": {
-      "d30": 344.8,
-      "d7": 147.0,
-      "h24": 34.2,
-      "h6": 9.8,
+      "d30": 345.6,
+      "d7": 147.8,
+      "h24": 34.8,
+      "h6": 9.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 653.6,
-      "d7": 155.8,
-      "h24": 38.6,
-      "h6": 13.4,
+      "d30": 653.8,
+      "d7": 156.0,
+      "h24": 38.8,
+      "h6": 12.8,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -36,17 +36,17 @@
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 159.4,
-      "d7": 122.0,
-      "h24": 22.2,
-      "h6": 22.2,
+      "d30": 160.2,
+      "d7": 122.4,
+      "h24": 23.0,
+      "h6": 23.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
     "huancabamba": {
       "d30": 118.0,
-      "d7": 23.8,
-      "h24": 0.6,
+      "d7": 22.6,
+      "h24": 0.4,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -68,58 +68,58 @@
       "hum": 100.0,
       "dew": 24.73,
       "wind": 0.0,
-      "rain": 1.6,
-      "time": "05:10"
+      "rain": 1.8,
+      "time": "05:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.91,
-      "hum": 98.7,
-      "dew": 23.72,
+      "t": 23.86,
+      "hum": 98.8,
+      "dew": 23.69,
       "wind": 0.0,
-      "rain": 1.6,
-      "time": "05:30"
+      "rain": 1.0,
+      "time": "06:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 25.26,
+      "t": 25.36,
       "hum": 100.0,
-      "dew": 25.29,
+      "dew": 25.39,
       "wind": null,
       "rain": null,
-      "time": "05:30"
+      "time": "06:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
       "t": 23.91,
-      "hum": 96.8,
-      "dew": 23.4,
-      "wind": 2.4,
+      "hum": 96.9,
+      "dew": 23.41,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "05:10"
+      "time": "05:40"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 25.06,
-      "hum": 95.84,
-      "dew": 24.39,
+      "t": 25.24,
+      "hum": 94.84,
+      "dew": 24.38,
       "wind": 14.43,
-      "rain": 2.2,
-      "time": "05:20"
+      "rain": 1.6,
+      "time": "05:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.34,
-      "hum": 92.25,
-      "dew": 15.09,
-      "wind": 0.0,
+      "t": 16.49,
+      "hum": 92.08,
+      "dew": 15.21,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "05:30"
+      "time": "06:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -136,12 +136,12 @@
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "🌧️",
-      "label": "Lluvia · -RA",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 25,
       "dew": 25,
-      "obs": "2026-12-11T10:00:00.000Z",
-      "wind": "350° a 2 kt",
+      "obs": "2026-12-11T11:00:00.000Z",
+      "wind": "10° a 2 kt",
       "q": "Q1010"
     },
     {
@@ -158,12 +158,12 @@
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 27,
-      "dew": 26,
-      "obs": "2026-12-11T01:00:00.000Z",
-      "wind": "210° a 6 kt",
+      "emoji": "🌧️",
+      "label": "Lluvia · -RA",
+      "t": 25,
+      "dew": 25,
+      "obs": "2026-12-11T11:00:00.000Z",
+      "wind": "140° a 7 kt",
       "q": "Q1009"
     },
     {
@@ -172,9 +172,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 26,
-      "dew": 25,
-      "obs": "2026-12-11T10:00:00.000Z",
-      "wind": "160° a 3 kt",
+      "dew": 24,
+      "obs": "2026-12-11T11:00:00.000Z",
+      "wind": "130° a 3 kt",
       "q": "Q1009"
     }
   ],
@@ -2850,7 +2850,7 @@
     "2026-12-11": {
       "ecmwf_24h": 48.6,
       "gfs_24h": 15.0,
-      "udep_h24": 34.2
+      "udep_h24": 34.8
     },
     "2026-12-12": {
       "ecmwf_24h": 14.2,
@@ -2865,7 +2865,9 @@
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
-    "radar_gif": "sin dato nuevo: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_gif": "sin cambios",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
   },
@@ -3488,5 +3490,7 @@
         "gmin": 25.9
       }
     ]
-  }
+  },
+  "radar_gif_updated": "2026-12-11T11:03:22+00:00",
+  "radar_png_updated": "2026-12-11T02:44:04+00:00"
 }
