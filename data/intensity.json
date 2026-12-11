@@ -1,11 +1,17 @@
 {
 "since":"2026-12-11",
-"source":"SENAMHI — API Observatorio, clima actual (registro propio)",
+"source":"SENAMHI (clima actual) y UDEP/ECRMM (api/latest) — registro propio",
 "stations":{
 "Miraflores":[["2026-12-11 03:00",1.9],["2026-12-11 04:00",2.4]],
 "Morropon":[["2026-12-11 02:00",1.6],["2026-12-11 03:00",1.8]],
-"Chusis":[["2026-12-11 03:00",0.0]],
+"Chusis":[["2026-12-11 03:00",0.0],["2026-12-11 04:00",0.5]],
 "Campamento Sede":[["2026-12-11 03:00",0.0]],
-"Chiclayo":[["2026-12-11 03:00",0.0],["2026-12-11 04:00",0.2]]
+"Chiclayo":[["2026-12-11 03:00",0.0],["2026-12-11 04:00",0.2]],
+"UDEP Piura":[["2026-12-11 03:40",1.8]],
+"UDEP Chávez":[["2026-12-11 04:00",1.8]],
+"UDEP Morropón":[["2026-12-11 03:50",0.0]],
+"UDEP Negritos":[["2026-12-11 03:50",3.2]],
+"UDEP Huancabamba":[["2026-12-11 04:00",0.0]],
+"UDEP Bayóvar":[["2026-12-10 18:20",0.0]]
 }
 }
