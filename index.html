@@ -568,11 +568,12 @@ const SNAPSHOT = {
 };
 let DATA = JSON.parse(JSON.stringify(SNAPSHOT));
 /* Registro propio de intensidad de lluvia (data/intensity.json, lo
-   escribe solo el control SENAMHI de la VM cada 30 min): lecturas
-   horarias mm/h por estación desde el 11 dic 2026, para la mini tabla
-   «top 5 de horas más intensas» de Lluvia ahora. La API del SENAMHI
-   no guarda historial de intensidad. Null hasta que cargue (caché o
-   fetch); sin registro, las tarjetas se ven como siempre. */
+   escribe solo el control de la VM cada 30 min): lecturas mm/h por
+   estación desde el 11 dic 2026 — SENAMHI clima actual y UDEP
+   api/latest (claves «UDEP <nombre>») — para la mini tabla «top 5 de
+   horas más intensas» de Lluvia ahora. La API del SENAMHI no guarda
+   historial de intensidad. Null hasta que cargue (caché o fetch); sin
+   registro, las tarjetas se ven como siempre. */
 let INTENSITY = null;
 /* Pronósticos por zona: SNAPSHOT.forecast es el de Piura (compatibilidad).
    Las demás zonas empiezan sin dato y se llenan con data.json o con la
@@ -733,10 +734,13 @@ function renderRain(){
   updateShareLluvia();
 }
 /* Mini tabla «top 5 de horas más intensas» al final de cada tarjeta
-   SENAMHI de Lluvia ahora (aprobado por Renzo el 11 dic 2026): las 5
-   lecturas horarias con mayor mm/h del registro propio
+   de Lluvia ahora que muestra intensidad (aprobado por Renzo el 11
+   dic 2026): las 5 lecturas con mayor mm/h del registro propio
    (data/intensity.json), solo valores > 0; en empate, la más reciente
-   primero. Sin registro para esa estación, no se añade nada. */
+   primero. Sin registro para esa estación, no se añade nada. Vale
+   para tarjetas SENAMHI (clave = nombre de la estación) y para las de
+   respaldo UDEP (clave «UDEP <nombre>», la misma que escribe el fetch
+   de la VM). */
 const MESES_CORTOS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 function diaCorto(iso){ /* "2026-12-11" o "2026-12-11 03:00" -> "11 dic" */
   const m = String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -783,15 +787,16 @@ function renderNow(){
       const temp = (udep.t!==null && udep.t!==undefined) ? `🌡️ ${fmtH(udep.t)} °C · ` : "";
       const stLbl = udep.name===p.name ? "Estación UDEP" : `Estación UDEP ${udep.name}`;
       const when = udep.time ? ` · lectura ${udep.time} en Perú.` : ".";
+      const top5 = top5Html(udep.name.startsWith("UDEP ") ? udep.name : `UDEP ${udep.name}`);
       if(!raining) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
       <p class="loc">📍 ${loc}</p>
       <p><b>0,0 mm/h · No llueve ahora.</b></p>
-      <p class="small">${temp}${stLbl}${when}</p></div>`;
+      <p class="small">${temp}${stLbl}${when}</p>${top5}</div>`;
       return `<div class="card station wet" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
       <p class="loc">📍 ${loc}</p>
       <p><span class="big">${fmtH(udep.rain)} mm/h</span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
       <p>${temp}${stLbl}${when}</p>
-      <p>🌧️ Llueve ahora.</p></div>`;
+      <p>🌧️ Llueve ahora.</p>${top5}</div>`;
     }
     usedSen = true;
     if(!p.near) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
