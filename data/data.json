@@ -1,20 +1,20 @@
 {
-  "generated_at_peru": "2026-12-10 21:11",
-  "updated": "10 dic 2026, 21:11 en Perú",
+  "generated_at_peru": "2026-12-10 22:11",
+  "updated": "10 dic 2026, 22:11 en Perú",
   "rain": {
     "piura": {
-      "d30": 319.0,
-      "d7": 121.2,
-      "h24": 13.6,
-      "h6": 7.6,
+      "d30": 328.0,
+      "d7": 130.2,
+      "h24": 20.8,
+      "h6": 11.4,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 635.6,
-      "d7": 137.8,
+      "d30": 636.8,
+      "d7": 139.0,
       "h24": 26.2,
-      "h6": 18.4,
+      "h6": 17.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 137.2,
       "d7": 99.8,
-      "h24": 10.0,
+      "h24": 3.8,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.17,
-      "hum": 95.62,
-      "dew": 26.44,
-      "wind": 0.0,
-      "rain": 0.8,
-      "time": "20:40"
+      "t": 24.46,
+      "hum": 100.0,
+      "dew": 24.5,
+      "wind": 8.42,
+      "rain": 9.0,
+      "time": "21:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.83,
-      "hum": 96.7,
-      "dew": 23.31,
+      "t": 24.27,
+      "hum": 97.0,
+      "dew": 23.79,
       "wind": 0.0,
-      "rain": 9.4,
-      "time": "21:00"
+      "rain": 1.2,
+      "time": "22:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.32,
-      "hum": 91.4,
-      "dew": 26.82,
+      "t": 27.85,
+      "hum": 92.0,
+      "dew": 26.46,
       "wind": null,
       "rain": null,
-      "time": "21:00"
+      "time": "22:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.57,
-      "hum": 92.1,
-      "dew": 24.23,
-      "wind": 2.4,
+      "t": 25.02,
+      "hum": 92.9,
+      "dew": 23.82,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "21:00"
+      "time": "22:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.9,
-      "hum": 87.78,
-      "dew": 25.71,
-      "wind": 14.43,
+      "t": 27.85,
+      "hum": 86.77,
+      "dew": 25.48,
+      "wind": 12.02,
       "rain": 0.0,
-      "time": "20:50"
+      "time": "21:50"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 18.61,
-      "hum": 79.52,
-      "dew": 15.02,
-      "wind": 2.4,
+      "t": 17.19,
+      "hum": 85.9,
+      "dew": 14.83,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "21:00"
+      "time": "22:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -137,12 +137,12 @@
       "city": "Piura",
       "code": "SPUR",
       "emoji": "🌧️",
-      "label": "Lluvia · RA",
+      "label": "Lluvia · +RA",
       "t": 25,
       "dew": 25,
-      "obs": "2026-12-11T02:00:00.000Z",
-      "wind": "120° a 9 kt",
-      "q": "Q1010"
+      "obs": "2026-12-11T03:00:00.000Z",
+      "wind": "170° a 10 kt",
+      "q": "Q1011"
     },
     {
       "city": "Tumbes",
@@ -151,8 +151,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 26,
-      "obs": "2026-12-11T02:00:00.000Z",
-      "wind": "210° a 3 kt",
+      "obs": "2026-12-11T03:00:00.000Z",
+      "wind": "150° a 3 kt",
       "q": "Q1009"
     },
     {
@@ -173,9 +173,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "obs": "2026-12-11T02:00:00.000Z",
-      "wind": "170° a 12 kt",
-      "q": "Q1009"
+      "obs": "2026-12-11T03:00:00.000Z",
+      "wind": "170° a 9 kt",
+      "q": "Q1010"
     }
   ],
   "senamhi": {
@@ -3011,7 +3011,7 @@
     "2026-12-10": {
       "ecmwf_24h": 53.1,
       "gfs_24h": 5.5,
-      "udep_h24": 13.6
+      "udep_h24": 20.8
     },
     "2026-12-09": {
       "udep_h24": 3.6
@@ -3028,12 +3028,12 @@
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
-    "senamhi": "ok (57 estaciones, 9 dic 2026; historial 18 días)",
+    "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
     "radar_fast_gif": "regenerado (46 imágenes) y publicado",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
-    "senamhi_avisos": "ok (19 avisos en norte)"
+    "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
@@ -3655,6 +3655,6 @@
       }
     ]
   },
-  "radar_gif_updated": "2026-12-11T02:08:31+00:00",
-  "radar_png_updated": "2026-12-11T02:18:33+00:00"
+  "radar_gif_updated": "2026-12-11T02:39:11+00:00",
+  "radar_png_updated": "2026-12-11T02:44:04+00:00"
 }
