@@ -15,7 +15,11 @@ Uso:  python3 scripts/sync.py   (se ejecuta desde la raíz del repo)
 """
 import json
 import os
+import shutil
+import ssl
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -113,10 +117,66 @@ def fmt_time(dt):
     return dt.strftime("%H:%M")
 
 
+class _DelegatedToVM(Exception):
+    pass
+
+
+def _ssl_ctx():
+    """Contexto TLS compatible con OpenSSL 3 para servidores que cierran
+    sin close_notify (como ecrmm.udep.edu.pe en Python 3.12 / Ubuntu 24.04)."""
+    ctx = ssl.create_default_context()
+    ctx.options |= getattr(ssl, "OP_IGNORE_UNEXPECTED_EOF", 0x80)
+    return ctx
+
+
 def fetch_json(url, timeout=30, user_agent=None):
     req = urllib.request.Request(url, headers={"User-Agent": user_agent or "MeteoPiura-sync/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def publish_to_media_branch(rel_path, src_file, commit_msg):
+    """Publica un binario rotativo (ej. assets/radar-3h-rapido.mp4) en la rama
+    huérfana `media` (siempre 1 solo commit, force-push) para que nunca infle
+    el historial de `main` ni acumule gigabytes en `.git`. Conserva cualquier
+    otro archivo ya presente en `media` (ej. GOES-19 cuando la VM migre allí)."""
+    remote_url = subprocess.check_output(
+        ["git", "remote", "get-url", "origin"], cwd=ROOT, text=True
+    ).strip()
+    auth_cfg = subprocess.run(
+        ["git", "config", "--get", "http.https://github.com/.extraheader"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    extra_hdr = auth_cfg.stdout.strip() if auth_cfg.returncode == 0 else ""
+    git_auth = ["-c", f"http.https://github.com/.extraheader={extra_hdr}"] if extra_hdr else []
+    tmp = tempfile.mkdtemp(prefix="mp_media_")
+    try:
+        work = os.path.join(tmp, "repo")
+        cl = subprocess.run(
+            ["git", *git_auth, "clone", "--depth", "1", "--branch", "media", remote_url, work],
+            capture_output=True, text=True, timeout=60,
+        )
+        if cl.returncode != 0:
+            os.makedirs(work, exist_ok=True)
+            subprocess.run(["git", "init", "-q"], cwd=work, check=True, timeout=30)
+            subprocess.run(["git", "remote", "add", "origin", remote_url], cwd=work, check=True, timeout=30)
+        dest = os.path.join(work, rel_path)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copyfile(src_file, dest)
+        subprocess.run(["git", "checkout", "--orphan", "media-fresh"], cwd=work, check=True, timeout=30)
+        subprocess.run(["git", "add", "-A"], cwd=work, check=True, timeout=30)
+        subprocess.run(
+            ["git", "-c", "user.name=MeteoPiura bot", "-c", "user.email=bot@meteopiura.local",
+             "commit", "-q", "-m", commit_msg],
+            cwd=work, check=True, timeout=30,
+        )
+        subprocess.run(["git", "branch", "-M", "media-fresh", "media"], cwd=work, check=True, timeout=30)
+        subprocess.run(
+            ["git", *git_auth, "push", "--force", "origin", "media:media"],
+            cwd=work, check=True, timeout=120,
+        )
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def load_previous():
@@ -974,6 +1034,9 @@ def main():
         "forecast": prev.get("forecast", []),
         "forecast_verify": prev.get("forecast_verify"),
         "forecast_verify_history": prev.get("forecast_verify_history", {}),
+        "radar_gif_updated": prev.get("radar_gif_updated"),
+        "radar_png_updated": prev.get("radar_png_updated"),
+        "radar_mp4_updated": prev.get("radar_mp4_updated"),
         "rivers_note": ("Ríos: informe diario GORE Piura datosh, hora no publicada. "
                         "El sincronizador no inventa caudales: los ríos solo se "
                         "actualizan cuando hay un informe nuevo verificado."),
@@ -1127,6 +1190,8 @@ def main():
     # Lambayeque que reportaron. Si la API falla, se conserva el último
     # bloque bueno (la web sigue mostrando su fecha real).
     try:
+        if os.environ.get("GITHUB_ACTIONS") == "true" and not os.environ.get("FORCE_SENAMHI_GH"):
+            raise _DelegatedToVM()
         sen = fetch_senamhi_rain(prev.get("senamhi_history"),
                                  (prev.get("senamhi") or {}).get("date_iso"))
         prev_sen = prev.get("senamhi") or {}
@@ -1183,25 +1248,26 @@ def main():
         n_sen = len(out["senamhi"]["stations"])
         status["senamhi"] = (f"ok ({n_sen} estaciones, "
                              f"{out['senamhi']['date']}; historial {len(hist)} días)")
+    except _DelegatedToVM:
+        status["senamhi"] = (prev.get("status") or {}).get("senamhi") or "delegado a VM de Coco"
     except Exception as e:  # noqa: BLE001 - se conserva el último bueno
         status["senamhi"] = f"sin dato nuevo: {e}"
 
-    # ---- 6) Radar UDEP: hora de última actualización de las imágenes ----
-    # La UDEP publica Last-Modified en sus imágenes. Además se regenera la
-    # animación rápida local (assets/radar-3h-rapido.gif) a partir del GIF
-    # de 3 h de la UDEP, para que la animación no quede fosilizada en el día
-    # en que se construyó. Si PIL no está disponible, se salta la
-    # regeneración pero igual se guardan las horas de la UDEP.
+    # ---- 6) Radar UDEP: horas + animación MP4 24-bit en rama huérfana `media` ----
+    # Convierte el GIF de 3 h de la UDEP a MP4 H.264 (960x768, ~400-550 KB,
+    # colores reales 24-bit) y lo publica en la rama huérfana `media` (1 solo
+    # commit force-push) para no inflar el historial de `main`.
     try:
         gif_url = "https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif"
         png_url = "https://ecrmm.udep.edu.pe/Radar/src/live/radar.png"
+        ctx = _ssl_ctx()
         req = urllib.request.Request(gif_url, headers={"User-Agent": "MeteoPiura-sync/1.0"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=60, context=ctx) as resp:
             gif_bytes = resp.read()
             gif_lm = resp.headers.get("Last-Modified")
         req = urllib.request.Request(png_url, method="HEAD",
                                      headers={"User-Agent": "MeteoPiura-sync/1.0"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=30, context=ctx) as resp:
             png_lm = resp.headers.get("Last-Modified")
         if gif_lm:
             out["radar_gif_updated"] = datetime.strptime(
@@ -1213,113 +1279,67 @@ def main():
                 png_lm, "%a, %d %b %Y %H:%M:%S %Z").replace(
                 tzinfo=timezone.utc).isoformat()
             status["radar_png"] = "ok"
-        try:
+        need_mp4 = (not out.get("radar_mp4_updated")) or (
+            out.get("radar_gif_updated") and out["radar_gif_updated"] != prev.get("radar_mp4_updated")
+        )
+        if need_mp4:
             try:
-                from PIL import Image  # noqa: F401
+                try:
+                    from PIL import Image  # noqa: F401
+                except ImportError:
+                    subprocess.run([sys.executable, "-m", "pip", "install",
+                                    "--quiet", "pillow"], check=True, timeout=300)
+                    from PIL import Image  # noqa: F401
+                import io
+                im = Image.open(io.BytesIO(gif_bytes))
+                rgb_frames = []
+                try:
+                    while True:
+                        rgb_frames.append(
+                            im.convert("RGB").resize((960, 768), Image.BILINEAR)
+                        )
+                        im.seek(im.tell() + 1)
+                except EOFError:
+                    pass
+                if rgb_frames:
+                    picked = rgb_frames[::2]
+                    if picked[-1] is not rgb_frames[-1]:
+                        picked.append(rgb_frames[-1])
+                    tmpdir = tempfile.mkdtemp(prefix="radar_mp4_")
+                    try:
+                        for i, fr in enumerate(picked):
+                            fr.save(os.path.join(tmpdir, f"f_{i:03d}.png"))
+                        mp4_out = os.path.join(tmpdir, "radar-3h-rapido.mp4")
+                        ff = subprocess.run(
+                            ["ffmpeg", "-y", "-framerate", "1000/240",
+                             "-i", os.path.join(tmpdir, "f_%03d.png"),
+                             "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                             "-crf", "23", "-preset", "fast",
+                             "-movflags", "+faststart", mp4_out],
+                            capture_output=True, text=True, timeout=180,
+                        )
+                        if ff.returncode == 0 and os.path.exists(mp4_out):
+                            kb = os.path.getsize(mp4_out) // 1024
+                            status["radar_fast_mp4"] = f"codificado ({len(picked)} cuadros, {kb} KB)"
+                            if os.environ.get("GITHUB_ACTIONS") == "true":
+                                try:
+                                    publish_to_media_branch(
+                                        "assets/radar-3h-rapido.mp4",
+                                        mp4_out,
+                                        f"Radar UDEP MP4 ({out.get('radar_gif_updated') or now.strftime('%Y-%m-%d %H:%M')})",
+                                    )
+                                    out["radar_mp4_updated"] = out.get("radar_gif_updated") or now.isoformat()
+                                    status["radar_fast_mp4"] += " y publicado en rama media"
+                                except Exception as ge:  # noqa: BLE001
+                                    status["radar_fast_mp4"] += f" (no se pudo publicar en media: {ge})"
+                        else:
+                            status["radar_fast_mp4"] = f"ffmpeg falló: {(ff.stderr or '')[-120:]}"
+                    finally:
+                        shutil.rmtree(tmpdir, ignore_errors=True)
             except ImportError:
-                # En GitHub Actions Pillow no viene preinstalado: se instala
-                # aquí mismo en vez de tocar el workflow (el token no tiene
-                # permiso para modificar archivos de .github/workflows).
-                import subprocess
-                subprocess.run([sys.executable, "-m", "pip", "install",
-                                "--quiet", "pillow"], check=True, timeout=300)
-                from PIL import Image  # noqa: F401
-            import io
-            im = Image.open(io.BytesIO(gif_bytes))
-            rgb_frames = []
-            try:
-                while True:
-                    rgb_frames.append(
-                        im.convert("RGB").resize((960, 768), Image.BILINEAR)
-                    )
-                    im.seek(im.tell() + 1)
-            except EOFError:
-                pass
-            if rgb_frames:
-                # 960x768 px = tamaño del contenedor en escritorio (y Retina
-                # en móvil). Paleta compartida de 256 colores + 1 de cada 2
-                # cuadros (conservando siempre el último) para conservar los
-                # colores originales del radar; el GIF queda en ~1 MB frente
-                # a los ~6-7 MB del original, sin inflar el historial Git.
-                pal = rgb_frames[-1].quantize(
-                    colors=256,
-                    method=Image.Quantize.MEDIANCUT,
-                    dither=Image.Dither.NONE,
-                )
-                picked = rgb_frames[::2]
-                if picked[-1] is not rgb_frames[-1]:
-                    picked.append(rgb_frames[-1])
-                frames = []
-                for f in picked:
-                    q = f.quantize(palette=pal, dither=Image.Dither.NONE)
-                    # El GIF de la UDEP trae transparencia (0,255,0) heredada
-                    # por convert("RGB") en info; Pillow 10.2 la espera como
-                    # índice entero y rompe al guardar (TypeError). El fondo
-                    # del radar es casi blanco y opaco, así que se quita.
-                    q.info.pop("transparency", None)
-                    frames.append(q)
-                buf = io.BytesIO()
-                frames[0].save(buf, format="GIF", save_all=True,
-                               append_images=frames[1:], duration=240,
-                               loop=0, optimize=True)
-                fast_path = os.path.join(ROOT, "assets", "radar-3h-rapido.gif")
-                new_bytes = buf.getvalue()
-                old_bytes = None
-                if os.path.exists(fast_path):
-                    with open(fast_path, "rb") as f:
-                        old_bytes = f.read()
-                if new_bytes != old_bytes:
-                    with open(fast_path, "wb") as f:
-                        f.write(new_bytes)
-                    status["radar_fast_gif"] = f"regenerado ({len(frames)} imágenes)"
-                    # El workflow solo guarda data/data.json: el GIF lo
-                    # publica el propio script cuando corre en Actions
-                    # (allí git ya tiene credenciales para hacer push).
-                    if os.environ.get("GITHUB_ACTIONS") == "true":
-                        try:
-                            import subprocess
-                            subprocess.run(["git", "add", "assets/radar-3h-rapido.gif"],
-                                         cwd=ROOT, check=True, timeout=60)
-                            subprocess.run(["git", "-c", "user.name=MeteoPiura bot",
-                                          "-c", "user.email=bot@meteopiura.local",
-                                          "commit", "-m", "[CF-Pages-Skip] Actualizar animación rápida del radar"],
-                                         cwd=ROOT, check=True, timeout=60)
-                            # main puede haberse movido mientras corría el
-                            # trabajo (otra publicación): traerlo antes de
-                            # empujar, con un reintento si vuelve a chocar.
-                            # La identidad va en cada git que crea commits:
-                            # el rebase reescribe el commit del GIF y sin
-                            # identidad queda a medias y rompe el paso
-                            # siguiente del workflow (fallos #128 y #130).
-                            # Y nunca se deja un rebase a medias atrás.
-                            subprocess.run(["git", "rebase", "--abort"], cwd=ROOT,
-                                         check=False, timeout=60)
-                            subprocess.run(["git", "-c", "user.name=MeteoPiura bot",
-                                          "-c", "user.email=bot@meteopiura.local",
-                                          "pull", "--rebase", "origin", "main"],
-                                         cwd=ROOT, check=False, timeout=120)
-                            try:
-                                subprocess.run(["git", "push"], cwd=ROOT, check=True, timeout=120)
-                            except Exception:
-                                subprocess.run(["git", "rebase", "--abort"], cwd=ROOT,
-                                             check=False, timeout=60)
-                                subprocess.run(["git", "-c", "user.name=MeteoPiura bot",
-                                              "-c", "user.email=bot@meteopiura.local",
-                                              "pull", "--rebase", "origin", "main"],
-                                             cwd=ROOT, check=True, timeout=120)
-                                subprocess.run(["git", "push"], cwd=ROOT, check=True, timeout=120)
-                            status["radar_fast_gif"] += " y publicado"
-                        except Exception as ge:  # noqa: BLE001
-                            try:
-                                subprocess.run(["git", "rebase", "--abort"], cwd=ROOT,
-                                             check=False, timeout=60)
-                            except Exception:
-                                pass
-                            status["radar_fast_gif"] += f" (no se pudo publicar: {ge})"
-                else:
-                    status["radar_fast_gif"] = "sin cambios"
-        except ImportError:
-            status["radar_fast_gif"] = "sin PIL, no regenerado"
+                status["radar_fast_mp4"] = "sin PIL, no regenerado"
+        else:
+            status["radar_fast_mp4"] = "sin cambios"
     except Exception as e:  # noqa: BLE001
         status["radar_gif"] = f"sin dato nuevo: {e}"
 
@@ -1341,9 +1361,13 @@ def main():
 
     # ---- 7b) SENAMHI: avisos meteorológicos oficiales vigentes ----
     try:
+        if os.environ.get("GITHUB_ACTIONS") == "true" and not os.environ.get("FORCE_SENAMHI_GH"):
+            raise _DelegatedToVM()
         avisos = fetch_senamhi_avisos()
         out["senamhi_avisos"] = avisos
         status["senamhi_avisos"] = f"ok ({avisos['count']} avisos en norte)"
+    except _DelegatedToVM:
+        status["senamhi_avisos"] = (prev.get("status") or {}).get("senamhi_avisos") or "delegado a VM de Coco"
     except Exception as e:  # noqa: BLE001 - se conserva el último bueno
         status["senamhi_avisos"] = f"sin dato nuevo: {e}"
 
