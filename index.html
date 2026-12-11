@@ -90,6 +90,19 @@
     <p class="source">Fuente: UDEP / ECRMM, radar. <a href="https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif" target="_blank" rel="noopener">Ver la animación original en la UDEP →</a> · <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">Página del radar UDEP →</a></p>
   </div>
 
+  <div class="card radar" id="goesCard">
+    <h2>🛰️ Satélite GOES-19 — infrarrojo sobre la costa norte</h2>
+    <p>Cómo se lee: los colores fríos (rojo, morado) son nubes altas de tormenta, con lluvia probable; el gris es cielo despejado o nube cálida.</p>
+    <div class="radar-btns">
+      <button id="btnGoesAnim" onclick="showGoes('anim')">Animación 3 h</button>
+      <button id="btnGoesStill" class="active" onclick="showGoes('still')">Foto actual</button>
+    </div>
+    <div id="goesAnim" style="display:none"><video id="goesVideo" muted loop playsinline preload="none" poster="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.jpg" aria-label="Animación satelital GOES-19 infrarrojo de las últimas 3 horas"></video></div>
+    <div id="goesStill"><img id="goesStillImg" src="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.jpg" alt="Imagen satelital GOES-19 infrarrojo de la costa norte del Perú"></div>
+    <p class="small" id="goesUpdated"></p>
+    <p class="source">Fuente: SENAMHI, satélite GOES-19 (NOAA/NASA), canal infrarrojo 13. <span id="goesSourceTime"></span> <a href="https://www.senamhi.gob.pe/?p=satelites-goes19" target="_blank" rel="noopener">Ver en SENAMHI →</a></p>
+  </div>
+
   <div class="card">
     <h2>🛰️ Satélite — nubes sobre Piura y el norte</h2>
     <p>Vista de satélite de Windy (modelo ECMWF). La imagen es del momento: dale play para ver el movimiento de nubes (satélite) en las últimas 24 horas.</p>
@@ -2517,6 +2530,42 @@ function showRadar(which){
     (which==="fast" ? "Animación actualizada: " : "Foto actualizada: ") +
     (iso ? fmtPeru(iso) + " (hora local)" : "sin dato");
 }
+/* Satélite GOES-19 (SENAMHI, Costa Norte, infrarrojo C13): la VM
+   procesa foto y animación MP4 cada 30 min y escribe data/goes.json
+   con la hora de la imagen; la página lo lee de raw.githubusercontent
+   como intensity.json. El MP4 carga solo al tocar «Animación 3 h». */
+let GOES = null;
+function applyGoes(j){
+  if(!j || !j.image_utc) return;
+  GOES = j;
+  const v = "?v=" + encodeURIComponent(j.image_utc);
+  const im = document.getElementById("goesStillImg");
+  if(im) im.src = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.jpg" + v;
+  const vid = document.getElementById("goesVideo");
+  if(vid){
+    vid.poster = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.jpg" + v;
+    if(vid.dataset.loaded){ vid.src = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.mp4" + v; if(document.getElementById("goesAnim").style.display !== "none") vid.play().catch(()=>{}); }
+  }
+  const hhmm = s => (s || "").slice(11, 16);
+  const upd = document.getElementById("goesUpdated");
+  if(upd) upd.textContent = "Imagen de las " + hhmm(j.image_peru) + " (hora de Perú) · Animación: " + hhmm(j.anim_from_peru) + "–" + hhmm(j.anim_to_peru) + " · Se refresca cada 30 minutos";
+  const st = document.getElementById("goesSourceTime");
+  if(st) st.textContent = "Imagen de las " + hhmm(j.image_peru) + " en Perú.";
+}
+function showGoes(which){
+  document.getElementById("goesAnim").style.display = which==="anim"?"block":"none";
+  document.getElementById("goesStill").style.display = which==="still"?"block":"none";
+  document.getElementById("btnGoesAnim").classList.toggle("active", which==="anim");
+  document.getElementById("btnGoesStill").classList.toggle("active", which==="still");
+  const vid = document.getElementById("goesVideo");
+  if(which==="anim" && vid){
+    if(!vid.dataset.loaded){
+      vid.src = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.mp4" + (GOES ? "?v=" + encodeURIComponent(GOES.image_utc) : "");
+      vid.dataset.loaded = "1";
+    }
+    vid.play().catch(()=>{});
+  } else if(vid){ vid.pause(); }
+}
 function tickClock(){
   const now = new Date();
   const fmtD = new Intl.DateTimeFormat("es-PE",{timeZone:"America/Lima",weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -2638,6 +2687,26 @@ function fetchIntensity(){
   }).catch(()=>{ clearTimeout(acITimer); });
 }
 fetchIntensity();
+/* Marca GOES-19 (data/goes.json): la escribe solo el control SENAMHI
+   de la VM cada 30 min con [CF-Pages-Skip], por eso se lee de
+   raw.githubusercontent como intensity.json. Si falla, la tarjeta
+   muestra la foto sin hora en el pie (la hora va quemada en la imagen). */
+try{
+  const cachedGoes = localStorage.getItem("meteopiura_goes_v1");
+  if(cachedGoes) applyGoes(JSON.parse(cachedGoes));
+}catch(e){}
+function fetchGoes(){
+  const acG = new AbortController();
+  const acGTimer = setTimeout(()=>acG.abort(), 8000);
+  fetch("https://raw.githubusercontent.com/renzo1001/meteopiura/main/data/goes.json", {cache:"no-store", signal:acG.signal}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
+    clearTimeout(acGTimer);
+    if(j && j.image_utc){
+      applyGoes(j);
+      try{ localStorage.setItem("meteopiura_goes_v1", JSON.stringify(j)); }catch(e){}
+    }
+  }).catch(()=>{ clearTimeout(acGTimer); });
+}
+fetchGoes();
 fetch("https://ecrmm.udep.edu.pe/api/latest").then(r=>r.json()).then(latest=>{
   const map = {piura:"piura",chavez:"chavez",paita:"paita",morropon:"morropon",negritos:"negritos",huancabamba:"huancabamba",bayovar:"bayovar"};
   Object.entries(map).forEach(([apiKey, key])=>{
