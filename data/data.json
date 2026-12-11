@@ -2515,16 +2515,16 @@
         "station": "Miraflores",
         "distance_km": 2.2,
         "near": true,
-        "mm_h": 4.5,
-        "temp_c": 25.1,
-        "tmax_c": 33.3,
-        "tmin_c": 24.7,
+        "mm_h": 5.2,
+        "temp_c": 25.0,
+        "tmax_c": 25.0,
+        "tmin_c": 25.0,
         "humidity_pct": 100.0,
         "wind_kmh": null,
         "wind_dir": null,
-        "time": "23:00",
-        "date": "10 dic 2026",
-        "date_iso": "2026-12-10"
+        "time": "00:00",
+        "date": "11 dic 2026",
+        "date_iso": "2026-12-11"
       },
       {
         "zone": "miraflores",
@@ -2533,16 +2533,16 @@
         "station": "Miraflores",
         "distance_km": 0.0,
         "near": true,
-        "mm_h": 4.5,
-        "temp_c": 25.1,
-        "tmax_c": 33.3,
-        "tmin_c": 24.7,
+        "mm_h": 5.2,
+        "temp_c": 25.0,
+        "tmax_c": 25.0,
+        "tmin_c": 25.0,
         "humidity_pct": 100.0,
         "wind_kmh": null,
         "wind_dir": null,
-        "time": "23:00",
-        "date": "10 dic 2026",
-        "date_iso": "2026-12-10"
+        "time": "00:00",
+        "date": "11 dic 2026",
+        "date_iso": "2026-12-11"
       },
       {
         "zone": "chavez",
@@ -2570,15 +2570,15 @@
         "distance_km": 41.1,
         "near": false,
         "mm_h": null,
-        "temp_c": 25.8,
-        "tmax_c": 34.4,
-        "tmin_c": 25.7,
+        "temp_c": 25.6,
+        "tmax_c": 25.6,
+        "tmin_c": 25.6,
         "humidity_pct": 95.0,
         "wind_kmh": null,
         "wind_dir": null,
-        "time": "23:00",
-        "date": "10 dic 2026",
-        "date_iso": "2026-12-10"
+        "time": "00:00",
+        "date": "11 dic 2026",
+        "date_iso": "2026-12-11"
       },
       {
         "zone": "morropon",
@@ -2587,14 +2587,14 @@
         "station": "Morropon",
         "distance_km": 6.9,
         "near": true,
-        "mm_h": 1.5,
-        "temp_c": 25.2,
+        "mm_h": 2.9,
+        "temp_c": 24.9,
         "tmax_c": 33.0,
         "tmin_c": 24.2,
-        "humidity_pct": 96.0,
-        "wind_kmh": 5.0,
-        "wind_dir": "O",
-        "time": "22:00",
+        "humidity_pct": 98.0,
+        "wind_kmh": 2.9,
+        "wind_dir": "NO",
+        "time": "23:00",
         "date": "10 dic 2026",
         "date_iso": "2026-12-10"
       },
@@ -2606,13 +2606,13 @@
         "distance_km": 84.1,
         "near": false,
         "mm_h": null,
-        "temp_c": 24.6,
+        "temp_c": 24.2,
         "tmax_c": 32.7,
-        "tmin_c": 24.6,
+        "tmin_c": 24.2,
         "humidity_pct": 98.0,
-        "wind_kmh": 10.8,
-        "wind_dir": "NO",
-        "time": "22:00",
+        "wind_kmh": 9.4,
+        "wind_dir": "N",
+        "time": "23:00",
         "date": "10 dic 2026",
         "date_iso": "2026-12-10"
       },
@@ -2624,13 +2624,13 @@
         "distance_km": 20.7,
         "near": false,
         "mm_h": null,
-        "temp_c": 17.8,
+        "temp_c": 17.6,
         "tmax_c": 23.1,
         "tmin_c": 15.3,
-        "humidity_pct": 87.0,
-        "wind_kmh": 3.2,
-        "wind_dir": "SSO",
-        "time": "22:00",
+        "humidity_pct": 91.0,
+        "wind_kmh": null,
+        "wind_dir": "N",
+        "time": "23:00",
         "date": "10 dic 2026",
         "date_iso": "2026-12-10"
       },
@@ -2642,15 +2642,15 @@
         "distance_km": 40.7,
         "near": false,
         "mm_h": null,
-        "temp_c": 26.1,
-        "tmax_c": 31.4,
-        "tmin_c": 26.0,
-        "humidity_pct": 99.0,
+        "temp_c": 26.2,
+        "tmax_c": 26.2,
+        "tmin_c": 26.2,
+        "humidity_pct": 98.0,
         "wind_kmh": null,
         "wind_dir": null,
-        "time": "23:00",
-        "date": "10 dic 2026",
-        "date_iso": "2026-12-10"
+        "time": "00:00",
+        "date": "11 dic 2026",
+        "date_iso": "2026-12-11"
       },
       {
         "zone": "sullana",
@@ -2660,13 +2660,13 @@
         "distance_km": 31.6,
         "near": false,
         "mm_h": null,
-        "temp_c": 24.6,
+        "temp_c": 24.2,
         "tmax_c": 32.7,
-        "tmin_c": 24.6,
+        "tmin_c": 24.2,
         "humidity_pct": 98.0,
-        "wind_kmh": 10.8,
-        "wind_dir": "NO",
-        "time": "22:00",
+        "wind_kmh": 9.4,
+        "wind_dir": "N",
+        "time": "23:00",
         "date": "10 dic 2026",
         "date_iso": "2026-12-10"
       },
@@ -2678,13 +2678,13 @@
         "distance_km": 80.6,
         "near": false,
         "mm_h": null,
-        "temp_c": 24.6,
+        "temp_c": 24.2,
         "tmax_c": 32.7,
-        "tmin_c": 24.6,
+        "tmin_c": 24.2,
         "humidity_pct": 98.0,
-        "wind_kmh": 10.8,
-        "wind_dir": "NO",
-        "time": "22:00",
+        "wind_kmh": 9.4,
+        "wind_dir": "N",
+        "time": "23:00",
         "date": "10 dic 2026",
         "date_iso": "2026-12-10"
       },
@@ -2695,16 +2695,16 @@
         "station": "Chusis",
         "distance_km": 4.7,
         "near": true,
-        "mm_h": 1.3,
-        "temp_c": 26.1,
-        "tmax_c": 31.4,
-        "tmin_c": 26.0,
-        "humidity_pct": 99.0,
+        "mm_h": 1.1,
+        "temp_c": 26.2,
+        "tmax_c": 26.2,
+        "tmin_c": 26.2,
+        "humidity_pct": 98.0,
         "wind_kmh": null,
         "wind_dir": null,
-        "time": "23:00",
-        "date": "10 dic 2026",
-        "date_iso": "2026-12-10"
+        "time": "00:00",
+        "date": "11 dic 2026",
+        "date_iso": "2026-12-11"
       },
       {
         "zone": "tumbes",
@@ -2732,15 +2732,15 @@
         "distance_km": 2.3,
         "near": true,
         "mm_h": 0.0,
-        "temp_c": 27.9,
-        "tmax_c": 32.2,
-        "tmin_c": 27.1,
-        "humidity_pct": 81.0,
+        "temp_c": 27.6,
+        "tmax_c": 27.6,
+        "tmin_c": 27.6,
+        "humidity_pct": 83.0,
         "wind_kmh": 5.4,
         "wind_dir": "SSE",
-        "time": "23:00",
-        "date": "10 dic 2026",
-        "date_iso": "2026-12-10"
+        "time": "00:00",
+        "date": "11 dic 2026",
+        "date_iso": "2026-12-11"
       }
     ]
   },
@@ -2748,6 +2748,26 @@
     "source": "SENAMHI — Avisos Meteorológicos oficiales",
     "by_dept": {
       "Piura": [
+        {
+          "status": "vigente",
+          "num": 509,
+          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
+          "start": "2026-12-11",
+          "end": "2026-12-14",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29440&c=00&d=SENA&dp=piura"
+        },
+        {
+          "status": "vigente",
+          "num": 508,
+          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
+          "start": "2026-12-11",
+          "end": "2026-12-14",
+          "level": "r",
+          "level_label": "Rojo",
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29439&c=00&d=SENA&dp=piura"
+        },
         {
           "status": "vigente",
           "num": 506,
@@ -2759,26 +2779,6 @@
           "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29437&c=00&d=SENA&dp=piura"
         },
         {
-          "status": "vigente",
-          "num": 504,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29435&c=00&d=SENA&dp=piura"
-        },
-        {
-          "status": "vigente",
-          "num": 503,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29434&c=00&d=SENA&dp=piura"
-        },
-        {
           "status": "emitido",
           "num": 510,
           "title": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA NORTE Y CENTRO",
@@ -2787,29 +2787,29 @@
           "level": "r",
           "level_label": "Rojo",
           "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29441&c=00&d=SENA&dp=piura"
-        },
+        }
+      ],
+      "Tumbes": [
         {
-          "status": "emitido",
+          "status": "vigente",
           "num": 509,
           "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
           "start": "2026-12-11",
           "end": "2026-12-14",
           "level": "r",
           "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29440&c=00&d=SENA&dp=piura"
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29440&c=00&d=SENA&dp=tumbes"
         },
         {
-          "status": "emitido",
+          "status": "vigente",
           "num": 508,
           "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
           "start": "2026-12-11",
           "end": "2026-12-14",
           "level": "r",
           "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29439&c=00&d=SENA&dp=piura"
-        }
-      ],
-      "Tumbes": [
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29439&c=00&d=SENA&dp=tumbes"
+        },
         {
           "status": "vigente",
           "num": 506,
@@ -2821,26 +2821,6 @@
           "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29437&c=00&d=SENA&dp=tumbes"
         },
         {
-          "status": "vigente",
-          "num": 504,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29435&c=00&d=SENA&dp=tumbes"
-        },
-        {
-          "status": "vigente",
-          "num": 503,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29434&c=00&d=SENA&dp=tumbes"
-        },
-        {
           "status": "emitido",
           "num": 510,
           "title": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA NORTE Y CENTRO",
@@ -2849,29 +2829,29 @@
           "level": "r",
           "level_label": "Rojo",
           "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29441&c=00&d=SENA&dp=tumbes"
-        },
+        }
+      ],
+      "Lambayeque": [
         {
-          "status": "emitido",
+          "status": "vigente",
           "num": 509,
           "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
           "start": "2026-12-11",
           "end": "2026-12-14",
           "level": "r",
           "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29440&c=00&d=SENA&dp=tumbes"
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29440&c=00&d=SENA&dp=lambayeque"
         },
         {
-          "status": "emitido",
+          "status": "vigente",
           "num": 508,
           "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
           "start": "2026-12-11",
           "end": "2026-12-14",
           "level": "r",
           "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29439&c=00&d=SENA&dp=tumbes"
-        }
-      ],
-      "Lambayeque": [
+          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29439&c=00&d=SENA&dp=lambayeque"
+        },
         {
           "status": "vigente",
           "num": 506,
@@ -2881,26 +2861,6 @@
           "level": "r",
           "level_label": "Rojo",
           "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29437&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "vigente",
-          "num": 504,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29435&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "vigente",
-          "num": 503,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-07",
-          "end": "2026-12-10",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29434&c=00&d=SENA&dp=lambayeque"
         },
         {
           "status": "emitido",
@@ -2914,26 +2874,6 @@
         },
         {
           "status": "emitido",
-          "num": 509,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-11",
-          "end": "2026-12-14",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29440&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "emitido",
-          "num": 508,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-11",
-          "end": "2026-12-14",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29439&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "emitido",
           "num": 512,
           "title": "INCREMENTO DE VIENTO EN LA COSTA",
           "start": "2026-12-12",
@@ -2944,7 +2884,7 @@
         }
       ]
     },
-    "count": 19
+    "count": 13
   },
   "forecast": [
     {
@@ -3033,7 +2973,7 @@
     "radar_png": "ok",
     "radar_fast_gif": "sin cambios",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
-    "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
+    "senamhi_avisos": "ok (13 avisos en norte)"
   },
   "sources": {
     "temp_rain": "UDEP / ECRMM api/latest y api/historical",
