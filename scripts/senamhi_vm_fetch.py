@@ -22,7 +22,12 @@ del repo, si el mismo día trae más estaciones que el bloque del repo
 14 estaciones y llegó a 59), si algún punto de ahora es más reciente o
 si los avisos cambiaron (idempotente); ante un fallo de la API no se
 escribe nada de esa parte y se sale con código distinto de 0 solo si
-fallaron las tres. Nunca inventa valores. Además registra cada lectura
+fallaron las tres. Nunca inventa valores. La fusión se hace siempre
+sobre una copia fresca de main descargada justo antes de publicar (con
+comprobación de último momento): fusionar sobre la descarga inicial,
+de minutos antes, revertía generated_at_peru/updated cuando el
+workflow publicaba entretanto (11 dic 2026, 04:07 -> 03:11); las
+marcas temporales nunca retroceden. Además registra cada lectura
 de intensidad (mm/h) en data/intensity.json (archivo aparte que solo
 escribe esta VM, dedupe por estación+fecha+hora, recorte a 90 días)
 para la mini tabla «top 5 de horas más intensas» de Lluvia ahora: la
@@ -96,6 +101,24 @@ def gh_put(path, localfile, msg):
     proc = subprocess.run([sys.executable, GH_PY, "put", path, localfile, msg],
                           capture_output=True, text=True, timeout=180)
     return proc.returncode, proc.stdout, proc.stderr
+
+
+def keep_newest_stamps(merged, latest):
+    """Nunca publicar marcas temporales más viejas que las de main:
+    generated_at_peru y su versión legible updated (el mismo instante,
+    escritos por sync.py) y radar_gif_updated/radar_png_updated se
+    quedan con el valor más reciente entre lo que se va a publicar y
+    el data.json actual del repo. Los formatos son comparables como
+    texto (YYYY-MM-DD HH:MM e ISO con +00:00)."""
+    if (str(latest.get("generated_at_peru") or "")
+            > str(merged.get("generated_at_peru") or "")):
+        merged["generated_at_peru"] = latest["generated_at_peru"]
+        if latest.get("updated"):
+            merged["updated"] = latest["updated"]
+    for key in ("radar_gif_updated", "radar_png_updated"):
+        if str(latest.get(key) or "") > str(merged.get(key) or ""):
+            merged[key] = latest[key]
+    return merged
 
 
 def merge_senamhi_block(data, sen):
@@ -406,17 +429,25 @@ def main():
             return len(sen.get("stations") or []) > prev_n
         return False
 
-    # ---- 4) fusionar y publicar, con reintento ante conflicto de SHA ----
+    # ---- 4) fusionar y publicar sobre la copia FRESCA de main ----
+    # La descarga del paso 1 puede tener minutos (las llamadas a la API
+    # tardan): mientras tanto el workflow de GitHub pudo publicar un
+    # data.json más nuevo, y fusionar sobre la copia vieja revertía
+    # generated_at_peru/updated (y radar_*_updated) a la marca anterior
+    # aunque los bloques SENAMHI quedaran frescos (11 dic 2026: el run
+    # #658 publicó 04:07 y este fetch, sobre su base de las 03:11,
+    # revirtió la marca a 03:11). gh.py put no avisa: busca el SHA
+    # actual y sube el contenido local, sobrescribiendo en silencio,
+    # así que tampoco saltaba el reintento por 409. Por eso cada
+    # intento parte de una descarga fresca de main, y justo antes de
+    # publicar se comprueba que main no se movió otra vez.
     for attempt in range(1, MAX_PUT_ATTEMPTS + 1):
-        if attempt > 1:
-            # El repo se movió mientras tanto: re-descargar y re-fusionar
-            # lo MISMO ya obtenido, sin volver a llamar a la API.
-            try:
-                data = gh_get(REPO_PATH)
-            except Exception as e:
-                log_line(f"ERROR al re-descargar data.json (intento {attempt}): "
-                         f"{e}; no se escribió nada.")
-                return 1
+        try:
+            data = gh_get(REPO_PATH)
+        except Exception as e:
+            log_line(f"ERROR al descargar data.json fresco (intento "
+                     f"{attempt}): {e}; no se escribió nada.")
+            return 1
         merged = copy.deepcopy(data)
         wrote_daily = False
         if daily_should_write(merged):
@@ -445,6 +476,24 @@ def main():
                               "prev_day_iso": (data.get("senamhi") or {}).get("date_iso")},
                              ensure_ascii=False))
             return 0
+        # Guardia de último momento: si main se movió entre la descarga
+        # fresca y ahora (p. ej. el workflow publicó en ese intervalo),
+        # no sobrescribirlo con esta fusión: se re-fusiona lo mismo ya
+        # obtenido sobre la copia nueva en el siguiente intento. En el
+        # último intento se publica conservando al menos las marcas
+        # temporales más recientes de main, que nunca deben retroceder.
+        try:
+            latest = gh_get(REPO_PATH)
+        except Exception:
+            latest = None
+        if latest is not None and latest != data:
+            if attempt < MAX_PUT_ATTEMPTS:
+                log_line("main se movió antes de publicar (generated_at_peru "
+                         f"{data.get('generated_at_peru')} -> "
+                         f"{latest.get('generated_at_peru')}); se re-fusiona "
+                         "sobre la copia nueva.")
+                continue
+            merged = keep_newest_stamps(merged, latest)
         put_msg = "[CF-Pages-Skip] SENAMHI desde la computadora de Coco"
         if wrote_daily:
             put_msg += f" {sen['date_iso']}"
