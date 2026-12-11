@@ -1036,6 +1036,18 @@ function chartHTML(r){
     s = r.daily; isDaily = true; chartSrc = r.src==="phisis" ? "PHISIS" : "GORE";
   }
   if(!s) return "";
+  /* Serie diaria GORE + dato PECHP más reciente (Sullana, Entrada a Poechos):
+     el valor en grande también va en el gráfico, como último punto marcado
+     y etiquetado PECHP, nunca mezclado en silencio con el promedio diario. */
+  let pechpPt = -1, pechpTime = "";
+  if(isDaily && chartSrc==="GORE" && r.pechp && Number.isFinite(r.pechp.value) && r.pechp.time){
+    const lastDay = String(s[s.length-1][0]||"").trim();
+    const pechpDay = String(r.pechp.time).split(",")[0].trim();
+    if(pechpDay && pechpDay !== lastDay){
+      s = s.concat([[r.pechp.time + " PECHP", r.pechp.value]]).slice(-7);
+      pechpPt = s.length-1; pechpTime = r.pechp.time;
+    }
+  }
   const pts = s.map(p=>({t:p[0], v:p[1]})).filter(p=>p.v!==null&&p.v!==undefined);
   if(pts.length < 2) return "";
   const u = r.unit||"m³/s";
@@ -1076,7 +1088,7 @@ function chartHTML(r){
   const ticks = isDaily ? s.map((_,i)=>i) : [0, Math.round((s.length-1)/4), Math.round((s.length-1)/2), Math.round(3*(s.length-1)/4), s.length-1];
   let xticks = "";
   ticks.forEach(i=>{
-    const hour = s[i][0].split(", ")[1] || s[i][0];
+    const hour = /PECHP$/.test(s[i][0]) ? s[i][0].split(",")[0] : (s[i][0].split(", ")[1] || s[i][0]);
     /* La última etiqueta va anclada a la derecha: centrada se cortaba
        ("12:0", "7 di") porque el texto se salía del ancho del SVG. */
     const anchor = (i===s.length-1) ? "end" : "middle";
@@ -1113,8 +1125,17 @@ function chartHTML(r){
     }
   });
   const what = u==="MMC" ? "del volumen guardado" : (isM ? "del nivel" : "del caudal");
-  const srcNote = (p && chartSrc && chartSrc !== p.src) ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: ${chartSrc} (${isDaily ? "diario" : "últimas 24 h"}).</p>` : "";
-  return `<div class="chart-wrap">${srcNote}<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución ${what} en ${isDaily ? "los últimos 7 días" : "las últimas 24 horas"}">${grid}${xticks}${shapes}${tlines}</svg></div>`;
+  /* Marcador del punto PECHP añadido (o ya presente en la serie, p. ej.
+     «🚰 Agua liberada»): círculo naranja con etiqueta, distinto de la línea. */
+  let marker = "";
+  const mIdx = pechpPt>=0 ? pechpPt : s.findIndex(pt=>/PECHP$/.test(pt[0]) && Number.isFinite(pt[1]));
+  if(mIdx>=0){
+    marker = `<circle cx="${X(mIdx).toFixed(1)}" cy="${Y(s[mIdx][1]).toFixed(1)}" r="4" fill="#F97316" stroke="#fff" stroke-width="1.5"/><text x="${(X(mIdx)-8).toFixed(1)}" y="${(Y(s[mIdx][1])+3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="700" fill="#EA580C">PECHP</text>`;
+  }
+  const srcNote = pechpPt>=0
+    ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: promedio diario GORE + último punto PECHP del momento (${pechpTime}), marcado en naranja.</p>`
+    : ((p && chartSrc && chartSrc !== p.src) ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: ${chartSrc} (${isDaily ? "diario" : "últimas 24 h"}).</p>` : "");
+  return `<div class="chart-wrap">${srcNote}<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución ${what} en ${isDaily ? "los últimos 7 días" : "las últimas 24 horas"}">${grid}${xticks}${shapes}${tlines}${marker}</svg></div>`;
 }
 /* Fecha del informe diario GORE vigente, leída de la línea de fecha de
    la tarjeta del río Piura (la actualiza el control GORE con cada
@@ -1165,7 +1186,7 @@ function refDynamicText(r, gd, todayPeru, primary){
 }
 function flowCard(r){
   const u = r.unit||"m³/s";
-  const refChips = (r.refLines||[]).map(l=>`<span class="chip" style="background:#ede9fe;color:#5b21b6;border:1px dashed #7C3AED">${l.l}</span>`).join(" ");
+  const refChips = (r.refLines||[]).map(l=>`<span class="chip" style="background:#ede9fe;color:#5b21b6;border:1px dashed #7C3AED;white-space:normal;display:inline-block;max-width:100%;box-sizing:border-box;text-align:left;line-height:1.35">${l.l}</span>`).join(" ");
   const legend = (r.lines.length || refChips) ? `<p class="flow-legend">${r.lines.map(l=>`<span class="chip ${l.k}">${l.l}</span>`).join(" ")}${r.lines.length && refChips ? " " : ""}${refChips}</p>` : "";
   const yellow = r.lines.find(l=>l.k==="y");
   const { primary, all } = riverFreshest(r);
@@ -1283,9 +1304,10 @@ function poechosVolumeChart(){
   const water = `<polygon points="${X(0).toFixed(1)},${Y(SED).toFixed(1)} ${surf} ${X(s.length-1).toFixed(1)},${Y(SED).toFixed(1)}" fill="rgba(43,95,199,0.18)"/><polyline points="${surf}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   /* Líneas de capacidad, como umbrales. */
   const lines = [[CAP_U,"Capacidad útil de diseño 885 MMC"],[CAP_T,"Capacidad total de diseño 1.025 MMC"]].map(([v,label])=>
-    `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(v)+11).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">${label}</text>`).join("");
+    `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(v)-4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">${label}</text>`).join("");
   const last = s[s.length-1];
-  const today = `<text x="${X(s.length-1).toFixed(1)}" y="${(Y(SED+last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${fmtES(last[1], 2)} MMC</text>`;
+  const todayY = (Y(SED+last[1]) - Y(CAP_U) < 24) ? Y(SED+last[1])+15 : Y(SED+last[1])-6;
+  const today = `<text x="${X(s.length-1).toFixed(1)}" y="${todayY.toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${fmtES(last[1], 2)} MMC</text>`;
   return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en Poechos en los últimos 7 días, con el sedimento en el fondo y las líneas de capacidad">${grid}${xticks}${sed}${water}${lines}${today}</svg></div>`;
 }
 function reservoirChart(daily, cap, name){
@@ -1315,9 +1337,13 @@ function reservoirChart(daily, cap, name){
   });
   const surf = daily.map((p,i)=>X(i).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ");
   const water = `<polygon points="${X(0).toFixed(1)},${Y(0).toFixed(1)} ${surf} ${X(daily.length-1).toFixed(1)},${Y(0).toFixed(1)}" fill="rgba(43,95,199,0.18)"/><polyline points="${surf}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const capLine = `<line x1="${ML}" y1="${Y(cap).toFixed(1)}" x2="${W-MR}" y2="${Y(cap).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(cap)+11).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">Capacidad útil ${fmtES(cap, 1)} MMC</text>`;
+  /* Etiquetas sin solape: la capacidad va ENCIMA de su línea y «Hoy» encima
+     del punto, salvo que el volumen se acerque a la capacidad, donde «Hoy»
+     baja debajo del punto para no pisar la etiqueta de capacidad. */
+  const capLine = `<line x1="${ML}" y1="${Y(cap).toFixed(1)}" x2="${W-MR}" y2="${Y(cap).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${W-MR-2}" y="${(Y(cap)-4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#5b6b82">Capacidad útil ${fmtES(cap, 1)} MMC</text>`;
   const last = daily[daily.length-1];
-  const today = `<text x="${X(daily.length-1).toFixed(1)}" y="${(Y(last[1])-6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${fmtES(last[1], 2)} MMC</text>`;
+  const todayY = (Y(last[1]) - Y(cap) < 24) ? Y(last[1])+15 : Y(last[1])-6;
+  const today = `<text x="${X(daily.length-1).toFixed(1)}" y="${todayY.toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#2B5FC7">Hoy: ${fmtES(last[1], 2)} MMC</text>`;
   return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Agua guardada en ${name} en los últimos 7 días, con la línea de capacidad útil">${grid}${xticks}${water}${capLine}${today}</svg></div>`;
 }
 /* Bloque «🚰 Agua liberada por la presa»: sigue la fuente más reciente entre
