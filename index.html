@@ -565,6 +565,13 @@ const SNAPSHOT = {
   }
 };
 let DATA = JSON.parse(JSON.stringify(SNAPSHOT));
+/* Registro propio de intensidad de lluvia (data/intensity.json, lo
+   escribe solo el control SENAMHI de la VM cada 30 min): lecturas
+   horarias mm/h por estación desde el 11 dic 2026, para la mini tabla
+   «top 5 de horas más intensas» de Lluvia ahora. La API del SENAMHI
+   no guarda historial de intensidad. Null hasta que cargue (caché o
+   fetch); sin registro, las tarjetas se ven como siempre. */
+let INTENSITY = null;
 /* Pronósticos por zona: SNAPSHOT.forecast es el de Piura (compatibilidad).
    Las demás zonas empiezan sin dato y se llenan con data.json o con la
    consulta en vivo al elegirlas; nunca se inventa un pronóstico. */
@@ -723,6 +730,29 @@ function renderRain(){
   renderDaily();
   updateShareLluvia();
 }
+/* Mini tabla «top 5 de horas más intensas» al final de cada tarjeta
+   SENAMHI de Lluvia ahora (aprobado por Renzo el 11 dic 2026): las 5
+   lecturas horarias con mayor mm/h del registro propio
+   (data/intensity.json), solo valores > 0; en empate, la más reciente
+   primero. Sin registro para esa estación, no se añade nada. */
+const MESES_CORTOS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function diaCorto(iso){ /* "2026-12-11" o "2026-12-11 03:00" -> "11 dic" */
+  const m = String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${parseInt(m[3],10)} ${MESES_CORTOS[parseInt(m[2],10)-1]}` : "";
+}
+function top5Html(station){
+  const reg = INTENSITY;
+  const lecturas = (reg && reg.stations && station) ? reg.stations[station] : null;
+  if(!lecturas || !lecturas.length) return "";
+  const desde = diaCorto(reg.since);
+  const titulo = `<p class="small" style="margin:0 0 4px;font-weight:700;color:var(--navy)">Horas más intensas desde el ${desde}</p>`;
+  const top = lecturas.filter(r=>r && r[1]>0)
+    .sort((a,b)=>(b[1]-a[1]) || (a[0]<b[0]?1:-1)).slice(0,5);
+  const cuerpo = top.length
+    ? `<table style="font-size:.85rem"><tbody>${top.map(r=>`<tr><td style="padding:3px 6px 3px 0">${diaCorto(r[0])}</td><td style="padding:3px 6px">${String(r[0]).slice(11,16)}</td><td style="padding:3px 0 3px 6px;text-align:right"><b>${fmtH(r[1])} mm/h</b></td></tr>`).join("")}</tbody></table>`
+    : `<p class="small" style="margin:0">Aún sin lluvia registrada desde el ${desde}.</p>`;
+  return `<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">${titulo}${cuerpo}</div>`;
+}
 function renderNow(){
   /* Bloque "Lluvia ahora (en vivo)": solo intensidad instantánea
      (mm/h), temperatura, estación automática + distancia y hora de
@@ -769,18 +799,18 @@ function renderNow(){
     if(p.mm_h === null || p.mm_h === undefined) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
     <p class="loc">📍 ${loc}</p>
     <p><b>Sin dato en vivo.</b></p>
-    <p>Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p></div>`;
+    <p>Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>${top5Html(p.station)}</div>`;
     const raining = p.mm_h > 0;
     const temp = (p.temp_c!==null && p.temp_c!==undefined) ? `🌡️ ${fmtH(p.temp_c)} °C · ` : "";
     if(!raining) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
     <p class="loc">📍 ${loc}</p>
     <p><b>0,0 mm/h · No llueve ahora.</b></p>
-    <p class="small">${temp}Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p></div>`;
+    <p class="small">${temp}Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>${top5Html(p.station)}</div>`;
     return `<div class="card station wet" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
     <p class="loc">📍 ${loc}</p>
     <p><span class="big">${fmtH(p.mm_h)} mm/h</span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
     <p>${temp}Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>
-    <p>🌧️ Llueve ahora.</p></div>`;
+    <p>🌧️ Llueve ahora.</p>${top5Html(p.station)}</div>`;
   }).join("");
   if(ns){
     ns.style.display = "";
@@ -2480,6 +2510,10 @@ try{
   const cachedRivers = localStorage.getItem("meteopiura_rivers_v1");
   if(cachedRivers){ applyDataPayload(JSON.parse(cachedRivers)); }
 }catch(e){}
+try{
+  const cachedIntensity = localStorage.getItem("meteopiura_intensity_v1");
+  if(cachedIntensity){ INTENSITY = JSON.parse(cachedIntensity); }
+}catch(e){}
 loadPrefs();
 tickClock(); setInterval(tickClock, 30000);
 renderAll(); showRadar("still");
@@ -2529,6 +2563,24 @@ function fetchRivers(){
   });
 }
 fetchRivers();
+/* Registro de intensidad (data/intensity.json): lo escribe solo el
+   control SENAMHI de la VM cada 30 min con [CF-Pages-Skip], por eso se
+   lee de raw.githubusercontent como data.json y rivers.json. Si falla,
+   silencio: las tarjetas de Lluvia ahora se ven como siempre, sin la
+   mini tabla del top 5. */
+function fetchIntensity(){
+  const acI = new AbortController();
+  const acITimer = setTimeout(()=>acI.abort(), 8000);
+  fetch("https://raw.githubusercontent.com/renzo1001/meteopiura/main/data/intensity.json", {cache:"no-store", signal:acI.signal}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
+    clearTimeout(acITimer);
+    if(j && j.stations){
+      INTENSITY = j;
+      try{ localStorage.setItem("meteopiura_intensity_v1", JSON.stringify(j)); }catch(e){}
+      renderNow();
+    }
+  }).catch(()=>{ clearTimeout(acITimer); });
+}
+fetchIntensity();
 fetch("https://ecrmm.udep.edu.pe/api/latest").then(r=>r.json()).then(latest=>{
   const map = {piura:"piura",chavez:"chavez",paita:"paita",morropon:"morropon",negritos:"negritos",huancabamba:"huancabamba",bayovar:"bayovar"};
   Object.entries(map).forEach(([apiKey, key])=>{
