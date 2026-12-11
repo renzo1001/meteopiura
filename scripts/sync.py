@@ -214,6 +214,101 @@ def read_repo_data_json():
         return None
 
 
+
+def senamhi_station_id(dept, name):
+    """Identidad estable de una estación SENAMHI: "Departamento|Nombre".
+
+    La clave que la API asigna a una estación no es estable: varias
+    estaciones tienen dos sensores/claves y la clave que gana la
+    desduplicación diaria alterna entre días (comprobado el 11 dic 2026:
+    Chulucanas 105070/472F6540, Rica Playa 103036/472F264A, Sapillica
+    472FF022/104019, Hacienda Bigote y otras con clave "...-2"). Cuando
+    el historial diario se indexaba por clave, quedaba partido entre las
+    dos claves y la ventana de 7 días nunca se completaba: 22 de 57
+    estaciones salían con d7 nulo. El nombre dentro del departamento sí
+    es estable (sin homónimos entre Piura, Tumbes y Lambayeque en la
+    auditoría del 11 dic 2026), así que el historial se indexa por esta
+    identidad y las claves solo sirven para pedir la serie a la API."""
+    name = (name or "").strip().replace("?", "Ñ").title()
+    dept = (dept or "").strip().replace("?", "Ñ").title()
+    return f"{dept}|{name}" if dept and name else ""
+
+
+# Claves históricas/alternas conocidas -> identidad de estación, para
+# migrar el historial guardado antes del 11 dic 2026 (indexado por clave)
+# y para reconocer la segunda clave de una estación aunque hoy no gane la
+# desduplicación. Levantado de las observaciones diarias de la API
+# (25 nov–9 dic 2026, tres departamentos). "" = basura (NN), se descarta.
+# Las claves no listadas y no presentes en el bloque actual (p. ej.
+# 105015 y 105106, estaciones que dejaron de reportar antes del 25 nov)
+# se conservan inertes en el historial: no alimentan ningún total y, si
+# la estación vuelve a reportar, su clave la identifica y se fusionan.
+SENAMHI_LEGACY_KEY_IDS = {
+    "104019": "Piura|Sapillica",
+    "105016": "Piura|Chalaco",
+    "105064": "Piura|Huarmaca",
+    "105076": "Lambayeque|Pasabar",
+    "105096": "Piura|Salala",
+    "105105": "Piura|Chusis",
+    "106047": "Lambayeque|Jayanca",
+    "106060": "Lambayeque|Cueva Blanca",
+    "472F264A": "Tumbes|Rica Playa",
+    "472F353C": "Tumbes|Matapalo",
+    "472F50DA": "Lambayeque|El Virrey",
+    "472F6540": "Piura|Chulucanas",
+    "P-3.9391_-80.6506_CA-AVERAL-2": "Tumbes|Cañaveral",
+    "P-4.4775_-80.3979_ALAMOR-2": "Piura|Alamor",
+    "P-4.6429_-80.5472_LANCONES-2": "Piura|Lancones",
+    "P-5.0795_-80.0162_SAN-PEDRO": "Piura|San Pedro",
+    "P-5.0795_-80.0162_SAN-PEDRO-2": "Piura|San Pedro",
+    "P-5.1947_-79.9711_MORROPON-2": "Piura|Morropon",
+    "P-5.2468_-79.4540_HUANCABAMBA-2": "Piura|Huancabamba",
+    "P-5.3209_-79.7857_HACIENDA-BIGOTE-2": "Piura|Hacienda Bigote",
+    "P-5.3398_-79.8579_MALACASI-2": "Piura|Malacasi",
+    "P-6.6549_-79.4279_TINAJONES-2": "Lambayeque|Tinajones",
+    "SPM00001": "",
+    "SPM00002": "",
+}
+
+
+def migrate_senamhi_history(hist, stations=None):
+    """Devuelve el historial diario ({fecha: {identidad: mm}}) con las
+    claves viejas convertidas a identidad de estación
+    (senamhi_station_id). Idempotente: las entradas ya migradas pasan
+    tal cual. La clave de cada estación del bloque actual identifica su
+    identidad; SENAMHI_LEGACY_KEY_IDS cubre las claves alternas y las de
+    estaciones que hoy no reportan. Si dos claves de la misma estación
+    traen el mismo día, se queda el mayor valor, el mismo criterio que
+    la desduplicación diaria. Claves desconocidas: se conservan inertes
+    (no alimentan totales); basura conocida (NN): se descarta."""
+    if not hist:
+        return {}
+    key_to_id = dict(SENAMHI_LEGACY_KEY_IDS)
+    for s in stations or []:
+        if s.get("key"):
+            sid = senamhi_station_id(s.get("dept"), s.get("name"))
+            if sid:
+                key_to_id[s["key"]] = sid
+    out = {}
+    for day, by_key in hist.items():
+        for key, mm in (by_key or {}).items():
+            if "|" in str(key):
+                sid = key
+            elif key in key_to_id:
+                sid = key_to_id[key]
+                if not sid:
+                    continue
+            else:
+                sid = key
+            try:
+                val = float(mm)
+            except (TypeError, ValueError):
+                continue
+            cur = out.setdefault(day, {}).get(sid)
+            if cur is None or val > cur:
+                out[day][sid] = val
+    return out
+
 def newest_senamhi_block(local_sen, local_hist, local_status, repo_data):
     """Devuelve (senamhi, senamhi_history, status_senamhi) con el bloque
     SENAMHI más reciente por date_iso entre el cálculo local y el
@@ -226,9 +321,14 @@ def newest_senamhi_block(local_sen, local_hist, local_status, repo_data):
     if repo_day > local_day:
         repo_status = ((repo_data or {}).get("status") or {}).get("senamhi")
         return (repo_sen,
-                (repo_data or {}).get("senamhi_history") or {},
+                migrate_senamhi_history(
+                    (repo_data or {}).get("senamhi_history") or {},
+                    repo_sen.get("stations")),
                 repo_status or local_status)
-    return local_sen, local_hist, local_status
+    return (local_sen,
+            migrate_senamhi_history(local_hist,
+                                    (local_sen or {}).get("stations")),
+            local_status)
 
 
 def parse_senamhi_now_when(point):
@@ -345,6 +445,7 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
     y, m, d = (int(x) for x in day_iso.split("-"))
     date_es = f"{d} {MESES_ES[m - 1]} {y}"
     stations = []
+    keys_by_id = {}
     for dept in SENAMHI_DEPTS:
         # La API devuelve en cada llamada un subconjunto distinto de
         # estaciones del mismo día (comprobado el 5 dic 2026: 35 y 42
@@ -377,6 +478,14 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
                     mm = round(float(val), 1)
                 except (TypeError, ValueError):
                     continue
+                # Todas las claves vistas de la estación (puede tener
+                # dos sensores): la serie se pide por cada clave y los
+                # puntos se fusionan por identidad, para que el
+                # historial no quede partido entre claves.
+                if s.get("key"):
+                    sid = senamhi_station_id(dept, name)
+                    if sid:
+                        keys_by_id.setdefault(sid, set()).add(s["key"])
                 if name not in best or mm > best[name]["mm"]:
                     prov = (s.get("province") or "").strip().replace("?", "Ñ").title()
                     dist = (s.get("district") or "").strip().replace("?", "Ñ").title()
@@ -404,18 +513,35 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
     # diario (history), que main() acumula para el total de 30 días.
     t_series = time.time()
     history = {}
+    prev_hist = migrate_senamhi_history(prev_hist, stations)
     for s in stations:
-        s["d7"] = history_window_total(prev_hist, s.get("key") or "",
+        sid = senamhi_station_id(s.get("dept"), s.get("name"))
+        s["d7"] = history_window_total(prev_hist, sid,
                                        day_iso, s["mm"], 7)
         if time.time() - t_series > 90:
             continue
-        pts = fetch_senamhi_series_points(s.get("key") or "")
+        # Serie por cada clave conocida de la estación (la ganadora
+        # primero), fusionando por día con el mayor valor: cada sensor
+        # puede traer días que el otro no trae.
+        keys = sorted(keys_by_id.get(sid) or set(),
+                      key=lambda k: k != s.get("key"))
+        if s.get("key") and s["key"] not in keys:
+            keys.insert(0, s["key"])
+        pts = {}
+        for key in keys:
+            for d_iso, mm in fetch_senamhi_series_points(key).items():
+                if d_iso not in pts or mm > pts[d_iso]:
+                    pts[d_iso] = mm
         if s["d7"] is None:
             s["d7"] = senamhi_window_total(pts, day_iso, s["mm"], 7)
-        if s.get("key") and pts:
+        if sid and pts:
             for d_iso, mm in pts.items():
-                history.setdefault(d_iso, {})[s["key"]] = mm
-            history.setdefault(day_iso, {})[s["key"]] = s["mm"]
+                cur = history.setdefault(d_iso, {}).get(sid)
+                if cur is None or mm > cur:
+                    history[d_iso][sid] = mm
+            cur = history.setdefault(day_iso, {}).get(sid)
+            if cur is None or s["mm"] > cur:
+                history[day_iso][sid] = s["mm"]
     return {
         "date": date_es, "date_iso": day_iso, "period": "07:00–07:00",
         "source": "SENAMHI — API Observatorio, lluvia diaria acumulada",
@@ -491,13 +617,14 @@ def senamhi_window_total(points, day_iso, day_mm, ndays):
     return round(sum(vals), 1)
 
 
-def history_window_total(hist, key, day_iso, day_mm, ndays):
+def history_window_total(hist, sid, day_iso, day_mm, ndays):
     """Suma de lluvia de los últimos ndays días (07:00–07:00) de una
-    estación, desde el historial acumulado en data.json. El último día
-    se toma de day_mm (el dato autorizado de /observations); los demás
-    días deben estar en el historial. None si falta algún día de la
-    ventana o la estación no tiene clave: no se suma un total parcial."""
-    if not key or not hist:
+    estación, desde el historial acumulado en data.json, indexado por
+    identidad de estación (senamhi_station_id). El último día se toma
+    de day_mm (el dato autorizado de /observations); los demás días
+    deben estar en el historial. None si falta algún día de la ventana:
+    no se suma un total parcial."""
+    if not sid or not hist:
         return None
     y, m, d = (int(x) for x in day_iso.split("-"))
     base = datetime(y, m, d)
@@ -507,42 +634,52 @@ def history_window_total(hist, key, day_iso, day_mm, ndays):
         if i == 0:
             vals.append(float(day_mm))
         else:
-            mm = (hist.get(day) or {}).get(key)
+            mm = (hist.get(day) or {}).get(sid)
             if mm is None:
                 return None
             vals.append(float(mm))
     return round(sum(vals), 1)
 
 
-def merge_senamhi_history(prev_hist, new_hist, day_iso):
-    """Acumula el historial diario de lluvia SENAMHI ({fecha: {clave: mm}})
-    y lo devuelve recortado a los últimos 30 días terminando en day_iso.
-    Cada sincronización añade los 14 días de la serie de cada estación;
-    al cabo de 30 días guardando, el historial cubre un mes entero y el
-    total de 30 días (d30) deja de ser None. Los días que una estación
-    no reportó no están en el historial, así que su d30 sigue en None:
-    no se suma un total parcial."""
-    hist = {d: dict(v) for d, v in (prev_hist or {}).items()}
-    for d_iso, by_key in (new_hist or {}).items():
-        hist.setdefault(d_iso, {}).update(by_key)
+def merge_senamhi_history(prev_hist, new_hist, day_iso, stations=None):
+    """Acumula el historial diario de lluvia SENAMHI
+    ({fecha: {identidad: mm}}) y lo devuelve recortado a los últimos 30
+    días terminando en day_iso. El historial previo se migra a identidad
+    de estación (migrate_senamhi_history) antes de fusionar, así un
+    data.json viejo indexado por clave se convierte en la primera
+    escritura. Mismo día e identidad en ambos lados: se queda el mayor
+    valor, el criterio de la desduplicación diaria, para no perder el
+    sensor que más marcó ese día. Cada sincronización añade los 14 días
+    de la serie de cada estación; al cabo de 30 días guardando, el
+    historial cubre un mes entero y el total de 30 días (d30) deja de
+    ser None. Los días que una estación no reportó no están en el
+    historial, así que su d30 sigue en None: no se suma un total
+    parcial."""
+    hist = migrate_senamhi_history(prev_hist, stations)
+    new_hist = migrate_senamhi_history(new_hist, stations)
+    for d_iso, by_id in new_hist.items():
+        for sid, mm in by_id.items():
+            cur = hist.setdefault(d_iso, {}).get(sid)
+            if cur is None or mm > cur:
+                hist[d_iso][sid] = mm
     y, m, d = (int(x) for x in day_iso.split("-"))
     base = datetime(y, m, d)
     cutoff = (base - timedelta(days=29)).strftime("%Y-%m-%d")
     return {d_iso: v for d_iso, v in hist.items() if d_iso >= cutoff}
 
 
-def senamhi_month_total(hist, key, day_iso):
+def senamhi_month_total(hist, sid, day_iso):
     """Total de lluvia de los últimos 30 días (07:00–07:00) de una
-    estación, desde el historial acumulado. None si falta algún día
-    de la ventana o la estación no tiene clave."""
-    if not key or not hist:
+    estación, desde el historial acumulado indexado por identidad.
+    None si falta algún día de la ventana."""
+    if not sid or not hist:
         return None
     y, m, d = (int(x) for x in day_iso.split("-"))
     base = datetime(y, m, d)
     vals = []
     for i in range(29, -1, -1):
         day = (base - timedelta(days=i)).strftime("%Y-%m-%d")
-        mm = (hist.get(day) or {}).get(key)
+        mm = (hist.get(day) or {}).get(sid)
         if mm is None:
             return None
         vals.append(float(mm))
@@ -1028,17 +1165,21 @@ def main():
         # datos" hasta que el historial cubra su ventana o si falta
         # algún día: nunca se publica un total parcial.
         hist = merge_senamhi_history(prev.get("senamhi_history"),
-                                     sen.get("history"), sen["date_iso"])
+                                     sen.get("history"), sen["date_iso"],
+                                     out["senamhi"]["stations"])
         for s in out["senamhi"]["stations"]:
-            if s.get("key"):
-                hist.setdefault(sen["date_iso"], {})[s["key"]] = s["mm"]
+            sid = senamhi_station_id(s.get("dept"), s.get("name"))
+            if sid:
+                cur = hist.setdefault(sen["date_iso"], {}).get(sid)
+                if cur is None or s["mm"] > cur:
+                    hist[sen["date_iso"]][sid] = s["mm"]
         out["senamhi_history"] = hist
         for s in out["senamhi"]["stations"]:
+            sid = senamhi_station_id(s.get("dept"), s.get("name"))
             if s.get("d7") is None:
-                s["d7"] = history_window_total(hist, s.get("key") or "",
+                s["d7"] = history_window_total(hist, sid,
                                                sen["date_iso"], s["mm"], 7)
-            s["d30"] = senamhi_month_total(hist, s.get("key") or "",
-                                           sen["date_iso"])
+            s["d30"] = senamhi_month_total(hist, sid, sen["date_iso"])
         n_sen = len(out["senamhi"]["stations"])
         status["senamhi"] = (f"ok ({n_sen} estaciones, "
                              f"{out['senamhi']['date']}; historial {len(hist)} días)")
