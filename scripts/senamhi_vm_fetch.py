@@ -48,8 +48,11 @@ usr/sat/G16D/CNP/CNPC13CP{AAAAMMDDHHMM}.jpg en hora UTC, imagen cada
 descarga la última imagen y 10 frames repartidos en 3 h (cada 20 min),
 genera foto fija JPG de 960 px y animación MP4 de 720 px a 240 ms por
 frame (misma velocidad que el GIF del radar UDEP; el GIF saldría de
-~12 MB y el MP4 de ~0,7 MB) y publica assets/goes-costa-norte.jpg,
-assets/goes-costa-norte.mp4 y data/goes.json (hora de la imagen y
+~12 MB y el MP4 de ~0,7 MB) y publica assets/goes-costa-norte.jpg y
+assets/goes-costa-norte.mp4 en la rama huérfana `media` (1 commit,
+conservando el radar MP4 de sync.py; los binarios rotativos ya no
+inflan main) y data/goes.json en main con "media_branch": "media"
+(hora de la imagen y
 ventana de la animación, archivo que SOLO escribe esta VM, como
 intensity.json, para que la carrera workflow/VM no revierta la marca).
 Fallo aislado en ambos sentidos: si GOES falla se conservan los assets
@@ -373,17 +376,89 @@ def _goes_download(stamp):
     return data
 
 
+def _gh_api(path, method="GET", payload=None):
+    """GitHub API con la misma credencial delegada que usa gh.py
+    (custom.github). Devuelve el JSON parseado; HTTPError si falla."""
+    import urllib.error
+    import urllib.request
+    sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+    from dynamic_credentials import add_surrogate_to_request
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(
+        "https://api.github.com" + path, data=data, method=method)
+    req.add_header("Accept", "application/vnd.github+json")
+    req.add_header("X-GitHub-Api-Version", "2022-11-28")
+    if data:
+        req.add_header("Content-Type", "application/json")
+    add_surrogate_to_request(req, "custom.github",
+                             allowed_hosts=["api.github.com"])
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        body = resp.read()
+        return json.loads(body) if body else {}
+
+
+def publish_goes_to_media(still, anim, commit_msg):
+    """Publica la foto y la animación GOES en la rama huérfana `media`
+    (siempre 1 solo commit sin padres, force-push), conservando los
+    demás archivos ya presentes (el radar MP4 de sync.py). La VM no
+    es un repo git y publica por API (gh.py), así que aquí se usa la
+    Git Data API: blobs nuevos + árbol con las entradas conservadas
+    por su sha + commit huérfano + actualización forzada de la ref.
+    Equivale a publish_to_media_branch() de sync.py, que en Actions
+    sí tiene git con credenciales. Lanza excepción si algo falla."""
+    import urllib.error
+    repo = "/repos/renzo1001/meteopiura"
+    keep = []
+    ref_exists = True
+    try:
+        ref = _gh_api(f"{repo}/git/ref/heads/media")
+        commit = _gh_api(f"{repo}/git/commits/{ref['object']['sha']}")
+        tree = _gh_api(f"{repo}/git/trees/{commit['tree']['sha']}"
+                       "?recursive=1")
+        for e in tree.get("tree", []):
+            if e["type"] == "blob" and e["path"] not in (
+                    GOES_STILL_PATH, GOES_ANIM_PATH):
+                keep.append({"path": e["path"], "mode": e["mode"],
+                             "type": "blob", "sha": e["sha"]})
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        ref_exists = False  # la rama media aún no existe: se crea
+    entries = list(keep)
+    for path, local in ((GOES_STILL_PATH, still), (GOES_ANIM_PATH, anim)):
+        with open(local, "rb") as f:
+            blob = _gh_api(f"{repo}/git/blobs", method="POST", payload={
+                "content": base64.b64encode(f.read()).decode(),
+                "encoding": "base64"})
+        entries.append({"path": path, "mode": "100644", "type": "blob",
+                        "sha": blob["sha"]})
+    new_tree = _gh_api(f"{repo}/git/trees", method="POST",
+                       payload={"tree": entries})
+    new_commit = _gh_api(f"{repo}/git/commits", method="POST", payload={
+        "message": commit_msg, "tree": new_tree["sha"], "parents": []})
+    if ref_exists:
+        _gh_api(f"{repo}/git/refs/heads/media", method="PATCH",
+                payload={"sha": new_commit["sha"], "force": True})
+    else:
+        _gh_api(f"{repo}/git/refs", method="POST", payload={
+            "ref": "refs/heads/media", "sha": new_commit["sha"]})
+    return new_commit["sha"], [e["path"] for e in keep]
+
+
 def update_goes():
     """Satélite GOES-19 (SENAMHI, Costa Norte, infrarrojo C13) para la
     tarjeta entre el radar UDEP y Windy (aprobado por Renzo el 11 dic
     2026). Procesado en la VM como el radar: foto fija JPG 960 px y
     animación MP4 720 px con 10 frames repartidos en 3 h a 240 ms por
-    frame. Publica assets/goes-costa-norte.jpg/.mp4 y data/goes.json
-    (hora de la imagen y ventana; solo escribe esta VM, como
-    intensity.json, para que la carrera workflow/VM no revierta la
-    marca). Si no hay imagen más nueva que la ya publicada no se toca
-    nada; si algo falla se conservan los assets anteriores y se sigue:
-    nunca rompe el resto del script."""
+    frame. Publica assets/goes-costa-norte.jpg/.mp4 en la rama
+    huérfana `media` (1 solo commit, force-push, conservando el radar
+    MP4 que sube sync.py; desde el 11 dic 2026 los binarios rotativos
+    ya no van a main, cuyo .git llegó a 2,2 GB) y data/goes.json en
+    main con "media_branch": "media" (hora de la imagen y ventana;
+    solo escribe esta VM, como intensity.json, para que la carrera
+    workflow/VM no revierta la marca). Si no hay imagen más nueva que
+    la ya publicada no se toca nada; si algo falla se conservan los
+    assets anteriores y se sigue: nunca rompe el resto del script."""
     try:
         from io import BytesIO
         from PIL import Image
@@ -406,7 +481,8 @@ def update_goes():
             prev = gh_get(GOES_PATH)
         except Exception:
             prev = None
-        if prev and prev.get("image_utc") == image_utc:
+        if (prev and prev.get("image_utc") == image_utc
+                and prev.get("media_branch") == "media"):
             log_line(f"GOES-19: sin imagen nueva (última {image_utc}); "
                      "no se republica.")
             return
@@ -460,27 +536,36 @@ def update_goes():
                     "%Y-%m-%d %H:%M"),
                 "frames": len(frames),
                 "frame_ms": GOES_FRAME_MS,
+                "media_branch": "media",
                 "updated_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
             }
             metafile = os.path.join(tmpdir, "goes.json")
             with open(metafile, "w", encoding="utf-8") as f:
                 json.dump(meta, f, ensure_ascii=False, indent=2)
                 f.write("\n")
-            # Assets primero y goes.json al final: la página usa su marca
-            # para refrescar la caché, así nunca apunta a assets viejos.
-            for path, local, what in (
-                    (GOES_STILL_PATH, still, "foto"),
-                    (GOES_ANIM_PATH, anim, "animación"),
-                    (GOES_PATH, metafile, "marca")):
-                rc, out, err = gh_put(
-                    path, local,
-                    f"[CF-Pages-Skip] GOES-19 Costa Norte {what} "
-                    f"{meta['image_peru']} Perú")
-                if rc != 0:
-                    log_line(f"ERROR GOES-19 al publicar {path} "
-                             f"(gh.py put rc={rc}): "
-                             f"{(err or out).strip()[-300:]}")
-                    return
+            # Assets primero (rama media) y goes.json al final (main):
+            # la página usa su marca para refrescar la caché, así nunca
+            # apunta a assets viejos. Los binarios ya no van a main.
+            try:
+                media_sha, kept = publish_goes_to_media(
+                    still, anim,
+                    f"GOES-19 Costa Norte {meta['image_peru']} Perú")
+            except Exception as e:
+                log_line(f"ERROR GOES-19 al publicar en rama media: {e}; "
+                         "se conservan los assets anteriores.")
+                return
+            rc, out, err = gh_put(
+                GOES_PATH, metafile,
+                "[CF-Pages-Skip] GOES-19 Costa Norte marca "
+                f"{meta['image_peru']} Perú")
+            if rc != 0:
+                log_line(f"ERROR GOES-19 al publicar {GOES_PATH} "
+                         f"(gh.py put rc={rc}): "
+                         f"{(err or out).strip()[-300:]}")
+                return
+            log_line(f"GOES-19: binarios en rama media "
+                     f"(commit {media_sha[:10]}, conservados: "
+                     f"{', '.join(kept) or 'ninguno'}).")
             log_line(f"GOES-19: imagen {meta['image_peru']} Perú "
                      f"({image_utc}), animación {meta['anim_from_peru'][11:]}"
                      f"–{meta['anim_to_peru'][11:]} con {len(frames)} "
