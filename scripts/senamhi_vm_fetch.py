@@ -41,6 +41,20 @@ toda tarjeta que muestre intensidad lleva la tabla). Las estaciones
 UDEP se guardan con clave «UDEP <nombre>» (p. ej. «UDEP Chávez») para
 no chocar con estaciones SENAMHI homónimas; la página construye la
 misma clave desde DATA.temp.
+Además procesa el satélite GOES-19 del SENAMHI (sector Costa Norte,
+canal infrarrojo C13, variante CP con etiquetas de ciudades; patrón
+usr/sat/G16D/CNP/CNPC13CP{AAAAMMDDHHMM}.jpg en hora UTC, imagen cada
+10 min con ~15 min de retraso de publicación; verificado 11 dic 2026):
+descarga la última imagen y 10 frames repartidos en 3 h (cada 20 min),
+genera foto fija JPG de 960 px y animación MP4 de 720 px a 240 ms por
+frame (misma velocidad que el GIF del radar UDEP; el GIF saldría de
+~12 MB y el MP4 de ~0,7 MB) y publica assets/goes-costa-norte.jpg,
+assets/goes-costa-norte.mp4 y data/goes.json (hora de la imagen y
+ventana de la animación, archivo que SOLO escribe esta VM, como
+intensity.json, para que la carrera workflow/VM no revierta la marca).
+Fallo aislado en ambos sentidos: si GOES falla se conservan los assets
+anteriores y el resto del script sigue; si el resto falla, GOES ya se
+actualizó (va primero en main()).
 Uso: python3 scripts/senamhi_vm_fetch.py
 """
 import base64
@@ -61,6 +75,12 @@ INTENSITY_PATH = "data/intensity.json"
 INTENSITY_SOURCE = ("SENAMHI (clima actual) y UDEP/ECRMM (api/latest) "
                     "— registro propio")
 INTENSITY_KEEP_DAYS = 90
+GOES_PATH = "data/goes.json"
+GOES_STILL_PATH = "assets/goes-costa-norte.jpg"
+GOES_ANIM_PATH = "assets/goes-costa-norte.mp4"
+GOES_URL = ("https://www.senamhi.gob.pe/usr/sat/G16D/CNP/"
+            "CNPC13CP{stamp}.jpg")  # Costa Norte, infrarrojo C13, hora UTC
+GOES_FRAME_MS = 240  # misma velocidad que el GIF del radar UDEP
 LOG_PATH = ("/home/hatch/workspace/goals/meteopiura-primera-actualizaci-n-autom-tica"
             "/hidden_files/auto-sync-hourly-log.md")
 MAX_PUT_ATTEMPTS = 3
@@ -335,6 +355,153 @@ def record_intensity(now_data):
         log_line(f"ERROR al registrar intensidad: {e}; se sigue sin registro.")
 
 
+def _goes_download(stamp):
+    """JPG GOES-19 Costa Norte C13 de un instante UTC (datetime) o None
+    si el SENAMHI aún no lo publicó (404) o la respuesta no es un JPG
+    plausible."""
+    import urllib.request
+    url = GOES_URL.format(stamp=stamp.strftime("%Y%m%d%H%M"))
+    req = urllib.request.Request(
+        url, headers={"User-Agent": "MeteoPiura (meteopiura.pages.dev)"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = r.read()
+    except Exception:
+        return None
+    if len(data) < 10000 or not data.startswith(b"\xff\xd8"):
+        return None
+    return data
+
+
+def update_goes():
+    """Satélite GOES-19 (SENAMHI, Costa Norte, infrarrojo C13) para la
+    tarjeta entre el radar UDEP y Windy (aprobado por Renzo el 11 dic
+    2026). Procesado en la VM como el radar: foto fija JPG 960 px y
+    animación MP4 720 px con 10 frames repartidos en 3 h a 240 ms por
+    frame. Publica assets/goes-costa-norte.jpg/.mp4 y data/goes.json
+    (hora de la imagen y ventana; solo escribe esta VM, como
+    intensity.json, para que la carrera workflow/VM no revierta la
+    marca). Si no hay imagen más nueva que la ya publicada no se toca
+    nada; si algo falla se conservan los assets anteriores y se sigue:
+    nunca rompe el resto del script."""
+    try:
+        from io import BytesIO
+        from PIL import Image
+        now_utc = datetime.now(timezone.utc)
+        base = now_utc.replace(minute=(now_utc.minute // 10) * 10,
+                               second=0, microsecond=0)
+        latest, latest_bytes = None, None
+        for back in range(0, 13):  # el SENAMHI publica con ~15 min de retraso
+            cand = base - timedelta(minutes=10 * back)
+            latest_bytes = _goes_download(cand)
+            if latest_bytes:
+                latest = cand
+                break
+        if latest is None:
+            log_line("ERROR GOES-19: ninguna imagen Costa Norte C13 en "
+                     "las últimas 2 h; se conservan los assets anteriores.")
+            return
+        image_utc = latest.strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            prev = gh_get(GOES_PATH)
+        except Exception:
+            prev = None
+        if prev and prev.get("image_utc") == image_utc:
+            log_line(f"GOES-19: sin imagen nueva (última {image_utc}); "
+                     "no se republica.")
+            return
+        # 10 frames cada 20 min en la ventana de 3 h que cierra latest.
+        frames = []  # (instante UTC, bytes), cronológicos
+        for i in range(9, -1, -1):
+            t = latest - timedelta(minutes=20 * i)
+            data = latest_bytes if i == 0 else _goes_download(t)
+            if data:
+                frames.append((t, data))
+        if len(frames) < 4:
+            log_line(f"ERROR GOES-19: solo {len(frames)} frames "
+                     "disponibles; se conservan los assets anteriores.")
+            return
+        peru = timezone(timedelta(hours=-5))
+        tmpdir = tempfile.mkdtemp(prefix="goes_")
+        try:
+            still = os.path.join(tmpdir, "goes-costa-norte.jpg")
+            im = Image.open(BytesIO(latest_bytes)).convert("RGB")
+            im.resize((960, round(im.height * 960 / im.width)),
+                      Image.LANCZOS).save(still, "JPEG", quality=82)
+            for n, (_t, data) in enumerate(frames):
+                fim = Image.open(BytesIO(data)).convert("RGB")
+                fim.resize((720, round(fim.height * 720 / fim.width)),
+                           Image.LANCZOS).save(
+                               os.path.join(tmpdir, f"frame_{n:02d}.jpg"),
+                               "JPEG", quality=85)
+            anim = os.path.join(tmpdir, "goes-costa-norte.mp4")
+            proc = subprocess.run(
+                ["ffmpeg", "-y", "-framerate", f"1000/{GOES_FRAME_MS}",
+                 "-i", os.path.join(tmpdir, "frame_%02d.jpg"),
+                 "-vf", "scale=720:-2", "-c:v", "libx264",
+                 "-pix_fmt", "yuv420p", "-crf", "29", "-preset", "medium",
+                 "-movflags", "+faststart", anim],
+                capture_output=True, text=True, timeout=180)
+            if proc.returncode != 0 or not os.path.getsize(anim):
+                log_line("ERROR GOES-19: ffmpeg falló "
+                         f"(rc={proc.returncode}): "
+                         f"{proc.stderr.strip()[-300:]}; se conservan los "
+                         "assets anteriores.")
+                return
+            meta = {
+                "source": ("SENAMHI, satélite GOES-19 (NOAA/NASA), canal "
+                           "infrarrojo 13, sector Costa Norte"),
+                "image_utc": image_utc,
+                "image_peru": latest.astimezone(peru).strftime(
+                    "%Y-%m-%d %H:%M"),
+                "anim_from_peru": frames[0][0].astimezone(peru).strftime(
+                    "%Y-%m-%d %H:%M"),
+                "anim_to_peru": frames[-1][0].astimezone(peru).strftime(
+                    "%Y-%m-%d %H:%M"),
+                "frames": len(frames),
+                "frame_ms": GOES_FRAME_MS,
+                "updated_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            }
+            metafile = os.path.join(tmpdir, "goes.json")
+            with open(metafile, "w", encoding="utf-8") as f:
+                json.dump(meta, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            # Assets primero y goes.json al final: la página usa su marca
+            # para refrescar la caché, así nunca apunta a assets viejos.
+            for path, local, what in (
+                    (GOES_STILL_PATH, still, "foto"),
+                    (GOES_ANIM_PATH, anim, "animación"),
+                    (GOES_PATH, metafile, "marca")):
+                rc, out, err = gh_put(
+                    path, local,
+                    f"[CF-Pages-Skip] GOES-19 Costa Norte {what} "
+                    f"{meta['image_peru']} Perú")
+                if rc != 0:
+                    log_line(f"ERROR GOES-19 al publicar {path} "
+                             f"(gh.py put rc={rc}): "
+                             f"{(err or out).strip()[-300:]}")
+                    return
+            log_line(f"GOES-19: imagen {meta['image_peru']} Perú "
+                     f"({image_utc}), animación {meta['anim_from_peru'][11:]}"
+                     f"–{meta['anim_to_peru'][11:]} con {len(frames)} "
+                     f"frames a {GOES_FRAME_MS} ms; foto "
+                     f"{os.path.getsize(still) // 1024} KB, MP4 "
+                     f"{os.path.getsize(anim) // 1024} KB; publicado.")
+        finally:
+            for name in os.listdir(tmpdir):
+                try:
+                    os.unlink(os.path.join(tmpdir, name))
+                except OSError:
+                    pass
+            try:
+                os.rmdir(tmpdir)
+            except OSError:
+                pass
+    except Exception as e:
+        log_line(f"ERROR GOES-19: {e}; se conservan los assets anteriores "
+                 "y se sigue con el resto.")
+
+
 def summarize(data, sen):
     summary = {}
     if sen:
@@ -361,6 +528,9 @@ def summarize(data, sen):
 
 
 def main():
+    # ---- 0) satélite GOES-19 (fallo aislado, va primero para que un
+    # fallo del flujo de data.json no lo bloquee, y viceversa) ----
+    update_goes()
     # ---- 1) data.json actual del repo ----
     try:
         data = gh_get(REPO_PATH)
