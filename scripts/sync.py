@@ -1310,8 +1310,17 @@ def main():
                         for i, fr in enumerate(picked):
                             fr.save(os.path.join(tmpdir, f"f_{i:03d}.png"))
                         mp4_out = os.path.join(tmpdir, "radar-3h-rapido.mp4")
+                        ffmpeg_bin = shutil.which("ffmpeg")
+                        if not ffmpeg_bin:
+                            try:
+                                import imageio_ffmpeg  # noqa: F401
+                            except ImportError:
+                                subprocess.run([sys.executable, "-m", "pip", "install",
+                                                "--quiet", "imageio-ffmpeg"], check=True, timeout=300)
+                                import imageio_ffmpeg  # noqa: F401
+                            ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
                         ff = subprocess.run(
-                            ["ffmpeg", "-y", "-framerate", "1000/240",
+                            [ffmpeg_bin, "-y", "-framerate", "1000/240",
                              "-i", os.path.join(tmpdir, "f_%03d.png"),
                              "-c:v", "libx264", "-pix_fmt", "yuv420p",
                              "-crf", "23", "-preset", "fast",
