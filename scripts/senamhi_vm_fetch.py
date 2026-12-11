@@ -23,11 +23,19 @@ del repo, si el mismo día trae más estaciones que el bloque del repo
 si los avisos cambiaron (idempotente); ante un fallo de la API no se
 escribe nada de esa parte y se sale con código distinto de 0 solo si
 fallaron las tres. Nunca inventa valores. Además registra cada lectura
-de intensidad (mm/h) de los puntos con estación cercana en
-data/intensity.json (archivo aparte que solo escribe esta VM, dedupe
-por estación+fecha+hora, recorte a 90 días) para la mini tabla «top 5
-de horas más intensas» de Lluvia ahora: la API no guarda historial de
-intensidad, el registro empieza el 11 dic 2026.
+de intensidad (mm/h) en data/intensity.json (archivo aparte que solo
+escribe esta VM, dedupe por estación+fecha+hora, recorte a 90 días)
+para la mini tabla «top 5 de horas más intensas» de Lluvia ahora: la
+API del SENAMHI no guarda historial de intensidad, el registro empieza
+el 11 dic 2026. Se registran los puntos SENAMHI con estación cercana y
+también las estaciones UDEP (api/latest, campo lluvia), porque las
+tarjetas sin estación SENAMHI cercana pero con pluviómetro UDEP en vivo
+(Chulucanas/Chávez, Negritos, Huancabamba, Bayóvar) muestran esa
+intensidad y llevan la misma mini tabla (pedido de Renzo, 11 dic 2026:
+toda tarjeta que muestre intensidad lleva la tabla). Las estaciones
+UDEP se guardan con clave «UDEP <nombre>» (p. ej. «UDEP Chávez») para
+no chocar con estaciones SENAMHI homónimas; la página construye la
+misma clave desde DATA.temp.
 Uso: python3 scripts/senamhi_vm_fetch.py
 """
 import base64
@@ -45,8 +53,8 @@ import sync  # noqa: E402  (fetch_senamhi_rain, fetch_senamhi_now y helpers)
 GH_PY = "/home/hatch/workspace/custom-connectors/custom.github/bin/gh.py"
 REPO_PATH = "data/data.json"
 INTENSITY_PATH = "data/intensity.json"
-INTENSITY_SOURCE = ("SENAMHI — API Observatorio, clima actual "
-                    "(registro propio)")
+INTENSITY_SOURCE = ("SENAMHI (clima actual) y UDEP/ECRMM (api/latest) "
+                    "— registro propio")
 INTENSITY_KEEP_DAYS = 90
 LOG_PATH = ("/home/hatch/workspace/goals/meteopiura-primera-actualizaci-n-autom-tica"
             "/hidden_files/auto-sync-hourly-log.md")
@@ -187,21 +195,50 @@ def serialize_intensity(reg):
     return "\n".join(lines) + "\n"
 
 
+def udep_intensity_readings():
+    """Lecturas de intensidad (mm/h) de las estaciones UDEP en vivo
+    (api/latest, campo lluvia, ts en ms) para el registro de
+    intensidad: las tarjetas de Lluvia ahora sin estación SENAMHI
+    cercana pero con pluviómetro UDEP (Chulucanas/Chávez, Negritos,
+    Huancabamba, Bayóvar) muestran esa intensidad y llevan la misma
+    mini tabla top 5. Se registran todas las estaciones UDEP con
+    lluvia no nula (si un punto hoy SENAMHI pasara a respaldo UDEP, su
+    tabla ya tendría historia; Paita, sin pluviómetro, lluvia null, se
+    salta sola). Clave «UDEP <nombre>» para no chocar con estaciones
+    SENAMHI homónimas; la página construye la misma clave."""
+    readings = []
+    latest = sync.fetch_json("https://ecrmm.udep.edu.pe/api/latest",
+                             timeout=30)
+    for key in sync.UDEP_KEYS:
+        s = latest.get(key) or {}
+        rain, ts = s.get("lluvia"), s.get("ts")
+        if rain is None or not ts:
+            continue
+        name = sync.STATIONS[key]["name"]
+        station = name if name.startswith("UDEP ") else f"UDEP {name}"
+        when = datetime.fromtimestamp(ts / 1000, tz=sync.LIMA)
+        readings.append((station, when.strftime("%Y-%m-%d %H:%M"), rain))
+    return readings
+
+
 def record_intensity(now_data):
-    """Registra las lecturas de intensidad (mm/h) de los puntos con
-    estación cercana en data/intensity.json, para la mini tabla «top 5
-    de horas más intensas» de las tarjetas de Lluvia ahora (aprobado
-    por Renzo el 11 dic 2026). La API del SENAMHI no guarda historial
-    de intensidad: el registro se construye desde el 11 dic 2026 con
-    lo que este control ya lee cada 30 min. Archivo aparte que SOLO
-    escribe esta VM (el workflow de GitHub escribe data.json y ya hubo
-    carreras de rebase). Dedupe por estación+fecha+hora, incluidas las
-    lecturas de 0,0 («no llovió», no «sin dato»); recorte a 90 días.
-    Si algo falla se anota en el registro y se sigue: nunca rompe el
-    resto del script."""
+    """Registra las lecturas de intensidad (mm/h) en
+    data/intensity.json, para la mini tabla «top 5 de horas más
+    intensas» de las tarjetas de Lluvia ahora (aprobado por Renzo el
+    11 dic 2026; ampliado ese mismo día a las tarjetas con intensidad
+    UDEP). Dos fuentes: puntos SENAMHI con estación cercana y
+    estaciones UDEP en vivo; cada una con fallo aislado, para que una
+    no bloquee el registro de la otra. La API del SENAMHI no guarda
+    historial de intensidad: el registro se construye desde el 11 dic
+    2026 con lo que este control ya lee cada 30 min. Archivo aparte
+    que SOLO escribe esta VM (el workflow de GitHub escribe data.json
+    y ya hubo carreras de rebase). Dedupe por estación+fecha+hora,
+    incluidas las lecturas de 0,0 («no llovió», no «sin dato»);
+    recorte a 90 días. Si algo falla se anota en el registro y se
+    sigue: nunca rompe el resto del script."""
     try:
         readings = []
-        for p in (now_data.get("points") or []):
+        for p in ((now_data or {}).get("points") or []):
             if not p.get("near") or p.get("mm_h") is None:
                 continue
             station = p.get("station")
@@ -210,6 +247,11 @@ def record_intensity(now_data):
             if not station or not date_iso or len(time) != 5 or time[2] != ":":
                 continue
             readings.append((station, f"{date_iso} {time}", p["mm_h"]))
+        try:
+            readings += udep_intensity_readings()
+        except Exception as e:
+            log_line(f"ERROR al leer intensidad UDEP: {e}; se registra "
+                     "solo SENAMHI.")
         if not readings:
             return
         for attempt in range(1, 3):
@@ -223,6 +265,7 @@ def record_intensity(now_data):
                        "source": INTENSITY_SOURCE, "stations": {}}
                 created = True
             stations = reg.setdefault("stations", {})
+            reg["source"] = INTENSITY_SOURCE
             added = 0
             for station, ts, mm_h in readings:
                 lst = stations.setdefault(station, [])
@@ -326,9 +369,10 @@ def main():
                  "se sigue solo con el bloque diario.")
     # Registro propio de intensidad (data/intensity.json) para el top 5
     # de horas más intensas: independiente del flujo de data.json, para
-    # que se registre aunque data.json no cambie en esta ejecución.
-    if now_data is not None:
-        record_intensity(now_data)
+    # que se registre aunque data.json no cambie en esta ejecución. Se
+    # llama siempre (también sin now_data): dentro lee además la
+    # intensidad UDEP en vivo para las tarjetas con respaldo UDEP.
+    record_intensity(now_data)
 
     # ---- 2c) avisos oficiales del SENAMHI desde esta VM ----
     # GitHub Actions no llega a senamhi.gob.pe (timeout) y senamhi_avisos
