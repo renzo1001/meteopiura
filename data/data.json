@@ -1,12 +1,12 @@
 {
-  "generated_at_peru": "2026-12-11 10:06",
-  "updated": "11 dic 2026, 10:06 en Perú",
+  "generated_at_peru": "2026-12-11 10:14",
+  "updated": "11 dic 2026, 10:14 en Perú",
   "rain": {
     "piura": {
       "d30": 415.0,
       "d7": 217.2,
       "h24": 104.2,
-      "h6": 3.2,
+      "h6": 2.8,
       "loc": "Piura, Piura",
       "name": "UDEP Piura"
     },
@@ -39,7 +39,7 @@
       "d30": 160.4,
       "d7": 122.6,
       "h24": 23.2,
-      "h6": 4.2,
+      "h6": 3.6,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -94,12 +94,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 28.12,
-      "hum": 95.0,
-      "dew": 27.28,
+      "t": 28.87,
+      "hum": 93.6,
+      "dew": 27.77,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "09:30"
+      "time": "10:00"
     },
     "negritos": {
       "name": "Negritos",
@@ -2595,9 +2595,9 @@
       "gfs_24h": 0.0
     }
   },
-  "radar_gif_updated": "2026-12-11T14:52:36+00:00",
-  "radar_png_updated": "2026-12-11T15:06:53+00:00",
-  "radar_mp4_updated": "2026-12-11T14:52:36+00:00",
+  "radar_gif_updated": "2026-12-11T15:07:50+00:00",
+  "radar_png_updated": "2026-12-11T15:14:23+00:00",
+  "radar_mp4_updated": "2026-12-11T15:07:50+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -2608,7 +2608,7 @@
     "senamhi": "sin dato nuevo: la API del SENAMHI no devolvió fechas de lluvia (/dates y /observations sin respuesta; último error: timeout)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (41 cuadros, 708 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (41 cuadros, 587 KB) y publicado en rama media",
     "senamhi_now": "ok (5 de 13 puntos con estación cercana)",
     "senamhi_avisos": "sin dato nuevo: <urlopen error timed out>"
   },
