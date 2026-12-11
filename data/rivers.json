@@ -1,5 +1,5 @@
 {
-  "riversUpdated": "11 dic 2026, 09:25",
+  "riversUpdated": "11 dic 2026, 09:33",
   "rivers": [
     {"group":"piura","name":"E.H. Salitral","value":1.65,"prev":null,"scale":6,"unit":"m","lines":[{"v":3.5,"k":"y","l":"Amarillo 3,50 m"},{"v":4,"k":"o","l":"Naranja 4,00 m"},{"v":4.5,"k":"r","l":"Rojo 4,50 m"}],"explain":"Mide el NIVEL del río Piura en Salitral, en metros, no el caudal. Cuenca alta del Piura.","src":"phisis","date":"11 dic 2026, 06:00, PHISIS / SENAMHI.","daily":[["9 dic",1.31],["10 dic",1.75],["11 dic",1.65]]},
     {"group":"piura","name":"Chulucanas","value":null,"prev":null,"scale":2400,"lines":[],"explain":"Mide el río Piura aguas arriba de Tambogrande, en la zona de Chulucanas. Es el primer aviso de lo que baja de la sierra hacia Tambogrande y la ciudad.","pechp":{"value":450.7,"time":"11 dic, 06:00","trend":"up","level":"o","series":[["8 dic, 22:00",402],["9 dic, 02:00",344.3],["9 dic, 06:00",434.2],["9 dic, 10:00",371],["9 dic, 12:00",327],["9 dic, 16:00",272.3],["9 dic, 20:00",264.6],["9 dic, 24:00",338.45],["10 dic, 06:00",374.1],["10 dic, 12:00",264.6],["10 dic, 14:00",246.8],["11 dic, 06:00",450.7]]}},
@@ -32,6 +32,6 @@
   "sanLorenzoDaily": [["4 dic",142.1],["5 dic",147.532],["6 dic",147.594],["7 dic",147.5],["8 dic",153.2],["9 dic",154],["10 dic",152.6]],
   "tinajonesDaily": [["3 dic",152.7],["4 dic",155.6],["5 dic",162.019],["7 dic",173.4],["8 dic",177.7],["9 dic",180.6],["10 dic",184.7]],
   "poechosReleased": [["4 dic",647.83],["5 dic",876.94],["6 dic",1605.72],["7 dic",1659.49],["8 dic",555.87],["9 dic",1548.08],["10 dic",1647.24]],
-  "poechosPechp": {"volume":96.1,"cota":96.2,"time":"11 dic, 06:00","inflow":3011.195,"outflow":1900.084,"spillway":1800},
+  "poechosPechp": {"volume":96.1,"cota":96.2,"time":"11 dic, 06:00","inflow":3011.195,"outflow":1900.084,"spillway":1800,"riverOut":100,"canals":0.084},
   "goreReportDate": "10 dic 2026"
 }
