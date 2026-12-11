@@ -341,3 +341,10 @@ details.meta-details table{margin-top:8px}
 .rmap-pop-btn:hover{background:#bae6fd}
 .rmap-canvas .leaflet-popup-pane{z-index:1100}
 .rmap-canvas .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.78)}
+
+/* Sección Canales desplegable, oculta por defecto (11 dic 2026) */
+.canal-details>summary{cursor:pointer;list-style:none;position:relative;padding:4px 0;-webkit-tap-highlight-color:transparent}
+.canal-details>summary::-webkit-details-marker{display:none}
+.canal-details>summary h2{margin:0;padding-right:30px}
+.canal-details>summary::after{content:"▸";position:absolute;right:4px;top:8px;font-size:1.15rem;line-height:1;color:var(--navy)}
+.canal-details[open]>summary::after{content:"▾"}
