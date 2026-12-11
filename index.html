@@ -528,7 +528,7 @@ const SNAPSHOT = {
     {group:"chira", name:"E.H. Alamor", value:105.93, prev:null, scale:600, lines:[{v:205,k:"y",l:"Amarillo 205"},{v:310,k:"o",l:"Naranja 310"},{v:423,k:"r",l:"Rojo 423"}], explain:"Mide el caudal del río Alamor, afluente del río Chira. Avisa si viene crecida por el afluente.", src:"phisis", date:"10 dic 2026, 13:00, PHISIS / SENAMHI.", series:[["9 dic, 14:00",132.6],["9 dic, 15:00",127.36],["9 dic, 16:00",123.08],["9 dic, 17:00",120.55],["9 dic, 18:00",117.21],["9 dic, 19:00",114.74],["9 dic, 20:00",112.3],["9 dic, 21:00",110.69],["9 dic, 22:00",158.52],["9 dic, 23:00",306.98],["10 dic, 00:00",407.66],["10 dic, 01:00",275.01],["10 dic, 02:00",177.5],["10 dic, 03:00",144.33],["10 dic, 04:00",138.85],["10 dic, 05:00",134.37],["10 dic, 06:00",130.84],["10 dic, 07:00",125.64],["10 dic, 08:00",119.71],["10 dic, 09:00",115.56],["10 dic, 10:00",113.11],["10 dic, 11:00",110.69],["10 dic, 12:00",108.3],["10 dic, 13:00",105.93]]},
     {group:"chira", name:"E.H. La Ardilla", value:532.99, prev:1005.6, daily:[["4 dic",352.9],["5 dic",946.42],["6 dic",653.7],["7 dic",395.98],["8 dic",637.3],["9 dic",925.7],["10 dic",532.99]], scale:2700, lines:[{v:704,k:"y",l:"Amarillo 704"},{v:1083,k:"o",l:"Naranja 1.083"},{v:1798,k:"r",l:"Rojo 1.798"}], explain:"Mide el Chira ANTES de la presa Poechos. No es el mismo punto que el Río Chira de Sullana: río abajo la presa suelta agua y el caudal cambia.", phisis:{value:408.48,time:"10 dic, 13:00"}, series:[["9 dic, 14:00",543.61],["9 dic, 15:00",515.06],["9 dic, 16:00",493.13],["9 dic, 17:00",482.46],["9 dic, 18:00",477.2],["9 dic, 19:00",461.71],["9 dic, 20:00",451.62],["9 dic, 21:00",446.65],["9 dic, 22:00",537.8],["9 dic, 23:00",750.32],["10 dic, 00:00",880.92],["10 dic, 01:00",800.77],["10 dic, 02:00",641.47],["10 dic, 03:00",543.61],["10 dic, 04:00",526.32],["10 dic, 05:00",503.99],["10 dic, 06:00",493.13],["10 dic, 07:00",477.2],["10 dic, 08:00",461.71],["10 dic, 09:00",466.83],["10 dic, 10:00",461.71],["10 dic, 11:00",441.72],["10 dic, 12:00",422.46],["10 dic, 13:00",408.48]]},
     {group:"chira", name:"Entrada a Poechos", value:1560.44, prev:null, daily:[["4 dic",499.68],["5 dic",1395.46],["6 dic",1608.04],["7 dic",870.14],["8 dic",1157.72],["9 dic",1583.96],["10 dic",1560.44]], scale:1900, lines:[], explain:"Agua que entra al reservorio Poechos. Si entra mucha, la presa guarda o suelta agua."},
-    {group:"chira", name:"Río Chira (Sullana)", value:2124.17, prev:2530, daily:[["4 dic",736.25],["5 dic",808.75],["6 dic",1517.5],["7 dic",1698.54],["8 dic",618.33],["9 dic",1465.83],["10 dic",2124.17]], scale:1900, lines:[], explain:"Mide el Chira DESPUÉS de la presa Poechos, en Sullana. Es el que puede inundar campos y pueblos."},
+    {group:"chira", name:"Río Chira (Sullana)", value:2124.17, prev:2530, daily:[["4 dic",736.25],["5 dic",808.75],["6 dic",1517.5],["7 dic",1698.54],["8 dic",618.33],["9 dic",1465.83],["10 dic",2124.17]], scale:3600, lines:[], refLines:[{v:3031, l:"2017: 3.031 — alerta roja y evacuación en el Bajo Chira (referencia histórica, no umbral)", short:"Ref. histórica 2017: 3.031"}], explain:"Mide el Chira DESPUÉS de la presa Poechos, en Sullana. Es el que puede inundar campos y pueblos. Este punto no tiene umbrales oficiales de alerta. La alerta oficial del río Chira se emite en las estaciones La Ardilla y Puente Simón Rodríguez (Amotape), aguas abajo. Otra referencia histórica: en abril de 2023, una descarga de 2.945 m³/s desde el aliviadero de Poechos desbordó el río en distritos aguas abajo (COEN/INDECI)."},
     {group:"chira", name:"Pte. Simón Rodríguez", value:null, prev:null, scale:1800, lines:[{v:600,k:"y",l:"Amarillo 600"},{v:1000,k:"o",l:"Naranja 1.000"},{v:1300,k:"r",l:"Rojo 1.300"}], explain:"Mide el caudal del río Chira en Amotape, aguas abajo de Sullana. Es la estación de los avisos de crecida del SENAMHI.", src:"phisis", date:"10 dic 2026, 13:00, PHISIS / SENAMHI.", phisis:{value:1269.47,time:"10 dic, 13:00"}, series:[["9 dic, 14:00",2361.49],["9 dic, 15:00",2379.42],["9 dic, 16:00",2379.42],["9 dic, 17:00",2379.42],["9 dic, 18:00",2343.66],["9 dic, 19:00",2273.42],["9 dic, 20:00",2137.97],["9 dic, 21:00",2040.66],["9 dic, 22:00",1916.44],["9 dic, 23:00",1827.28],["10 dic, 00:00",1672.43],["10 dic, 01:00",1540.89],["10 dic, 02:00",1417.73],["10 dic, 03:00",1302.53],["10 dic, 04:00",1205.35],["10 dic, 05:00",1153.91],["10 dic, 06:00",1114.03],["10 dic, 07:00",1046.88],["10 dic, 08:00",1000.92],["10 dic, 09:00",974.13],["10 dic, 10:00",991.93],["10 dic, 11:00",1028.3],["10 dic, 12:00",1133.83],["10 dic, 13:00",1269.47]]},
     {group:"chira", name:"Check 29+900", value:0.99, prev:1.15, daily:[["4 dic",48.2],["5 dic",48.57],["6 dic",41.35],["7 dic",40.65],["8 dic",12.4],["9 dic",0.81],["10 dic",0.99]], scale:1900, lines:[], explain:"Punto de control del Chira: mide cuánta agua pasa por ese tramo del río."},
     {group:"chira", name:"C.H. Curumuy", value:1.13, prev:null, daily:[["4 dic",39.5],["5 dic",41.57],["6 dic",36.52],["7 dic",35],["8 dic",13.61],["9 dic",0.3],["10 dic",1.13]], scale:1900, lines:[], explain:"Central hidroeléctrica Curumuy: agua que pasa por la central para generar electricidad."},
@@ -1028,6 +1028,10 @@ function chartHTML(r){
   else { y1 = Math.max(avg, maxVal)*1.2; }
   if(!(y1>0)) y1 = 1;
   if(maxVal > y1) y1 = maxVal*1.05;
+  // Referencias históricas (refLines): solo visuales, NO umbrales; el eje
+  // se estira para que la línea se vea (misma holgura que el rojo).
+  const refLines = (r.refLines||[]).filter(l=>l && Number.isFinite(l.v));
+  refLines.forEach(l=>{ y1 = Math.max(y1, isM ? l.v*1.2 : l.v + 500); });
   const step = niceStep(y1/4);
   const W = 320, H = 170, ML = 46, MR = 8, MT = 14, MB = 24;
   const PW = W-ML-MR, PH = H-MT-MB;
@@ -1069,6 +1073,13 @@ function chartHTML(r){
       tlines += `<text x="${W-MR-2}" y="${MT-2}" text-anchor="end" font-size="9" font-weight="600" fill="${tcol[k]}">↑ ${label}</text>`;
     }
   });
+  // Línea(s) de referencia histórica: discontinua morada, distinta de los
+  // umbrales amarillo/naranja/rojo, con su etiqueta.
+  refLines.forEach(l=>{
+    if(l.v>=y0 && l.v<=y1){
+      tlines += `<line x1="${ML}" y1="${Y(l.v).toFixed(1)}" x2="${W-MR}" y2="${Y(l.v).toFixed(1)}" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W-MR-2}" y="${(Y(l.v)-3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#7C3AED">${l.short || ("Ref. histórica " + fmtY(l.v))}</text>`;
+    }
+  });
   const what = u==="MMC" ? "del volumen guardado" : (isM ? "del nivel" : "del caudal");
   const srcNote = (p && chartSrc && chartSrc !== p.src) ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: ${chartSrc} (${isDaily ? "diario" : "últimas 24 h"}).</p>` : "";
   return `<div class="chart-wrap">${srcNote}<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolución ${what} en ${isDaily ? "los últimos 7 días" : "las últimas 24 horas"}">${grid}${xticks}${shapes}${tlines}</svg></div>`;
@@ -1084,9 +1095,42 @@ function goreReportDate(){
   const m = el.textContent.match(/\d{1,2} [a-z]{3} \d{4}/i);
   return m ? m[0] : "";
 }
+/* Texto dinámico frente a la referencia histórica (refLines[0]): se recalcula
+   en cada render con el valor y la fecha vigentes. La referencia NO es un
+   umbral oficial: el texto lo dice y nunca declara alerta ni evacuación.
+   todayPeru: "YYYY-MM-DD" de hoy en Perú (inyectable para pruebas). */
+function refDynamicText(r, gd, todayPeru){
+  const ref = (r.refLines||[]).find(l=>l && Number.isFinite(l.v));
+  if(!ref) return "";
+  const linea = " La línea morada discontinua del gráfico marca esa referencia histórica de 2017; no es un umbral oficial.";
+  if(!Number.isFinite(r.value)){
+    return " Sin dato vigente en el informe diario del GORE, así que no se puede comparar el caudal actual con la referencia histórica de marzo de 2017 (" + fmtES(ref.v,0) + " m³/s en la presa Sullana, cuando el COER declaró alerta roja y evacuación en el Bajo Chira)." + linea;
+  }
+  const fecha = gd ? ("promedio diario del informe del " + gd + ", GORE") : "promedio diario del informe GORE, sin fecha disponible";
+  // Antigüedad del informe: si es de hace más de 3 días no se compara como actual.
+  const meses = {ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};
+  const m = String(gd||"").match(/(\d{1,2}) ([a-z]{3}) (\d{4})/i);
+  if(m && meses[m[2].toLowerCase()] !== undefined && todayPeru){
+    const rep = Date.UTC(+m[3], meses[m[2].toLowerCase()], +m[1]);
+    const hoy = Date.parse(todayPeru + "T00:00:00Z");
+    const dias = Math.round((hoy - rep)/86400000);
+    if(dias > 3){
+      return " Último dato disponible: " + fmtFlow(r.value) + " m³/s (" + fecha + "), de hace " + dias + " días; no es el caudal actual, así que no se compara como si lo fuera con la referencia histórica de marzo de 2017 (" + fmtES(ref.v,0) + " m³/s en la presa Sullana, cuando el COER declaró alerta roja y evacuación en el Bajo Chira)." + linea;
+    }
+  }
+  const dif = r.value - ref.v;
+  const pct = Math.abs(dif)/ref.v*100;
+  const refTxt = "la referencia histórica de marzo de 2017 (" + fmtES(ref.v,0) + " m³/s en la presa Sullana, cuando el COER declaró alerta roja y evacuación en el Bajo Chira)";
+  let cmp;
+  if(Math.abs(dif) < 0.005) cmp = "prácticamente igual que " + refTxt + ".";
+  else if(dif < 0) cmp = fmtFlow(Math.abs(dif)) + " m³/s (" + fmtES(pct,1) + " %) por debajo de " + refTxt + ".";
+  else cmp = fmtFlow(dif) + " m³/s (" + fmtES(pct,1) + " %) por encima de " + refTxt + ". Superar esa referencia no declara por sí solo una alerta: eso lo declara el COER.";
+  return " Ahora: " + fmtFlow(r.value) + " m³/s (" + fecha + "), " + cmp + linea;
+}
 function flowCard(r){
   const u = r.unit||"m³/s";
-  const legend = r.lines.length ? `<p class="flow-legend">${r.lines.map(l=>`<span class="chip ${l.k}">${l.l}</span>`).join(" ")}</p>` : "";
+  const refChips = (r.refLines||[]).map(l=>`<span class="chip" style="background:#ede9fe;color:#5b21b6;border:1px dashed #7C3AED">${l.l}</span>`).join(" ");
+  const legend = (r.lines.length || refChips) ? `<p class="flow-legend">${r.lines.map(l=>`<span class="chip ${l.k}">${l.l}</span>`).join(" ")}${r.lines.length && refChips ? " " : ""}${refChips}</p>` : "";
   const yellow = r.lines.find(l=>l.k==="y");
   const { primary, all } = riverFreshest(r);
   const gd = goreReportDate();
@@ -1126,6 +1170,10 @@ function flowCard(r){
   const status = (yellow && lv==="g") ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
   // Explicación dinámica Sullana vs La Ardilla: se calcula con los números vigentes.
   let dynamic = "";
+  if(r.refLines && r.refLines.length){
+    const hoyPeru = new Date(Date.now() - 5*3600000).toISOString().slice(0,10);
+    dynamic += refDynamicText(r, gd, hoyPeru);
+  }
   if(r.name==="Río Chira (Sullana)"){
     const ard = DATA.rivers.find(x=>x.name==="E.H. La Ardilla");
     const ardP = ard ? riverFreshest(ard).primary : null;
