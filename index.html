@@ -206,8 +206,9 @@
   <div class="card" data-dept="piura">
     <h2>🏞️ Presa Poechos — agua guardada</h2>
     <p class="loc">📍 Lancones, Sullana · Río Chira</p>
-    <p><span class="big" id="poechosBig">81,60 MMC</span><br><span class="small">volumen guardado en la presa</span></p>
-    <p id="poechosChange"><b>Cambio: −7,50 MMC.</b> La presa tiene 7,50 millones de metros cúbicos menos que antes.</p>
+    <p><span class="big" id="poechosBig">96,10 MMC</span><br><span class="small" id="poechosPct">volumen guardado en la presa · 22,5 % de su capacidad útil (426,3 MMC)</span></p>
+    <p id="poechosChange"><b>Cambio: +14,50 MMC vs ayer.</b> La presa tiene 14,50 millones de metros cúbicos más que ayer.</p>
+    <p id="poechosDetail">Cota 96,20 msnm · Aporte 3.011,20 m³/s · Salida total 1.900,08 m³/s (aliviadero 1.800 m³/s) — boletín PECHP, 11 dic, 06:00.</p>
     <p>Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande. El caudal es el agua que pasa por un punto; el volumen es el agua que está guardada.</p>
     <div class="river-grid">
       <div>
@@ -218,11 +219,11 @@
       <div>
         <h3 style="margin-top:14px">🚰 Agua liberada por la presa</h3>
         <div id="poechosRelease"></div>
-        <p>El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). No hay datos por hora de las salidas: PHISIS solo publica el volumen guardado, una vez al día.</p>
+        <p>El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). El gráfico de salidas es el promedio diario del GORE; el boletín PECHP trae además la salida del momento, indicada arriba con su hora.</p>
       </div>
     </div>
-    <p>Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: más de cuatro veces más que hoy.</p>
-    <p class="source" id="poechosGoreSource">Fuente: GORE Piura, datosh, 10 dic 2026. Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.</p>
+    <p>Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: casi cuatro veces más que hoy.</p>
+    <p class="source" id="poechosGoreSource">Fuente: PECHP (Proyecto Especial Chira Piura), boletín del 11 dic, 06:00, vía COER Piura. Salidas diarias: GORE Piura, datosh, 10 dic 2026. Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.</p>
   </div>
   <div class="card" data-dept="piura">
     <h2>🏞️ Presa San Lorenzo — agua guardada</h2>
@@ -360,7 +361,7 @@
       <li><b>UDEP / ECRMM — radar de lluvia.</b> Mapa de lluvia estimada, cada pocos minutos, ~70 km alrededor de Piura. <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Radar/lluvia.html</a></li>
       <li><b>GORE Piura — datosh.</b> Informe diario (imagen/mapa) de ríos Piura y Chira y de la presa Poechos. <a href="https://servicios.regionpiura.gob.pe/datosh" target="_blank" rel="noopener">servicios.regionpiura.gob.pe/datosh</a></li>
       <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora de las estaciones de Lambayeque (Cirato, Puchaca). Motupe, Olmos y Zaña no tienen estación pública en PHISIS. <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=monitoreo-hidrologico</a></li>
-      <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> Volumen guardado diario de las presas San Lorenzo (Piura) y Tinajones (Lambayeque), y de Poechos cuando su dato es más reciente que el del GORE, con su capacidad útil máxima. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica</a></li>
+      <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> Volumen guardado diario de las presas San Lorenzo (Piura) y Tinajones (Lambayeque), y de Poechos cuando su dato es más reciente que el del GORE y el del PECHP, con su capacidad útil máxima. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica</a></li>
       <li><b>SENAMHI — Observatorio, lluvia diaria acumulada.</b> Lluvia del día (07:00–07:00) de todas las estaciones de Piura, Tumbes y Lambayeque que reportaron, con un día de retraso y la fecha real publicada. API pública del Observatorio del SENAMHI.</li>
       <li><b>SENAMHI — Observatorio, clima actual.</b> Lluvia por hora (mm/h) de la estación automática más cercana a cada punto, con la hora de la lectura; solo se muestra si la estación está a menos de 10 km. API pública del Observatorio del SENAMHI.</li>
       <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia en ese momento). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
@@ -518,11 +519,14 @@ const SNAPSHOT = {
      control GORE en data/rivers.json con cada informe nuevo; las líneas de
      fecha de la vista Ríos se escriben desde aquí al renderizar. */
   goreReportDate: "10 dic 2026",
-  aliviadero: 1562.5,
+  aliviadero: 1800,
   /* Volumen guardado en Poechos (MMC) por día, del informe diario GORE
      (columna VOLUMEN): para el gráfico de la presa. Se actualiza con cada
      informe nuevo, igual que `daily` de los ríos. */
-  poechosDaily: [["4 dic",57.2],["5 dic",102],["6 dic",102.2],["7 dic",34],["8 dic",86],["9 dic",89.1],["10 dic",81.6]],
+  poechosDaily: [["5 dic",102],["6 dic",102.2],["7 dic",34],["8 dic",86],["9 dic",89.1],["10 dic",81.6],["11 dic",96.1]],
+  /* Último boletín PECHP de Poechos (11 dic 2026): tercera fuente de volumen
+     y aliviadero, junto a GORE y SENAMHI; vale la más reciente. */
+  poechosPechp: {volume:96.1, cota:96.2, time:"11 dic, 06:00", inflow:3011.195, outflow:1900.084, spillway:1800},
   sanLorenzoDaily: [["3 dic",143.2],["4 dic",142.1],["5 dic",147.532],["6 dic",147.594],["7 dic",147.5],["8 dic",153.2],["9 dic",154]],
   tinajonesDaily: [["2 dic",150.7],["3 dic",152.7],["4 dic",155.6],["5 dic",162.019],["7 dic",173.4],["8 dic",177.7],["9 dic",180.6]],
   /* Agua liberada por Poechos (m³/s, promedio diario): columna TOTAL SALIDA
@@ -541,8 +545,8 @@ const SNAPSHOT = {
     {group:"chira", name:"Ciruelo", value:142.07, prev:171.3, daily:[["4 dic",124.9],["5 dic",237.75],["6 dic",177.2],["7 dic",131.99],["8 dic",165.3],["9 dic",193.63],["10 dic",142.07]], scale:1900, lines:[{v:600,k:"y",l:"Amarillo 600"},{v:800,k:"o",l:"Naranja 800"},{v:1000,k:"r",l:"Rojo 1.000"}], explain:"Mide el Chira antes de llegar a la presa Poechos.", phisis:{value:121.03,time:"10 dic, 13:00"}, series:[["9 dic, 14:00",156.79],["9 dic, 15:00",153.92],["9 dic, 16:00",151.06],["9 dic, 17:00",149.64],["9 dic, 18:00",146.82],["9 dic, 19:00",145.41],["9 dic, 20:00",144.01],["9 dic, 21:00",141.23],["9 dic, 22:00",141.23],["9 dic, 23:00",141.23],["10 dic, 00:00",141.23],["10 dic, 01:00",138.47],["10 dic, 02:00",137.09],["10 dic, 03:00",137.09],["10 dic, 04:00",134.36],["10 dic, 05:00",131.65],["10 dic, 06:00",130.31],["10 dic, 07:00",127.63],["10 dic, 08:00",126.3],["10 dic, 09:00",124.97],["10 dic, 10:00",124.97],["10 dic, 11:00",122.34],["10 dic, 12:00",122.34],["10 dic, 13:00",121.03]]},
     {group:"chira", name:"E.H. Alamor", value:105.93, prev:null, scale:600, lines:[{v:205,k:"y",l:"Amarillo 205"},{v:310,k:"o",l:"Naranja 310"},{v:423,k:"r",l:"Rojo 423"}], explain:"Mide el caudal del río Alamor, afluente del río Chira. Avisa si viene crecida por el afluente.", src:"phisis", date:"10 dic 2026, 13:00, PHISIS / SENAMHI.", series:[["9 dic, 14:00",132.6],["9 dic, 15:00",127.36],["9 dic, 16:00",123.08],["9 dic, 17:00",120.55],["9 dic, 18:00",117.21],["9 dic, 19:00",114.74],["9 dic, 20:00",112.3],["9 dic, 21:00",110.69],["9 dic, 22:00",158.52],["9 dic, 23:00",306.98],["10 dic, 00:00",407.66],["10 dic, 01:00",275.01],["10 dic, 02:00",177.5],["10 dic, 03:00",144.33],["10 dic, 04:00",138.85],["10 dic, 05:00",134.37],["10 dic, 06:00",130.84],["10 dic, 07:00",125.64],["10 dic, 08:00",119.71],["10 dic, 09:00",115.56],["10 dic, 10:00",113.11],["10 dic, 11:00",110.69],["10 dic, 12:00",108.3],["10 dic, 13:00",105.93]]},
     {group:"chira", name:"E.H. La Ardilla", value:532.99, prev:1005.6, daily:[["4 dic",352.9],["5 dic",946.42],["6 dic",653.7],["7 dic",395.98],["8 dic",637.3],["9 dic",925.7],["10 dic",532.99]], scale:2700, lines:[{v:704,k:"y",l:"Amarillo 704"},{v:1083,k:"o",l:"Naranja 1.083"},{v:1798,k:"r",l:"Rojo 1.798"}], explain:"Mide el Chira ANTES de la presa Poechos. No es el mismo punto que el Río Chira de Sullana: río abajo la presa suelta agua y el caudal cambia.", phisis:{value:408.48,time:"10 dic, 13:00"}, series:[["9 dic, 14:00",543.61],["9 dic, 15:00",515.06],["9 dic, 16:00",493.13],["9 dic, 17:00",482.46],["9 dic, 18:00",477.2],["9 dic, 19:00",461.71],["9 dic, 20:00",451.62],["9 dic, 21:00",446.65],["9 dic, 22:00",537.8],["9 dic, 23:00",750.32],["10 dic, 00:00",880.92],["10 dic, 01:00",800.77],["10 dic, 02:00",641.47],["10 dic, 03:00",543.61],["10 dic, 04:00",526.32],["10 dic, 05:00",503.99],["10 dic, 06:00",493.13],["10 dic, 07:00",477.2],["10 dic, 08:00",461.71],["10 dic, 09:00",466.83],["10 dic, 10:00",461.71],["10 dic, 11:00",441.72],["10 dic, 12:00",422.46],["10 dic, 13:00",408.48]]},
-    {group:"chira", name:"Entrada a Poechos", value:1560.44, prev:null, daily:[["4 dic",499.68],["5 dic",1395.46],["6 dic",1608.04],["7 dic",870.14],["8 dic",1157.72],["9 dic",1583.96],["10 dic",1560.44]], scale:1900, lines:[], explain:"Agua que entra al reservorio Poechos. Si entra mucha, la presa guarda o suelta agua."},
-    {group:"chira", name:"Río Chira (Sullana)", value:2124.17, prev:2530, daily:[["4 dic",736.25],["5 dic",808.75],["6 dic",1517.5],["7 dic",1698.54],["8 dic",618.33],["9 dic",1465.83],["10 dic",2124.17]], scale:3600, lines:[], refLines:[{v:3031, l:"2017: 3.031 — alerta roja y evacuación en el Bajo Chira (referencia histórica, no umbral)", short:"Ref. histórica 2017: 3.031"}], explain:"Mide el Chira DESPUÉS de la presa Poechos, en Sullana. Es el que puede inundar campos y pueblos. Este punto no tiene umbrales oficiales de alerta. La alerta oficial del río Chira se emite en las estaciones La Ardilla y Puente Simón Rodríguez (Amotape), aguas abajo. Otra referencia histórica: en abril de 2023, una descarga de 2.945 m³/s desde el aliviadero de Poechos desbordó el río en distritos aguas abajo (COEN/INDECI)."},
+    {group:"chira", name:"Entrada a Poechos", value:1560.44, prev:null, daily:[["4 dic",499.68],["5 dic",1395.46],["6 dic",1608.04],["7 dic",870.14],["8 dic",1157.72],["9 dic",1583.96],["10 dic",1560.44]], scale:1900, lines:[], explain:"Agua que entra al reservorio Poechos. Si entra mucha, la presa guarda o suelta agua.", pechp:{value:3011.195,time:"11 dic, 06:00",trend:"up",note:"Aporte horario al reservorio Poechos según el boletín PECHP; el promedio diario del GORE va debajo."}},
+    {group:"chira", name:"Río Chira (Sullana)", value:2124.17, prev:2530, daily:[["4 dic",736.25],["5 dic",808.75],["6 dic",1517.5],["7 dic",1698.54],["8 dic",618.33],["9 dic",1465.83],["10 dic",2124.17]], scale:3600, lines:[], refLines:[{v:3031, l:"2017: 3.031 — alerta roja y evacuación en el Bajo Chira (referencia histórica, no umbral)", short:"Ref. histórica 2017: 3.031"}], explain:"Mide el Chira DESPUÉS de la presa Poechos, en Sullana. Es el que puede inundar campos y pueblos. Este punto no tiene umbrales oficiales de alerta. La alerta oficial del río Chira se emite en las estaciones La Ardilla y Puente Simón Rodríguez (Amotape), aguas abajo. Otra referencia histórica: en abril de 2023, una descarga de 2.945 m³/s desde el aliviadero de Poechos desbordó el río en distritos aguas abajo (COEN/INDECI).", pechp:{value:3100,time:"11 dic, 06:00",trend:"up",note:"Salida al río Chira de la presa Sullana según el boletín PECHP; el promedio diario del GORE va debajo."}},
     {group:"chira", name:"Pte. Simón Rodríguez", value:null, prev:null, scale:1800, lines:[{v:600,k:"y",l:"Amarillo 600"},{v:1000,k:"o",l:"Naranja 1.000"},{v:1300,k:"r",l:"Rojo 1.300"}], explain:"Mide el caudal del río Chira en Amotape, aguas abajo de Sullana. Es la estación de los avisos de crecida del SENAMHI.", src:"phisis", date:"10 dic 2026, 13:00, PHISIS / SENAMHI.", phisis:{value:1269.47,time:"10 dic, 13:00"}, series:[["9 dic, 14:00",2361.49],["9 dic, 15:00",2379.42],["9 dic, 16:00",2379.42],["9 dic, 17:00",2379.42],["9 dic, 18:00",2343.66],["9 dic, 19:00",2273.42],["9 dic, 20:00",2137.97],["9 dic, 21:00",2040.66],["9 dic, 22:00",1916.44],["9 dic, 23:00",1827.28],["10 dic, 00:00",1672.43],["10 dic, 01:00",1540.89],["10 dic, 02:00",1417.73],["10 dic, 03:00",1302.53],["10 dic, 04:00",1205.35],["10 dic, 05:00",1153.91],["10 dic, 06:00",1114.03],["10 dic, 07:00",1046.88],["10 dic, 08:00",1000.92],["10 dic, 09:00",974.13],["10 dic, 10:00",991.93],["10 dic, 11:00",1028.3],["10 dic, 12:00",1133.83],["10 dic, 13:00",1269.47]]},
     {group:"chira", name:"Check 29+900", value:0.99, prev:1.15, daily:[["4 dic",48.2],["5 dic",48.57],["6 dic",41.35],["7 dic",40.65],["8 dic",12.4],["9 dic",0.81],["10 dic",0.99]], scale:1900, lines:[], explain:"Punto de control del Chira: mide cuánta agua pasa por ese tramo del río."},
     {group:"chira", name:"C.H. Curumuy", value:1.13, prev:null, daily:[["4 dic",39.5],["5 dic",41.57],["6 dic",36.52],["7 dic",35],["8 dic",13.61],["9 dic",0.3],["10 dic",1.13]], scale:1900, lines:[], explain:"Central hidroeléctrica Curumuy: agua que pasa por la central para generar electricidad."},
@@ -1114,33 +1118,37 @@ function goreReportDate(){
    en cada render con el valor y la fecha vigentes. La referencia NO es un
    umbral oficial: el texto lo dice y nunca declara alerta ni evacuación.
    todayPeru: "YYYY-MM-DD" de hoy en Perú (inyectable para pruebas). */
-function refDynamicText(r, gd, todayPeru){
+function refDynamicText(r, gd, todayPeru, primary){
   const ref = (r.refLines||[]).find(l=>l && Number.isFinite(l.v));
   if(!ref) return "";
   const linea = " La línea morada discontinua del gráfico marca esa referencia histórica de 2017; no es un umbral oficial.";
-  if(!Number.isFinite(r.value)){
-    return " Sin dato vigente en el informe diario del GORE, así que no se puede comparar el caudal actual con la referencia histórica de marzo de 2017 (" + fmtES(ref.v,0) + " m³/s en la presa Sullana, cuando el COER declaró alerta roja y evacuación en el Bajo Chira)." + linea;
+  const val = (primary && Number.isFinite(primary.v)) ? primary.v : r.value;
+  if(!Number.isFinite(val)){
+    return " Sin dato vigente, así que no se puede comparar el caudal actual con la referencia histórica de marzo de 2017 (" + fmtES(ref.v,0) + " m³/s en la presa Sullana, cuando el COER declaró alerta roja y evacuación en el Bajo Chira)." + linea;
   }
-  const fecha = gd ? ("promedio diario del informe del " + gd + ", GORE") : "promedio diario del informe GORE, sin fecha disponible";
+  const fecha = (primary && primary.src==="PECHP")
+    ? ("salida de la presa Sullana, boletín PECHP del " + primary.time)
+    : (gd ? ("promedio diario del informe del " + gd + ", GORE") : "promedio diario del informe GORE, sin fecha disponible");
   // Antigüedad del informe: si es de hace más de 3 días no se compara como actual.
   const meses = {ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};
   const m = String(gd||"").match(/(\d{1,2}) ([a-z]{3}) (\d{4})/i);
-  if(m && meses[m[2].toLowerCase()] !== undefined && todayPeru){
-    const rep = Date.UTC(+m[3], meses[m[2].toLowerCase()], +m[1]);
+  const repMs = (primary && primary.ms) ? primary.ms
+    : (m && meses[m[2].toLowerCase()] !== undefined ? Date.UTC(+m[3], meses[m[2].toLowerCase()], +m[1]) : null);
+  if(repMs !== null && todayPeru){
     const hoy = Date.parse(todayPeru + "T00:00:00Z");
-    const dias = Math.round((hoy - rep)/86400000);
+    const dias = Math.round((hoy - repMs)/86400000);
     if(dias > 3){
-      return " Último dato disponible: " + fmtFlow(r.value) + " m³/s (" + fecha + "), de hace " + dias + " días; no es el caudal actual, así que no se compara como si lo fuera con la referencia histórica de marzo de 2017 (" + fmtES(ref.v,0) + " m³/s en la presa Sullana, cuando el COER declaró alerta roja y evacuación en el Bajo Chira)." + linea;
+      return " Último dato disponible: " + fmtFlow(val) + " m³/s (" + fecha + "), de hace " + dias + " días; no es el caudal actual, así que no se compara como si lo fuera con la referencia histórica de marzo de 2017 (" + fmtES(ref.v,0) + " m³/s en la presa Sullana, cuando el COER declaró alerta roja y evacuación en el Bajo Chira)." + linea;
     }
   }
-  const dif = r.value - ref.v;
+  const dif = val - ref.v;
   const pct = Math.abs(dif)/ref.v*100;
   const refTxt = "la referencia histórica de marzo de 2017 (" + fmtES(ref.v,0) + " m³/s en la presa Sullana, cuando el COER declaró alerta roja y evacuación en el Bajo Chira)";
   let cmp;
   if(Math.abs(dif) < 0.005) cmp = "prácticamente igual que " + refTxt + ".";
   else if(dif < 0) cmp = fmtFlow(Math.abs(dif)) + " m³/s (" + fmtES(pct,1) + " %) por debajo de " + refTxt + ".";
   else cmp = fmtFlow(dif) + " m³/s (" + fmtES(pct,1) + " %) por encima de " + refTxt + ". Superar esa referencia no declara por sí solo una alerta: eso lo declara el COER.";
-  return " Ahora: " + fmtFlow(r.value) + " m³/s (" + fecha + "), " + cmp + linea;
+  return " Ahora: " + fmtFlow(val) + " m³/s (" + fecha + "), " + cmp + linea;
 }
 function flowCard(r){
   const u = r.unit||"m³/s";
@@ -1187,16 +1195,19 @@ function flowCard(r){
   let dynamic = "";
   if(r.refLines && r.refLines.length){
     const hoyPeru = new Date(Date.now() - 5*3600000).toISOString().slice(0,10);
-    dynamic += refDynamicText(r, gd, hoyPeru);
+    dynamic += refDynamicText(r, gd, hoyPeru, primary);
   }
   if(r.name==="Río Chira (Sullana)"){
     const ard = DATA.rivers.find(x=>x.name==="E.H. La Ardilla");
     const ardP = ard ? riverFreshest(ard).primary : null;
     const al = DATA.aliviadero;
-    if(ardP && Number.isFinite(r.value) && r.value > ardP.v){
-      dynamic = al ? ` Hoy es mayor que en La Ardilla (${fmtFlow(ardP.v)} m³/s) porque la presa está soltando agua por el aliviadero (${fmtFlow(al)} m³/s en este informe).`
+    const valS = (primary && Number.isFinite(primary.v)) ? primary.v : r.value;
+    const pp = DATA.poechosPechp;
+    const alTxt = (pp && Number.isFinite(pp.spillway)) ? `${fmtFlow(pp.spillway)} m³/s, boletín PECHP del ${pp.time}` : (al ? `${fmtFlow(al)} m³/s en este informe` : "");
+    if(ardP && Number.isFinite(valS) && valS > ardP.v){
+      dynamic = alTxt ? ` Hoy es mayor que en La Ardilla (${fmtFlow(ardP.v)} m³/s) porque la presa está soltando agua por el aliviadero (${alTxt}).`
                     : ` Hoy es mayor que en La Ardilla (${fmtFlow(ardP.v)} m³/s): la presa está soltando agua río abajo.`;
-    } else if(ardP && Number.isFinite(r.value)){
+    } else if(ardP && Number.isFinite(valS)){
       dynamic = ` Hoy no es mayor que en La Ardilla (${fmtFlow(ardP.v)} m³/s): la presa no está soltando más agua de la que entra.`;
     }
   }
@@ -1381,6 +1392,21 @@ function updateReservoirSources(){
      sufijo de capacidades del texto estático. */
   const pEl = document.getElementById("poechosGoreSource");
   const pDaily = DATA.poechosDaily;
+  const pp = DATA.poechosPechp;
+  /* PECHP es la tercera fuente de Poechos: si el último punto del gráfico
+     es el volumen del boletín PECHP (misma fecha y valor), la fuente es PECHP. */
+  if(pEl && pp && pDaily && pDaily.length){
+    const lastP = pDaily[pDaily.length-1];
+    const ppDate = String(pp.time||"").split(",")[0].trim();
+    if(lastP[0] === ppDate && Math.abs(lastP[1] - pp.volume) < 0.005){
+      const capsP = " Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.";
+      const relP = DATA.goreReportDate ? " Salidas diarias: GORE Piura, datosh, " + DATA.goreReportDate + "." : "";
+      const ppMs = parseEsDateTime(pp.time);
+      const ppStale = ppMs !== null && (Date.now()-ppMs)/3600000 > 72;
+      pEl.textContent = "Fuente: PECHP (Proyecto Especial Chira Piura), boletín del " + pp.time + ", vía COER Piura." + capsP + relP + (ppStale ? " ⚠️ Datos de hace más de 3 días." : "");
+      return;
+    }
+  }
   if(pEl && pDaily && pDaily.length){
     const pLast = pDaily[pDaily.length-1];
     const pDate = pLast[0] + " 2026";
@@ -1413,8 +1439,17 @@ function updateReservoirBigs(){
   const [pPrev, pLast] = lastTwo(DATA.poechosDaily);
   if(pLast!==null && pLast!==undefined){
     set("poechosBig", fmtES(pLast,2)+" MMC");
-    const c = changeHTML(pPrev===null ? null : pLast-pPrev, "", "antes");
+    set("poechosPct", "volumen guardado en la presa · "+fmtES(pLast/426.3*100,1)+" % de su capacidad útil (426,3 MMC)");
+    const c = changeHTML(pPrev===null ? null : pLast-pPrev, "vs ayer", "ayer");
     if(c) setHTML("poechosChange", c);
+  }
+  const pp = DATA.poechosPechp;
+  if(pp && Number.isFinite(pp.volume)){
+    const parts = [];
+    if(Number.isFinite(pp.cota)) parts.push("Cota "+fmtES(pp.cota,2)+" msnm");
+    if(Number.isFinite(pp.inflow)) parts.push("Aporte "+fmtFlow(pp.inflow)+" m³/s");
+    if(Number.isFinite(pp.outflow)) parts.push("Salida total "+fmtFlow(pp.outflow)+" m³/s"+(Number.isFinite(pp.spillway)?" (aliviadero "+fmtFlow(pp.spillway)+" m³/s)":""));
+    if(parts.length) set("poechosDetail", parts.join(" · ")+" — boletín PECHP, "+pp.time+".");
   }
   const res = (bigId, pctId, chId, daily, cap)=>{
     const [pr, la] = lastTwo(daily);
@@ -1446,10 +1481,10 @@ function syncGoreDateLines(){
   };
   rep("goreReportDate"); rep("chiraGoreSource");
   /* La línea de Poechos la escribe updateReservoirSources() según la fuente
-     del último dato (GORE o SENAMHI): aquí solo se actualiza su fecha si
+     del último dato (PECHP, GORE o SENAMHI): aquí solo se actualiza su fecha si
      sigue siendo del GORE. */
   const pe = document.getElementById("poechosGoreSource");
-  if(pe && pe.textContent.indexOf("Fuente: SENAMHI") !== 0) rep("poechosGoreSource");
+  if(pe && pe.textContent.indexOf("Fuente: GORE") === 0) rep("poechosGoreSource");
 }
 const fmtInt = v => (v===null||v===undefined) ? "sin dato" : fmtES(v, 0);
 function dengueCard(d,label){
@@ -2593,6 +2628,7 @@ function applyDataPayload(j){
   if(j.sanLorenzoDaily && j.sanLorenzoDaily.length) DATA.sanLorenzoDaily = j.sanLorenzoDaily;
   if(j.tinajonesDaily && j.tinajonesDaily.length) DATA.tinajonesDaily = j.tinajonesDaily;
   if(j.poechosReleased && j.poechosReleased.length) DATA.poechosReleased = j.poechosReleased;
+  if(j.poechosPechp) DATA.poechosPechp = j.poechosPechp;
   if(j.goreReportDate) DATA.goreReportDate = j.goreReportDate;
   if(j.senamhi && j.senamhi.stations){
     DATA.senamhi = Object.assign({}, j.senamhi, {
