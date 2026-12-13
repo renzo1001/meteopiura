@@ -182,26 +182,26 @@
       <summary><h2>💧 Canales — caudal en m³/s</h2></summary>
       <p>Canales que sacan agua del río para riego y para las ciudades. Son caudales pequeños comparados con el río, por eso su balde usa otra escala (0–60 m³/s).</p>
       <div class="river-grid" id="canalRivers"></div>
-      <p class="source">Fuente: GORE Piura, datosh, 10 dic 2026.</p>
+      <p class="source" id="canalGoreSource">Fuente: GORE Piura, datosh, 10 dic 2026.</p>
     </details>
   </div>
   <div class="card" data-dept="lamb" style="display:none">
     <h2>🌊 Río Chancay-Lambayeque — caudal en m³/s</h2>
     <p>El Chancay-Lambayeque, con datos por hora de PHISIS (SENAMHI). Cirato mide el caudal en su cuenca alta (Cajamarca), aguas arriba de Lambayeque. Motupe, Olmos y Zaña no tienen estación pública en PHISIS, por eso no aparecen.</p>
     <div class="river-grid" id="chancayRivers"></div>
-    <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Cirato: 9 dic 2026, 04:00.</p>
+    <p class="source" id="chancayPhisisSource">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Cirato: 13 dic 2026, 04:00.</p>
   </div>
   <div class="card" data-dept="lamb" style="display:none">
     <h2>🌊 Río La Leche — nivel en metros</h2>
     <p>El río La Leche en Puchaca, con datos por hora de PHISIS (SENAMHI). Mide el NIVEL del río en metros, no el caudal.</p>
     <div class="river-grid" id="lecheRivers"></div>
-    <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Puchaca: 8 dic 2026, 18:00.</p>
+    <p class="source" id="lechePhisisSource">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Puchaca: 12 dic 2026, 18:00.</p>
   </div>
   <div class="card" data-dept="tumb" style="display:none">
     <h2>🌊 Ríos Tumbes</h2>
-    <p>El río Tumbes, con datos por hora de PHISIS (SENAMHI). El río Zarumilla no tiene estación pública en PHISIS. Cabo Inga volvió a transmitir hoy (PHISIS la publica cada 4 horas).</p>
+    <p>El río Tumbes, con datos por hora de PHISIS (SENAMHI). El río Zarumilla no tiene estación pública en PHISIS. Cabo Inga volvió a transmitir el 12 dic (PHISIS la publica cada 4 horas).</p>
     <div class="river-grid" id="tumbRivers"></div>
-    <p class="source">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. El Tigre: 9 dic 2026, 04:00. Cabo Inga: 8 dic 2026, 18:00.</p>
+    <p class="source" id="tumbesPhisisSource">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. El Tigre: 13 dic 2026, 04:00. Cabo Inga: 12 dic 2026, 18:00.</p>
   </div>
   <div class="card" data-dept="piura">
     <h2>🏞️ Presa Poechos — agua guardada</h2>
@@ -223,7 +223,7 @@
         <p id="poechosReleaseNote">El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). El gráfico mezcla dos cosas etiquetadas: el promedio diario del GORE hasta el 10 dic y, como último punto, la salida del momento del boletín PECHP del 11 dic, 06:00, que no es un promedio diario.</p>
       </div>
     </div>
-    <p>Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: casi cuatro veces más que hoy.</p>
+    <p id="poechosYearAgo">Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: unas 5,0 veces más que el último dato (70,00 MMC, 12 dic).</p>
     <p class="source" id="poechosGoreSource">Fuente: PECHP (Proyecto Especial Chira Piura), boletín del 11 dic, 06:00, vía COER Piura. Salidas diarias: GORE Piura, datosh, 10 dic 2026. Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.</p>
   </div>
   <div class="card" data-dept="piura">
@@ -1456,6 +1456,7 @@ function renderRivers(){
   updateReservoirSources();
   updateReservoirBigs();
   syncGoreDateLines();
+  syncPhisisSourceLines();
   syncRiverAlertsSummary();
   if(typeof refreshRiverMapIfVisible === "function") refreshRiverMapIfVisible();
 }
@@ -1571,6 +1572,8 @@ function updateReservoirBigs(){
     set("poechosPct", "volumen guardado en la presa · "+fmtES(pLast/426.3*100,1)+" % de su capacidad útil (426,3 MMC)");
     const c = changeHTML(pPrev===null ? null : pLast-pPrev, "vs ayer", "ayer");
     if(c) setHTML("poechosChange", c);
+    const pLastDay = DATA.poechosDaily[DATA.poechosDaily.length-1][0];
+    if(pLast>0) set("poechosYearAgo", "Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: unas "+fmtES(353.2/pLast,1)+" veces más que el último dato ("+fmtES(pLast,2)+" MMC, "+pLastDay+").");
   }
   const pp = DATA.poechosPechp;
   if(pp && Number.isFinite(pp.volume)){
@@ -1594,6 +1597,23 @@ function updateReservoirBigs(){
 /* Fecha del informe GORE en las tres líneas de la vista Ríos: se escribe
    desde DATA.goreReportDate (que actualiza el control GORE en
    data/rivers.json); el día de la semana se calcula desde la fecha. */
+function syncPhisisSourceLines(){
+  /* Pies de fuente PHISIS (Cirato, Puchaca, El Tigre, Cabo Inga): la fecha
+     sale del campo date de cada estación en DATA.rivers, para que el pie
+     nunca quede desfasado frente a la tarjeta. */
+  const when = name => {
+    const r = (DATA.rivers||[]).find(x=>x.name===name);
+    if(!r || !r.date) return null;
+    return String(r.date).replace(/,\s*PHISIS.*$/i,"").replace(/\.$/,"");
+  };
+  const set = (id, txt)=>{ const el=document.getElementById(id); if(el && txt) el.textContent = txt; };
+  const base = "Fuente: SENAMHI, PHISIS — monitoreo hidrológico. ";
+  const cir = when("E.H. Cirato (Chancay)"), puc = when("E.H. Puchaca (La Leche)");
+  const tig = when("E.H. El Tigre (río Tumbes)"), cab = when("E.H. Cabo Inga (río Tumbes)");
+  if(cir) set("chancayPhisisSource", base+"Cirato: "+cir+".");
+  if(puc) set("lechePhisisSource", base+"Puchaca: "+puc+".");
+  if(tig || cab) set("tumbesPhisisSource", base+(tig?"El Tigre: "+tig+". ":"")+(cab?"Cabo Inga: "+cab+".":""));
+}
 function syncGoreDateLines(){
   const gd = DATA.goreReportDate; if(!gd) return;
   const m = String(gd).match(/(\d{1,2})\s+([a-z]{3})\s+(\d{4})/i); if(!m) return;
@@ -1608,7 +1628,7 @@ function syncGoreDateLines(){
       .replace(/(lunes|martes|miércoles|jueves|viernes|sábado|domingo)\s+\d{1,2}\s+[a-z]{3}\s+\d{4}/i, wd+" "+dstr)
       .replace(/\d{1,2}\s+[a-z]{3}\s+\d{4}/i, dstr);
   };
-  rep("goreReportDate"); rep("chiraGoreSource");
+  rep("goreReportDate"); rep("chiraGoreSource"); rep("canalGoreSource");
   /* La línea de Poechos la escribe updateReservoirSources() según la fuente
      del último dato (PECHP, GORE o SENAMHI): aquí solo se actualiza su fecha si
      sigue siendo del GORE. */
