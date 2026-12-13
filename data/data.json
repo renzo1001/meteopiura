@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-13 04:40",
-  "updated": "13 dic 2026, 04:40 en Perú",
+  "generated_at_peru": "2026-12-13 05:10",
+  "updated": "13 dic 2026, 05:10 en Perú",
   "rain": {
     "piura": {
       "d30": 415.0,
@@ -39,7 +39,7 @@
       "d30": 161.2,
       "d7": 97.2,
       "h24": 0.8,
-      "h6": 0.8,
+      "h6": 0.6,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,72 +64,72 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.97,
-      "hum": 87.61,
-      "dew": 24.77,
-      "wind": 1.2,
+      "t": 26.95,
+      "hum": 86.47,
+      "dew": 24.53,
+      "wind": 2.4,
       "rain": null,
-      "time": "04:10"
+      "time": "04:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.77,
+      "t": 24.82,
       "hum": 98.4,
-      "dew": 24.54,
+      "dew": 24.59,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.43,
-      "hum": 90.4,
-      "dew": 25.75,
+      "t": 27.33,
+      "hum": 90.8,
+      "dew": 25.73,
       "wind": null,
       "rain": null,
-      "time": "04:30"
+      "time": "05:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.21,
-      "hum": 95.9,
-      "dew": 24.54,
+      "t": 25.14,
+      "hum": 96.0,
+      "dew": 24.49,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "04:20"
+      "time": "04:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.67,
-      "hum": 90.84,
-      "dew": 25.09,
+      "t": 26.52,
+      "hum": 90.54,
+      "dew": 24.88,
       "wind": 9.62,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 18.72,
-      "hum": 72.97,
-      "dew": 13.79,
-      "wind": 3.61,
+      "t": 18.61,
+      "hum": 74.36,
+      "dew": 13.98,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "bayovar": {
       "name": "Bayóvar",
       "loc": "Sechura, Sechura",
-      "t": 26.03,
-      "hum": 85.08,
-      "dew": 23.36,
-      "wind": 2.4,
+      "t": 26.16,
+      "hum": 84.03,
+      "dew": 23.28,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "03:40"
+      "time": "04:40"
     }
   },
   "metar": [
@@ -139,9 +139,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 27,
-      "dew": 25,
-      "obs": "2026-12-13T09:00:00.000Z",
-      "wind": "170° a 5 kt",
+      "dew": 24,
+      "obs": "2026-12-13T10:00:00.000Z",
+      "wind": "170° a 8 kt",
       "q": "Q1007"
     },
     {
@@ -173,9 +173,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-13T09:00:00.000Z",
-      "wind": "160° a 9 kt",
-      "q": "Q1006"
+      "obs": "2026-12-13T10:00:00.000Z",
+      "wind": "160° a 7 kt",
+      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -2897,9 +2897,9 @@
       "gfs_24h": 0.0
     }
   },
-  "radar_gif_updated": "2026-12-13T09:35:09+00:00",
-  "radar_png_updated": "2026-12-13T09:40:23+00:00",
-  "radar_mp4_updated": "2026-12-13T09:35:09+00:00",
+  "radar_gif_updated": "2026-12-13T10:05:40+00:00",
+  "radar_png_updated": "2026-12-13T10:10:23+00:00",
+  "radar_mp4_updated": "2026-12-13T10:05:40+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -2910,7 +2910,7 @@
     "senamhi": "ok (56 estaciones, 11 dic 2026; historial 20 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 98 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 97 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (19 avisos en norte)"
   },
