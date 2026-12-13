@@ -48,7 +48,7 @@
     </select></label><label><b>Provincia:</b> <select id="rainProv" class="zone-select" onchange="showRainProv(this.value)" aria-label="Provincia de lluvia">
       <option value="piura" selected>Piura</option>
     </select></label></div>
-    <p class="small" id="rainMetaLine">Datos: <span id="rainMetaSources">UDEP y SENAMHI</span> · actualizado <span class="rain-updated">foto del 12 dic 2026, 11:10–11:30 en Perú</span></p>
+    <p class="small" id="rainMetaLine">Datos: <span id="rainMetaSources">UDEP y SENAMHI</span> · actualizado <span class="rain-updated">foto del 13 dic 2026, 10:40–11:30 en Perú</span></p>
     <details class="meta-details"><summary>ⓘ Más sobre estos datos</summary>
       <p class="small" id="rainDataUdep">Datos UDEP: se intenta actualizar en vivo al abrir la página.</p>
       <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia diaria acumulada.</p>
@@ -125,7 +125,7 @@
       <option value="talara">Talara</option>
     </select></label></div>
     <div id="tempUdepBlock">
-      <p class="small">Datos: UDEP y SENAMHI · actualizado <span class="temp-updated">foto del 12 dic 2026, 11:10–11:30 en Perú</span></p>
+      <p class="small">Datos: UDEP y SENAMHI · actualizado <span class="temp-updated">foto del 13 dic 2026, 10:40–11:30 en Perú</span></p>
       <details class="meta-details"><summary>ⓘ Más sobre estos datos</summary><p class="small">Temperatura medida en cada estación, no estimada por un modelo. Al abrir la página se intenta actualizar en vivo desde la UDEP. Las tarjetas SENAMHI muestran solo la temperatura actual en vivo de la estación automática más cercana.</p></details>
       <div class="grid" id="tempGrid"></div>
       <p class="source">Fuente: UDEP / ECRMM, api/latest. El viento es en km/h. Chávez: carretera Piura–Chulucanas, km 35, cerca de Recreo, CP 20300. · SENAMHI — API Observatorio, clima actual.</p>
@@ -409,34 +409,34 @@
   <p class="small" style="color:#cdd6ea">MeteoPiura · Datos de UDEP, SENAMHI, GORE Piura, NOAA, Open-Meteo, Windy y CDC-MINSA. · Diseñada y gestionada automáticamente por Muse AI y Claude.</p>
 </footer>
 <script>
-/* ===== Datos foto 12 dic 2026 (se usan si data/data.json no existe) ===== */
+/* ===== Datos foto 13 dic 2026 (se usan si data/data.json no existe) ===== */
 const SNAPSHOT = {
-  updated: "12 dic 2026, 11:10–11:30 en Perú",
-  radar_gif_updated: "2026-12-12T16:32:15+00:00",  // hora UTC de la última actualización del GIF de 3 h (UDEP)
-  radar_png_updated: "2026-12-12T16:40:11+00:00",  // hora UTC de la última actualización de la foto actual (UDEP)
+  updated: "13 dic 2026, 10:40–11:30 en Perú",
+  radar_gif_updated: "2026-12-13T16:26:59+00:00",  // hora UTC de la última actualización del GIF de 3 h (UDEP)
+  radar_png_updated: "2026-12-13T16:40:27+00:00",  // hora UTC de la última actualización de la foto actual (UDEP)
   rain: {
     piura:      {name:"UDEP Piura", loc:"Piura, Piura", h6:null, h24:0.0, d7:120.8, d30:415.0},
-    chavez:     {name:"Chávez", loc:"Chulucanas, Morropón", h6:0.6, h24:0.6, d7:119.2, d30:654.6},
+    chavez:     {name:"Chávez", loc:"Chulucanas, Morropón", h6:0.0, h24:16.0, d7:132.8, d30:670.6},
     paita:      {name:"Paita", loc:"Paita, Paita", h6:null, h24:null, d7:null, d30:null, nodata:true},
     morropon:   {name:"Morropón", loc:"Morropón, Morropón", h6:0.0, h24:0.0, d7:0.0, d30:5.6},
-    negritos:   {name:"Negritos", loc:"La Brea, Talara", h6:0.0, h24:0.0, d7:96.4, d30:160.4},
+    negritos:   {name:"Negritos", loc:"La Brea, Talara", h6:0.0, h24:0.8, d7:97.2, d30:161.2},
     huancabamba:{name:"Huancabamba", loc:"Huancabamba, Huancabamba", h6:0.0, h24:0.0, d7:15.0, d30:118.0},
-    bayovar:    {name:"Bayóvar", loc:"Sechura, Sechura", h6:0.2, h24:0.2, d7:27.8, d30:160.2}
+    bayovar:    {name:"Bayóvar", loc:"Sechura, Sechura", h6:0.0, h24:0.0, d7:27.6, d30:160.2}
   },
   temp: {
-    piura:      {name:"UDEP Piura", loc:"Piura, Piura", t:30.32, hum:80.02, dew:26.52, wind:8.42, rain:0.0, time:"11:10"},
-    chavez:     {name:"Chávez", loc:"Chulucanas, Morropón", t:27.83, hum:92.3, dew:26.5, wind:0.0, rain:0.2, time:"11:30"},
-    paita:      {name:"Paita", loc:"Paita, Paita", t:30.92, hum:80.9, dew:27.29, wind:null, rain:null, time:"11:30"},
-    morropon:   {name:"Morropón", loc:"Morropón, Morropón", t:28.12, hum:93.4, dew:26.99, wind:1.2, rain:0.0, time:"11:30"},
-    negritos:   {name:"Negritos", loc:"La Brea, Talara", t:28.17, hum:87.14, dew:25.86, wind:20.44, rain:0.0, time:"11:20"},
-    huancabamba:{name:"Huancabamba", loc:"Huancabamba, Huancabamba", t:22.83, hum:59.69, dew:14.6, wind:7.21, rain:0.0, time:"11:30"},
-    bayovar:    {name:"Bayóvar", loc:"Sechura, Sechura", t:28.54, hum:76.35, dew:24.0, wind:10.82, rain:0.2, time:"11:10"}
+    piura:      {name:"UDEP Piura", loc:"Piura, Piura", t:29.29, hum:84.19, dew:26.38, wind:0.0, rain:null, time:"11:10"},
+    chavez:     {name:"Chávez", loc:"Chulucanas, Morropón", t:29.34, hum:86.1, dew:26.81, wind:0.0, rain:0.0, time:"11:30"},
+    paita:      {name:"Paita", loc:"Paita, Paita", t:27.41, hum:96.3, dew:26.8, wind:null, rain:null, time:"11:30"},
+    morropon:   {name:"Morropón", loc:"Morropón, Morropón", t:29.66, hum:90.9, dew:28.06, wind:2.4, rain:0.0, time:"11:10"},
+    negritos:   {name:"Negritos", loc:"La Brea, Talara", t:29.35, hum:79.59, dew:25.49, wind:15.63, rain:0.0, time:"11:10"},
+    huancabamba:{name:"Huancabamba", loc:"Huancabamba, Huancabamba", t:22.36, hum:58.6, dew:13.87, wind:10.82, rain:0.0, time:"11:30"},
+    bayovar:    {name:"Bayóvar", loc:"Sechura, Sechura", t:27.7, hum:82.22, dew:24.42, wind:10.82, rain:0.0, time:"10:40"}
   },
   metar: [
-    {city:"Piura", code:"SPUR", emoji:"🌤️", label:"Parcialmente nublado · Sin lluvia", t:29, dew:25, wind:"190° a 12 kt", q:"Q1010", obs:"2026-12-12T16:00:00.000Z"},
-    {city:"Tumbes", code:"SPME", emoji:"☁️", label:"Nublado · Sin lluvia", t:31, dew:25, wind:"150° a 3 kt", q:"Q1009", obs:"2026-12-12T16:00:00.000Z"},
-    {city:"Talara", code:"SPYL", emoji:"☁️", label:"Nublado · Sin lluvia", t:30, dew:25, wind:"170° a 10 kt", q:"Q1010", obs:"2026-12-12T16:00:00.000Z"},
-    {city:"Chiclayo", code:"SPHI", emoji:"☁️", label:"Nublado · Sin lluvia", t:31, dew:23, wind:"170° a 12 kt", q:"Q1010", obs:"2026-12-12T16:00:00.000Z"}
+    {city:"Piura", code:"SPUR", emoji:"☁️", label:"Nublado · Sin lluvia", t:30, dew:25, wind:"70° a 3 kt", q:"Q1009", obs:"2026-12-13T16:00:00.000Z"},
+    {city:"Tumbes", code:"SPME", emoji:"☁️", label:"Nublado · Sin lluvia", t:28, dew:27, wind:"20° a 5 kt", q:"Q1009", obs:"2026-12-13T16:00:00.000Z"},
+    {city:"Talara", code:"SPYL", emoji:"🌤️", label:"Parcialmente nublado · Sin lluvia", t:30, dew:25, wind:"160° a 11 kt", q:"Q1009", obs:"2026-12-13T16:00:00.000Z"},
+    {city:"Chiclayo", code:"SPHI", emoji:"☁️", label:"Nublado · Sin lluvia", t:30, dew:24, wind:"180° a 13 kt", q:"Q1009", obs:"2026-12-13T16:00:00.000Z"}
   ],
   /* ===== DENGUE — Sala Situacional Diaria, CDC-MINSA, corte 8:00 a. m. =====
      Casos acumulados en 2026 (confirmados + probables). "t" es el último
@@ -570,59 +570,37 @@ const SNAPSHOT = {
   /* Lluvia diaria del SENAMHI. En vivo viene de data.json (API del
      Observatorio, todas las estaciones que reportaron); este bloque
      manual es solo el respaldo si data.json no carga: lluvia diaria
-     acumulada del 11 dic 2026, 07:00–07:00. */
+     acumulada del 12 dic 2026, 07:00–07:00. */
   senamhi: {
-    date: "11 dic 2026", period: "07:00–07:00",
+    date: "12 dic 2026", period: "07:00–07:00",
     source: "SENAMHI — API Observatorio, lluvia diaria acumulada",
     api: true,
     stations: [
-      {name:"El Ciruelo", dept:"Piura", loc:"Suyo, Ayabaca", mm:22.9, d7:125.3},
-      {name:"Partidor", dept:"Piura", loc:"Las Lomas, Piura", mm:20.5, d7:null},
-      {name:"Tongorrape", dept:"Lambayeque", loc:"Motupe, Lambayeque", mm:10.7, d7:313.3},
-      {name:"Alamor", dept:"Piura", loc:"Lancones, Sullana", mm:8.3, d7:417.6},
-      {name:"Puchaca", dept:"Lambayeque", loc:"Incahuasi, Ferreñafe", mm:7.0, d7:null},
-      {name:"Cabo Inga M", dept:"Tumbes", loc:"San Jacinto, Tumbes", mm:4.8, d7:null},
-      {name:"Morropon", dept:"Piura", loc:"Morropon, Morropon", mm:4.6, d7:153.5},
-      {name:"La Ardilla", dept:"Piura", loc:"Lancones, Sullana", mm:4.5, d7:301.1},
-      {name:"Tambo Grande", dept:"Piura", loc:"Tambo Grande, Piura", mm:4.5, d7:157.2},
-      {name:"Bernal", dept:"Piura", loc:"Bernal, Sechura", mm:3.8, d7:90.3},
-      {name:"Puente Tumbes", dept:"Tumbes", loc:"Tumbes, Tumbes", mm:1.5, d7:28.7},
-      {name:"Cañaveral", dept:"Tumbes", loc:"Casitas, Contralmirante Villar", mm:1.2, d7:158.9},
-      {name:"Matapalo", dept:"Tumbes", loc:"Matapalo, Zarumilla", mm:1.1, d7:56.9},
-      {name:"El Virrey", dept:"Lambayeque", loc:"Olmos, Lambayeque", mm:0.9, d7:276.7},
-      {name:"Pasabar", dept:"Lambayeque", loc:"Olmos, Lambayeque", mm:0.9, d7:null},
-      {name:"Campamento Sede", dept:"Tumbes", loc:"Tumbes, Tumbes", mm:0.7, d7:33.0},
-      {name:"Reque", dept:"Lambayeque", loc:"Eten, Chiclayo", mm:0.7, d7:11.9},
-      {name:"Santo Domingo", dept:"Piura", loc:"Santo Domingo, Morropon", mm:0.7, d7:102.2},
-      {name:"Bocatoma Chipillico", dept:"Piura", loc:"Las Lomas, Piura", mm:0.4, d7:169.8},
-      {name:"Chalaco", dept:"Piura", loc:"Chalaco, Morropon", mm:0.4, d7:83.6},
-      {name:"La Cruz", dept:"Tumbes", loc:"La Cruz, Tumbes", mm:0.4, d7:54.8},
-      {name:"Lagartera", dept:"Piura", loc:"Las Lomas, Piura", mm:0.4, d7:null},
-      {name:"Chusis", dept:"Piura", loc:"Sechura, Sechura", mm:0.3, d7:null},
-      {name:"Lancones", dept:"Piura", loc:"Lancones, Sullana", mm:0.3, d7:189.7},
-      {name:"Hacienda Barrios", dept:"Piura", loc:"San Juan De Bigote, Morropon", mm:0.2, d7:150.2},
-      {name:"Puente Simon Rodriguez", dept:"Piura", loc:"Amotape, Paita", mm:0.2, d7:2.3},
-      {name:"Puente Ñacara", dept:"Piura", loc:"Chulucanas, Morropon", mm:0.1, d7:null},
-      {name:"Rica Playa", dept:"Tumbes", loc:"Pampas De Hospital, Tumbes", mm:0.1, d7:85.1},
-      {name:"Ayabaca", dept:"Piura", loc:"Ayabaca, Ayabaca", mm:0.0, d7:null},
+      {name:"Chulucanas", dept:"Piura", loc:"Chulucanas, Morropon", mm:33.1, d7:125.7},
+      {name:"El Ciruelo", dept:"Piura", loc:"Suyo, Ayabaca", mm:10.0, d7:124.8},
+      {name:"Cabo Inga M", dept:"Tumbes", loc:"San Jacinto, Tumbes", mm:7.7, d7:null},
+      {name:"Sapillica", dept:"Piura", loc:"Sapillica, Ayabaca", mm:7.7, d7:41.5},
+      {name:"Mallares", dept:"Piura", loc:"Marcavelica, Sullana", mm:7.5, d7:129.1},
+      {name:"Santo Domingo", dept:"Piura", loc:"Santo Domingo, Morropon", mm:7.0, d7:100.0},
+      {name:"Alamor", dept:"Piura", loc:"Lancones, Sullana", mm:3.7, d7:417.0},
+      {name:"Puchaca", dept:"Lambayeque", loc:"Incahuasi, Ferreñafe", mm:1.9, d7:null},
+      {name:"El Virrey", dept:"Lambayeque", loc:"Olmos, Lambayeque", mm:1.5, d7:231.9},
+      {name:"Matapalo", dept:"Tumbes", loc:"Matapalo, Zarumilla", mm:0.8, d7:56.3},
+      {name:"Rica Playa", dept:"Tumbes", loc:"San Jacinto, Tumbes", mm:0.6, d7:65.5},
+      {name:"Puente Simon Rodriguez", dept:"Piura", loc:"Amotape, Paita", mm:0.5, d7:2.7},
+      {name:"Reque", dept:"Lambayeque", loc:"Eten, Chiclayo", mm:0.4, d7:12.3},
+      {name:"Malacasi", dept:"Piura", loc:"Salitral, Morropon", mm:0.2, d7:73.7},
+      {name:"Corral Del Medio", dept:"Piura", loc:"Buenos Aires, Morropon", mm:0.1, d7:3.3},
+      {name:"Bernal", dept:"Piura", loc:"Bernal, Sechura", mm:0.0, d7:75.4},
+      {name:"Bocatoma Chipillico", dept:"Piura", loc:"Las Lomas, Piura", mm:0.0, d7:168.2},
+      {name:"Campamento Sede", dept:"Tumbes", loc:"Tumbes, Tumbes", mm:0.0, d7:22.0},
       {name:"Cayalti", dept:"Lambayeque", loc:"Cayalti, Chiclayo", mm:0.0, d7:11.0},
-      {name:"Chulucanas", dept:"Piura", loc:"Chulucanas, Morropon", mm:0.0, d7:111.2},
-      {name:"Corral Del Medio", dept:"Piura", loc:"Buenos Aires, Morropon", mm:0.0, d7:3.2},
-      {name:"El Tigre", dept:"Tumbes", loc:"San Jacinto, Tumbes", mm:0.0, d7:33.6},
-      {name:"Hacienda Bigote", dept:"Piura", loc:"San Juan De Bigote, Morropon", mm:0.0, d7:null},
-      {name:"Huancabamba", dept:"Piura", loc:"Huancabamba, Huancabamba", mm:0.0, d7:17.4},
-      {name:"Huarmaca", dept:"Piura", loc:"Huarmaca, Huancabamba", mm:0.0, d7:null},
+      {name:"Cañaveral", dept:"Tumbes", loc:"Casitas, Contralmirante Villar", mm:0.0, d7:129.2},
+      {name:"Chusis", dept:"Piura", loc:"Sechura, Sechura", mm:0.0, d7:null},
+      {name:"Huancabamba", dept:"Piura", loc:"Huancabamba, Huancabamba", mm:0.0, d7:17.2},
       {name:"Jayanca", dept:"Lambayeque", loc:"Jayanca, Lambayeque", mm:0.0, d7:null},
-      {name:"La Esperanza", dept:"Piura", loc:"Colan, Paita", mm:0.0, d7:86.2},
-      {name:"Malacasi", dept:"Piura", loc:"Salitral, Morropon", mm:0.0, d7:null},
-      {name:"Mallares", dept:"Piura", loc:"Marcavelica, Sullana", mm:0.0, d7:167.4},
-      {name:"Oyotun", dept:"Lambayeque", loc:"Oyotun, Chiclayo", mm:0.0, d7:null},
-      {name:"Papayal", dept:"Tumbes", loc:"Papayal, Zarumilla", mm:0.0, d7:16.0},
-      {name:"Porculla", dept:"Piura", loc:"Huarmaca, Huancabamba", mm:0.0, d7:null},
-      {name:"Puente Macara", dept:"Piura", loc:"Suyo, Ayabaca", mm:0.0, d7:91.1},
-      {name:"Salitral", dept:"Piura", loc:"Salitral, Morropon", mm:0.0, d7:26.8},
-      {name:"San Miguel", dept:"Piura", loc:"Catacaos, Piura", mm:0.0, d7:99.5},
-      {name:"San Pedro", dept:"Piura", loc:"Morropon, Morropon", mm:0.0, d7:80.9},
+      {name:"La Cruz", dept:"Tumbes", loc:"La Cruz, Tumbes", mm:0.0, d7:39.3},
+      {name:"San Miguel", dept:"Piura", loc:"Catacaos, Piura", mm:0.0, d7:81.0},
       {name:"Sipan", dept:"Lambayeque", loc:"Saña, Chiclayo", mm:0.0, d7:28.9}
     ]
   }
