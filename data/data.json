@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-14 09:40",
-  "updated": "14 dic 2026, 09:40 en Perú",
+  "generated_at_peru": "2026-12-14 10:10",
+  "updated": "14 dic 2026, 10:10 en Perú",
   "rain": {
     "piura": {
       "d30": 415.8,
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 28.0,
-      "hum": 87.07,
-      "dew": 25.68,
-      "wind": 1.2,
+      "t": 29.1,
+      "hum": 81.94,
+      "dew": 25.73,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "09:10"
+      "time": "09:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 28.79,
-      "hum": 95.5,
-      "dew": 28.04,
-      "wind": 0.0,
+      "t": 28.82,
+      "hum": 89.6,
+      "dew": 26.97,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "09:30"
+      "time": "10:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 30.19,
-      "hum": 81.4,
-      "dew": 26.68,
+      "t": 30.17,
+      "hum": 80.8,
+      "dew": 26.53,
       "wind": null,
       "rain": null,
-      "time": "09:30"
+      "time": "10:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 27.28,
-      "hum": 95.0,
-      "dew": 26.45,
-      "wind": 2.4,
+      "t": 28.27,
+      "hum": 94.2,
+      "dew": 27.28,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "09:20"
+      "time": "09:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.6,
-      "hum": 86.66,
-      "dew": 26.19,
+      "t": 28.24,
+      "hum": 85.73,
+      "dew": 25.65,
       "wind": 16.83,
       "rain": 0.0,
-      "time": "09:30"
+      "time": "10:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.19,
-      "hum": 57.0,
-      "dew": 13.29,
-      "wind": 8.42,
+      "t": 22.21,
+      "hum": 56.35,
+      "dew": 13.13,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "09:30"
+      "time": "10:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -138,21 +138,21 @@
       "code": "SPUR",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 28,
+      "t": 29,
       "dew": 25,
-      "obs": "2026-12-14T14:00:00.000Z",
-      "wind": "150° a 5 kt",
+      "obs": "2026-12-14T15:00:00.000Z",
+      "wind": "160° a 5 kt",
       "q": "Q1009"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 30,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 32,
       "dew": 25,
-      "obs": "2026-12-14T14:00:00.000Z",
-      "wind": "160° a 4 kt",
+      "obs": "2026-12-14T15:00:00.000Z",
+      "wind": "70° a 3 kt",
       "q": "Q1007"
     },
     {
@@ -160,10 +160,10 @@
       "code": "SPYL",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 28,
+      "t": 29,
       "dew": 25,
-      "obs": "2026-12-14T14:00:00.000Z",
-      "wind": "150° a 15 kt",
+      "obs": "2026-12-14T15:00:00.000Z",
+      "wind": "150° a 14 kt",
       "q": "Q1008"
     },
     {
@@ -171,9 +171,9 @@
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
-      "dew": 24,
-      "obs": "2026-12-14T14:00:00.000Z",
+      "t": 30,
+      "dew": 23,
+      "obs": "2026-12-14T15:00:00.000Z",
       "wind": "170° a 15 kt",
       "q": "Q1009"
     }
@@ -2777,14 +2777,12 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (37 estaciones, 13 dic 2026; historial 22 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 111 KB) y publicado en rama media",
+    "radar_gif": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (20 avisos en norte)"
   },
