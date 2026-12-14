@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-14 13:02",
-  "updated": "14 dic 2026, 13:02 en Perú",
+  "generated_at_peru": "2026-12-14 13:10",
+  "updated": "14 dic 2026, 13:10 en Perú",
   "rain": {
     "piura": {
       "d30": 415.8,
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 31.2,
-      "hum": 77.9,
-      "dew": 26.92,
+      "t": 32.69,
+      "hum": 71.9,
+      "dew": 26.99,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "12:30"
+      "time": "13:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 31.82,
-      "hum": 78.1,
-      "dew": 27.56,
+      "t": 31.43,
+      "hum": 78.2,
+      "dew": 27.21,
       "wind": null,
       "rain": null,
-      "time": "12:30"
+      "time": "13:00"
     },
     "morropon": {
       "name": "Morropón",
@@ -104,22 +104,22 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.57,
-      "hum": 84.91,
-      "dew": 26.79,
-      "wind": 24.05,
+      "t": 29.42,
+      "hum": 85.17,
+      "dew": 26.7,
+      "wind": 25.25,
       "rain": 0.0,
-      "time": "12:50"
+      "time": "13:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.49,
-      "hum": 58.37,
-      "dew": 13.93,
-      "wind": 2.4,
+      "t": 21.55,
+      "hum": 63.61,
+      "dew": 14.38,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "12:30"
+      "time": "13:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -2984,20 +2984,20 @@
       "gfs_24h": 2.2
     }
   },
-  "radar_gif_updated": "2026-12-14T17:52:44+00:00",
-  "radar_png_updated": "2026-12-14T18:01:46+00:00",
-  "radar_mp4_updated": "2026-12-14T17:52:44+00:00",
+  "radar_gif_updated": "2026-12-14T18:07:59+00:00",
+  "radar_png_updated": "2026-12-14T18:10:46+00:00",
+  "radar_mp4_updated": "2026-12-14T18:07:59+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_rain": "ok (6 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (55 estaciones, 13 dic 2026; historial 22 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 340 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 339 KB) y publicado en rama media",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (20 avisos en norte)"
   },
