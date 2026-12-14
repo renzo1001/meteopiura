@@ -293,13 +293,13 @@
   </div>
 
   <div class="card">
-    <h2>¿Cómo cambió de ayer a hoy?</h2>
+    <h2>¿Cómo cambió entre reportes?</h2>
     <p>Comparación del último reporte (t) con el del día anterior (t-1). El cambio diario incluye casos notificados tarde, así que el total puede subir aunque ese día no haya habido tantos casos nuevos.</p>
     <table class="stack">
       <thead><tr><th>Lugar</th><th>Último reporte (t)</th><th>Anterior (t-1)</th><th>Cambio</th></tr></thead>
       <tbody id="dengueTable"></tbody>
     </table>
-    <p class="source">Cambio calculado desde los totales de cada reporte (hoy menos ayer), no es un dato publicado aparte.</p>
+    <p class="source">Cambio calculado desde los totales de cada reporte (último menos anterior), no es un dato publicado aparte.</p>
   </div>
 
   <div class="card">
@@ -1711,7 +1711,7 @@ function renderDengueCompare(){
     const k = keyMap[name];
     const a = dg.t[k], b = dg.t1 ? dg.t1[k] : null;
     let ch = "sin dato";
-    if(a!==null&&a!==undefined&&b!==null&&b!==undefined){ const d=a-b; ch = d===0 ? "→ igual que ayer" : (d>0?"↑ +":"↓ −")+fmtInt(Math.abs(d))+" vs ayer"; }
+    if(a!==null&&a!==undefined&&b!==null&&b!==undefined){ const d=a-b; ch = d===0 ? "→ igual que el reporte anterior" : (d>0?"↑ +":"↓ −")+fmtInt(Math.abs(d))+" vs reporte anterior"; }
     return `<div class="dengue-mini${name===GLOBAL_DEPT?" sel":""}"><h3>${name}${name===GLOBAL_DEPT?' <span class="dept-tag">seleccionado</span>':""}</h3>
     <p><b>${fmtInt(a)}</b><br><span class="small">casos acumulados en 2026</span><br><span class="small">${ch}</span></p></div>`;
   }).join("");
