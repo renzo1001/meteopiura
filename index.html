@@ -1052,7 +1052,7 @@ function chartHTML(r){
   } else if(r.pechp && r.pechp.series && validPts(r.pechp.series).length >= 2){
     s = r.pechp.series; isDaily = false; chartSrc = "PECHP";
   } else if(r.daily && validPts(r.daily).length >= 2){
-    s = r.daily; isDaily = true; chartSrc = r.src==="phisis" ? "PHISIS" : "GORE";
+    s = r.daily.slice(-7); isDaily = true; chartSrc = r.src==="phisis" ? "PHISIS" : "GORE"; // gráfico diario: máximo las 7 últimas observaciones
   }
   if(!s) return "";
   /* Serie diaria GORE + dato PECHP más reciente (Sullana, Entrada a Poechos):
