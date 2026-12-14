@@ -1046,7 +1046,10 @@ function chartHTML(r){
   let s = null, isDaily = false, chartSrc = "";
   const p = fresh.primary;
   if(p && p.series && validPts(p.series).length >= 2){
-    s = p.series; isDaily = !!p.isDaily; chartSrc = p.src;
+    isDaily = !!p.isDaily; chartSrc = p.src;
+    // Gráfico diario: máximo las 7 últimas observaciones, también cuando la
+    // serie diaria llega como fuente principal (p. ej. Puchaca / La Leche).
+    s = isDaily ? p.series.slice(-7) : p.series;
   } else if(r.series && validPts(r.series).length >= 2){
     s = r.series; isDaily = false; chartSrc = "PHISIS";
   } else if(r.pechp && r.pechp.series && validPts(r.pechp.series).length >= 2){
@@ -1312,8 +1315,8 @@ function poechosVolumeChart(){
   // Líneas como umbrales: capacidad útil de diseño (885 MMC) y capacidad
   // total de diseño (1.025 MMC). La capacidad útil actual (426,3 MMC) es
   // el espacio entre el tope del sedimento y la línea de 885.
-  const s = DATA.poechosDaily;
-  if(!s || s.length < 2) return "";
+  const s = (DATA.poechosDaily||[]).slice(-7); // máximo las 7 últimas observaciones
+  if(s.length < 2) return "";
   const SED = 885 - 426.3; /* 458,7 MMC perdidos por sedimentación */
   const CAP_U = 885, CAP_T = 1025;
   const y1 = 1075; /* tope: por encima de la capacidad total */
@@ -1350,7 +1353,8 @@ function reservoirChart(daily, cap, name){
   // con el volumen guardado de los últimos 7 días y línea discontinua en la
   // capacidad útil máxima. Eje Y de 0 hasta el mayor entre la capacidad × 1,1
   // y el valor máximo × 1,2, para que la línea de capacidad siempre se vea.
-  if(!daily || daily.length < 2) return "";
+  daily = (daily||[]).slice(-7); // máximo las 7 últimas observaciones
+  if(daily.length < 2) return "";
   const W = 320, H = 170, ML = 46, MR = 8, MT = 30, MB = 26;
   const PW = W-ML-MR, PH = H-MT-MB;
   const vals = daily.map(p=>p[1]);
