@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-15 08:40",
-  "updated": "15 dic 2026, 08:40 en Perú",
+  "generated_at_peru": "2026-12-15 09:10",
+  "updated": "15 dic 2026, 09:10 en Perú",
   "rain": {
     "piura": {
       "d30": 415.8,
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 28.32,
-      "hum": 83.4,
-      "dew": 25.27,
+      "t": 28.11,
+      "hum": 83.86,
+      "dew": 25.15,
       "wind": 2.4,
       "rain": null,
-      "time": "08:10"
+      "time": "08:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 27.78,
-      "hum": 91.3,
-      "dew": 26.26,
+      "t": 29.51,
+      "hum": 86.0,
+      "dew": 26.96,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.79,
-      "hum": 84.9,
-      "dew": 26.03,
+      "t": 29.31,
+      "hum": 81.3,
+      "dew": 25.81,
       "wind": null,
       "rain": null,
-      "time": "08:30"
+      "time": "09:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.62,
-      "hum": 93.8,
-      "dew": 25.57,
-      "wind": 1.2,
+      "t": 27.11,
+      "hum": 93.4,
+      "dew": 25.99,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "08:20"
+      "time": "08:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.37,
-      "hum": 80.84,
-      "dew": 24.79,
-      "wind": 24.05,
+      "t": 28.86,
+      "hum": 80.23,
+      "dew": 25.14,
+      "wind": 21.64,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.75,
-      "hum": 64.32,
-      "dew": 15.68,
+      "t": 22.68,
+      "hum": 55.97,
+      "dew": 13.47,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "08:30"
+      "time": "09:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -140,8 +140,8 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "obs": "2026-12-15T13:00:00.000Z",
-      "wind": "140° a 4 kt",
+      "obs": "2026-12-15T14:00:00.000Z",
+      "wind": "130° a 4 kt",
       "q": "Q1008"
     },
     {
@@ -149,9 +149,9 @@
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
-      "dew": 25,
-      "obs": "2026-12-15T13:00:00.000Z",
+      "t": 31,
+      "dew": 26,
+      "obs": "2026-12-15T14:00:00.000Z",
       "wind": "150° a 3 kt",
       "q": "Q1007"
     },
@@ -160,21 +160,21 @@
       "code": "SPYL",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
+      "t": 29,
       "dew": 24,
-      "obs": "2026-12-15T13:00:00.000Z",
-      "wind": "140° a 14 kt",
-      "q": "Q1007"
+      "obs": "2026-12-15T14:00:00.000Z",
+      "wind": "140° a 15 kt",
+      "q": "Q1008"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
-      "t": 28,
-      "dew": 24,
-      "obs": "2026-12-15T13:00:00.000Z",
-      "wind": "180° a 7 kt",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 30,
+      "dew": 23,
+      "obs": "2026-12-15T14:00:00.000Z",
+      "wind": "VRB° a 4 kt",
       "q": "Q1007"
     }
   ],
@@ -2913,8 +2913,8 @@
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
-    "openmeteo": "ok (12 de 13 zonas)",
+    "udep_rain": "ok (3 de 7 estaciones)",
+    "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (45 estaciones, 14 dic 2026; historial 23 días)",
