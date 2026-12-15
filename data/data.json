@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-15 01:10",
-  "updated": "15 dic 2026, 01:10 en Perú",
+  "generated_at_peru": "2026-12-15 01:40",
+  "updated": "15 dic 2026, 01:40 en Perú",
   "rain": {
     "piura": {
       "d30": 415.8,
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 202.8,
       "d7": 76.4,
-      "h24": 1.2,
+      "h24": 0.2,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -2894,15 +2894,13 @@
   "radar_mp4_updated": "2026-12-15T06:04:55+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (6 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (55 estaciones, 13 dic 2026; historial 22 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 105 KB) y publicado en rama media",
+    "radar_gif": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (10 avisos en norte)"
   },
