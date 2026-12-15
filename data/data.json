@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-15 10:40",
-  "updated": "15 dic 2026, 10:40 en Perú",
+  "generated_at_peru": "2026-12-15 11:10",
+  "updated": "15 dic 2026, 11:10 en Perú",
   "rain": {
     "piura": {
       "d30": 415.8,
@@ -138,44 +138,44 @@
       "code": "SPUR",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 30,
+      "t": 31,
       "dew": 24,
-      "obs": "2026-12-15T15:00:00.000Z",
-      "wind": "170° a 4 kt",
-      "q": "Q1008"
+      "obs": "2026-12-15T16:00:00.000Z",
+      "wind": "VRB° a 3 kt",
+      "q": "Q1007"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 31,
-      "dew": 26,
-      "obs": "2026-12-15T15:00:00.000Z",
-      "wind": "110° a 5 kt",
-      "q": "Q1007"
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 33,
+      "dew": 25,
+      "obs": "2026-12-15T16:00:00.000Z",
+      "wind": "100° a 3 kt",
+      "q": "Q1006"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "☀️",
       "label": "Soleado · Sin lluvia",
-      "t": 30,
+      "t": 31,
       "dew": 23,
-      "obs": "2026-12-15T15:00:00.000Z",
-      "wind": "140° a 14 kt",
-      "q": "Q1008"
+      "obs": "2026-12-15T16:00:00.000Z",
+      "wind": "150° a 12 kt",
+      "q": "Q1007"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 31,
-      "dew": 22,
-      "obs": "2026-12-15T15:00:00.000Z",
-      "wind": "140° a 4 kt",
-      "q": "Q1007"
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 32,
+      "dew": 23,
+      "obs": "2026-12-15T16:00:00.000Z",
+      "wind": "180° a 8 kt",
+      "q": "Q1006"
     }
   ],
   "senamhi": {
@@ -2907,20 +2907,20 @@
       "gfs_24h": 3.6
     }
   },
-  "radar_gif_updated": "2026-12-15T15:29:37+00:00",
-  "radar_png_updated": "2026-12-15T15:39:31+00:00",
-  "radar_mp4_updated": "2026-12-15T15:29:37+00:00",
+  "radar_gif_updated": "2026-12-15T16:00:08+00:00",
+  "radar_png_updated": "2026-12-15T16:11:01+00:00",
+  "radar_mp4_updated": "2026-12-15T16:00:08+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (45 estaciones, 14 dic 2026; historial 23 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 78 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 77 KB) y publicado en rama media",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (10 avisos en norte)"
   },
