@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-15 09:40",
-  "updated": "15 dic 2026, 09:40 en Perú",
+  "generated_at_peru": "2026-12-15 10:10",
+  "updated": "15 dic 2026, 10:10 en Perú",
   "rain": {
     "piura": {
       "d30": 415.8,
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 28.45,
-      "hum": 83.3,
-      "dew": 25.38,
-      "wind": 0.0,
+      "t": 29.95,
+      "hum": 77.08,
+      "dew": 25.53,
+      "wind": 1.2,
       "rain": null,
-      "time": "09:10"
+      "time": "09:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 28.67,
-      "hum": 83.1,
-      "dew": 25.55,
+      "t": 32.07,
+      "hum": 80.9,
+      "dew": 28.41,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "09:30"
+      "time": "10:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 30.27,
-      "hum": 79.8,
-      "dew": 26.42,
+      "t": 30.62,
+      "hum": 77.6,
+      "dew": 26.29,
       "wind": null,
       "rain": null,
-      "time": "09:30"
+      "time": "10:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 28.02,
-      "hum": 92.7,
-      "dew": 26.76,
+      "t": 29.14,
+      "hum": 90.9,
+      "dew": 27.54,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "09:20"
+      "time": "09:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.38,
-      "hum": 78.59,
-      "dew": 25.29,
-      "wind": 22.84,
+      "t": 29.61,
+      "hum": 77.67,
+      "dew": 25.33,
+      "wind": 18.03,
       "rain": 0.0,
-      "time": "09:30"
+      "time": "10:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 22.08,
-      "hum": 58.43,
-      "dew": 13.57,
-      "wind": 7.21,
+      "t": 22.13,
+      "hum": 57.95,
+      "dew": 13.48,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "09:30"
+      "time": "10:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -138,10 +138,10 @@
       "code": "SPUR",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 28,
+      "t": 30,
       "dew": 24,
-      "obs": "2026-12-15T14:00:00.000Z",
-      "wind": "130° a 4 kt",
+      "obs": "2026-12-15T15:00:00.000Z",
+      "wind": "170° a 4 kt",
       "q": "Q1008"
     },
     {
@@ -151,19 +151,19 @@
       "label": "Nublado · Sin lluvia",
       "t": 31,
       "dew": 26,
-      "obs": "2026-12-15T14:00:00.000Z",
-      "wind": "150° a 3 kt",
+      "obs": "2026-12-15T15:00:00.000Z",
+      "wind": "110° a 5 kt",
       "q": "Q1007"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 29,
-      "dew": 24,
-      "obs": "2026-12-15T14:00:00.000Z",
-      "wind": "140° a 15 kt",
+      "emoji": "☀️",
+      "label": "Soleado · Sin lluvia",
+      "t": 30,
+      "dew": 23,
+      "obs": "2026-12-15T15:00:00.000Z",
+      "wind": "140° a 14 kt",
       "q": "Q1008"
     },
     {
@@ -171,10 +171,10 @@
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
-      "dew": 23,
-      "obs": "2026-12-15T14:00:00.000Z",
-      "wind": "VRB° a 4 kt",
+      "t": 31,
+      "dew": 22,
+      "obs": "2026-12-15T15:00:00.000Z",
+      "wind": "140° a 4 kt",
       "q": "Q1007"
     }
   ],
@@ -2907,9 +2907,9 @@
       "gfs_24h": 3.6
     }
   },
-  "radar_gif_updated": "2026-12-15T14:28:37+00:00",
-  "radar_png_updated": "2026-12-15T14:39:30+00:00",
-  "radar_mp4_updated": "2026-12-15T14:28:37+00:00",
+  "radar_gif_updated": "2026-12-15T14:59:07+00:00",
+  "radar_png_updated": "2026-12-15T15:09:31+00:00",
+  "radar_mp4_updated": "2026-12-15T14:59:07+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
