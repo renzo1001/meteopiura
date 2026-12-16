@@ -261,7 +261,7 @@
     <h2>🦟 Avance de casos de dengue por departamentos</h2>
     <div class="dengue-update">
       <h3>🔄 Actualización de estos datos</h3>
-      <p style="margin:0">La Sala Situacional Diaria del CDC-MINSA se actualiza de lunes a viernes, excepto feriados, con corte a las 8:00 a. m. Los datos que ves aquí son del último reporte publicado: <b>15 dic 2026, 8:00 a. m.</b> (comprobado el 15 dic en la Sala Situacional). Las cifras son provisionales y pueden cambiar.</p>
+      <p style="margin:0">La Sala Situacional Diaria del CDC-MINSA se actualiza de lunes a viernes, excepto feriados, con corte a las 8:00 a. m. Los datos que ves aquí son del último reporte publicado: <b>16 dic 2026, 8:00 a. m.</b> (comprobado el 16 dic en la Sala Situacional). Las cifras son provisionales y pueden cambiar.</p>
       <p class="small" id="dengueFreshness" style="display:none"></p>
     </div>
     <p>Casos acumulados en 2026, confirmados + probables. Se actualiza cada día laborable con la Sala Situacional del CDC-MINSA.</p>
@@ -290,7 +290,7 @@
     <div id="dengueMap"><p class="small">Cargando mapa nacional…</p></div>
     <p id="dengueMapDetail" class="small"></p>
     <div id="dengueMapLegend" class="map-legend"></div>
-    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m., 15 dic 2026. Lima 22.311 incluye DIRIS Lima Norte 10.810, Lima Sur 5.622, Lima Centro 3.570, Lima Este 1.004 y Lima Región 1.305. Tacna tiene 2 casos y Moquegua 1; Huancavelica no figura en la tabla del reporte. La SE 49 ya cerró (6–12 dic) y la SE 50 está en curso (13–19 dic, corte 15 dic 08:00); las últimas semanas pueden subir con notificaciones tardías.</p>
+    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m., 16 dic 2026. Lima 23.525 incluye DIRIS Lima Norte 11.352, Lima Sur 5.985, Lima Centro 3.746, Lima Este 1.121 y Lima Región 1.321. Tacna tiene 2 casos y Moquegua 1; Huancavelica no figura en la tabla del reporte. La SE 49 ya cerró (6–12 dic) y la SE 50 está en curso (13–19 dic, corte 16 dic 08:00); las últimas semanas pueden subir con notificaciones tardías.</p>
   </div>
 
   <div class="card">
@@ -448,68 +448,68 @@ const SNAPSHOT = {
      Este bloque NO se actualiza solo con scripts/sync.py: es manual, un
      reporte por día laborable. */
   dengue: {
-    t:  {fecha:"15 dic 2026", total:169682, confirmados:112336, probables:57346, fallecidosConf:215, fallecidosInv:61, piura:26130, libertad:34252, lambayeque:30129, tumbes:4172, lima:22311, limaMetro:21006},
-    t1: {fecha:"14 dic 2026", total:165077, confirmados:109882, probables:55195, fallecidosConf:203, fallecidosInv:51, piura:25677, libertad:33616, lambayeque:29214, tumbes:4012, lima:21072, limaMetro:19813},
-    t2: {fecha:"11 dic 2026", total:159624, confirmados:106940, probables:52684, fallecidosConf:203, fallecidosInv:49, piura:25125, libertad:32485, lambayeque:28081, tumbes:3910, lima:19667, limaMetro:18441},
+    t:  {fecha:"16 dic 2026", total:172963, confirmados:113811, probables:59152, fallecidosConf:229, fallecidosInv:58, piura:26614, libertad:34840, lambayeque:30403, tumbes:4269, lima:23525, limaMetro:22204},
+    t1: {fecha:"15 dic 2026", total:169682, confirmados:112336, probables:57346, fallecidosConf:215, fallecidosInv:61, piura:26130, libertad:34252, lambayeque:30129, tumbes:4172, lima:22311, limaMetro:21006},
+    t2: {fecha:"14 dic 2026", total:165077, confirmados:109882, probables:55195, fallecidosConf:203, fallecidosInv:51, piura:25677, libertad:33616, lambayeque:29214, tumbes:4012, lima:21072, limaMetro:19813},
     /* Lista completa de departamentos, casos acumulados 2026 (confirmados +
-       probables), reporte del 15 dic 2026, corte 8:00 a. m., CDC-MINSA Sala
-       Situacional Diaria. Ya ordenada de mayor a menor; la suma es 169682,
-       el total nacional. Lima 22311 = DIRIS Lima Norte 10810 + Lima Sur 5622
-       + Lima Centro 3570 + Lima Este 1004 + Lima Región 1305. Huancavelica
+       probables), reporte del 16 dic 2026, corte 8:00 a. m., CDC-MINSA Sala
+       Situacional Diaria. Ya ordenada de mayor a menor; la suma es 172963,
+       el total nacional. Lima 23525 = DIRIS Lima Norte 11352 + Lima Sur 5985
+       + Lima Centro 3746 + Lima Este 1121 + Lima Región 1321. Huancavelica
        no figura en la tabla del reporte (queda en 0 para el mapa). */
     departamentos: [
-      {name:"La Libertad", cases:34252}, {name:"Lambayeque", cases:30129},
-      {name:"Piura", cases:26130}, {name:"Lima", cases:22311},
-      {name:"San Martín", cases:12514}, {name:"Áncash", cases:7139},
-      {name:"Loreto", cases:6541}, {name:"Ucayali", cases:5832},
-      {name:"Tumbes", cases:4172}, {name:"Madre de Dios", cases:3992},
-      {name:"Amazonas", cases:3813}, {name:"Junín", cases:3157},
-      {name:"Huánuco", cases:2449}, {name:"Ica", cases:1752},
-      {name:"Pasco", cases:1606}, {name:"Cajamarca", cases:1538},
-      {name:"Callao", cases:1100}, {name:"Cusco", cases:1045},
-      {name:"Ayacucho", cases:100}, {name:"Puno", cases:69},
-      {name:"Apurímac", cases:25}, {name:"Arequipa", cases:13},
+      {name:"La Libertad", cases:34840}, {name:"Lambayeque", cases:30403},
+      {name:"Piura", cases:26614}, {name:"Lima", cases:23525},
+      {name:"San Martín", cases:12594}, {name:"Áncash", cases:7395},
+      {name:"Loreto", cases:6604}, {name:"Ucayali", cases:5848},
+      {name:"Tumbes", cases:4269}, {name:"Madre de Dios", cases:4054},
+      {name:"Amazonas", cases:3820}, {name:"Junín", cases:3249},
+      {name:"Huánuco", cases:2434}, {name:"Ica", cases:1749},
+      {name:"Pasco", cases:1614}, {name:"Cajamarca", cases:1541},
+      {name:"Callao", cases:1121}, {name:"Cusco", cases:1078},
+      {name:"Ayacucho", cases:102}, {name:"Puno", cases:62},
+      {name:"Apurímac", cases:31}, {name:"Arequipa", cases:13},
       {name:"Tacna", cases:2}, {name:"Moquegua", cases:1},
       {name:"Huancavelica", cases:0}
     ],
     /* Casos por semana epidemiológica SE 42–50 de 2026 (confirmados +
        probables), extraídos de la tabla semanal por departamento de la
-       propia Sala Situacional Diaria (CDC-MINSA, corte 15 dic 2026 08:00).
+       propia Sala Situacional Diaria (CDC-MINSA, corte 16 dic 2026 08:00).
        Cada lista tiene 9 valores en orden SE 42, 43, 44, 45, 46, 47, 48, 49, 50.
        "Lima" es el renglón departamental de la Sala (DIRIS + Lima Región).
        La SE 49 ya cerró (6–12 dic); la SE 50 está en curso (13–19 dic,
-       corte 15 dic 08:00) y las últimas semanas pueden subir con
+       corte 16 dic 08:00) y las últimas semanas pueden subir con
        notificaciones tardías.
        Ventanas del desplegable: semana = SE 50 (en curso); 15 días =
        SE 49+50; mes = SE 47–50; 2 meses = SE 42–50; año = acumulados de
        "departamentos". La suma por departamentos cuadra con la fila
        Total de la Sala en cada semana (verificado). */
     weekly: {
-      "Amazonas":[68,69,71,92,106,124,127,92,0],
-      "Áncash":[290,431,665,668,847,1120,1154,802,32],
-      "Apurímac":[0,0,0,1,0,0,3,12,0],
-      "Arequipa":[0,0,0,0,2,3,4,4,0],
-      "Ayacucho":[3,2,2,1,1,2,6,11,0],
-      "Cajamarca":[23,37,60,59,79,145,287,251,14],
-      "Callao":[18,17,29,56,66,153,256,156,5],
-      "Cusco":[32,46,56,50,54,75,120,127,7],
+      "Amazonas":[68,67,71,92,106,122,127,105,1],
+      "Áncash":[290,431,664,666,851,1137,1166,948,112],
+      "Apurímac":[0,0,0,1,0,0,3,17,1],
+      "Arequipa":[0,0,0,0,0,4,3,5,1],
+      "Ayacucho":[3,2,1,1,1,1,5,15,1],
+      "Cajamarca":[23,35,60,59,60,142,288,278,22],
+      "Callao":[18,16,29,52,64,146,256,179,18],
+      "Cusco":[32,46,56,50,54,75,118,143,25],
       "Huancavelica":[0,0,0,0,0,0,0,0,0],
-      "Huánuco":[109,121,154,196,221,270,275,184,4],
-      "Ica":[15,29,46,63,110,220,368,319,8],
-      "Junín":[99,97,132,128,146,210,284,213,7],
-      "La Libertad":[2061,2342,2633,2883,3167,3211,2713,1184,31],
-      "Lambayeque":[1837,1969,2559,2908,3062,2993,2724,1104,14],
-      "Lima":[431,601,1017,1489,2125,2920,4197,3047,93],
-      "Loreto":[194,204,274,383,543,617,642,481,14],
-      "Madre de Dios":[140,153,209,368,217,252,113,101,0],
+      "Huánuco":[109,110,150,188,208,255,269,203,25],
+      "Ica":[15,29,45,62,104,200,315,378,30],
+      "Junín":[98,97,131,127,144,209,298,283,21],
+      "La Libertad":[2040,2322,2569,2878,3160,3251,2820,1698,77],
+      "Lambayeque":[1831,1951,2540,2891,3028,2979,2845,1440,55],
+      "Lima":[431,596,1010,1447,2132,2960,4288,3934,384],
+      "Loreto":[194,204,273,366,531,611,661,542,42],
+      "Madre de Dios":[139,153,208,368,237,267,114,125,4],
       "Moquegua":[0,0,0,0,0,0,0,0,1],
-      "Pasco":[100,97,96,61,88,67,63,58,1],
-      "Piura":[895,1049,1404,2090,2653,2569,2534,1532,57],
-      "Puno":[0,0,1,1,0,3,4,3,0],
-      "San Martín":[303,325,398,413,569,585,657,493,21],
+      "Pasco":[100,97,96,61,85,65,62,70,4],
+      "Piura":[864,1038,1376,2017,2649,2590,2615,1955,182],
+      "Puno":[0,0,1,1,0,6,13,17,0],
+      "San Martín":[303,324,396,400,556,572,675,563,56],
       "Tacna":[0,0,0,0,0,0,0,2,0],
-      "Tumbes":[132,129,173,251,429,399,463,290,1],
-      "Ucayali":[140,187,208,294,415,460,482,284,2]
+      "Tumbes":[132,129,174,251,430,409,491,344,5],
+      "Ucayali":[140,187,208,292,413,459,470,307,13]
     }
   },
   /* Caudales GORE datosh, 10 dic 2026 (mapa). "prev" es el caudal de las 07h
@@ -1668,7 +1668,7 @@ function renderDengue(){
   renderDengueCompare();
   updateDengueFreshness();
   // "Lima Metropolitana (DIRIS)" son las 4 DIRIS de Lima ciudad (sin Lima
-  // Región): 21.006 el 15 dic y 19.813 el 14 dic (CDC, Sala Situacional).
+  // Región): 22.204 el 16 dic y 21.006 el 15 dic (CDC, Sala Situacional).
   const rows = [["Perú",dg.t.total,dg.t1.total],["Piura",dg.t.piura,dg.t1.piura],["La Libertad",dg.t.libertad,dg.t1.libertad],["Lambayeque",dg.t.lambayeque,dg.t1.lambayeque],["Lima Metropolitana (DIRIS)",dg.t.limaMetro,dg.t1.limaMetro],["Tumbes",dg.t.tumbes,dg.t1.tumbes]];
   document.getElementById("dengueTable").innerHTML = rows.map(([name,a,b])=>{
     let ch = "sin dato";
@@ -1684,11 +1684,11 @@ function renderDengue(){
    (así publica el CDC): semana = SE 50 (en curso); 15 días =
    SE 49+50; mes = SE 47–50; 2 meses = SE 42–50; año = acumulados 2026. */
 const DENGUE_WINDOWS = {
-  week:     {label:"Semana en curso (SE 50 · 13–19 dic, parcial)", idx:[8], intro:"Casos de la semana en curso (SE 50 · 13–19 dic 2026, parcial al 15 dic), confirmados + probables, ordenados de mayor a menor."},
+  week:     {label:"Semana en curso (SE 50 · 13–19 dic, parcial)", idx:[8], intro:"Casos de la semana en curso (SE 50 · 13–19 dic 2026, parcial al 16 dic), confirmados + probables, ordenados de mayor a menor."},
   fortnight: {label:"Últimos 15 días (SE 49–50 · 6–19 dic)", idx:[7,8], intro:"Casos de los últimos 15 días (SE 49–50 · 6–19 dic 2026), confirmados + probables, ordenados de mayor a menor."},
   month:    {label:"Último mes (SE 47–50 · 22 nov–19 dic)", idx:[5,6,7,8], intro:"Casos del último mes (SE 47–50 · 22 nov–19 dic 2026), confirmados + probables, ordenados de mayor a menor."},
   months2:  {label:"Últimos 2 meses (SE 42–50 · 18 oct–19 dic)", idx:[0,1,2,3,4,5,6,7,8], intro:"Casos de los últimos 2 meses (SE 42–50 · 18 oct–19 dic 2026), confirmados + probables, ordenados de mayor a menor."},
-  year:     {label:"Último año (acumulado 2026)", idx:null, intro:"Casos acumulados en 2026, confirmados + probables, ordenados de mayor a menor. Reporte del 15 dic 2026, corte 8:00 a. m."}
+  year:     {label:"Último año (acumulado 2026)", idx:null, intro:"Casos acumulados en 2026, confirmados + probables, ordenados de mayor a menor. Reporte del 16 dic 2026, corte 8:00 a. m."}
 };
 let dengueWindow = "fortnight";
 function dengueCasesFor(name, w){
