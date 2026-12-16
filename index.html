@@ -1086,7 +1086,9 @@ function chartHTML(r){
   if(isDaily && chartSrc==="GORE" && r.pechp && Number.isFinite(r.pechp.value) && r.pechp.time){
     const lastDay = String(s[s.length-1][0]||"").trim();
     const pechpDay = String(r.pechp.time).split(",")[0].trim();
-    if(pechpDay && pechpDay !== lastDay){
+    const pechpMs = parseEsDateTime(r.pechp.time);
+    const lastDayMs = parseEsDateTime(lastDay + ", 23:59");
+    if(pechpDay && pechpDay !== lastDay && pechpMs && lastDayMs && pechpMs > lastDayMs){
       s = s.concat([[r.pechp.time + " PECHP", r.pechp.value]]).slice(-7);
       pechpPt = s.length-1; pechpTime = r.pechp.time;
     }
@@ -1095,7 +1097,6 @@ function chartHTML(r){
   if(pts.length < 2) return "";
   const u = r.unit||"m³/s";
   const isM = u==="m";
-  const fmtY = v => isM ? fmtES(v, 2) : fmtES(Math.round(v), 0);
   const vals = pts.map(p=>p.v);
   const tcol = {y:"#EAB308", o:"#F97316", r:"#DC2626"};
   const tname = {y:"Amarillo", o:"Naranja", r:"Rojo"};
@@ -1109,6 +1110,7 @@ function chartHTML(r){
   // eje se estira un poco por encima del máximo.
   const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
   const maxVal = Math.max.apply(null, vals);
+  const fmtY = v => isM ? fmtES(v, 2) : fmtES(v, maxVal < 5 ? 2 : (maxVal < 50 ? 1 : 0));
   const y0 = 0;
   let y1;
   if(red){ y1 = isM ? red.v*1.2 : red.v + 500; }
@@ -1131,7 +1133,8 @@ function chartHTML(r){
   const ticks = isDaily ? s.map((_,i)=>i) : [0, Math.round((s.length-1)/4), Math.round((s.length-1)/2), Math.round(3*(s.length-1)/4), s.length-1];
   let xticks = "";
   ticks.forEach(i=>{
-    const hour = /PECHP$/.test(s[i][0]) ? s[i][0].split(",")[0] : (s[i][0].split(", ")[1] || s[i][0]);
+    const spanMs = (!isDaily && s.length>1) ? ((parseEsDateTime(s[s.length-1][0])||0) - (parseEsDateTime(s[0][0])||0)) : 0;
+    const hour = /PECHP$/.test(s[i][0]) ? s[i][0].split(",")[0] : (spanMs > 36*3600*1000 ? s[i][0].split(",")[0] : (s[i][0].split(", ")[1] || s[i][0]));
     /* La última etiqueta va anclada a la derecha: centrada se cortaba
        ("12:0", "7 di") porque el texto se salía del ancho del SVG. */
     const anchor = (i===s.length-1) ? "end" : "middle";
@@ -2060,7 +2063,7 @@ function riverFreshest(r){
     cands.push({src:"PHISIS", v:r.phisis.value, k:lvl(r.phisis.value), time:r.phisis.time, station:r.phisis.station||"", when:r.phisis.time+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.phisis.time), ms:parseEsDateTime(r.phisis.time)||0, series:r.series||null, isDaily:false});
   } else if(r.src==="phisis" && Number.isFinite(r.value)){
     const hasHourly = !!(r.series && r.series.length);
-    cands.push({src:"PHISIS", v:r.value, k:lvl(r.value), time:r.date||"", station:"", when:(r.date||"")+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.date), ms:parseEsDateTime(r.date)||0, series:hasHourly?r.series:(r.daily||null), isDaily:!hasHourly});
+    cands.push({src:"PHISIS", v:r.value, k:lvl(r.value), time:r.date||"", station:"", when:(r.date||"") + (/PHISIS/.test(r.date||"") ? "" : " · PHISIS / SENAMHI"), whenShort:shortDateTime(r.date), ms:parseEsDateTime(r.date)||0, series:hasHourly?r.series:(r.daily||null), isDaily:!hasHourly});
   }
   if(r.pechp && Number.isFinite(r.pechp.value)){
     cands.push({src:"PECHP", v:r.pechp.value, k:lvl(r.pechp.value), time:r.pechp.time, trend:r.pechp.trend||"", coerLevel:r.pechp.level||"", note:r.pechp.note||"", when:r.pechp.time+" · PECHP / COER Piura", whenShort:shortDateTime(r.pechp.time), ms:parseEsDateTime(r.pechp.time)||0, series:r.pechp.series||null, isDaily:false});
