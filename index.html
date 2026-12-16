@@ -1303,7 +1303,8 @@ function flowCard(r){
     const al = DATA.aliviadero;
     const valS = (primary && Number.isFinite(primary.v)) ? primary.v : r.value;
     const pp = DATA.poechosPechp;
-    const alTxt = (pp && Number.isFinite(pp.spillway)) ? `${fmtFlow(pp.spillway)} m³/s, boletín PECHP del ${pp.time}` : (al ? `${fmtFlow(al)} m³/s en este informe` : "");
+    const ppFresh = pp && parseEsDateTime(pp.time) !== null && (Date.now()-parseEsDateTime(pp.time))/3600000 <= 72;
+    const alTxt = (ppFresh && Number.isFinite(pp.spillway)) ? `${fmtFlow(pp.spillway)} m³/s, boletín PECHP del ${pp.time}` : (al ? `${fmtFlow(al)} m³/s en este informe` : "");
     if(ardP && Number.isFinite(valS) && valS > ardP.v){
       dynamic = alTxt ? ` Hoy es mayor que en La Ardilla (${fmtFlow(ardP.v)} m³/s) porque la presa está soltando agua por el aliviadero (${alTxt}).`
                     : ` Hoy es mayor que en La Ardilla (${fmtFlow(ardP.v)} m³/s): la presa está soltando agua río abajo.`;
@@ -1444,7 +1445,7 @@ function updatePoechosRelease(){
   } else if(lastRel){
     if(now) now.innerHTML = `<span class="big">${fmtFlow(lastRel[1])} m³/s</span><br><span class="small">promedio diario liberado · informe GORE, ${lastRel[0]}</span>`;
     if(pr) pr.innerHTML = chartHTML({unit:"m³/s", daily:rel, lines:[]});
-    if(note) note.textContent = base + "El gráfico es el promedio diario del GORE hasta el " + lastRel[0] + "." + (ppMs !== null ? " La última salida del momento del boletín PECHP fue " + fmtFlow(pp.outflow) + " m³/s el " + pp.time + "." : "");
+    if(note) note.textContent = base + "El gráfico es el promedio diario del GORE hasta el " + lastRel[0] + "." + ((ppMs !== null && (Date.now()-ppMs)/3600000 <= 72) ? " La última salida del momento del boletín PECHP fue " + fmtFlow(pp.outflow) + " m³/s el " + pp.time + "." : "");
   }
 }
 function renderRivers(){
@@ -1586,12 +1587,16 @@ function updateReservoirBigs(){
     if(pLast>0) set("poechosYearAgo", "Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: unas "+fmtES(353.2/pLast,1)+" veces más que el último dato ("+fmtES(pLast,2)+" MMC, "+pLastDay+").");
   }
   const pp = DATA.poechosPechp;
-  if(pp && Number.isFinite(pp.volume)){
+  const ppMs2 = pp ? parseEsDateTime(pp.time) : null;
+  if(ppMs2 !== null && (Date.now()-ppMs2)/3600000 > 72){
+    const det = document.getElementById("poechosDetail");
+    if(det){ det.textContent = ""; det.style.display = "none"; }
+  } else if(pp && Number.isFinite(pp.volume)){
     const parts = [];
     if(Number.isFinite(pp.cota)) parts.push("Cota "+fmtES(pp.cota,2)+" msnm");
     if(Number.isFinite(pp.inflow)) parts.push("Aporte "+fmtFlow(pp.inflow)+" m³/s");
     if(Number.isFinite(pp.outflow)) parts.push("Salida total "+fmtFlow(pp.outflow)+" m³/s"+(Number.isFinite(pp.spillway)?" (aliviadero "+fmtFlow(pp.spillway)+" m³/s)":""));
-    if(parts.length) set("poechosDetail", parts.join(" · ")+" — boletín PECHP, "+pp.time+".");
+    if(parts.length){ const det = document.getElementById("poechosDetail"); if(det) det.style.display = ""; set("poechosDetail", parts.join(" · ")+" — boletín PECHP, "+pp.time+"."); }
   }
   const res = (bigId, pctId, chId, daily, cap)=>{
     const [pr, la] = lastTwo(daily);
