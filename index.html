@@ -1263,13 +1263,16 @@ function flowCard(r){
         : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b></p><p class="small">${sub}</p></div>`;
     }
     if(item.src === "PECHP"){
-      const title = "Última hora (PECHP)";
+      const pechpAgeH = item.ms ? (Date.now()-item.ms)/3600000 : 0;
+      const pechpStale = pechpAgeH > 72;
+      const title = pechpStale ? "Último parte PECHP" : "Última hora (PECHP)";
+      const staleNote = pechpStale ? `<p class="small tl-stale">⚠️ Parte de hace ${Math.floor(pechpAgeH/24)} días; el PECHP no ha publicado uno más reciente.</p>` : "";
       const tr = item.trend==="up" ? "↑ subiendo" : item.trend==="down" ? "↓ bajando" : "→ igual";
       const dot = {y:"🟡 amarillo", o:"🟠 naranja", r:"🔴 rojo", g:"🟢 normal"}[item.coerLevel] || "";
       const meta = `${tr}${dot?` · ${dot} (COER)`:""}`;
       const sub = `${item.time} · Proyecto Especial Chira Piura (PECHP)`;
       return isMain
-        ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small"><b>${meta}</b> · ${sub}</p>${item.note?`<p class="small">${item.note}</p>`:""}</div>`
+        ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small"><b>${meta}</b> · ${sub}</p>${staleNote}${item.note?`<p class="small">${item.note}</p>`:""}</div>`
         : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b> · ${meta}</p><p class="small">${sub}</p>${item.note?`<p class="small">${item.note}</p>`:""}</div>`;
     }
     const title = "Informe diario (GORE)";
@@ -1280,8 +1283,11 @@ function flowCard(r){
       ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small">${dateLine}${tr}</p></div>`
       : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b>${tr}${gd?` · informe del ${gd}`:""}</p></div>`;
   };
-  const blocksHTML = all.length
-    ? all.map((item, idx) => renderSourceBlock(item, idx === 0)).join("")
+  /* PECHP secundario con más de 3 días se oculta (ya hay fuente más fresca);
+     si el PECHP es la fuente principal se mantiene, rotulado como último parte. */
+  const visibleSrc = all.filter((item, idx) => !(item.src === "PECHP" && idx > 0 && item.ms && (Date.now()-item.ms)/3600000 > 72));
+  const blocksHTML = visibleSrc.length
+    ? visibleSrc.map((item, idx) => renderSourceBlock(item, idx === 0)).join("")
     : `<div class="flow-sub"><h4>Último dato</h4><p>Sin dato publicado en el informe vigente.</p></div>`;
   const lv = riverLevel(r);
   const status = (yellow && lv==="g") ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
@@ -2603,7 +2609,7 @@ function drawRiverMapMarkers(dept, activeGroups){
     if(r.phisis && Number.isFinite(r.phisis.value) && info.src !== "PHISIS"){
       extraSrc += `<div class="rmap-pop-meta">PHISIS${r.phisis.station?" ("+r.phisis.station+")":""}: <b>${fmtFlow(r.phisis.value)} ${info.u}</b> · ${shortDateTime(r.phisis.time)}</div>`;
     }
-    if(r.pechp && Number.isFinite(r.pechp.value) && info.src !== "PECHP"){
+    if(r.pechp && Number.isFinite(r.pechp.value) && info.src !== "PECHP" && !(parseEsDateTime(r.pechp.time) && (Date.now()-parseEsDateTime(r.pechp.time))/3600000 > 72)){
       extraSrc += `<div class="rmap-pop-meta">PECHP / COER: <b>${fmtFlow(r.pechp.value)} ${info.u}</b> · ${shortDateTime(r.pechp.time)}</div>`;
     }
     const safeName = r.name.replace(/'/g, "\\'");
