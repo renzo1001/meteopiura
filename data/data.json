@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-15 23:10",
-  "updated": "15 dic 2026, 23:10 en Perú",
+  "generated_at_peru": "2026-12-15 23:40",
+  "updated": "15 dic 2026, 23:40 en Perú",
   "rain": {
     "piura": {
       "d30": 415.8,
@@ -2940,16 +2940,16 @@
         "zone": "tumbes",
         "name": "Tumbes",
         "dept": "Tumbes",
-        "station": "Campamento Sede",
-        "distance_km": 4.0,
-        "near": true,
-        "mm_h": 0.0,
-        "temp_c": 29.4,
-        "tmax_c": 33.8,
-        "tmin_c": 27.1,
-        "humidity_pct": null,
-        "wind_kmh": 5.8,
-        "wind_dir": "S",
+        "station": "Puerto Pizarro",
+        "distance_km": 10.3,
+        "near": false,
+        "mm_h": null,
+        "temp_c": 29.8,
+        "tmax_c": 34.9,
+        "tmin_c": 27.4,
+        "humidity_pct": 86.0,
+        "wind_kmh": null,
+        "wind_dir": null,
         "time": "23:00",
         "date": "15 dic 2026",
         "date_iso": "2026-12-15"
@@ -3197,10 +3197,8 @@
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (58 estaciones, 14 dic 2026; historial 23 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 103 KB) y publicado en rama media",
-    "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
+    "radar_gif": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
+    "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (10 avisos en norte)"
   },
   "sources": {
