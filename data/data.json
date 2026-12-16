@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-16 11:40",
-  "updated": "16 dic 2026, 11:40 en Perú",
+  "generated_at_peru": "2026-12-16 12:10",
+  "updated": "16 dic 2026, 12:10 en Perú",
   "rain": {
     "piura": {
       "d30": 415.8,
@@ -11,7 +11,7 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 410.8,
+      "d30": 409.8,
       "d7": 73.6,
       "h24": 0.0,
       "h6": 0.0,
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 31.35,
-      "hum": 72.82,
-      "dew": 25.91,
-      "wind": 3.61,
+      "t": 32.29,
+      "hum": 70.96,
+      "dew": 26.38,
+      "wind": 2.4,
       "rain": null,
-      "time": "10:40"
+      "time": "11:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 30.07,
-      "hum": 81.3,
-      "dew": 26.54,
+      "t": 30.65,
+      "hum": 78.4,
+      "dew": 26.49,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "11:00"
+      "time": "12:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 32.43,
-      "hum": 71.9,
-      "dew": 26.74,
+      "t": 32.64,
+      "hum": 70.1,
+      "dew": 26.5,
       "wind": null,
       "rain": null,
-      "time": "11:00"
+      "time": "12:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.57,
-      "hum": 77.7,
-      "dew": 26.26,
+      "t": 30.02,
+      "hum": 78.7,
+      "dew": 25.94,
       "wind": 3.61,
       "rain": 0.0,
-      "time": "10:50"
+      "time": "11:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 30.17,
-      "hum": 77.83,
-      "dew": 25.9,
-      "wind": 20.44,
+      "t": 30.51,
+      "hum": 76.02,
+      "dew": 25.83,
+      "wind": 25.25,
       "rain": 0.0,
-      "time": "11:00"
+      "time": "12:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 23.26,
-      "hum": 61.78,
+      "t": 23.82,
+      "hum": 59.73,
       "dew": 15.54,
       "wind": 8.42,
       "rain": 0.0,
-      "time": "11:00"
+      "time": "12:00"
     }
   },
   "metar": [
@@ -130,19 +130,19 @@
       "label": "Nublado · Sin lluvia",
       "t": 32,
       "dew": 24,
-      "obs": "2026-12-16T16:00:00.000Z",
+      "obs": "2026-12-16T17:00:00.000Z",
       "wind": "190° a 7 kt",
-      "q": "Q1008"
+      "q": "Q1007"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 33,
-      "dew": 26,
-      "obs": "2026-12-16T16:00:00.000Z",
-      "wind": "80° a 5 kt",
+      "t": 31,
+      "dew": 27,
+      "obs": "2026-12-16T17:00:00.000Z",
+      "wind": "360° a 7 kt",
       "q": "Q1007"
     },
     {
@@ -150,21 +150,21 @@
       "code": "SPYL",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 31,
-      "dew": 24,
-      "obs": "2026-12-16T16:00:00.000Z",
-      "wind": "160° a 12 kt",
-      "q": "Q1008"
+      "t": 32,
+      "dew": 25,
+      "obs": "2026-12-16T17:00:00.000Z",
+      "wind": "170° a 13 kt",
+      "q": "Q1007"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
+      "t": 31,
       "dew": 24,
-      "obs": "2026-12-16T16:00:00.000Z",
-      "wind": "190° a 15 kt",
+      "obs": "2026-12-16T17:00:00.000Z",
+      "wind": "180° a 12 kt",
       "q": "Q1007"
     }
   ],
@@ -2842,13 +2842,13 @@
       "gfs_24h": 4.2
     }
   },
-  "radar_gif_updated": "2026-12-16T16:39:44+00:00",
-  "radar_png_updated": "2026-12-16T16:39:49+00:00",
-  "radar_mp4_updated": "2026-12-16T16:39:44+00:00",
+  "radar_gif_updated": "2026-12-16T17:10:15+00:00",
+  "radar_png_updated": "2026-12-16T17:09:50+00:00",
+  "radar_mp4_updated": "2026-12-16T17:10:15+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "sin dato nuevo: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "udep_rain": "ok (3 de 7 estaciones)",
+    "udep_latest": "ok",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
