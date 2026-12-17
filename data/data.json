@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-17 11:40",
-  "updated": "17 dic 2026, 11:40 en Perú",
+  "generated_at_peru": "2026-12-17 12:10",
+  "updated": "17 dic 2026, 12:10 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 30.62,
-      "hum": 75.56,
-      "dew": 25.84,
-      "wind": 2.4,
+      "t": 31.39,
+      "hum": 75.81,
+      "dew": 26.64,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "11:10"
+      "time": "11:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 29.24,
-      "hum": 84.4,
-      "dew": 26.37,
+      "t": 29.84,
+      "hum": 84.3,
+      "dew": 26.94,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "11:30"
+      "time": "12:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 31.26,
-      "hum": 71.0,
-      "dew": 25.4,
+      "t": 32.02,
+      "hum": 70.1,
+      "dew": 25.91,
       "wind": null,
       "rain": null,
-      "time": "11:30"
+      "time": "12:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 28.94,
-      "hum": 93.5,
-      "dew": 27.82,
-      "wind": 3.61,
+      "t": 28.77,
+      "hum": 92.4,
+      "dew": 27.45,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "11:30"
+      "time": "12:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.44,
-      "hum": 81.08,
-      "dew": 25.89,
-      "wind": 16.83,
+      "t": 29.57,
+      "hum": 78.14,
+      "dew": 25.38,
+      "wind": 20.44,
       "rain": 0.0,
-      "time": "11:30"
+      "time": "12:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 24.25,
-      "hum": 57.31,
-      "dew": 15.3,
-      "wind": 8.42,
+      "t": 24.04,
+      "hum": 56.14,
+      "dew": 14.77,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "11:30"
+      "time": "12:00"
     }
   },
   "metar": [
@@ -128,33 +128,33 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
+      "t": 31,
       "dew": 24,
-      "obs": "2026-12-17T16:00:00.000Z",
-      "wind": "170° a 6 kt",
-      "q": "Q1009"
+      "obs": "2026-12-17T17:00:00.000Z",
+      "wind": "160° a 7 kt",
+      "q": "Q1008"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
-      "label": "Nublado · VCSH",
-      "t": 28,
+      "label": "Nublado · Sin lluvia",
+      "t": 30,
       "dew": 26,
-      "obs": "2026-12-17T16:00:00.000Z",
-      "wind": "90° a 3 kt",
-      "q": "Q1008"
+      "obs": "2026-12-17T17:00:00.000Z",
+      "wind": "70° a 3 kt",
+      "q": "Q1007"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
-      "dew": 25,
-      "obs": "2026-12-17T16:00:00.000Z",
+      "t": 30,
+      "dew": 24,
+      "obs": "2026-12-17T17:00:00.000Z",
       "wind": "150° a 11 kt",
-      "q": "Q1009"
+      "q": "Q1008"
     },
     {
       "city": "Chiclayo",
@@ -163,9 +163,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 31,
       "dew": 24,
-      "obs": "2026-12-17T16:00:00.000Z",
-      "wind": "180° a 14 kt",
-      "q": "Q1008"
+      "obs": "2026-12-17T17:00:00.000Z",
+      "wind": "180° a 12 kt",
+      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -2988,9 +2988,9 @@
       "gfs_24h": 4.9
     }
   },
-  "radar_gif_updated": "2026-12-17T16:34:16+00:00",
-  "radar_png_updated": "2026-12-17T16:40:07+00:00",
-  "radar_mp4_updated": "2026-12-17T16:34:16+00:00",
+  "radar_gif_updated": "2026-12-17T17:04:50+00:00",
+  "radar_png_updated": "2026-12-17T17:10:07+00:00",
+  "radar_mp4_updated": "2026-12-17T17:04:50+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
