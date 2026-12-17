@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-17 06:40",
-  "updated": "17 dic 2026, 06:40 en Perú",
+  "generated_at_peru": "2026-12-17 07:10",
+  "updated": "17 dic 2026, 07:10 en Perú",
   "rain": {
     "piura": {
       "d30": 415.8,
@@ -45,7 +45,7 @@
     },
     "huancabamba": {
       "d30": 114.8,
-      "d7": 0.2,
+      "d7": 0.0,
       "h24": 0.0,
       "h6": 0.0,
       "loc": "Huancabamba, Huancabamba",
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.27,
-      "hum": 91.36,
-      "dew": 24.78,
-      "wind": 0.0,
+      "t": 26.52,
+      "hum": 90.25,
+      "dew": 24.83,
+      "wind": 1.2,
       "rain": null,
-      "time": "06:10"
+      "time": "06:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.85,
-      "hum": 97.3,
-      "dew": 24.42,
+      "t": 25.28,
+      "hum": 97.4,
+      "dew": 24.87,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "06:30"
+      "time": "07:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.28,
-      "hum": 90.3,
-      "dew": 25.59,
+      "t": 27.43,
+      "hum": 90.6,
+      "dew": 25.79,
       "wind": null,
       "rain": null,
-      "time": "06:30"
+      "time": "07:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.53,
-      "hum": 93.4,
-      "dew": 24.41,
-      "wind": 1.2,
+      "t": 25.57,
+      "hum": 93.7,
+      "dew": 24.52,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "06:10"
+      "time": "06:40"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.04,
-      "hum": 89.25,
-      "dew": 25.15,
-      "wind": 13.23,
+      "t": 27.17,
+      "hum": 87.93,
+      "dew": 25.02,
+      "wind": 15.63,
       "rain": 0.0,
-      "time": "06:30"
+      "time": "07:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.89,
-      "hum": 89.53,
-      "dew": 15.18,
-      "wind": 0.0,
+      "t": 17.6,
+      "hum": 86.65,
+      "dew": 15.37,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "06:30"
+      "time": "07:00"
     }
   },
   "metar": [
@@ -130,20 +130,20 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-17T11:00:00.000Z",
+      "obs": "2026-12-17T12:00:00.000Z",
       "wind": "220° a 4 kt",
-      "q": "Q1006"
+      "q": "Q1007"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "🌦️",
-      "label": "Garúa · -DZ",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-17T03:00:00.000Z",
-      "wind": "240° a 3 kt",
-      "q": "Q1008"
+      "obs": "2026-12-17T12:00:00.000Z",
+      "wind": "50° a 4 kt",
+      "q": "Q1007"
     },
     {
       "city": "Talara",
@@ -163,9 +163,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "obs": "2026-12-17T11:00:00.000Z",
-      "wind": "180° a 9 kt",
-      "q": "Q1006"
+      "obs": "2026-12-17T12:00:00.000Z",
+      "wind": "180° a 11 kt",
+      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -3284,9 +3284,9 @@
       "gfs_24h": 4.9
     }
   },
-  "radar_gif_updated": "2026-12-17T11:29:13+00:00",
-  "radar_png_updated": "2026-12-17T11:40:04+00:00",
-  "radar_mp4_updated": "2026-12-17T11:29:13+00:00",
+  "radar_gif_updated": "2026-12-17T11:59:44+00:00",
+  "radar_png_updated": "2026-12-17T12:10:04+00:00",
+  "radar_mp4_updated": "2026-12-17T11:59:44+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3297,7 +3297,7 @@
     "senamhi": "ok (58 estaciones, 15 dic 2026; historial 24 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 125 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 87 KB) y publicado en rama media",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
