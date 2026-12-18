@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-18 10:10",
-  "updated": "18 dic 2026, 10:10 en Perú",
+  "generated_at_peru": "2026-12-18 10:40",
+  "updated": "18 dic 2026, 10:40 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 28.39,
-      "hum": 82.86,
-      "dew": 25.22,
-      "wind": 1.2,
+      "t": 28.75,
+      "hum": 81.6,
+      "dew": 25.32,
+      "wind": 0.0,
       "rain": null,
-      "time": "09:40"
+      "time": "10:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 27.7,
-      "hum": 96.3,
-      "dew": 27.1,
+      "t": 28.22,
+      "hum": 95.2,
+      "dew": 27.42,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "10:00"
+      "time": "10:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.47,
-      "hum": 87.2,
-      "dew": 26.17,
+      "t": 28.92,
+      "hum": 85.6,
+      "dew": 26.29,
       "wind": null,
       "rain": null,
-      "time": "10:00"
+      "time": "10:30"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 27.65,
-      "hum": 93.2,
-      "dew": 26.49,
-      "wind": 2.4,
+      "t": 29.16,
+      "hum": 91.5,
+      "dew": 27.67,
+      "wind": 3.61,
       "rain": 3.4,
-      "time": "10:00"
+      "time": "10:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.54,
-      "hum": 77.85,
-      "dew": 24.32,
-      "wind": 19.24,
+      "t": 29.2,
+      "hum": 75.68,
+      "dew": 24.49,
+      "wind": 21.64,
       "rain": 0.0,
-      "time": "10:00"
+      "time": "10:30"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 23.97,
-      "hum": 59.19,
-      "dew": 15.54,
-      "wind": 2.4,
+      "t": 24.81,
+      "hum": 55.77,
+      "dew": 15.39,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "10:00"
+      "time": "10:30"
     }
   },
   "metar": [
@@ -140,9 +140,9 @@
       "emoji": "🌦️",
       "label": "Garúa · -DZ BR",
       "t": 26,
-      "dew": 25,
-      "obs": "2026-12-18T15:00:00.000Z",
-      "wind": "100° a 3 kt",
+      "dew": 24,
+      "obs": "2026-12-18T15:17:00.000Z",
+      "wind": "100° a 6 kt",
       "q": "Q1009"
     },
     {
@@ -2796,9 +2796,7 @@
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (29 estaciones, 17 dic 2026; historial 26 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 90 KB) y publicado en rama media",
+    "radar_gif": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
