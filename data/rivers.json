@@ -1,5 +1,5 @@
 {
-  "riversUpdated": "17 dic 2026, 19:32",
+  "riversUpdated": "17 dic 2026, 20:12",
   "rivers": [
     {"group":"piura","name":"E.H. Salitral","value":0.97,"prev":null,"scale":6,"unit":"m","lines":[{"v":3.5,"k":"y","l":"Amarillo 3,50 m"},{"v":4,"k":"o","l":"Naranja 4,00 m"},{"v":4.5,"k":"r","l":"Rojo 4,50 m"}],"explain":"Mide el NIVEL del río Piura en Salitral, en metros, no el caudal. Cuenca alta del Piura.","src":"phisis","date":"17 dic 2026, 18:00, PHISIS / SENAMHI.","daily":[["11 dic",1.29],["12 dic",1.18],["13 dic",1.13],["14 dic",1.08],["15 dic",1.03],["16 dic",0.99],["17 dic",0.97]]},
     {"group":"piura","name":"Chulucanas","value":null,"prev":null,"scale":2400,"lines":[],"explain":"Mide el río Piura aguas arriba de Tambogrande, en la zona de Chulucanas. Es el primer aviso de lo que baja de la sierra hacia Tambogrande y la ciudad.","pechp":{"value":215.5,"time":"13 dic, 08:00","trend":"down","series":[["8 dic, 22:00",402],["9 dic, 02:00",344.3],["9 dic, 06:00",434.2],["9 dic, 10:00",371],["9 dic, 12:00",327],["9 dic, 16:00",272.3],["9 dic, 20:00",264.6],["9 dic, 24:00",338.45],["10 dic, 06:00",374.1],["10 dic, 12:00",264.6],["10 dic, 14:00",246.8],["11 dic, 06:00",450.7],["11 dic, 08:00",460.8],["11 dic, 10:00",450.7],["11 dic, 12:00",417.9],["11 dic, 16:00",327],["11 dic, 18:00",272.3],["11 dic, 20:00",267.1],["11 dic, 22:00",254.4],["12 dic, 04:00",234.5],["12 dic, 08:00",229.7],["12 dic, 14:00",232.1],["12 dic, 20:00",386.4],["13 dic, 08:00",215.5]]}},
@@ -29,8 +29,8 @@
   ],
   "aliviadero": 400,
   "poechosDaily": [["11 dic",96.1],["12 dic",70],["13 dic",67.8],["14 dic",69.5],["15 dic",42.3],["16 dic",29.3],["17 dic",34.7]],
-  "sanLorenzoDaily": [["10 dic",152.6],["11 dic",151.4],["12 dic",149.161],["13 dic",146.432],["14 dic",144.5],["15 dic",141.5],["16 dic",138.2]],
-  "tinajonesDaily": [["10 dic",184.7],["11 dic",188.9],["12 dic",190.9],["13 dic",193.76],["14 dic",195.3],["15 dic",196.7],["16 dic",198.3]],
+  "sanLorenzoDaily": [["11 dic",151.4],["12 dic",149.161],["13 dic",146.432],["14 dic",144.5],["15 dic",141.5],["16 dic",138.2],["17 dic",134.8]],
+  "tinajonesDaily": [["11 dic",188.9],["12 dic",190.9],["13 dic",193.76],["14 dic",195.3],["15 dic",196.7],["16 dic",198.3],["17 dic",200.6]],
   "poechosReleased": [["11 dic",1828.77],["12 dic",1779.93],["13 dic",935.39],["14 dic",633.31],["15 dic",889.39],["16 dic",571.26],["17 dic",466.35]],
   "poechosPechp": {"volume":96.1,"cota":96.2,"time":"11 dic, 06:00","inflow":3011.195,"outflow":1900.084,"spillway":1800,"riverOut":100,"canals":0.084},
   "goreReportDate": "17 dic 2026"
