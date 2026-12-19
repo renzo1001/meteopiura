@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-19 12:40",
-  "updated": "19 dic 2026, 12:40 en Perú",
+  "generated_at_peru": "2026-12-19 13:10",
+  "updated": "19 dic 2026, 13:10 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -12,7 +12,7 @@
     },
     "chavez": {
       "d30": 475.8,
-      "d7": 92.2,
+      "d7": 91.8,
       "h24": 34.4,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 31.43,
-      "hum": 71.71,
-      "dew": 25.74,
-      "wind": 1.2,
+      "t": 31.93,
+      "hum": 72.67,
+      "dew": 26.44,
+      "wind": 2.4,
       "rain": null,
-      "time": "12:10"
+      "time": "12:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 32.56,
-      "hum": 73.0,
-      "dew": 27.12,
-      "wind": 0.0,
+      "t": 32.46,
+      "hum": 66.9,
+      "dew": 25.54,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "12:00"
+      "time": "13:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.71,
-      "hum": 79.8,
-      "dew": 25.88,
+      "t": 29.41,
+      "hum": 83.4,
+      "dew": 26.34,
       "wind": null,
       "rain": null,
-      "time": "12:00"
+      "time": "13:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 29.46,
-      "hum": 87.2,
-      "dew": 27.15,
+      "t": 30.75,
+      "hum": 82.0,
+      "dew": 27.35,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "12:00"
+      "time": "13:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.87,
-      "hum": 79.47,
-      "dew": 25.96,
-      "wind": 10.82,
+      "t": 29.91,
+      "hum": 80.02,
+      "dew": 26.12,
+      "wind": 13.23,
       "rain": 0.0,
-      "time": "12:20"
+      "time": "13:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 25.06,
-      "hum": 53.02,
-      "dew": 14.84,
-      "wind": 6.01,
+      "t": 26.01,
+      "hum": 52.13,
+      "dew": 15.45,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "12:00"
+      "time": "13:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -138,10 +138,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
+      "t": 31,
       "dew": 25,
-      "obs": "2026-12-19T17:00:00.000Z",
-      "wind": "240° a 5 kt",
+      "obs": "2026-12-19T18:00:00.000Z",
+      "wind": "220° a 5 kt",
       "q": "Q1007"
     },
     {
@@ -149,10 +149,10 @@
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
+      "t": 31,
       "dew": 25,
-      "obs": "2026-12-19T17:00:00.000Z",
-      "wind": "300° a 3 kt",
+      "obs": "2026-12-19T18:00:00.000Z",
+      "wind": "10° a 3 kt",
       "q": "Q1007"
     },
     {
@@ -160,22 +160,22 @@
       "code": "SPYL",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 29,
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-19T17:21:00.000Z",
-      "wind": "290° a 11 kt",
+      "obs": "2026-12-19T18:00:00.000Z",
+      "wind": "300° a 12 kt",
       "q": "Q1007"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · VCSH",
       "t": 31,
-      "dew": 24,
-      "obs": "2026-12-19T17:00:00.000Z",
-      "wind": "200° a 9 kt",
-      "q": "Q1007"
+      "dew": 23,
+      "obs": "2026-12-19T18:00:00.000Z",
+      "wind": "210° a 11 kt",
+      "q": "Q1006"
     }
   ],
   "senamhi": {
@@ -2869,8 +2869,8 @@
   "radar_mp4_updated": "2026-12-19T17:20:27+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_latest": "ok",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
