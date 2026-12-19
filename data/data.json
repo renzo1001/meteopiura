@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-19 00:40",
-  "updated": "19 dic 2026, 00:40 en Perú",
+  "generated_at_peru": "2026-12-19 01:10",
+  "updated": "19 dic 2026, 01:10 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -44,7 +44,7 @@
       "name": "Negritos"
     },
     "huancabamba": {
-      "d30": 105.8,
+      "d30": 100.2,
       "d7": 0.0,
       "h24": 0.0,
       "h6": 0.0,
@@ -65,61 +65,61 @@
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
       "t": 25.3,
-      "hum": 98.89,
-      "dew": 25.15,
+      "hum": 98.54,
+      "dew": 25.09,
       "wind": 3.61,
       "rain": null,
-      "time": "00:10"
+      "time": "00:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.24,
-      "hum": 97.3,
-      "dew": 23.82,
+      "t": 24.15,
+      "hum": 97.5,
+      "dew": 23.76,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "00:30"
+      "time": "01:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.7,
-      "hum": 96.1,
-      "dew": 26.06,
+      "t": 26.67,
+      "hum": 96.4,
+      "dew": 26.09,
       "wind": null,
       "rain": null,
-      "time": "00:30"
+      "time": "01:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
       "t": 25.5,
-      "hum": 93.3,
-      "dew": 24.37,
-      "wind": 1.2,
+      "hum": 93.5,
+      "dew": 24.41,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "00:30"
+      "time": "01:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.63,
-      "hum": 92.5,
-      "dew": 25.35,
-      "wind": 13.23,
+      "t": 26.39,
+      "hum": 93.39,
+      "dew": 25.28,
+      "wind": 9.62,
       "rain": 0.0,
-      "time": "00:30"
+      "time": "01:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.49,
-      "hum": 84.57,
-      "dew": 13.9,
-      "wind": 3.61,
+      "t": 15.97,
+      "hum": 86.42,
+      "dew": 13.72,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "00:30"
+      "time": "01:00"
     }
   },
   "metar": [
@@ -130,9 +130,9 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2026-12-19T05:00:00.000Z",
-      "wind": "150° a 5 kt",
-      "q": "Q1009"
+      "obs": "2026-12-19T06:00:00.000Z",
+      "wind": "160° a 5 kt",
+      "q": "Q1008"
     },
     {
       "city": "Tumbes",
@@ -163,9 +163,9 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "obs": "2026-12-19T05:00:00.000Z",
-      "wind": "160° a 6 kt",
-      "q": "Q1008"
+      "obs": "2026-12-19T06:00:00.000Z",
+      "wind": "170° a 7 kt",
+      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -3361,20 +3361,20 @@
       "gfs_24h": 14.6
     }
   },
-  "radar_gif_updated": "2026-12-19T05:38:42+00:00",
-  "radar_png_updated": "2026-12-19T05:40:35+00:00",
-  "radar_mp4_updated": "2026-12-19T05:38:42+00:00",
+  "radar_gif_updated": "2026-12-19T06:09:13+00:00",
+  "radar_png_updated": "2026-12-19T06:10:35+00:00",
+  "radar_mp4_updated": "2026-12-19T06:09:13+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (4 de 7 estaciones)",
-    "openmeteo": "ok (12 de 13 zonas)",
+    "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (54 estaciones, 17 dic 2026; historial 26 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 883 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 713 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
@@ -3766,47 +3766,47 @@
       {
         "day": "2026-12-19",
         "ecmwf": 8.3,
-        "gfs": 0.7,
+        "gfs": 1.1,
         "emax": 29.3,
         "emin": 25.5,
-        "gmax": 31.0,
-        "gmin": 26.1
+        "gmax": 31.3,
+        "gmin": 26.4
       },
       {
         "day": "2026-12-20",
         "ecmwf": 1.9,
-        "gfs": 0.2,
+        "gfs": 0.0,
         "emax": 30.9,
         "emin": 25.0,
-        "gmax": 32.1,
-        "gmin": 26.4
+        "gmax": 32.5,
+        "gmin": 26.5
       },
       {
         "day": "2026-12-21",
         "ecmwf": 0.1,
-        "gfs": 3.3,
+        "gfs": 5.0,
         "emax": 30.9,
         "emin": 25.5,
-        "gmax": 32.2,
-        "gmin": 26.0
+        "gmax": 32.3,
+        "gmin": 25.8
       },
       {
         "day": "2026-12-22",
         "ecmwf": 8.8,
-        "gfs": 2.8,
+        "gfs": 6.3,
         "emax": 30.9,
         "emin": 25.3,
-        "gmax": 32.1,
-        "gmin": 26.1
+        "gmax": 31.7,
+        "gmin": 25.6
       },
       {
         "day": "2026-12-23",
         "ecmwf": 7.1,
-        "gfs": 0.0,
+        "gfs": 0.1,
         "emax": 30.6,
         "emin": 24.9,
-        "gmax": 30.8,
-        "gmin": 26.3
+        "gmax": 31.6,
+        "gmin": 25.8
       }
     ],
     "miraflores": [
