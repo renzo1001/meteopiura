@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-20 13:10",
-  "updated": "20 dic 2026, 13:10 en Perú",
+  "generated_at_peru": "2026-12-20 13:35",
+  "updated": "20 dic 2026, 13:35 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -47,7 +47,7 @@
       "d30": 104.0,
       "d7": 5.4,
       "h24": 5.4,
-      "h6": 1.6,
+      "h6": 0.4,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
     },
@@ -147,24 +147,24 @@
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 32,
       "dew": 25,
-      "obs": "2026-12-20T17:00:00.000Z",
-      "wind": "280° a 6 kt",
+      "obs": "2026-12-20T18:00:00.000Z",
+      "wind": "320° a 8 kt",
       "q": "Q1008"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 33,
       "dew": 23,
-      "obs": "2026-12-20T17:00:00.000Z",
-      "wind": "190° a 6 kt",
-      "q": "Q1009"
+      "obs": "2026-12-20T18:00:00.000Z",
+      "wind": "200° a 9 kt",
+      "q": "Q1008"
     },
     {
       "city": "Chiclayo",
@@ -3213,15 +3213,13 @@
   "radar_mp4_updated": "2026-12-20T18:01:46+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (43 estaciones, 19 dic 2026; historial 28 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 84 KB) y publicado en rama media",
+    "radar_gif": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
