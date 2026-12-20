@@ -3124,7 +3124,7 @@ function stationMapNorm(s){
 }
 function stationMapFmt(v){
   if(v===null||v===undefined||isNaN(v)) return "sin dato";
-  return Number(v).toLocaleString("es-PE",{maximumFractionDigits:1,minimumFractionDigits:(Number(v)%1?1:0)});
+  return fmtES(v,1);
 }
 function stationMapRainColor(v){
   if(v===null||v===undefined||isNaN(v)) return "#9AA3B2";
@@ -3141,7 +3141,7 @@ function stationMapIcon(text,color,cls){
 }
 function stationMapPopup(s,extra){
   return '<div class="rmap-pop"><p class="rmap-pop-title">'+s.name+(s.missing?' <span style="color:#C6532B">· sin tarjeta propia</span>':"")+"</p>"
-    +'<p class="rmap-pop-loc">📍 '+s.district+", "+s.province+" · "+s.dept+(s.alt?" · "+Number(s.alt).toLocaleString("es-PE")+" m s. n. m.":"")+"</p>"
+    +'<p class="rmap-pop-loc">📍 '+s.district+", "+s.province+" · "+s.dept+(s.alt?" · "+fmtES(s.alt,0)+" m s. n. m.":"")+"</p>"
     +'<p class="rmap-pop-meta">Fuente: '+s.source+(s.codes?" · código "+s.codes:"")+(s.types?"<br>"+s.types:"")+(s.coordNote?"<br>Coordenada: "+s.coordNote:"")+"</p>"
     +(extra||"")+"</div>";
 }
