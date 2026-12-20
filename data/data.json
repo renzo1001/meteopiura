@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-20 03:10",
-  "updated": "20 dic 2026, 03:10 en Perú",
+  "generated_at_peru": "2026-12-20 03:40",
+  "updated": "20 dic 2026, 03:40 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 488.2,
-      "d7": 106.6,
-      "h24": 30.4,
-      "h6": 24.0,
+      "d30": 488.4,
+      "d7": 106.8,
+      "h24": 30.6,
+      "h6": 15.4,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -28,10 +28,10 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 20.0,
-      "d7": 20.0,
-      "h24": 16.6,
-      "h6": 16.6,
+      "d30": 21.4,
+      "d7": 21.4,
+      "h24": 18.0,
+      "h6": 17.2,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.76,
-      "hum": 97.91,
-      "dew": 24.44,
+      "t": 24.79,
+      "hum": 97.26,
+      "dew": 24.36,
       "wind": 0.0,
       "rain": null,
-      "time": "02:10"
+      "time": "03:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.71,
-      "hum": 98.4,
-      "dew": 23.48,
+      "t": 23.5,
+      "hum": 98.7,
+      "dew": 23.31,
       "wind": 0.0,
-      "rain": 0.2,
-      "time": "02:30"
+      "rain": 0.4,
+      "time": "03:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.19,
-      "hum": 94.3,
-      "dew": 26.22,
+      "t": 26.06,
+      "hum": 97.2,
+      "dew": 25.62,
       "wind": null,
       "rain": null,
-      "time": "02:30"
+      "time": "03:30"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.07,
-      "hum": 96.7,
-      "dew": 23.55,
-      "wind": 1.2,
-      "rain": 1.8,
-      "time": "02:30"
+      "t": 24.05,
+      "hum": 96.9,
+      "dew": 23.56,
+      "wind": 0.0,
+      "rain": 0.8,
+      "time": "03:30"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.85,
-      "hum": 91.69,
-      "dew": 25.41,
-      "wind": 12.02,
+      "t": 26.78,
+      "hum": 91.7,
+      "dew": 25.35,
+      "wind": 15.63,
       "rain": 0.0,
-      "time": "02:30"
+      "time": "03:30"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.85,
-      "hum": 94.92,
-      "dew": 16.05,
-      "wind": 0.0,
-      "rain": 0.2,
-      "time": "02:30"
+      "t": 16.64,
+      "hum": 94.86,
+      "dew": 15.83,
+      "wind": 1.2,
+      "rain": 0.0,
+      "time": "03:30"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -140,9 +140,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-20T07:00:00.000Z",
-      "wind": "90° a 3 kt",
-      "q": "Q1009"
+      "obs": "2026-12-20T08:00:00.000Z",
+      "wind": "80° a 3 kt",
+      "q": "Q1008"
     },
     {
       "city": "Tumbes",
@@ -173,8 +173,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-20T07:00:00.000Z",
-      "wind": "180° a 6 kt",
+      "obs": "2026-12-20T08:00:00.000Z",
+      "wind": "170° a 5 kt",
       "q": "Q1008"
     }
   ],
@@ -3218,18 +3218,20 @@
       "gfs_24h": 0.0
     }
   },
-  "radar_gif_updated": "2026-12-20T07:36:15+00:00",
-  "radar_png_updated": "2026-12-20T07:40:52+00:00",
-  "radar_mp4_updated": "2026-12-20T07:36:15+00:00",
+  "radar_gif_updated": "2026-12-20T08:37:16+00:00",
+  "radar_png_updated": "2026-12-20T08:39:23+00:00",
+  "radar_mp4_updated": "2026-12-20T08:37:16+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_latest": "ok",
+    "udep_rain": "ok (5 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
-    "metar": "sin dato nuevo: HTTP Error 504: Gateway Time-out",
+    "metar": "ok",
     "senamhi": "ok (60 estaciones, 18 dic 2026; historial 27 días)",
-    "radar_gif": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_mp4": "codificado (46 cuadros, 1133 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
