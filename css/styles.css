@@ -348,3 +348,15 @@ details.meta-details table{margin-top:8px}
 .canal-details>summary h2{margin:0;padding-right:30px}
 .canal-details>summary::after{content:"▸";position:absolute;right:4px;top:8px;font-size:1.15rem;line-height:1;color:var(--navy)}
 .canal-details[open]>summary::after{content:"▾"}
+
+/* Mapa oculto de estaciones SENAMHI + UDEP, al final de Ríos (20 dic 2026) */
+.smap-canvas{height:420px}
+@media(min-width:760px){.smap-canvas{height:540px}}
+#stationMapDept{border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff;color:var(--navy);font-size:.82rem;font-weight:600}
+.smap-pin-wrap{background:transparent!important;border:none!important}
+.smap-pin{width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1}
+.smap-pin.smap-udep{border-radius:8px}
+.smap-pin.smap-miss{outline:3px solid #C6532B;outline-offset:1px}
+.smap-pin.smap-river{clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0;padding-top:9px}
+.smap-lg-dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #999}
+.smap-lg-udep{border-radius:3px}
