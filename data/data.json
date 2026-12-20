@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-20 04:40",
-  "updated": "20 dic 2026, 04:40 en Perú",
+  "generated_at_peru": "2026-12-20 05:10",
+  "updated": "20 dic 2026, 05:10 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -14,7 +14,7 @@
       "d30": 488.4,
       "d7": 106.8,
       "h24": 30.6,
-      "h6": 4.2,
+      "h6": 1.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -28,10 +28,10 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 22.4,
-      "d7": 22.4,
-      "h24": 19.0,
-      "h6": 17.8,
+      "d30": 23.4,
+      "d7": 23.4,
+      "h24": 20.0,
+      "h6": 18.0,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.85,
-      "hum": 97.13,
-      "dew": 24.4,
+      "t": 24.74,
+      "hum": 96.3,
+      "dew": 24.15,
       "wind": 0.0,
       "rain": null,
-      "time": "04:10"
+      "time": "04:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.54,
+      "t": 23.57,
       "hum": 98.9,
-      "dew": 23.39,
+      "dew": 23.42,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.65,
-      "hum": 96.5,
-      "dew": 26.08,
+      "t": 26.67,
+      "hum": 96.1,
+      "dew": 26.03,
       "wind": null,
       "rain": null,
-      "time": "04:30"
+      "time": "05:00"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 23.88,
-      "hum": 97.3,
-      "dew": 23.46,
+      "t": 23.91,
+      "hum": 97.5,
+      "dew": 23.52,
       "wind": 2.4,
-      "rain": 1.0,
-      "time": "04:30"
+      "rain": 1.6,
+      "time": "04:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.31,
-      "hum": 91.61,
-      "dew": 24.87,
-      "wind": 16.83,
+      "t": 26.14,
+      "hum": 91.07,
+      "dew": 24.6,
+      "wind": 19.24,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
       "t": 16.94,
-      "hum": 95.51,
-      "dew": 16.23,
+      "hum": 95.88,
+      "dew": 16.3,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -140,9 +140,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 25,
       "dew": 24,
-      "obs": "2026-12-20T09:00:00.000Z",
-      "wind": "100° a 3 kt",
-      "q": "Q1008"
+      "obs": "2026-12-20T10:00:00.000Z",
+      "wind": "70° a 3 kt",
+      "q": "Q1009"
     },
     {
       "city": "Tumbes",
@@ -173,7 +173,7 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-20T09:00:00.000Z",
+      "obs": "2026-12-20T10:00:00.000Z",
       "wind": "VRB° a 2 kt",
       "q": "Q1008"
     }
@@ -3218,9 +3218,9 @@
       "gfs_24h": 0.0
     }
   },
-  "radar_gif_updated": "2026-12-20T09:38:18+00:00",
-  "radar_png_updated": "2026-12-20T09:39:23+00:00",
-  "radar_mp4_updated": "2026-12-20T09:38:18+00:00",
+  "radar_gif_updated": "2026-12-20T10:08:48+00:00",
+  "radar_png_updated": "2026-12-20T10:09:24+00:00",
+  "radar_mp4_updated": "2026-12-20T10:08:48+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3231,7 +3231,7 @@
     "senamhi": "ok (60 estaciones, 18 dic 2026; historial 27 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 975 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 865 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
