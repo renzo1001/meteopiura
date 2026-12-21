@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-21 04:40",
-  "updated": "21 dic 2026, 04:40 en Perú",
+  "generated_at_peru": "2026-12-21 05:10",
+  "updated": "21 dic 2026, 05:10 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -30,7 +30,7 @@
     "morropon": {
       "d30": 24.4,
       "d7": 24.4,
-      "h24": 1.8,
+      "h24": 0.6,
       "h6": 0.0,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
@@ -46,7 +46,7 @@
     "huancabamba": {
       "d30": 105.6,
       "d7": 7.0,
-      "h24": 6.6,
+      "h24": 6.4,
       "h6": 1.6,
       "loc": "Huancabamba, Huancabamba",
       "name": "Huancabamba"
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.48,
-      "hum": 92.68,
-      "dew": 25.23,
-      "wind": 3.61,
+      "t": 26.29,
+      "hum": 93.6,
+      "dew": 25.21,
+      "wind": 2.4,
       "rain": null,
-      "time": "04:10"
+      "time": "04:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.58,
-      "hum": 96.4,
-      "dew": 24.0,
+      "t": 24.68,
+      "hum": 96.6,
+      "dew": 24.13,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.63,
-      "hum": 91.1,
-      "dew": 26.08,
+      "t": 27.58,
+      "hum": 92.2,
+      "dew": 26.23,
       "wind": null,
       "rain": null,
-      "time": "04:10"
+      "time": "04:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.87,
-      "hum": 91.2,
-      "dew": 24.35,
+      "t": 25.7,
+      "hum": 91.7,
+      "dew": 24.27,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.6,
-      "hum": 89.16,
-      "dew": 25.68,
-      "wind": 20.44,
+      "t": 27.34,
+      "hum": 89.96,
+      "dew": 25.58,
+      "wind": 18.03,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 16.06,
-      "hum": 95.73,
-      "dew": 15.4,
+      "t": 16.01,
+      "hum": 95.71,
+      "dew": 15.35,
       "wind": 1.2,
       "rain": 0.0,
-      "time": "04:30"
+      "time": "05:00"
     }
   },
   "metar": [
@@ -130,7 +130,7 @@
       "label": "Nublado · Sin lluvia",
       "t": 26,
       "dew": 19,
-      "obs": "2026-12-21T09:00:00.000Z",
+      "obs": "2026-12-21T10:00:00.000Z",
       "wind": "140° a 3 kt",
       "q": "Q1007"
     },
@@ -163,8 +163,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 24,
-      "obs": "2026-12-21T09:00:00.000Z",
-      "wind": "160° a 7 kt",
+      "obs": "2026-12-21T10:00:00.000Z",
+      "wind": "160° a 6 kt",
       "q": "Q1007"
     }
   ],
@@ -3331,9 +3331,7 @@
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (56 estaciones, 19 dic 2026; historial 28 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 78 KB) y publicado en rama media",
+    "radar_gif": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
