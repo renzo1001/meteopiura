@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-21 13:40",
-  "updated": "21 dic 2026, 13:40 en Perú",
+  "generated_at_peru": "2026-12-21 14:10",
+  "updated": "21 dic 2026, 14:10 en Perú",
   "rain": {
     "piura": {
       "d30": 456.4,
@@ -64,62 +64,62 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 33.17,
-      "hum": 67.74,
-      "dew": 26.43,
+      "t": 34.03,
+      "hum": 65.34,
+      "dew": 26.63,
       "wind": 7.21,
       "rain": 0.0,
-      "time": "12:40"
+      "time": "13:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 33.21,
-      "hum": 68.7,
-      "dew": 26.71,
-      "wind": 0.0,
+      "t": 33.47,
+      "hum": 67.1,
+      "dew": 26.55,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "13:00"
+      "time": "14:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 33.81,
-      "hum": 65.8,
-      "dew": 26.54,
+      "t": 33.11,
+      "hum": 71.1,
+      "dew": 27.19,
       "wind": null,
       "rain": null,
-      "time": "12:40"
+      "time": "13:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 32.69,
-      "hum": 71.5,
-      "dew": 26.89,
+      "t": 33.31,
+      "hum": 69.0,
+      "dew": 26.88,
       "wind": 6.01,
       "rain": 0.0,
-      "time": "12:40"
+      "time": "14:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 31.18,
-      "hum": 73.13,
-      "dew": 25.82,
-      "wind": 30.06,
+      "t": 30.62,
+      "hum": 76.42,
+      "dew": 26.03,
+      "wind": 27.65,
       "rain": 0.0,
-      "time": "13:00"
+      "time": "14:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 20.63,
-      "hum": 70.5,
-      "dew": 15.09,
-      "wind": 3.61,
+      "t": 21.03,
+      "hum": 74.46,
+      "dew": 16.34,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "13:00"
+      "time": "14:00"
     }
   },
   "metar": [
@@ -130,9 +130,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 33,
       "dew": 25,
-      "obs": "2026-12-21T18:00:00.000Z",
-      "wind": "180° a 9 kt",
-      "q": "Q1007"
+      "obs": "2026-12-21T19:00:00.000Z",
+      "wind": "190° a 11 kt",
+      "q": "Q1006"
     },
     {
       "city": "Tumbes",
@@ -141,9 +141,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 31,
       "dew": 26,
-      "obs": "2026-12-21T18:00:00.000Z",
-      "wind": "320° a 7 kt",
-      "q": "Q1007"
+      "obs": "2026-12-21T19:00:00.000Z",
+      "wind": "300° a 4 kt",
+      "q": "Q1006"
     },
     {
       "city": "Talara",
@@ -152,20 +152,20 @@
       "label": "Nublado · Sin lluvia",
       "t": 32,
       "dew": 24,
-      "obs": "2026-12-21T18:00:00.000Z",
-      "wind": "180° a 13 kt",
-      "q": "Q1007"
+      "obs": "2026-12-21T19:00:00.000Z",
+      "wind": "200° a 11 kt",
+      "q": "Q1006"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 31,
+      "t": 32,
       "dew": 24,
-      "obs": "2026-12-21T18:00:00.000Z",
-      "wind": "200° a 13 kt",
-      "q": "Q1007"
+      "obs": "2026-12-21T19:00:00.000Z",
+      "wind": "190° a 13 kt",
+      "q": "Q1006"
     }
   ],
   "senamhi": {
@@ -2990,13 +2990,13 @@
       "gfs_24h": 4.4
     }
   },
-  "radar_gif_updated": "2026-12-21T18:26:24+00:00",
-  "radar_png_updated": "2026-12-21T18:39:48+00:00",
-  "radar_mp4_updated": "2026-12-21T18:26:24+00:00",
+  "radar_gif_updated": "2026-12-21T19:12:09+00:00",
+  "radar_png_updated": "2026-12-21T19:11:18+00:00",
+  "radar_mp4_updated": "2026-12-21T19:12:09+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_latest": "ok",
+    "udep_rain": "ok (2 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
