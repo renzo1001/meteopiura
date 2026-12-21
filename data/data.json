@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-20 20:03",
-  "updated": "20 dic 2026, 20:03 en Perú",
+  "generated_at_peru": "2026-12-20 20:11",
+  "updated": "20 dic 2026, 20:11 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -74,22 +74,22 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 27.21,
-      "hum": 87.5,
-      "dew": 24.98,
-      "wind": 2.4,
+      "t": 26.79,
+      "hum": 90.0,
+      "dew": 25.05,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "19:30"
+      "time": "20:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.51,
-      "hum": 85.2,
-      "dew": 26.8,
+      "t": 29.46,
+      "hum": 85.5,
+      "dew": 26.81,
       "wind": null,
       "rain": null,
-      "time": "19:30"
+      "time": "20:00"
     },
     "morropon": {
       "name": "Morropón",
@@ -114,12 +114,12 @@
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 18.63,
-      "hum": 79.36,
-      "dew": 15.01,
+      "t": 19.25,
+      "hum": 71.99,
+      "dew": 14.1,
       "wind": 3.61,
       "rain": 0.0,
-      "time": "19:30"
+      "time": "20:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -147,12 +147,12 @@
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "🌧️",
-      "label": "Lluvia · -RA",
-      "t": 28,
+      "emoji": "🌦️",
+      "label": "Garúa · +DZ",
+      "t": 27,
       "dew": 26,
-      "obs": "2026-12-21T01:00:00.000Z",
-      "wind": "180° a 4 kt",
+      "obs": "2026-12-21T01:04:00.000Z",
+      "wind": "180° a 3 kt",
       "q": "Q1007"
     },
     {
@@ -3325,9 +3325,9 @@
       "gfs_24h": 0.0
     }
   },
-  "radar_gif_updated": "2026-12-21T00:53:43+00:00",
-  "radar_png_updated": "2026-12-21T01:03:42+00:00",
-  "radar_mp4_updated": "2026-12-21T00:53:43+00:00",
+  "radar_gif_updated": "2026-12-21T01:08:59+00:00",
+  "radar_png_updated": "2026-12-21T01:11:06+00:00",
+  "radar_mp4_updated": "2026-12-21T01:08:59+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3338,7 +3338,7 @@
     "senamhi": "ok (56 estaciones, 19 dic 2026; historial 28 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 780 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 761 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
