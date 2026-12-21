@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-21 03:40",
-  "updated": "21 dic 2026, 03:40 en Perú",
+  "generated_at_peru": "2026-12-21 04:10",
+  "updated": "21 dic 2026, 04:10 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -30,7 +30,7 @@
     "morropon": {
       "d30": 24.4,
       "d7": 24.4,
-      "h24": 2.6,
+      "h24": 2.4,
       "h6": 0.0,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
@@ -138,10 +138,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
-      "dew": 25,
-      "obs": "2026-12-21T08:00:00.000Z",
-      "wind": "160° a 6 kt",
+      "t": 26,
+      "dew": 19,
+      "obs": "2026-12-21T09:00:00.000Z",
+      "wind": "140° a 3 kt",
       "q": "Q1007"
     },
     {
@@ -171,10 +171,10 @@
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
+      "t": 27,
       "dew": 24,
-      "obs": "2026-12-21T08:00:00.000Z",
-      "wind": "170° a 11 kt",
+      "obs": "2026-12-21T09:00:00.000Z",
+      "wind": "160° a 7 kt",
       "q": "Q1007"
     }
   ],
@@ -3330,20 +3330,20 @@
       "gfs_24h": 4.4
     }
   },
-  "radar_gif_updated": "2026-12-21T08:31:28+00:00",
-  "radar_png_updated": "2026-12-21T08:39:41+00:00",
-  "radar_mp4_updated": "2026-12-21T08:31:28+00:00",
+  "radar_gif_updated": "2026-12-21T09:01:59+00:00",
+  "radar_png_updated": "2026-12-21T09:09:42+00:00",
+  "radar_mp4_updated": "2026-12-21T09:01:59+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
+    "udep_rain": "ok (3 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (56 estaciones, 19 dic 2026; historial 28 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 82 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 79 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
