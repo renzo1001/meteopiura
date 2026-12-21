@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-21 08:40",
-  "updated": "21 dic 2026, 08:40 en Perú",
+  "generated_at_peru": "2026-12-21 09:10",
+  "updated": "21 dic 2026, 09:10 en Perú",
   "rain": {
     "piura": {
       "d30": 456.4,
@@ -126,12 +126,12 @@
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 28,
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 29,
       "dew": 25,
-      "obs": "2026-12-21T13:00:00.000Z",
-      "wind": "160° a 9 kt",
+      "obs": "2026-12-21T14:00:00.000Z",
+      "wind": "150° a 11 kt",
       "q": "Q1009"
     },
     {
@@ -139,20 +139,20 @@
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
-      "dew": 27,
-      "obs": "2026-12-21T13:00:00.000Z",
+      "t": 30,
+      "dew": 25,
+      "obs": "2026-12-21T14:00:00.000Z",
       "wind": "0° a 0 kt",
       "q": "Q1008"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 28,
-      "dew": 25,
-      "obs": "2026-12-21T13:00:00.000Z",
+      "emoji": "☀️",
+      "label": "Soleado · Sin lluvia",
+      "t": 29,
+      "dew": 24,
+      "obs": "2026-12-21T14:00:00.000Z",
       "wind": "140° a 13 kt",
       "q": "Q1009"
     },
@@ -163,8 +163,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 24,
-      "obs": "2026-12-21T13:00:00.000Z",
-      "wind": "160° a 11 kt",
+      "obs": "2026-12-21T14:00:00.000Z",
+      "wind": "180° a 13 kt",
       "q": "Q1009"
     }
   ],
@@ -2995,13 +2995,13 @@
   "radar_mp4_updated": "2026-12-21T13:06:04+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (3 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error timed out>",
+    "udep_rain": "sin dato nuevo",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (31 estaciones, 20 dic 2026; historial 29 días)",
-    "radar_gif": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
+    "radar_gif": "sin dato nuevo: <urlopen error timed out>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
