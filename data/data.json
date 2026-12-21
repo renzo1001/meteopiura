@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-21 01:40",
-  "updated": "21 dic 2026, 01:40 en Perú",
+  "generated_at_peru": "2026-12-21 02:06",
+  "updated": "21 dic 2026, 02:06 en Perú",
   "rain": {
     "piura": {
       "d30": 425.6,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.38,
-      "hum": 89.45,
-      "dew": 25.52,
-      "wind": 2.4,
+      "t": 27.08,
+      "hum": 90.82,
+      "dew": 25.48,
+      "wind": 3.61,
       "rain": null,
-      "time": "01:10"
+      "time": "01:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -104,22 +104,22 @@
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.37,
-      "hum": 86.53,
-      "dew": 25.94,
-      "wind": 14.43,
+      "t": 28.2,
+      "hum": 87.02,
+      "dew": 25.86,
+      "wind": 18.03,
       "rain": 0.0,
-      "time": "01:30"
+      "time": "02:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 15.93,
-      "hum": 95.47,
-      "dew": 15.22,
-      "wind": 1.2,
+      "t": 16.08,
+      "hum": 95.09,
+      "dew": 15.31,
+      "wind": 0.0,
       "rain": 0.2,
-      "time": "01:30"
+      "time": "02:00"
     },
     "bayovar": {
       "name": "Bayóvar",
@@ -140,8 +140,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "obs": "2026-12-21T06:00:00.000Z",
-      "wind": "160° a 5 kt",
+      "obs": "2026-12-21T07:00:00.000Z",
+      "wind": "170° a 8 kt",
       "q": "Q1009"
     },
     {
@@ -171,11 +171,11 @@
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "t": 28,
       "dew": 25,
-      "obs": "2026-12-21T06:00:00.000Z",
-      "wind": "170° a 10 kt",
-      "q": "Q1008"
+      "obs": "2026-12-21T07:00:00.000Z",
+      "wind": "180° a 12 kt",
+      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -3330,20 +3330,20 @@
       "gfs_24h": 4.4
     }
   },
-  "radar_gif_updated": "2026-12-21T06:29:27+00:00",
-  "radar_png_updated": "2026-12-21T06:39:40+00:00",
-  "radar_mp4_updated": "2026-12-21T06:29:27+00:00",
+  "radar_gif_updated": "2026-12-21T06:59:57+00:00",
+  "radar_png_updated": "2026-12-21T07:06:40+00:00",
+  "radar_mp4_updated": "2026-12-21T06:59:57+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_rain": "ok (3 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (56 estaciones, 19 dic 2026; historial 28 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 124 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 100 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
