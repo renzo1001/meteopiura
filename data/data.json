@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-21 13:10",
-  "updated": "21 dic 2026, 13:10 en Perú",
+  "generated_at_peru": "2026-12-21 13:40",
+  "updated": "21 dic 2026, 13:40 en Perú",
   "rain": {
     "piura": {
       "d30": 456.4,
@@ -139,10 +139,10 @@
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 33,
-      "dew": 25,
-      "obs": "2026-12-21T17:00:00.000Z",
-      "wind": "110° a 4 kt",
+      "t": 31,
+      "dew": 26,
+      "obs": "2026-12-21T18:00:00.000Z",
+      "wind": "320° a 7 kt",
       "q": "Q1007"
     },
     {
@@ -150,11 +150,11 @@
       "code": "SPYL",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 31,
+      "t": 32,
       "dew": 24,
-      "obs": "2026-12-21T17:00:00.000Z",
-      "wind": "180° a 12 kt",
-      "q": "Q1008"
+      "obs": "2026-12-21T18:00:00.000Z",
+      "wind": "180° a 13 kt",
+      "q": "Q1007"
     },
     {
       "city": "Chiclayo",
@@ -2990,13 +2990,13 @@
       "gfs_24h": 4.4
     }
   },
-  "radar_gif_updated": "2026-12-21T18:11:09+00:00",
-  "radar_png_updated": "2026-12-21T18:09:47+00:00",
-  "radar_mp4_updated": "2026-12-21T18:11:09+00:00",
+  "radar_gif_updated": "2026-12-21T18:26:24+00:00",
+  "radar_png_updated": "2026-12-21T18:39:48+00:00",
+  "radar_mp4_updated": "2026-12-21T18:26:24+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
+    "udep_rain": "ok (4 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
