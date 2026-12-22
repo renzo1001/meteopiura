@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-22 12:40",
-  "updated": "22 dic 2026, 12:40 en Perú",
+  "generated_at_peru": "2026-12-22 13:00",
+  "updated": "22 dic 2026, 13:00 en Perú",
   "rain": {
     "piura": {
       "d30": 456.4,
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 33.13,
-      "hum": 69.15,
-      "dew": 26.74,
+      "t": 34.67,
+      "hum": 65.38,
+      "dew": 27.25,
       "wind": 1.2,
       "rain": null,
-      "time": "12:10"
+      "time": "12:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,22 +84,22 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 30.47,
+      "t": 30.82,
       "hum": 83.6,
-      "dew": 27.41,
+      "dew": 27.76,
       "wind": null,
       "rain": null,
-      "time": "12:10"
+      "time": "12:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.47,
-      "hum": 78.4,
-      "dew": 26.32,
-      "wind": 4.81,
+      "t": 30.95,
+      "hum": 75.2,
+      "dew": 26.07,
+      "wind": 6.01,
       "rain": 0.0,
-      "time": "12:10"
+      "time": "12:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -3353,9 +3353,9 @@
       "gfs_24h": 23.1
     }
   },
-  "radar_gif_updated": "2026-12-22T17:34:23+00:00",
-  "radar_png_updated": "2026-12-22T17:40:05+00:00",
-  "radar_mp4_updated": "2026-12-22T17:34:23+00:00",
+  "radar_gif_updated": "2026-12-22T17:49:38+00:00",
+  "radar_png_updated": "2026-12-22T17:59:35+00:00",
+  "radar_mp4_updated": "2026-12-22T17:49:38+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3366,7 +3366,7 @@
     "senamhi": "ok (53 estaciones, 21 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 107 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 110 KB) y publicado en rama media",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
