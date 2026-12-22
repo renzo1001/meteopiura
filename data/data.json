@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-22 08:40",
-  "updated": "22 dic 2026, 08:40 en Perú",
+  "generated_at_peru": "2026-12-22 09:10",
+  "updated": "22 dic 2026, 09:10 en Perú",
   "rain": {
     "piura": {
       "d30": 456.4,
@@ -128,10 +128,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "t": 29,
       "dew": 26,
-      "obs": "2026-12-22T13:00:00.000Z",
-      "wind": "240° a 3 kt",
+      "obs": "2026-12-22T14:00:00.000Z",
+      "wind": "VRB° a 1 kt",
       "q": "Q1010"
     },
     {
@@ -141,8 +141,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 27,
-      "obs": "2026-12-22T13:00:00.000Z",
-      "wind": "70° a 7 kt",
+      "obs": "2026-12-22T14:00:00.000Z",
+      "wind": "40° a 6 kt",
       "q": "Q1009"
     },
     {
@@ -150,21 +150,21 @@
       "code": "SPYL",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 29,
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-22T13:00:00.000Z",
-      "wind": "140° a 9 kt",
-      "q": "Q1009"
+      "obs": "2026-12-22T14:00:00.000Z",
+      "wind": "140° a 8 kt",
+      "q": "Q1010"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
-      "dew": 25,
-      "obs": "2026-12-22T13:00:00.000Z",
-      "wind": "190° a 6 kt",
+      "t": 30,
+      "dew": 24,
+      "obs": "2026-12-22T14:00:00.000Z",
+      "wind": "190° a 5 kt",
       "q": "Q1008"
     }
   ],
@@ -3162,15 +3162,13 @@
   "radar_mp4_updated": "2026-12-22T13:30:19+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (4 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error timed out>",
+    "udep_rain": "sin dato nuevo",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (37 estaciones, 21 dic 2026; historial 30 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 159 KB) y publicado en rama media",
+    "radar_gif": "sin dato nuevo: <urlopen error timed out>",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
