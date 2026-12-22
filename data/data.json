@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-21 19:40",
-  "updated": "21 dic 2026, 19:40 en Perú",
+  "generated_at_peru": "2026-12-21 20:10",
+  "updated": "21 dic 2026, 20:10 en Perú",
   "rain": {
     "piura": {
       "d30": 456.4,
@@ -64,75 +64,75 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 30.02,
-      "hum": 77.03,
-      "dew": 25.58,
-      "wind": 6.01,
+      "t": 29.61,
+      "hum": 78.48,
+      "dew": 25.5,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "19:10"
+      "time": "19:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 27.65,
-      "hum": 83.1,
-      "dew": 24.55,
+      "t": 27.19,
+      "hum": 84.5,
+      "dew": 24.38,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "19:30"
+      "time": "20:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.89,
-      "hum": 81.5,
-      "dew": 26.41,
+      "t": 29.69,
+      "hum": 82.8,
+      "dew": 26.48,
       "wind": null,
       "rain": null,
-      "time": "19:10"
+      "time": "19:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.17,
-      "hum": 79.1,
-      "dew": 26.17,
-      "wind": 6.01,
+      "t": 29.61,
+      "hum": 79.0,
+      "dew": 25.61,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "19:20"
+      "time": "19:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.16,
-      "hum": 82.72,
-      "dew": 25.95,
-      "wind": 21.64,
+      "t": 29.1,
+      "hum": 83.93,
+      "dew": 26.13,
+      "wind": 20.44,
       "rain": 0.0,
-      "time": "19:30"
+      "time": "20:00"
     },
     "huancabamba": {
       "name": "Huancabamba",
       "loc": "Huancabamba, Huancabamba",
-      "t": 17.3,
-      "hum": 83.95,
-      "dew": 14.58,
-      "wind": 0.0,
+      "t": 16.87,
+      "hum": 86.52,
+      "dew": 14.63,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "19:30"
+      "time": "20:00"
     }
   },
   "metar": [
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 31,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 30,
       "dew": 24,
-      "obs": "2026-12-22T00:00:00.000Z",
-      "wind": "180° a 11 kt",
-      "q": "Q1006"
+      "obs": "2026-12-22T01:00:00.000Z",
+      "wind": "190° a 8 kt",
+      "q": "Q1007"
     },
     {
       "city": "Tumbes",
@@ -140,9 +140,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 28,
-      "dew": 26,
-      "obs": "2026-12-22T00:00:00.000Z",
-      "wind": "0° a 0 kt",
+      "dew": 27,
+      "obs": "2026-12-22T01:00:00.000Z",
+      "wind": "290° a 3 kt",
       "q": "Q1006"
     },
     {
@@ -152,20 +152,20 @@
       "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 25,
-      "obs": "2026-12-22T00:00:00.000Z",
-      "wind": "200° a 9 kt",
+      "obs": "2026-12-22T01:00:00.000Z",
+      "wind": "200° a 8 kt",
       "q": "Q1007"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 28,
       "dew": 24,
-      "obs": "2026-12-22T00:00:00.000Z",
-      "wind": "190° a 11 kt",
-      "q": "Q1006"
+      "obs": "2026-12-22T01:00:00.000Z",
+      "wind": "180° a 8 kt",
+      "q": "Q1007"
     }
   ],
   "senamhi": {
@@ -2990,9 +2990,9 @@
       "gfs_24h": 4.4
     }
   },
-  "radar_gif_updated": "2026-12-22T00:32:28+00:00",
-  "radar_png_updated": "2026-12-22T00:39:52+00:00",
-  "radar_mp4_updated": "2026-12-22T00:32:28+00:00",
+  "radar_gif_updated": "2026-12-22T01:02:58+00:00",
+  "radar_png_updated": "2026-12-22T01:09:53+00:00",
+  "radar_mp4_updated": "2026-12-22T01:02:58+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3003,7 +3003,7 @@
     "senamhi": "ok (31 estaciones, 20 dic 2026; historial 29 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 129 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 125 KB) y publicado en rama media",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
