@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-23 10:40",
-  "updated": "23 dic 2026, 10:40 en Perú",
+  "generated_at_peru": "2026-12-23 11:10",
+  "updated": "23 dic 2026, 11:10 en Perú",
   "rain": {
     "piura": {
       "d30": 555.0,
@@ -128,44 +128,44 @@
       "code": "SPUR",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 27,
-      "dew": 25,
-      "obs": "2026-12-23T14:00:00.000Z",
-      "wind": "340° a 4 kt",
-      "q": "Q1010"
+      "t": 30,
+      "dew": 26,
+      "obs": "2026-12-23T16:00:00.000Z",
+      "wind": "VRB° a 2 kt",
+      "q": "Q1009"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
-      "emoji": "☀️",
-      "label": "Soleado · Sin lluvia",
-      "t": 28,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-23T14:00:00.000Z",
-      "wind": "0° a 0 kt",
+      "obs": "2026-12-23T16:00:00.000Z",
+      "wind": "360° a 3 kt",
       "q": "Q1009"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 28,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-23T14:00:00.000Z",
-      "wind": "20° a 5 kt",
+      "obs": "2026-12-23T16:00:00.000Z",
+      "wind": "310° a 7 kt",
       "q": "Q1009"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 29,
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-23T14:00:00.000Z",
-      "wind": "170° a 4 kt",
-      "q": "Q1009"
+      "obs": "2026-12-23T16:00:00.000Z",
+      "wind": "170° a 5 kt",
+      "q": "Q1008"
     }
   ],
   "senamhi": {
@@ -3081,15 +3081,13 @@
   "radar_mp4_updated": "2026-12-23T15:30:20+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (5 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error timed out>",
+    "udep_rain": "sin dato nuevo",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (45 estaciones, 22 dic 2026; historial 30 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 78 KB) y publicado en rama media",
+    "radar_gif": "sin dato nuevo: <urlopen error timed out>",
     "senamhi_now": "ok (4 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
