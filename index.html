@@ -54,7 +54,7 @@
       <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia diaria acumulada.</p>
       <p class="small">1 mm de lluvia = 1 litro de agua por cada metro cuadrado.</p>
       <p class="small"><b>Lluvia ahora (en vivo):</b> intensidad en este momento, en milímetros por hora (mm/h). No es lo que ha llovido hoy: es lo fuerte que llueve ahora mismo, medido por la estación automática más cercana a cada lugar.</p>
-      <p class="small"><b>Lluvia acumulada:</b> las tarjetas UDEP muestran ventanas móviles hasta ahora (últimas 6 h, 24 h, 7 d y 30 d); las del SENAMHI muestran el total del día publicado, de 07:00 a 07:00, con sus acumulados de 7 y 30 días.</p>
+      <p class="small"><b>Lluvia acumulada:</b> las tarjetas UDEP muestran ventanas móviles hasta ahora (últimas 6 h, 24 h, 7 d y 30 d); las del SENAMHI muestran el total del día publicado, de 07:00 a 07:00, con sus acumulados de 7 y 30 días. Excepción: Piura (SENAMHI) no publica total diario, así que su tarjeta suma sus 24 lecturas horarias y lo dice en la propia tarjeta.</p>
       <p class="small"><b>Escala orientativa del total diario</b> (propia de MeteoPiura para facilitar la lectura; no sustituye las categorías oficiales del SENAMHI): 0 mm sin lluvia · 0,1–5 mm muy leve · 5–15 mm leve · 15–30 mm moderada · 30–60 mm fuerte · más de 60 mm intensa.</p>
     </details>
     <h3>🌧️ Lluvia ahora (en vivo)</h3>
@@ -898,6 +898,38 @@ function renderNow(){
         : "Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra el valor si está a menos de 10 km.";
   }
 }
+/* Suma horaria Piura SENAMHI (23 dic 2026, aprobado por Renzo): la
+   estación automática Piura no publica total diario 07:00-07:00, así
+   que su tarjeta suma las lecturas horarias mm/h del registro propio
+   (data/intensity.json) de la ventana 08:00 del día publicado a
+   07:00 del día siguiente. Solo si están las 24 lecturas (7 días:
+   168; 30 días: 720); si falta alguna, no se suma un total parcial. */
+function piuraSumaHoraria(){
+  const sen = DATA.senamhi || {};
+  let iso = sen.date_iso || "";
+  if(!iso){
+    const m = String(sen.date||"").match(/^(\d{1,2})\s+(\w{3})\s+(\d{4})$/);
+    if(m) iso = `${m[3]}-${String(MESES_CORTOS.indexOf(m[2])+1).padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  }
+  const lecturas = (INTENSITY && INTENSITY.stations) ? INTENSITY.stations["Piura"] : null;
+  if(!iso || !lecturas || !lecturas.length) return null;
+  const byTs = {};
+  lecturas.forEach(r=>{ if(r && r[0] && r[1]!==null && r[1]!==undefined) byTs[r[0]] = Number(r[1]); });
+  const fmtTs = d => d.toISOString().slice(0,10) + " " + d.toISOString().slice(11,16);
+  const ventana = dias => {
+    const [y,mo,da] = iso.split("-").map(Number);
+    const fin = Date.UTC(y, mo-1, da+1, 7, 0);
+    let suma = 0, n = 0;
+    for(let i = dias*24 - 1; i >= 0; i--){
+      const v = byTs[fmtTs(new Date(fin - i*3600000))];
+      if(v === undefined) return {total:null, n:dias*24 - i - 1 + 0, esperadas:dias*24, faltan:true};
+      suma += v; n++;
+    }
+    return {total:Math.round(suma*10)/10, n, esperadas:dias*24, faltan:false};
+  };
+  const dia = ventana(1), sem = ventana(7), mes = ventana(30);
+  return {mm:dia.total, d7:sem.total, d30:mes.total, dia, sem, mes};
+}
 function renderDaily(){
   /* Bloque "Lluvia acumulada": tarjetas UDEP con sus 4 ventanas
      (6 h en grande, 24 h / 7 d / 30 d) y tarjetas SENAMHI solo con
@@ -936,10 +968,18 @@ function renderDaily(){
      reporta de forma intermitente: si un día no está en la
      publicación, su tarjeta también dice "sin reportar". */
   if(RAIN_DEPT==="Piura"){
-    [{name:"Piura", loc:"Castilla, Piura", nota:"Esta estación automática del SENAMHI no publica total diario 07:00–07:00; su lluvia horaria está en «Lluvia ahora»."},
+    const suma = piuraSumaHoraria();
+    const piuraPin = suma && suma.mm!==null
+      ? {name:"Piura", loc:"Castilla, Piura", mm:suma.mm, d7:suma.d7, d30:suma.d30,
+         small:`suma horaria del ${senDate}, de ${senPeriod}`,
+         nota:"Suma de las 24 lecturas horarias SENAMHI (mm/h) de esta estación automática, que no publica total diario oficial." + ((suma.d7===null && suma.d30===null) ? " Sin acumulado de 7 ni 30 días: faltan lecturas horarias en la ventana y no se suma un total parcial." : (suma.d30===null ? " Sin acumulado de 30 días: faltan lecturas horarias en la ventana y no se suma un total parcial." : ""))}
+      : {name:"Piura", loc:"Castilla, Piura", mm:null, d7:null, d30:null,
+         nota: suma ? `Faltan lecturas horarias SENAMHI de esta ventana, así que no se suma un total parcial. Esta estación automática no publica total diario oficial; su lluvia horaria está en «Lluvia ahora».`
+                    : "Esta estación automática del SENAMHI no publica total diario 07:00–07:00; su lluvia horaria está en «Lluvia ahora»."};
+    [piuraPin,
      {name:"Miraflores", loc:"Castilla, Piura", nota:"No reportó en la publicación diaria del SENAMHI de esta fecha."}]
     .filter(pin=>provOk(pin) && !senStations.some(s=>s.name===pin.name))
-    .forEach(pin=>senStations.push({name:pin.name, dept:"Piura", loc:pin.loc, mm:null, d7:null, d30:null, nota:pin.nota}));
+    .forEach(pin=>senStations.push(Object.assign({dept:"Piura"}, pin)));
   }
   senStations.forEach(s=>{
     const boxes = [];
@@ -955,7 +995,7 @@ function renderDaily(){
           : "");
     cards.push({name:s.name, pin:(RAIN_DEPT==="Piura" && s.name==="Piura") ? 0 : ((RAIN_DEPT==="Piura" && s.name==="Miraflores") ? 1 : 99), html:`
     <div class="card station${s.mm>0?" wet":""}" data-station="${s.name}" style="margin:0"><h3>${s.name}</h3><p class="loc">📍 ${s.loc || locText(s.name) || s.dept}</p>
-    <p><span class="big">${fmtSen(s.mm)}</span><br><span class="small">total del ${senDate}, de ${senPeriod}</span></p>
+    <p><span class="big">${fmtSen(s.mm)}</span><br><span class="small">${s.small || `total del ${senDate}, de ${senPeriod}`}</span></p>
     <div class="rainrow">${boxes.join("")}</div>${falta?`<p class="small">${falta}</p>`:""}</div>`});
   });
   cards.sort((a,b)=>((a.pin===undefined?99:a.pin)-(b.pin===undefined?99:b.pin)) || byName(a,b));
@@ -2941,7 +2981,7 @@ function fetchIntensity(){
     if(j && j.stations){
       INTENSITY = j;
       try{ localStorage.setItem("meteopiura_intensity_v1", JSON.stringify(j)); }catch(e){}
-      renderNow();
+      renderNow(); renderDaily();
     }
   }).catch(()=>{ clearTimeout(acITimer); });
 }
