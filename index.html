@@ -906,7 +906,9 @@ function renderDaily(){
      sin línea "Ahora" dentro. Si un acumulado no se puede calcular
      (faltan días en el historial), ese cuadro no aparece: no se
      muestra un "No hay datos" en su lugar. Un 0,0 medido es "no
-     llovió", no falta de dato. Orden por nombre de estación (A-Z). El filtro de provincia (RAIN_PROV)
+     llovió", no falta de dato. Orden: Piura y Miraflores (SENAMHI)
+     primero, a pedido de Renzo el 23 dic 2026, y el resto por nombre
+     de estación (A-Z). El filtro de provincia (RAIN_PROV)
      se aplica a todas: en `loc` ("distrito, provincia"), la
      provincia es la parte después de la coma. */
   const provOk = s => !RAIN_PROV || normProv(provOf(s.loc)) === RAIN_PROV;
@@ -925,18 +927,38 @@ function renderDaily(){
     </div>`}));
   const senDate = DATA.senamhi ? DATA.senamhi.date : "";
   const senPeriod = DATA.senamhi ? DATA.senamhi.period : "";
-  (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk).forEach(s=>{
+  const senStations = (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT).filter(provOk);
+  /* Piura y Miraflores van siempre primero en Piura (23 dic 2026).
+     La estación automática Piura del SENAMHI no publica total diario
+     07:00-07:00 en la API diaria (verificado 23 dic 2026: no aparece
+     en PREC ni en daily-series; solo da intensidad horaria), así que
+     su tarjeta dice "sin reportar" sin inventar un total. Miraflores
+     reporta de forma intermitente: si un día no está en la
+     publicación, su tarjeta también dice "sin reportar". */
+  if(RAIN_DEPT==="Piura"){
+    [{name:"Piura", loc:"Castilla, Piura", nota:"Esta estación automática del SENAMHI no publica total diario 07:00–07:00; su lluvia horaria está en «Lluvia ahora»."},
+     {name:"Miraflores", loc:"Castilla, Piura", nota:"No reportó en la publicación diaria del SENAMHI de esta fecha."}]
+    .filter(pin=>provOk(pin) && !senStations.some(s=>s.name===pin.name))
+    .forEach(pin=>senStations.push({name:pin.name, dept:"Piura", loc:pin.loc, mm:null, d7:null, d30:null, nota:pin.nota}));
+  }
+  senStations.forEach(s=>{
     const boxes = [];
     if(s.d7!==null && s.d7!==undefined) boxes.push(`<div><b>${fmtSen(s.d7)}</b><span>última semana (7 d)</span></div>`);
     if(s.d30!==null && s.d30!==undefined) boxes.push(`<div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>`);
     const ind = rainScale(s.mm);
     boxes.push(`<div class="rain-ind"><b>${ind[0]}</b><span>${ind[1]}</span></div>`);
-    cards.push({name:s.name, html:`
+    const falta = s.nota ? s.nota
+      : ((s.d7===null||s.d7===undefined) && (s.d30===null||s.d30===undefined))
+        ? "Sin acumulado de 7 ni 30 días: faltan días de esta estación en la publicación diaria del SENAMHI y no se suma un total parcial."
+        : ((s.d30===null||s.d30===undefined)
+          ? "Sin acumulado de 30 días: faltan días de esta estación en la publicación diaria del SENAMHI y no se suma un total parcial."
+          : "");
+    cards.push({name:s.name, pin:(RAIN_DEPT==="Piura" && s.name==="Piura") ? 0 : ((RAIN_DEPT==="Piura" && s.name==="Miraflores") ? 1 : 99), html:`
     <div class="card station${s.mm>0?" wet":""}" data-station="${s.name}" style="margin:0"><h3>${s.name}</h3><p class="loc">📍 ${s.loc || locText(s.name) || s.dept}</p>
     <p><span class="big">${fmtSen(s.mm)}</span><br><span class="small">total del ${senDate}, de ${senPeriod}</span></p>
-    <div class="rainrow">${boxes.join("")}</div>${(s.d30===null||s.d30===undefined)?`<p class="small">Mes en curso: el acumulado de 30 días aparece cuando se completen 30 días de historial.</p>`:""}</div>`});
+    <div class="rainrow">${boxes.join("")}</div>${falta?`<p class="small">${falta}</p>`:""}</div>`});
   });
-  cards.sort(byName);
+  cards.sort((a,b)=>((a.pin===undefined?99:a.pin)-(b.pin===undefined?99:b.pin)) || byName(a,b));
   const grid = document.getElementById("rainGrid");
   if(!cards.length){
     const anyInDept = (RAIN_DEPT==="Piura" && STATION_ORDER.some(k=>DATA.rain[k])) || (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).some(s=>s.dept===RAIN_DEPT);
@@ -954,7 +976,7 @@ function renderDaily(){
     grid.innerHTML = cards.map(c=>c.html).join("");
   }
   const src = document.getElementById("rainSourceSenamhi");
-  if(src && DATA.senamhi) src.textContent = (RAIN_DEPT==="Piura" ? "Fuentes: UDEP / ECRMM, api/latest y api/historical (lluvia) — Paita no tiene pluviómetro: se muestra “sin dato”, no un cero falso — y " : "Fuente SENAMHI: ") + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a revisión y validación." + (DATA.senamhi.api ? " Se muestran todas las estaciones que reportaron ese día; si una estación no aparece, es que no reportó." : " El SENAMHI publica cada día solo las estaciones con más lluvia: si una estación no aparece, no significa que no lloviera.");
+  if(src && DATA.senamhi) src.textContent = (RAIN_DEPT==="Piura" ? "Fuentes: UDEP / ECRMM, api/latest y api/historical (lluvia) — Paita no tiene pluviómetro: se muestra “sin dato”, no un cero falso — y " : "Fuente SENAMHI: ") + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a revisión y validación." + (DATA.senamhi.api ? (RAIN_DEPT==="Piura" ? " Se muestran Piura y Miraflores primero y todas las estaciones que reportaron ese día; si otra estación no aparece, es que no reportó." : " Se muestran todas las estaciones que reportaron ese día; si una estación no aparece, es que no reportó.") : " El SENAMHI publica cada día solo las estaciones con más lluvia: si una estación no aparece, no significa que no lloviera.");
   const dl2 = document.getElementById("rainDataSenamhi");
   if(dl2 && DATA.senamhi) dl2.textContent = "Datos SENAMHI: lluvia del " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
   updateRainMetaLine();
