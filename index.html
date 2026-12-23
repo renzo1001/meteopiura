@@ -901,34 +901,43 @@ function renderNow(){
 /* Suma horaria Piura SENAMHI (23 dic 2026, aprobado por Renzo): la
    estación automática Piura no publica total diario 07:00-07:00, así
    que su tarjeta suma las lecturas horarias mm/h del registro propio
-   (data/intensity.json) de la ventana 08:00 del día publicado a
-   07:00 del día siguiente. Solo si están las 24 lecturas (7 días:
-   168; 30 días: 720); si falta alguna, no se suma un total parcial. */
+   (data/intensity.json, actualizado cada 30 min por el control de la
+   VM) de la ventana 08:00 a 07:00 del día siguiente. Se usa la
+   ventana completa más reciente que tenga el registro, aunque la
+   publicación diaria del SENAMHI aún no avance: así la tarjeta se
+   actualiza cada día en cuanto cierra la ventana de las 07:00. Solo
+   con las 24 lecturas completas (7 días: 168; 30 días: 720); si
+   falta alguna, no se suma un total parcial. */
 function piuraSumaHoraria(){
-  const sen = DATA.senamhi || {};
-  let iso = sen.date_iso || "";
-  if(!iso){
-    const m = String(sen.date||"").match(/^(\d{1,2})\s+(\w{3})\s+(\d{4})$/);
-    if(m) iso = `${m[3]}-${String(MESES_CORTOS.indexOf(m[2])+1).padStart(2,"0")}-${m[1].padStart(2,"0")}`;
-  }
   const lecturas = (INTENSITY && INTENSITY.stations) ? INTENSITY.stations["Piura"] : null;
-  if(!iso || !lecturas || !lecturas.length) return null;
+  if(!lecturas || !lecturas.length) return null;
   const byTs = {};
-  lecturas.forEach(r=>{ if(r && r[0] && r[1]!==null && r[1]!==undefined) byTs[r[0]] = Number(r[1]); });
+  let maxTs = "";
+  lecturas.forEach(r=>{ if(r && r[0] && r[1]!==null && r[1]!==undefined){ byTs[r[0]] = Number(r[1]); if(r[0]>maxTs) maxTs = r[0]; } });
+  if(!maxTs) return null;
   const fmtTs = d => d.toISOString().slice(0,10) + " " + d.toISOString().slice(11,16);
-  const ventana = dias => {
-    const [y,mo,da] = iso.split("-").map(Number);
-    const fin = Date.UTC(y, mo-1, da+1, 7, 0);
-    let suma = 0, n = 0;
+  const [my,mm2,md,mh] = [Number(maxTs.slice(0,4)),Number(maxTs.slice(5,7)),Number(maxTs.slice(8,10)),Number(maxTs.slice(11,13))];
+  let fin = Date.UTC(my, mm2-1, md, 7, 0);
+  if(mh < 7) fin -= 86400000;
+  const ventana = (finMs, dias) => {
+    let suma = 0;
     for(let i = dias*24 - 1; i >= 0; i--){
-      const v = byTs[fmtTs(new Date(fin - i*3600000))];
-      if(v === undefined) return {total:null, n:dias*24 - i - 1 + 0, esperadas:dias*24, faltan:true};
-      suma += v; n++;
+      const v = byTs[fmtTs(new Date(finMs - i*3600000))];
+      if(v === undefined) return null;
+      suma += v;
     }
-    return {total:Math.round(suma*10)/10, n, esperadas:dias*24, faltan:false};
+    return Math.round(suma*10)/10;
   };
-  const dia = ventana(1), sem = ventana(7), mes = ventana(30);
-  return {mm:dia.total, d7:sem.total, d30:mes.total, dia, sem, mes};
+  for(let atras = 0; atras < 7; atras++){
+    const finMs = fin - atras*86400000;
+    const dia = ventana(finMs, 1);
+    if(dia !== null){
+      const ini = new Date(finMs - 86400000);
+      const fecha = `${ini.getUTCDate()} ${MESES_CORTOS[ini.getUTCMonth()]} ${ini.getUTCFullYear()}`;
+      return {mm:dia, d7:ventana(finMs,7), d30:ventana(finMs,30), fecha};
+    }
+  }
+  return {mm:null, d7:null, d30:null, fecha:null};
 }
 function renderDaily(){
   /* Bloque "Lluvia acumulada": tarjetas UDEP con sus 4 ventanas
@@ -971,6 +980,7 @@ function renderDaily(){
     const suma = piuraSumaHoraria();
     const piuraPin = suma && suma.mm!==null
       ? {name:"Piura", loc:"Castilla, Piura", mm:suma.mm, d7:suma.d7, d30:suma.d30,
+         small:`total del ${suma.fecha}, de ${senPeriod}`,
          nota:"Suma de las 24 lecturas horarias SENAMHI (mm/h) de esta estación automática, que no publica total diario oficial." + ((suma.d7===null && suma.d30===null) ? " Sin acumulado de 7 ni 30 días: faltan lecturas horarias en la ventana y no se suma un total parcial." : (suma.d30===null ? " Sin acumulado de 30 días: faltan lecturas horarias en la ventana y no se suma un total parcial." : ""))}
       : {name:"Piura", loc:"Castilla, Piura", mm:null, d7:null, d30:null,
          nota: suma ? `Faltan lecturas horarias SENAMHI de esta ventana, así que no se suma un total parcial. Esta estación automática no publica total diario oficial; su lluvia horaria está en «Lluvia ahora».`
