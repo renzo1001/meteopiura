@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-23 17:06",
-  "updated": "23 dic 2026, 17:06 en Perú",
+  "generated_at_peru": "2026-12-23 17:13",
+  "updated": "23 dic 2026, 17:13 en Perú",
   "rain": {
     "piura": {
       "d30": 554.6,
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 202.2,
       "d7": 14.4,
-      "h24": 11.0,
+      "h24": 10.8,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -94,12 +94,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.37,
-      "hum": 79.6,
-      "dew": 26.48,
+      "t": 30.34,
+      "hum": 80.0,
+      "dew": 26.54,
       "wind": 4.81,
-      "rain": 0.2,
-      "time": "16:40"
+      "rain": 0.0,
+      "time": "17:10"
     },
     "negritos": {
       "name": "Negritos",
@@ -129,43 +129,43 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 32,
-      "dew": 25,
-      "obs": "2026-12-23T19:00:00.000Z",
-      "wind": "220° a 7 kt",
-      "q": "Q1007"
+      "dew": 26,
+      "obs": "2026-12-23T22:00:00.000Z",
+      "wind": "230° a 12 kt",
+      "q": "Q1005"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 31,
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-23T19:00:00.000Z",
-      "wind": "330° a 7 kt",
-      "q": "Q1007"
+      "obs": "2026-12-23T22:00:00.000Z",
+      "wind": "300° a 4 kt",
+      "q": "Q1005"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 30,
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 28,
       "dew": 25,
-      "obs": "2026-12-23T19:00:00.000Z",
-      "wind": "300° a 6 kt",
-      "q": "Q1007"
+      "obs": "2026-12-23T22:00:00.000Z",
+      "wind": "220° a 3 kt",
+      "q": "Q1006"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 32,
+      "t": 30,
       "dew": 25,
-      "obs": "2026-12-23T19:00:00.000Z",
-      "wind": "200° a 10 kt",
-      "q": "Q1006"
+      "obs": "2026-12-23T22:00:00.000Z",
+      "wind": "200° a 13 kt",
+      "q": "Q1005"
     }
   ],
   "senamhi": {
@@ -3279,7 +3279,7 @@
     }
   },
   "radar_gif_updated": "2026-12-23T22:02:50+00:00",
-  "radar_png_updated": "2026-12-23T22:05:55+00:00",
+  "radar_png_updated": "2026-12-23T22:13:25+00:00",
   "radar_mp4_updated": "2026-12-23T22:02:50+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
@@ -3291,7 +3291,7 @@
     "senamhi": "ok (61 estaciones, 22 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 357 KB) y publicado en rama media",
+    "radar_fast_mp4": "sin cambios",
     "senamhi_now": "ok (6 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
