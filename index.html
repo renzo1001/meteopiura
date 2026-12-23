@@ -971,7 +971,6 @@ function renderDaily(){
     const suma = piuraSumaHoraria();
     const piuraPin = suma && suma.mm!==null
       ? {name:"Piura", loc:"Castilla, Piura", mm:suma.mm, d7:suma.d7, d30:suma.d30,
-         small:`suma horaria del ${senDate}, de ${senPeriod}`,
          nota:"Suma de las 24 lecturas horarias SENAMHI (mm/h) de esta estación automática, que no publica total diario oficial." + ((suma.d7===null && suma.d30===null) ? " Sin acumulado de 7 ni 30 días: faltan lecturas horarias en la ventana y no se suma un total parcial." : (suma.d30===null ? " Sin acumulado de 30 días: faltan lecturas horarias en la ventana y no se suma un total parcial." : ""))}
       : {name:"Piura", loc:"Castilla, Piura", mm:null, d7:null, d30:null,
          nota: suma ? `Faltan lecturas horarias SENAMHI de esta ventana, así que no se suma un total parcial. Esta estación automática no publica total diario oficial; su lluvia horaria está en «Lluvia ahora».`
