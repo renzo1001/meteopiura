@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-24 11:34",
-  "updated": "24 dic 2026, 11:34 en Perú",
+  "generated_at_peru": "2026-12-24 11:42",
+  "updated": "24 dic 2026, 11:42 en Perú",
   "rain": {
     "piura": {
       "d30": 554.4,
@@ -74,12 +74,12 @@
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 30.52,
-      "hum": 95.4,
-      "dew": 29.74,
+      "t": 31.31,
+      "hum": 92.8,
+      "dew": 30.04,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "11:00"
+      "time": "11:30"
     },
     "paita": {
       "name": "Paita",
@@ -2852,9 +2852,9 @@
       "gfs_24h": 2.3
     }
   },
-  "radar_gif_updated": "2026-12-24T16:26:45+00:00",
-  "radar_png_updated": "2026-12-24T16:34:39+00:00",
-  "radar_mp4_updated": "2026-12-24T16:26:45+00:00",
+  "radar_gif_updated": "2026-12-24T16:41:51+00:00",
+  "radar_png_updated": "2026-12-24T16:42:09+00:00",
+  "radar_mp4_updated": "2026-12-24T16:41:51+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -2865,7 +2865,7 @@
     "senamhi": "ok (24 estaciones, 23 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 242 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 235 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
