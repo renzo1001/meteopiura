@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-25 01:10",
-  "updated": "25 dic 2026, 01:10 en Perú",
+  "generated_at_peru": "2026-12-25 01:40",
+  "updated": "25 dic 2026, 01:40 en Perú",
   "rain": {
     "piura": {
       "d30": 554.4,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 665.2,
-      "d7": 293.6,
-      "h24": 77.4,
-      "h6": 21.4,
+      "d30": 665.4,
+      "d7": 293.8,
+      "h24": 77.6,
+      "h6": 16.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -28,17 +28,17 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 52.0,
-      "d7": 52.0,
-      "h24": 18.6,
-      "h6": 0.2,
+      "d30": 52.2,
+      "d7": 52.2,
+      "h24": 18.8,
+      "h6": 0.4,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
     "negritos": {
       "d30": 348.4,
       "d7": 165.8,
-      "h24": 62.4,
+      "h24": 45.0,
       "h6": 1.6,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.64,
-      "hum": 96.31,
-      "dew": 25.05,
-      "wind": 2.4,
+      "t": 25.69,
+      "hum": 97.1,
+      "dew": 25.23,
+      "wind": 1.2,
       "rain": null,
-      "time": "00:40"
+      "time": "01:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.51,
-      "hum": 99.7,
-      "dew": 24.49,
+      "t": 24.46,
+      "hum": 99.8,
+      "dew": 24.46,
       "wind": 0.0,
       "rain": 1.2,
-      "time": "01:00"
+      "time": "01:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 27.38,
-      "hum": 95.5,
-      "dew": 26.63,
+      "t": 27.43,
+      "hum": 96.0,
+      "dew": 26.77,
       "wind": null,
       "rain": null,
-      "time": "00:40"
+      "time": "01:10"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.43,
+      "t": 25.11,
       "hum": 95.4,
-      "dew": 24.67,
-      "wind": 2.4,
-      "rain": 0.0,
-      "time": "00:50"
+      "dew": 24.36,
+      "wind": 0.0,
+      "rain": 0.2,
+      "time": "01:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.22,
-      "hum": 95.2,
-      "dew": 25.43,
-      "wind": 13.23,
+      "t": 26.07,
+      "hum": 95.36,
+      "dew": 25.31,
+      "wind": 10.82,
       "rain": 0.0,
-      "time": "01:00"
+      "time": "01:30"
     }
   },
   "metar": [
@@ -3094,16 +3094,16 @@
         "zone": "paita",
         "name": "Paita",
         "dept": "Piura",
-        "station": "El Chira",
-        "distance_km": 31.3,
+        "station": "San Miguel",
+        "distance_km": 41.1,
         "near": false,
         "mm_h": null,
-        "temp_c": 26.1,
-        "tmax_c": 26.1,
-        "tmin_c": 26.1,
-        "humidity_pct": 94.0,
-        "wind_kmh": 0.7,
-        "wind_dir": "E",
+        "temp_c": 26.5,
+        "tmax_c": 27.4,
+        "tmin_c": 26.5,
+        "humidity_pct": 88.0,
+        "wind_kmh": null,
+        "wind_dir": null,
         "time": "01:00",
         "date": "25 dic 2026",
         "date_iso": "2026-12-25"
@@ -3564,9 +3564,9 @@
       "gfs_24h": 9.7
     }
   },
-  "radar_gif_updated": "2026-12-25T06:04:12+00:00",
-  "radar_png_updated": "2026-12-25T06:09:20+00:00",
-  "radar_mp4_updated": "2026-12-25T06:04:12+00:00",
+  "radar_gif_updated": "2026-12-25T06:34:31+00:00",
+  "radar_png_updated": "2026-12-25T06:39:20+00:00",
+  "radar_mp4_updated": "2026-12-25T06:34:31+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3577,7 +3577,7 @@
     "senamhi": "ok (57 estaciones, 23 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 2077 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 1949 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
