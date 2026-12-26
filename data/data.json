@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-25 23:40",
-  "updated": "25 dic 2026, 23:40 en Perú",
+  "generated_at_peru": "2026-12-26 00:10",
+  "updated": "26 dic 2026, 00:10 en Perú",
   "rain": {
     "piura": {
       "d30": 554.4,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 699.8,
-      "d7": 292.6,
-      "h24": 42.2,
-      "h6": 35.6,
+      "d30": 702.0,
+      "d7": 295.2,
+      "h24": 39.8,
+      "h6": 38.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -28,18 +28,18 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 151.0,
-      "d7": 147.6,
-      "h24": 99.2,
-      "h6": 88.2,
+      "d30": 152.6,
+      "d7": 149.2,
+      "h24": 100.6,
+      "h6": 83.8,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 350.8,
-      "d7": 167.0,
-      "h24": 3.6,
-      "h6": 0.0,
+      "d30": 359.2,
+      "d7": 175.4,
+      "h24": 10.8,
+      "h6": 8.4,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 23.74,
-      "hum": 99.97,
-      "dew": 23.76,
-      "wind": 3.61,
+      "t": 23.52,
+      "hum": 100.0,
+      "dew": 23.55,
+      "wind": 0.0,
       "rain": null,
-      "time": "22:40"
+      "time": "23:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.64,
-      "hum": 97.4,
-      "dew": 23.24,
+      "t": 23.57,
+      "hum": 97.9,
+      "dew": 23.25,
       "wind": 0.0,
-      "rain": 4.4,
-      "time": "23:00"
+      "rain": 2.6,
+      "time": "00:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.57,
-      "hum": 90.9,
-      "dew": 26.97,
+      "t": 27.83,
+      "hum": 94.7,
+      "dew": 26.93,
       "wind": null,
       "rain": null,
-      "time": "22:40"
+      "time": "23:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.53,
-      "hum": 97.1,
-      "dew": 24.07,
-      "wind": 2.4,
-      "rain": 7.6,
-      "time": "23:00"
+      "t": 24.63,
+      "hum": 97.7,
+      "dew": 24.27,
+      "wind": 1.2,
+      "rain": 1.6,
+      "time": "00:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.63,
-      "hum": 87.21,
-      "dew": 26.32,
+      "t": 26.16,
+      "hum": 94.83,
+      "dew": 25.3,
       "wind": 10.82,
-      "rain": 0.0,
-      "time": "23:00"
+      "rain": 8.4,
+      "time": "00:00"
     }
   },
   "metar": [
@@ -117,11 +117,11 @@
       "city": "Piura",
       "code": "SPUR",
       "emoji": "🌧️",
-      "label": "Lluvia · +RA",
+      "label": "Lluvia · RA",
       "t": 24,
       "dew": 23,
-      "obs": "2026-12-26T04:00:00.000Z",
-      "wind": "60° a 4 kt",
+      "obs": "2026-12-26T05:00:00.000Z",
+      "wind": "70° a 4 kt",
       "q": "Q1012"
     },
     {
@@ -153,8 +153,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 25,
-      "obs": "2026-12-26T04:00:00.000Z",
-      "wind": "170° a 6 kt",
+      "obs": "2026-12-26T05:00:00.000Z",
+      "wind": "170° a 5 kt",
       "q": "Q1011"
     }
   ],
@@ -3367,15 +3367,6 @@
   },
   "forecast": [
     {
-      "day": "2026-12-25",
-      "ecmwf": 26.8,
-      "gfs": 11.6,
-      "emax": 32.5,
-      "emin": 25.3,
-      "gmax": 33.6,
-      "gmin": 27.4
-    },
-    {
       "day": "2026-12-26",
       "ecmwf": 43.7,
       "gfs": 20.1,
@@ -3410,21 +3401,30 @@
       "emin": 24.2,
       "gmax": 32.1,
       "gmin": 27.0
+    },
+    {
+      "day": "2026-12-30",
+      "ecmwf": 31.2,
+      "gfs": 1.8,
+      "emax": 29.4,
+      "emin": 24.2,
+      "gmax": 31.8,
+      "gmin": 27.6
     }
   ],
   "forecast_verify": {
-    "date_iso": "2026-12-25",
-    "period": "25 nov al 24 dic 2026",
+    "date_iso": "2026-12-26",
+    "period": "26 nov al 25 dic 2026",
     "real_30d": 554.4,
     "real_7d": 134.4,
-    "ecmwf_30d": 642.2,
-    "ecmwf_7d": 140.9,
+    "ecmwf_30d": 656.0,
+    "ecmwf_7d": 159.4,
     "ecmwf_days": 27,
-    "gfs_30d": 121.7,
-    "gfs_7d": 48.0,
-    "gfs_days": 19,
+    "gfs_30d": 133.3,
+    "gfs_7d": 33.1,
+    "gfs_days": 20,
     "winner": "ecmwf",
-    "summary": "ECMWF quedó más cerca del pluviómetro UDEP (642,2 frente a 554,4 mm en 30 días, sobreestimó 87,8 mm), mientras GFS subestimó más (121,7 mm)."
+    "summary": "ECMWF quedó más cerca del pluviómetro UDEP (656,0 frente a 554,4 mm en 30 días, sobreestimó 101,6 mm), mientras GFS subestimó más (133,3 mm)."
   },
   "forecast_verify_history": {
     "2026-12-10": {
@@ -3512,21 +3512,28 @@
     },
     "2026-12-26": {
       "ecmwf_24h": 18.0,
-      "gfs_24h": 9.7
+      "gfs_24h": 9.7,
+      "udep_h24": 0.0
+    },
+    "2026-12-27": {
+      "ecmwf_24h": 5.8,
+      "gfs_24h": 5.3
     }
   },
-  "radar_gif_updated": "2026-12-26T04:00:25+00:00",
-  "radar_png_updated": "2026-12-26T04:09:35+00:00",
-  "radar_mp4_updated": "2026-12-26T04:00:25+00:00",
+  "radar_gif_updated": "2026-12-26T05:01:29+00:00",
+  "radar_png_updated": "2026-12-26T05:09:36+00:00",
+  "radar_mp4_updated": "2026-12-26T05:01:29+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "sin dato nuevo: <urlopen error timed out>",
-    "udep_rain": "sin dato nuevo",
+    "udep_latest": "ok",
+    "udep_rain": "ok (3 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
-    "forecast_verify": "ok (vigente hoy)",
+    "forecast_verify": "ok (26 nov al 25 dic 2026, ganador: ECMWF)",
     "metar": "ok",
     "senamhi": "ok (51 estaciones, 24 dic 2026; historial 30 días)",
-    "radar_gif": "sin dato nuevo: <urlopen error timed out>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_mp4": "codificado (46 cuadros, 2678 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
@@ -3539,15 +3546,6 @@
   },
   "forecasts": {
     "piura": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 26.8,
-        "gfs": 11.6,
-        "emax": 32.5,
-        "emin": 25.3,
-        "gmax": 33.6,
-        "gmin": 27.4
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 43.7,
@@ -3583,18 +3581,18 @@
         "emin": 24.2,
         "gmax": 32.1,
         "gmin": 27.0
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 31.2,
+        "gfs": 1.8,
+        "emax": 29.4,
+        "emin": 24.2,
+        "gmax": 31.8,
+        "gmin": 27.6
       }
     ],
     "chavez": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 43.5,
-        "gfs": 20.4,
-        "emax": 33.7,
-        "emin": 24.6,
-        "gmax": 33.2,
-        "gmin": 25.3
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 74.2,
@@ -3630,18 +3628,18 @@
         "emin": 23.7,
         "gmax": 29.9,
         "gmin": 23.8
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 65.1,
+        "gfs": 17.5,
+        "emax": 30.8,
+        "emin": 23.7,
+        "gmax": 31.4,
+        "gmin": 25.7
       }
     ],
     "paita": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 17.0,
-        "gfs": 4.4,
-        "emax": 31.5,
-        "emin": 24.9,
-        "gmax": 30.8,
-        "gmin": 27.3
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 10.0,
@@ -3677,18 +3675,18 @@
         "emin": 24.3,
         "gmax": 31.1,
         "gmin": 26.7
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 10.4,
+        "gfs": 4.2,
+        "emax": 29.5,
+        "emin": 24.3,
+        "gmax": 30.6,
+        "gmin": 26.5
       }
     ],
     "morropon": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 49.7,
-        "gfs": 23.0,
-        "emax": 30.8,
-        "emin": 22.9,
-        "gmax": 31.6,
-        "gmin": 23.5
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 81.5,
@@ -3724,18 +3722,18 @@
         "emin": 22.2,
         "gmax": 28.0,
         "gmin": 23.3
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 30.1,
+        "gfs": 15.0,
+        "emax": 27.6,
+        "emin": 22.1,
+        "gmax": 29.9,
+        "gmin": 23.8
       }
     ],
     "negritos": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 28.8,
-        "gfs": 15.1,
-        "emax": 30.8,
-        "emin": 25.2,
-        "gmax": 31.1,
-        "gmin": 27.2
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 13.7,
@@ -3771,18 +3769,18 @@
         "emin": 24.6,
         "gmax": 30.8,
         "gmin": 26.7
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 19.6,
+        "gfs": 10.4,
+        "emax": 28.2,
+        "emin": 24.9,
+        "gmax": 28.7,
+        "gmin": 25.2
       }
     ],
     "huancabamba": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 10.6,
-        "gfs": 25.8,
-        "emax": 16.5,
-        "emin": 8.5,
-        "gmax": 14.4,
-        "gmin": 7.7
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 38.9,
@@ -3818,18 +3816,18 @@
         "emin": 8.8,
         "gmax": 11.1,
         "gmin": 7.4
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 29.8,
+        "gfs": 34.4,
+        "emax": 12.2,
+        "emin": 8.6,
+        "gmax": 13.9,
+        "gmin": 7.5
       }
     ],
     "bayovar": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 12.1,
-        "gfs": 1.2,
-        "emax": 31.8,
-        "emin": 26.2,
-        "gmax": 29.6,
-        "gmin": 26.7
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 9.9,
@@ -3865,18 +3863,18 @@
         "emin": 25.2,
         "gmax": 29.8,
         "gmin": 26.4
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 9.0,
+        "gfs": 2.3,
+        "emax": 29.1,
+        "emin": 25.5,
+        "gmax": 29.6,
+        "gmin": 26.5
       }
     ],
     "tumbes": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 12.3,
-        "gfs": 33.8,
-        "emax": 31.1,
-        "emin": 25.7,
-        "gmax": 29.8,
-        "gmin": 25.8
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 27.2,
@@ -3912,18 +3910,18 @@
         "emin": 24.3,
         "gmax": 27.5,
         "gmin": 24.9
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 13.0,
+        "gfs": 10.3,
+        "emax": 29.2,
+        "emin": 24.3,
+        "gmax": 28.2,
+        "gmin": 25.5
       }
     ],
     "chiclayo": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 1.1,
-        "gfs": 0.0,
-        "emax": 30.9,
-        "emin": 25.6,
-        "gmax": 32.3,
-        "gmin": 27.0
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 2.2,
@@ -3959,18 +3957,18 @@
         "emin": 24.8,
         "gmax": 33.0,
         "gmin": 27.0
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 5.0,
+        "gfs": 1.4,
+        "emax": 30.0,
+        "emin": 25.2,
+        "gmax": 32.9,
+        "gmin": 26.4
       }
     ],
     "miraflores": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 26.8,
-        "gfs": 11.6,
-        "emax": 32.5,
-        "emin": 25.3,
-        "gmax": 33.6,
-        "gmin": 27.4
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 43.7,
@@ -4006,18 +4004,18 @@
         "emin": 24.2,
         "gmax": 32.1,
         "gmin": 27.0
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 31.2,
+        "gfs": 1.8,
+        "emax": 29.4,
+        "emin": 24.2,
+        "gmax": 31.8,
+        "gmin": 27.6
       }
     ],
     "sullana": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 18.9,
-        "gfs": 8.4,
-        "emax": 33.3,
-        "emin": 24.6,
-        "gmax": 31.6,
-        "gmin": 27.3
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 125.0,
@@ -4053,18 +4051,18 @@
         "emin": 23.9,
         "gmax": 30.6,
         "gmin": 26.1
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 24.3,
+        "gfs": 17.1,
+        "emax": 28.6,
+        "emin": 24.2,
+        "gmax": 31.2,
+        "gmin": 26.0
       }
     ],
     "talara": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 22.0,
-        "gfs": 15.1,
-        "emax": 31.2,
-        "emin": 25.2,
-        "gmax": 31.1,
-        "gmin": 27.2
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 14.0,
@@ -4100,18 +4098,18 @@
         "emin": 24.5,
         "gmax": 30.8,
         "gmin": 26.7
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 20.8,
+        "gfs": 10.4,
+        "emax": 28.6,
+        "emin": 24.9,
+        "gmax": 28.7,
+        "gmin": 25.1
       }
     ],
     "sechura": [
-      {
-        "day": "2026-12-25",
-        "ecmwf": 20.8,
-        "gfs": 2.2,
-        "emax": 30.8,
-        "emin": 25.6,
-        "gmax": 30.6,
-        "gmin": 27.3
-      },
       {
         "day": "2026-12-26",
         "ecmwf": 13.5,
@@ -4147,6 +4145,15 @@
         "emin": 24.9,
         "gmax": 30.7,
         "gmin": 27.3
+      },
+      {
+        "day": "2026-12-30",
+        "ecmwf": 18.4,
+        "gfs": 0.1,
+        "emax": 29.2,
+        "emin": 24.9,
+        "gmax": 30.0,
+        "gmin": 27.5
       }
     ]
   }
