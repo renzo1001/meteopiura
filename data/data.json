@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-25 23:10",
-  "updated": "25 dic 2026, 23:10 en Perú",
+  "generated_at_peru": "2026-12-25 23:40",
+  "updated": "25 dic 2026, 23:40 en Perú",
   "rain": {
     "piura": {
       "d30": 554.4,
@@ -3520,15 +3520,13 @@
   "radar_mp4_updated": "2026-12-26T04:00:25+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
-    "udep_rain": "ok (3 de 7 estaciones)",
+    "udep_latest": "sin dato nuevo: <urlopen error timed out>",
+    "udep_rain": "sin dato nuevo",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (51 estaciones, 24 dic 2026; historial 30 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 1993 KB) y publicado en rama media",
+    "radar_gif": "sin dato nuevo: <urlopen error timed out>",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
