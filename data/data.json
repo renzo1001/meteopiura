@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-26 01:10",
-  "updated": "26 dic 2026, 01:10 en Perú",
+  "generated_at_peru": "2026-12-26 01:40",
+  "updated": "26 dic 2026, 01:40 en Perú",
   "rain": {
     "piura": {
       "d30": 554.4,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 701.6,
-      "d7": 296.2,
-      "h24": 39.4,
-      "h6": 39.2,
+      "d30": 706.2,
+      "d7": 300.8,
+      "h24": 44.0,
+      "h6": 43.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -30,16 +30,16 @@
     "morropon": {
       "d30": 153.4,
       "d7": 150.0,
-      "h24": 101.4,
-      "h6": 70.6,
+      "h24": 100.8,
+      "h6": 68.2,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 362.4,
-      "d7": 178.6,
-      "h24": 14.0,
-      "h6": 11.6,
+      "d30": 364.0,
+      "d7": 180.2,
+      "h24": 15.6,
+      "h6": 13.2,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 23.95,
+      "t": 24.08,
       "hum": 100.0,
-      "dew": 23.98,
+      "dew": 24.11,
       "wind": 0.0,
       "rain": null,
-      "time": "00:40"
+      "time": "01:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.91,
-      "hum": 98.2,
-      "dew": 23.64,
+      "t": 23.86,
+      "hum": 98.4,
+      "dew": 23.62,
       "wind": 0.0,
-      "rain": 1.0,
-      "time": "01:00"
+      "rain": 5.2,
+      "time": "01:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.5,
-      "hum": 93.8,
-      "dew": 25.45,
+      "t": 26.55,
+      "hum": 94.1,
+      "dew": 25.56,
       "wind": null,
       "rain": null,
-      "time": "00:40"
+      "time": "01:10"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.41,
-      "hum": 98.2,
-      "dew": 24.14,
-      "wind": 4.81,
-      "rain": 1.0,
-      "time": "00:50"
+      "t": 24.39,
+      "hum": 98.4,
+      "dew": 24.15,
+      "wind": 0.0,
+      "rain": 0.6,
+      "time": "01:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.01,
-      "hum": 96.32,
-      "dew": 25.41,
-      "wind": 14.43,
-      "rain": 3.2,
-      "time": "01:00"
+      "t": 26.18,
+      "hum": 96.75,
+      "dew": 25.66,
+      "wind": 8.42,
+      "rain": 4.6,
+      "time": "01:30"
     }
   },
   "metar": [
@@ -3520,20 +3520,20 @@
       "gfs_24h": 5.3
     }
   },
-  "radar_gif_updated": "2026-12-26T06:02:16+00:00",
-  "radar_png_updated": "2026-12-26T06:09:36+00:00",
-  "radar_mp4_updated": "2026-12-26T06:02:16+00:00",
+  "radar_gif_updated": "2026-12-26T06:32:40+00:00",
+  "radar_png_updated": "2026-12-26T06:41:07+00:00",
+  "radar_mp4_updated": "2026-12-26T06:32:40+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
     "udep_rain": "ok (3 de 7 estaciones)",
-    "openmeteo": "ok (13 de 13 zonas)",
+    "openmeteo": "ok (12 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (51 estaciones, 24 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 3261 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 3351 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
