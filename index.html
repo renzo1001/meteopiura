@@ -1219,10 +1219,10 @@ function chartHTML(r){
   let xticks = "";
   ticks.forEach(i=>{
     const spanMs = (!isDaily && s.length>1) ? ((parseEsDateTime(s[s.length-1][0])||0) - (parseEsDateTime(s[0][0])||0)) : 0;
-    /* PECHP en ventana ≤48 h: marcador horario (hora en los ticks
-       intermedios; fecha y hora en el primero y el último). */
+    /* PECHP en ventana ≤48 h: marcador horario, solo horas sin días
+       (Renzo, 27 dic 2026); la ventana la dice la nota del gráfico. */
     const hour = (chartSrc==="PECHP" && spanMs <= 48*3600*1000)
-      ? ((i===0 || i===s.length-1) ? s[i][0] : (s[i][0].split(", ")[1] || s[i][0]))
+      ? (s[i][0].split(", ")[1] || s[i][0])
       : (/PECHP$/.test(s[i][0]) ? s[i][0].split(",")[0] : (spanMs > 36*3600*1000 ? s[i][0].split(",")[0] : (s[i][0].split(", ")[1] || s[i][0])));
     /* La última etiqueta va anclada a la derecha: centrada se cortaba
        ("12:0", "7 di") porque el texto se salía del ancho del SVG. */
