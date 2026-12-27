@@ -1188,13 +1188,34 @@ function chartHTML(r){
   const step = niceStep(y1/4);
   const W = 320, H = 170, ML = 46, MR = 8, MT = 14, MB = 24;
   const PW = W-ML-MR, PH = H-MT-MB;
-  const X = i => s.length===1 ? ML + PW/2 : ML + i*(PW/(s.length-1));
+  /* Eje X proporcional al tiempo en series horarias (PHISIS/PECHP):
+     los partes no llegan a intervalos regulares y por índice los
+     últimos puntos se apelotonaban (Renzo, 27 dic 2026). */
+  const times = (!isDaily && s.length>1) ? s.map(pt=>parseEsDateTime(pt[0])) : null;
+  const timeScaled = !!(times && times.every(t=>t) && times[times.length-1] > times[0]);
+  const X = i => s.length===1 ? ML + PW/2
+    : timeScaled ? ML + (times[i]-times[0])/(times[times.length-1]-times[0])*PW
+    : ML + i*(PW/(s.length-1));
   const Y = v => MT + PH - (v-y0)/(y1-y0)*PH;
   let grid = "";
   for(let v=y0; v<=y1+1e-9; v+=step){
     grid += `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#e5e7eb" stroke-width="1"/><text x="${ML-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#5b6b82">${fmtY(v)}</text>`;
   }
-  const ticks = s.length===1 ? [0] : (isDaily ? s.map((_,i)=>i) : [0, Math.round((s.length-1)/4), Math.round((s.length-1)/2), Math.round(3*(s.length-1)/4), s.length-1]);
+  let ticks;
+  if(s.length===1) ticks=[0];
+  else if(isDaily) ticks=s.map((_,i)=>i);
+  else if(timeScaled){
+    // Ticks en cuartos del tiempo, al punto más cercano, sin repetir.
+    ticks=[0];
+    [0.25,0.5,0.75].forEach(f=>{
+      const target=times[0]+f*(times[times.length-1]-times[0]);
+      let best=0,bd=Infinity;
+      times.forEach((t,i)=>{ const dd=Math.abs(t-target); if(dd<bd){bd=dd;best=i;} });
+      if(!ticks.includes(best)) ticks.push(best);
+    });
+    if(!ticks.includes(s.length-1)) ticks.push(s.length-1);
+    ticks.sort((a,b)=>a-b);
+  } else ticks=[0, Math.round((s.length-1)/4), Math.round((s.length-1)/2), Math.round(3*(s.length-1)/4), s.length-1];
   let xticks = "";
   ticks.forEach(i=>{
     const spanMs = (!isDaily && s.length>1) ? ((parseEsDateTime(s[s.length-1][0])||0) - (parseEsDateTime(s[0][0])||0)) : 0;
