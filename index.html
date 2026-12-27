@@ -1137,6 +1137,18 @@ function chartHTML(r){
     // serie diaria llega como fuente principal (p. ej. Puchaca / La Leche).
     s = (p.series && validPts(p.series).length) ? (isDaily ? p.series.slice(-7) : p.series)
       : [[p.time || "", p.v]];
+    /* Gráfico PECHP: ventana de las últimas 48 h desde la lectura más
+       reciente (Renzo, 27 dic 2026: eje X con marcador horario). Sin
+       ventana, los partes viejos (11-13 dic) aplastaban la crecida
+       actual y el eje solo podía rotular días. Si en 48 h hay menos
+       de 3 lecturas, se muestra la serie completa. */
+    if(chartSrc==="PECHP" && s.length>2){
+      const lastT = parseEsDateTime(s[s.length-1][0]);
+      if(lastT){
+        const win = s.filter(pt=>{ const t=parseEsDateTime(pt[0]); return t && (lastT-t) <= 48*3600*1000; });
+        if(validPts(win).length>=3) s = win;
+      }
+    }
   } else if(r.series && validPts(r.series).length >= 2){
     s = r.series; isDaily = false; chartSrc = "PHISIS";
   } else if(r.pechp && r.pechp.series && validPts(r.pechp.series).length >= 2){
@@ -1186,10 +1198,14 @@ function chartHTML(r){
   let xticks = "";
   ticks.forEach(i=>{
     const spanMs = (!isDaily && s.length>1) ? ((parseEsDateTime(s[s.length-1][0])||0) - (parseEsDateTime(s[0][0])||0)) : 0;
-    const hour = /PECHP$/.test(s[i][0]) ? s[i][0].split(",")[0] : (spanMs > 36*3600*1000 ? s[i][0].split(",")[0] : (s[i][0].split(", ")[1] || s[i][0]));
+    /* PECHP en ventana ≤48 h: marcador horario (hora en los ticks
+       intermedios; fecha y hora en el primero y el último). */
+    const hour = (chartSrc==="PECHP" && spanMs <= 48*3600*1000)
+      ? ((i===0 || i===s.length-1) ? s[i][0] : (s[i][0].split(", ")[1] || s[i][0]))
+      : (/PECHP$/.test(s[i][0]) ? s[i][0].split(",")[0] : (spanMs > 36*3600*1000 ? s[i][0].split(",")[0] : (s[i][0].split(", ")[1] || s[i][0])));
     /* La última etiqueta va anclada a la derecha: centrada se cortaba
        ("12:0", "7 di") porque el texto se salía del ancho del SVG. */
-    const anchor = (i===s.length-1) ? "end" : "middle";
+    const anchor = (i===s.length-1) ? "end" : (i===0 && chartSrc==="PECHP" ? "start" : "middle");
     xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}" font-size="9.5" fill="#5b6b82">${hour}</text>`;
   });
   // Tramos continuos sin huecos (null corta la línea y el área).
@@ -1251,7 +1267,7 @@ function chartHTML(r){
   }
   const spanH = s.length>1 ? (((parseEsDateTime(s[s.length-1][0])||0) - (parseEsDateTime(s[0][0])||0)) / 3600000) : 0;
   const srcNote = chartSrc === "PECHP"
-    ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: lecturas PECHP de los partes del COER (no es una serie continua).</p>`
+    ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: lecturas PECHP de los partes del COER, últimas 48 h (no es una serie continua).</p>`
     : chartSrc === "GORE"
       ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: promedio diario GORE (últimos 7 días).</p>`
       : chartSrc === "PHISIS"
