@@ -388,7 +388,7 @@
     <p><b>Lluvia UDEP (6 h / 24 h / 7 d / 30 d):</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición. Son ventanas móviles hasta ahora, no totales de un día fijo: solo la UDEP publica estas cuatro ventanas.</p>
     <p><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y la fecha real se muestra en el encabezado del bloque y en cada tarjeta. Las estaciones se ordenan por nombre (A-Z). La tarjeta muestra solo lo que publica el SENAMHI: el total del día, y los acumulados de 7 y 30 días desde el historial que guarda esta web. No hay ventana de 6 h: el SENAMHI no publica lluvia por horas. Si un acumulado no se puede calcular porque faltan días, ese cuadro no aparece. Si una estación tiene dos sensores, se muestra el mayor valor, que es el que usa la infografía diaria del SENAMHI.</p>
     <p><b>Lluvia ahora, en vivo (SENAMHI):</b> intensidad de lluvia en este momento, en milímetros por hora (mm/h), de la estación automática más cercana a cada punto; las lecturas llegan cada hora con poco retraso. Solo se muestra el valor si la estación está a menos de 10 km; si está más lejos, se dice «sin estación cercana». No es el acumulado del día ni de las últimas 6 horas: es lo fuerte que llueve en el momento de la lectura. Por eso un 0,0 mm/h no significa que no haya llovido en las últimas 6 horas: solo dice que en el momento de la lectura no llovía. La lluvia en vivo va en su propio bloque, separada de los acumulados.</p>
-    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es un 20 % más que el mayor entre el promedio y el valor más alto del periodo que muestra el gráfico. El área azul es el nivel del agua. Las líneas de alerta amarilla y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE). Las presas San Lorenzo (Piura) y Tinajones (Lambayeque) tienen su propio gráfico de volumen guardado de los últimos 7 días, con la línea de su capacidad útil máxima.</p>
+    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es un 20 % más que el mayor entre el promedio y el valor más alto del periodo que muestra el gráfico. El área azul es el nivel del agua. Las líneas de alerta amarilla, naranja y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE). Las presas San Lorenzo (Piura) y Tinajones (Lambayeque) tienen su propio gráfico de volumen guardado de los últimos 7 días, con la línea de su capacidad útil máxima.</p>
     <p><b>Ríos: siempre el dato más fresco.</b> Cada punto puede tener hasta tres fuentes (PHISIS por hora, PECHP cada pocas horas e informe diario del GORE). El valor en grande, la insignia, el gráfico y el pin del mapa usan siempre la fuente con la lectura más reciente, y el gráfico solo grafica esa fuente, rotulada encima; la segunda fuente más fresca queda debajo con su fecha y hora, y ninguna tarjeta muestra más de 2 fuentes. PHISIS se revisa cada hora y los partes del PECHP cada 2 horas.</p>
     <p><b>Ríos: última hora y día anterior:</b> cada tarjeta separa la última hora de PHISIS (SENAMHI), con su fecha y hora, del informe diario del GORE, con su valor, su cambio frente al informe anterior (↑ creció / ↓ bajó / → igual) y la fecha del informe. Los ríos sin estación PHISIS muestran solo el informe diario; los que no están en el informe GORE, solo la última hora. Si el informe anterior no trae dato para un punto, no hay comparación: no se inventa.</p>
     <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes publicados por el CDC-MINSA. El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
@@ -1207,9 +1207,9 @@ function chartHTML(r){
     const area = X(run[0]).toFixed(1)+","+(MT+PH)+" "+line+" "+X(run[run.length-1]).toFixed(1)+","+(MT+PH);
     shapes += `<polygon points="${area}" fill="rgba(43,95,199,0.18)"/><polyline points="${line}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   });
-  // Líneas de alerta amarilla y roja, por encima del área.
+  // Líneas de alerta amarilla, naranja y roja, por encima del área.
   let tlines = "";
-  ["y","r"].forEach(k=>{
+  ["y","o","r"].forEach(k=>{
     const l = (r.lines||[]).find(x=>x.k===k);
     if(!l) return;
     const label = `${tname[k]} ${fmtY(l.v)}`;
@@ -1242,7 +1242,7 @@ function chartHTML(r){
        superior: si el punto queda cerca de una de esas líneas, la etiqueta
        baja debajo del marcador; si no hay sitio abajo, sube encima. */
     const mx = X(mIdx), my = Y(s[mIdx][1]);
-    const labelLines = ["y","r"].map(k=>(r.lines||[]).find(x=>x.k===k)).concat(refLines)
+    const labelLines = ["y","o","r"].map(k=>(r.lines||[]).find(x=>x.k===k)).concat(refLines)
       .filter(l=>l && l.v>=y0 && l.v<=y1).map(l=>Y(l.v));
     let ly = my+3;
     if(my < MT+12 || labelLines.some(gy=>Math.abs(gy-my) < 13)){
@@ -2856,6 +2856,18 @@ function tickClock(){
   document.getElementById("liveDate").textContent = d.charAt(0).toUpperCase()+d.slice(1);
   document.getElementById("liveClock").textContent = fmtT.format(now);
 }
+/* El parte PECHP de medianoche viene rotulado «24:00» del día anterior;
+   se muestra como 00:00 del día siguiente (Renzo, 27 dic 2026). */
+function normalize24(s){
+  if(typeof s!=="string") return s;
+  const meses=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  return s.replace(/(\d{1,2})\s+([a-z]{3})(\s+\d{4})?,\s*24:(\d{2})/gi,(m,dia,mes,anio,min)=>{
+    const mo=meses.indexOf(mes.toLowerCase()); if(mo<0) return m;
+    const y=anio?parseInt(anio,10):new Date().getFullYear();
+    const dt=new Date(Date.UTC(y,mo,parseInt(dia,10)+1));
+    return dt.getUTCDate()+" "+meses[dt.getUTCMonth()]+(anio?" "+dt.getUTCFullYear():"")+", 00:"+min;
+  });
+}
 function applyDataPayload(j){
   if(!j || typeof j!=="object") return;
   if(j.updated) DATA.updated = j.updated;
@@ -2864,14 +2876,19 @@ function applyDataPayload(j){
   if(j.metar) DATA.metar = j.metar; if(j.forecast) { DATA.forecast = j.forecast; DATA.forecasts.piura = j.forecast; }
   if(j.forecasts) Object.entries(j.forecasts).forEach(([k,v])=>{ if(v && v.length) DATA.forecasts[k] = v; });
   if(j.dengue) DATA.dengue = j.dengue;
-  if(j.rivers && j.rivers.length) DATA.rivers = j.rivers.filter(r=>r.name!=="Chulucanas"); // río Chulucanas retirado de la web el 26 dic 2026 (sin parte PECHP desde el 13 dic)
+  if(j.rivers && j.rivers.length) DATA.rivers = j.rivers.filter(r=>r.name!=="Chulucanas").map(r=>{
+    if(r.pechp){ r.pechp.time=normalize24(r.pechp.time); if(r.pechp.series) r.pechp.series=r.pechp.series.map(p=>[normalize24(p[0]),p[1]]); }
+    if(r.phisis) r.phisis.time=normalize24(r.phisis.time);
+    if(r.series) r.series=r.series.map(p=>[normalize24(p[0]),p[1]]);
+    return r;
+  }); // río Chulucanas retirado de la web el 26 dic 2026 (sin parte PECHP desde el 13 dic)
   if(j.riversUpdated) DATA.riversUpdated = j.riversUpdated;
   if(j.aliviadero!==undefined) DATA.aliviadero = j.aliviadero;
   if(j.poechosDaily && j.poechosDaily.length) DATA.poechosDaily = j.poechosDaily;
   if(j.sanLorenzoDaily && j.sanLorenzoDaily.length) DATA.sanLorenzoDaily = j.sanLorenzoDaily;
   if(j.tinajonesDaily && j.tinajonesDaily.length) DATA.tinajonesDaily = j.tinajonesDaily;
   if(j.poechosReleased && j.poechosReleased.length) DATA.poechosReleased = j.poechosReleased;
-  if(j.poechosPechp) DATA.poechosPechp = j.poechosPechp;
+  if(j.poechosPechp){ j.poechosPechp.time=normalize24(j.poechosPechp.time); if(j.poechosPechp.series) j.poechosPechp.series=j.poechosPechp.series.map(p=>[normalize24(p[0]),p[1]]); DATA.poechosPechp = j.poechosPechp; }
   if(j.goreReportDate) DATA.goreReportDate = j.goreReportDate;
   if(j.senamhi && j.senamhi.stations){
     DATA.senamhi = Object.assign({}, j.senamhi, {
