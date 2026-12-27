@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-26 19:40",
-  "updated": "26 dic 2026, 19:40 en Perú",
+  "generated_at_peru": "2026-12-26 20:10",
+  "updated": "26 dic 2026, 20:10 en Perú",
   "rain": {
     "piura": {
       "d30": 554.4,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 712.8,
-      "d7": 305.6,
-      "h24": 52.8,
-      "h6": 0.0,
+      "d30": 721.4,
+      "d7": 313.2,
+      "h24": 60.0,
+      "h6": 8.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -30,13 +30,13 @@
     "morropon": {
       "d30": 158.2,
       "d7": 154.8,
-      "h24": 73.0,
+      "h24": 71.8,
       "h6": 0.0,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 366.0,
+      "d30": 365.8,
       "d7": 182.2,
       "h24": 15.2,
       "h6": 0.0,
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 28.45,
-      "hum": 86.83,
-      "dew": 26.08,
+      "t": 28.24,
+      "hum": 88.51,
+      "dew": 26.19,
       "wind": 1.2,
       "rain": null,
-      "time": "19:10"
+      "time": "19:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 26.57,
-      "hum": 88.9,
-      "dew": 24.62,
-      "wind": 2.4,
-      "rain": 0.0,
-      "time": "19:30"
+      "t": 25.14,
+      "hum": 92.1,
+      "dew": 23.79,
+      "wind": 0.0,
+      "rain": 8.6,
+      "time": "20:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
       "t": 29.21,
-      "hum": 89.9,
-      "dew": 27.42,
+      "hum": 89.7,
+      "dew": 27.38,
       "wind": null,
       "rain": null,
-      "time": "19:10"
+      "time": "19:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 29.11,
-      "hum": 80.3,
-      "dew": 25.4,
-      "wind": 6.01,
+      "t": 28.97,
+      "hum": 79.7,
+      "dew": 25.13,
+      "wind": 3.61,
       "rain": 0.0,
-      "time": "19:10"
+      "time": "19:40"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 28.9,
-      "hum": 85.44,
-      "dew": 26.25,
-      "wind": 21.64,
+      "t": 28.73,
+      "hum": 84.7,
+      "dew": 25.93,
+      "wind": 22.84,
       "rain": 0.0,
-      "time": "19:30"
+      "time": "20:00"
     }
   },
   "metar": [
@@ -118,11 +118,11 @@
       "code": "SPUR",
       "emoji": "🌤️",
       "label": "Parcialmente nublado · Sin lluvia",
-      "t": 29,
+      "t": 28,
       "dew": 26,
-      "obs": "2026-12-27T00:00:00.000Z",
-      "wind": "260° a 6 kt",
-      "q": "Q1007"
+      "obs": "2026-12-27T01:00:00.000Z",
+      "wind": "230° a 4 kt",
+      "q": "Q1009"
     },
     {
       "city": "Tumbes",
@@ -130,10 +130,10 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 27,
-      "dew": 25,
-      "obs": "2026-12-27T00:00:00.000Z",
-      "wind": "260° a 3 kt",
-      "q": "Q1008"
+      "dew": 26,
+      "obs": "2026-12-27T01:00:00.000Z",
+      "wind": "190° a 3 kt",
+      "q": "Q1009"
     },
     {
       "city": "Talara",
@@ -142,20 +142,20 @@
       "label": "Soleado · Sin lluvia",
       "t": 28,
       "dew": 25,
-      "obs": "2026-12-27T00:00:00.000Z",
+      "obs": "2026-12-27T01:00:00.000Z",
       "wind": "350° a 7 kt",
-      "q": "Q1008"
+      "q": "Q1009"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 25,
-      "obs": "2026-12-27T00:00:00.000Z",
+      "obs": "2026-12-27T01:00:00.000Z",
       "wind": "190° a 12 kt",
-      "q": "Q1007"
+      "q": "Q1008"
     }
   ],
   "senamhi": {
@@ -3449,9 +3449,9 @@
       "gfs_24h": 5.3
     }
   },
-  "radar_gif_updated": "2026-12-27T00:26:35+00:00",
-  "radar_png_updated": "2026-12-27T00:39:50+00:00",
-  "radar_mp4_updated": "2026-12-27T00:26:35+00:00",
+  "radar_gif_updated": "2026-12-27T00:56:55+00:00",
+  "radar_png_updated": "2026-12-27T01:09:51+00:00",
+  "radar_mp4_updated": "2026-12-27T00:56:55+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3462,7 +3462,7 @@
     "senamhi": "ok (52 estaciones, 25 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 764 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 797 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
