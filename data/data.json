@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-27 08:40",
-  "updated": "27 dic 2026, 08:40 en Perú",
+  "generated_at_peru": "2026-12-27 09:10",
+  "updated": "27 dic 2026, 09:10 en Perú",
   "rain": {
     "piura": {
       "d30": 554.4,
@@ -118,10 +118,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "t": 29,
       "dew": 25,
-      "obs": "2026-12-27T13:00:00.000Z",
-      "wind": "110° a 4 kt",
+      "obs": "2026-12-27T14:00:00.000Z",
+      "wind": "30° a 3 kt",
       "q": "Q1010"
     },
     {
@@ -129,11 +129,11 @@
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 27,
+      "t": 29,
       "dew": 25,
-      "obs": "2026-12-27T13:00:00.000Z",
-      "wind": "160° a 3 kt",
-      "q": "Q1009"
+      "obs": "2026-12-27T14:00:00.000Z",
+      "wind": "150° a 3 kt",
+      "q": "Q1010"
     },
     {
       "city": "Talara",
@@ -149,13 +149,13 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 29,
-      "dew": 25,
-      "obs": "2026-12-27T13:00:00.000Z",
-      "wind": "VRB° a 1 kt",
-      "q": "Q1009"
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 30,
+      "dew": 24,
+      "obs": "2026-12-27T14:00:00.000Z",
+      "wind": "VRB° a 3 kt",
+      "q": "Q1010"
     }
   ],
   "senamhi": {
@@ -2962,12 +2962,12 @@
       "gfs_24h": 6.9
     }
   },
-  "radar_gif_updated": "2026-12-27T13:33:31+00:00",
-  "radar_png_updated": "2026-12-27T13:39:59+00:00",
-  "radar_mp4_updated": "2026-12-27T13:33:31+00:00",
+  "radar_gif_updated": "2026-12-27T14:03:43+00:00",
+  "radar_png_updated": "2026-12-27T14:09:59+00:00",
+  "radar_mp4_updated": "2026-12-27T14:03:43+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "ok",
+    "udep_latest": "sin dato nuevo: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
     "udep_rain": "ok (3 de 7 estaciones)",
     "openmeteo": "ok (13 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
@@ -2975,7 +2975,7 @@
     "senamhi": "ok (27 estaciones, 26 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 250 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 197 KB) y publicado en rama media",
     "senamhi_now": "ok (7 de 13 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
