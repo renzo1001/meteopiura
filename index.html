@@ -1212,7 +1212,7 @@ function chartHTML(r){
   ["y","o","r"].forEach(k=>{
     const l = (r.lines||[]).find(x=>x.k===k);
     if(!l) return;
-    const label = `${tname[k]} ${fmtY(l.v)}`;
+    const label = `${tname[k]} ${fmtES(l.v, isM ? 2 : (Number.isInteger(l.v) ? 0 : 2))}`;
     if(l.v>=y0 && l.v<=y1){
       tlines += `<line x1="${ML}" y1="${Y(l.v).toFixed(1)}" x2="${W-MR}" y2="${Y(l.v).toFixed(1)}" stroke="${tcol[k]}" stroke-width="1.5"/><text x="${W-MR-2}" y="${(Y(l.v)-3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="${tcol[k]}">${label}</text>`;
     } else if(l.v>y1){
