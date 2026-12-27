@@ -1386,7 +1386,7 @@ function flowCard(r){
   ${blocksHTML}
   ${legend}${status}
   ${chartOrNote}
-  <p class="flow-explain">${r.explain}${dynamic}</p></div>`;
+  <p class="flow-explain">${r.explain}${dynamic}</p>${DATA.riversUpdated?`<p class="small">Última verificación de los datos: ${DATA.riversUpdated} (hora de Perú).</p>`:""}</div>`;
 }
 /* Detecta si una estación horaria PHISIS repite exactamente el mismo valor
    (> 0) durante varias horas seguidas (posible sensor congelado, ej. Tambogrande). */
