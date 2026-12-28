@@ -73,6 +73,16 @@ NOW_ZONES = {
     "tumbes":      ("Tumbes", "Tumbes"),
     "chiclayo":    ("Chiclayo", "Lambayeque"),
 }
+# Estaciones automáticas SENAMHI agregadas solo a «Lluvia ahora»
+# (Renzo, 28 dic 2026): reportan durante el día y no estaban en la web.
+# Coordenadas de la ficha SENAMHI (auditoría 20 dic 2026). No entran al
+# pronóstico: solo a la lluvia de ahora y al registro de intensidad.
+NOW_EXTRA_ZONES = {
+    "laestancia":  ((-5.9475, -79.828889), ("La Estancia", "Lambayeque")),
+    "motupe":      ((-6.147222, -79.693056), ("Motupe", "Lambayeque")),
+    "vistaflorida": ((-6.724444, -79.781389), ("Vista Florida", "Lambayeque")),
+    "huasimo":     ((-3.99815, -80.503914), ("Huasimo", "Tumbes")),
+}
 # Distancia máxima (km) para aceptar la estación automática más cercana
 # como dato local: más lejos, se dice "sin estación cercana" y no se
 # muestra su valor (Paita y Talara caen en El Chira, a 49–67 km).
@@ -770,9 +780,9 @@ def fetch_senamhi_now(prev_points):
         except (TypeError, ValueError):
             return None
     points = []
-    for key in FORECAST_ZONES:
-        lat, lon = FORECAST_ZONES[key]
-        name, dept = NOW_ZONES[key]
+    now_zones = {k: (FORECAST_ZONES[k], NOW_ZONES[k]) for k in FORECAST_ZONES}
+    now_zones.update(NOW_EXTRA_ZONES)
+    for key, ((lat, lon), (name, dept)) in now_zones.items():
         try:
             cur = fetch_json(
                 f"{SENAMHI_API}/station/stations/current-weather"
