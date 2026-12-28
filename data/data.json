@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-28 14:41",
-  "updated": "28 dic 2026, 14:41 en Perú",
+  "generated_at_peru": "2026-12-28 15:11",
+  "updated": "28 dic 2026, 15:11 en Perú",
   "rain": {
     "piura": {
       "d30": 466.8,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 627.8,
-      "d7": 328.0,
-      "h24": 28.8,
-      "h6": 1.6,
+      "d30": 629.4,
+      "d7": 329.6,
+      "h24": 30.4,
+      "h6": 3.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 32.91,
-      "hum": 66.3,
-      "dew": 25.82,
-      "wind": 2.4,
+      "t": 34.16,
+      "hum": 64.9,
+      "dew": 26.64,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "13:40"
+      "time": "14:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 32.51,
-      "hum": 70.4,
-      "dew": 26.45,
+      "t": 27.9,
+      "hum": 87.4,
+      "dew": 25.64,
       "wind": 0.0,
-      "rain": 0.0,
-      "time": "14:00"
+      "rain": 3.2,
+      "time": "15:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 31.08,
-      "hum": 79.0,
-      "dew": 27.04,
+      "t": 31.43,
+      "hum": 78.3,
+      "dew": 27.23,
       "wind": null,
       "rain": null,
-      "time": "13:40"
+      "time": "14:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 34.33,
-      "hum": 62.0,
-      "dew": 26.03,
+      "t": 35.53,
+      "hum": 60.5,
+      "dew": 26.73,
       "wind": 4.81,
       "rain": 0.0,
-      "time": "14:00"
+      "time": "15:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 30.98,
-      "hum": 75.1,
-      "dew": 26.08,
+      "t": 30.13,
+      "hum": 76.92,
+      "dew": 25.66,
       "wind": 10.82,
       "rain": 0.0,
-      "time": "14:00"
+      "time": "15:00"
     }
   },
   "metar": [
@@ -119,10 +119,10 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 34,
-      "dew": 24,
-      "obs": "2026-12-28T19:00:00.000Z",
-      "wind": "240° a 7 kt",
-      "q": "Q1006"
+      "dew": 25,
+      "obs": "2026-12-28T20:00:00.000Z",
+      "wind": "210° a 8 kt",
+      "q": "Q1005"
     },
     {
       "city": "Tumbes",
@@ -130,20 +130,20 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 32,
-      "dew": 26,
-      "obs": "2026-12-28T19:00:00.000Z",
-      "wind": "260° a 4 kt",
-      "q": "Q1006"
+      "dew": 25,
+      "obs": "2026-12-28T20:00:00.000Z",
+      "wind": "310° a 6 kt",
+      "q": "Q1005"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
-      "dew": 25,
-      "obs": "2026-12-28T19:00:00.000Z",
-      "wind": "270° a 10 kt",
+      "t": 29,
+      "dew": 24,
+      "obs": "2026-12-28T20:00:00.000Z",
+      "wind": "270° a 9 kt",
       "q": "Q1006"
     },
     {
@@ -153,9 +153,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 33,
       "dew": 23,
-      "obs": "2026-12-28T19:00:00.000Z",
-      "wind": "190° a 14 kt",
-      "q": "Q1006"
+      "obs": "2026-12-28T20:00:00.000Z",
+      "wind": "200° a 14 kt",
+      "q": "Q1005"
     }
   ],
   "senamhi": {
@@ -3237,18 +3237,20 @@
       "gfs_24h": 8.0
     }
   },
-  "radar_gif_updated": "2026-12-28T19:01:44+00:00",
-  "radar_png_updated": "2026-12-28T19:10:21+00:00",
-  "radar_mp4_updated": "2026-12-28T19:01:44+00:00",
+  "radar_gif_updated": "2026-12-28T20:02:10+00:00",
+  "radar_png_updated": "2026-12-28T20:11:52+00:00",
+  "radar_mp4_updated": "2026-12-28T20:02:10+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
-    "udep_latest": "sin dato nuevo: <urlopen error [Errno -2] Name or service not known>",
-    "udep_rain": "ok (3 de 7 estaciones)",
-    "openmeteo": "ok (13 de 13 zonas)",
+    "udep_latest": "ok",
+    "udep_rain": "ok (4 de 7 estaciones)",
+    "openmeteo": "ok (12 de 13 zonas)",
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (52 estaciones, 27 dic 2026; historial 30 días)",
-    "radar_gif": "sin dato nuevo: <urlopen error [Errno -2] Name or service not known>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_mp4": "codificado (46 cuadros, 483 KB) y publicado en rama media",
     "senamhi_now": "ok (9 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
