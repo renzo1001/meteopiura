@@ -27,21 +27,30 @@
 </header>
 <div class="tabbar-wrap"><nav class="tabs" aria-label="Pestañas">
   <button data-view="lluvia" class="active" onclick="showView('lluvia')">🌧️ Lluvia</button>
-  <button data-view="temperatura" onclick="showView('temperatura')">🌡️ Temp.</button>
   <button data-view="rios" onclick="showView('rios')">🌊 Ríos</button>
-  <button data-view="dengue" onclick="showView('dengue')">🦟 Dengue</button>
   <button data-view="pronostico" onclick="showView('pronostico')">🔮 Pronóstico</button>
-  <button data-view="fuentes" onclick="showView('fuentes')">📚 Fuentes</button>
-  <button data-view="legal" onclick="showView('legal')">⚖️ Legal</button>
+  <button data-view="temperatura" onclick="showView('temperatura')">🌡️ Temp.</button>
+  <button data-view="dengue" onclick="showView('dengue')">🦟 Dengue</button>
+  <button data-view="fuentes" onclick="showView('fuentes')">📚 Info</button>
 </nav></div>
 <main>
 <p id="syncStatus" class="small" style="display:none;text-align:center">Actualizando datos…</p>
+<div id="locBar" class="loc-bar" aria-label="Ubicación seleccionada">
+  <label>📍 Departamento <select id="globalDeptSel" onchange="onGlobalDeptBar(this.value)" aria-label="Departamento">
+    <option value="Piura" selected>Piura</option>
+    <option value="Tumbes">Tumbes</option>
+    <option value="Lambayeque">Lambayeque</option>
+  </select></label>
+  <label id="globalProvWrap">Provincia <select id="globalProvSel" onchange="onGlobalProvBar(this.value)" aria-label="Provincia">
+    <option value="piura" selected>Piura</option>
+  </select></label>
+</div>
 <!-- ============ LLUVIA HOY ============ -->
 <section class="view active" id="view-lluvia">
 <div id="trafficLight" aria-live="polite"></div>
   <div class="card">
-    <h2>🌧️ Lluvia y radar</h2>
-    <div class="zone-row"><label><b>Departamento:</b> <select id="rainDept" class="zone-select" onchange="setGlobalDept(this.value)" aria-label="Departamento de lluvia">
+    <h2>🌧️ Lluvia ahora (en vivo)</h2>
+    <div class="zone-row legacy-select-hidden"><label><b>Departamento:</b> <select id="rainDept" class="zone-select" onchange="setGlobalDept(this.value)" aria-label="Departamento de lluvia">
       <option value="Piura" selected>Piura</option>
       <option value="Tumbes">Tumbes</option>
       <option value="Lambayeque">Lambayeque</option>
@@ -49,7 +58,10 @@
       <option value="piura" selected>Piura</option>
     </select></label></div>
     <p class="small" id="rainMetaLine">Datos: <span id="rainMetaSources">UDEP y SENAMHI</span> · actualizado <span class="rain-updated">foto del 28 dic 2026, 11:10–11:30 en Perú</span></p>
-    <details class="meta-details"><summary>ⓘ Más sobre estos datos</summary>
+    <div class="grid" id="nowGrid"></div>
+    <p class="share-row" id="rainShareRow"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p>
+    <p class="source" id="rainNowSource" style="display:none">Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra el valor si está a menos de 10 km.</p>
+    <details class="meta-details"><summary>ⓘ ¿Cómo se leen estos datos de lluvia?</summary>
       <p class="small" id="rainDataUdep">Datos UDEP: se intenta actualizar en vivo al abrir la página.</p>
       <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia diaria acumulada.</p>
       <p class="small">1 mm de lluvia = 1 litro de agua por cada metro cuadrado.</p>
@@ -57,59 +69,63 @@
       <p class="small"><b>Lluvia acumulada:</b> las tarjetas UDEP muestran ventanas móviles hasta ahora (últimas 6 h, 24 h, 7 d y 30 d); las del SENAMHI muestran el total del día publicado, de 07:00 a 07:00, con sus acumulados de 7 y 30 días. Excepción: Piura (SENAMHI) no publica total diario, así que su tarjeta suma sus 24 lecturas horarias y lo dice en la propia tarjeta.</p>
       <p class="small"><b>Escala orientativa del total diario</b> (propia de MeteoPiura para facilitar la lectura; no sustituye las categorías oficiales del SENAMHI): 0 mm sin lluvia · 0,1–5 mm muy leve · 5–15 mm leve · 15–30 mm moderada · 30–60 mm fuerte · más de 60 mm intensa.</p>
     </details>
-    <h3>🌧️ Lluvia ahora (en vivo)</h3>
-    <div class="grid" id="nowGrid"></div>
-    <p class="share-row" id="rainShareRow"><a id="shareWaLluvia" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p>
-    <p class="source" id="rainNowSource" style="display:none">Fuente SENAMHI — API Observatorio, clima actual: lluvia por hora (mm/h) de la estación automática más cercana; solo se muestra el valor si está a menos de 10 km.</p>
-    <h3>🌧️ Lluvia acumulada — totales diarios</h3>
+  </div>
+
+  <div class="card radar" id="radarSatHub">
+    <h2>📡 Radar y satélite en vivo</h2>
+    <div class="media-tabs" role="tablist" aria-label="Mapas de lluvia y nubes">
+      <button type="button" class="media-tab active" id="tabMediaRadar" onclick="showMediaTab('radar')">📡 Radar UDEP</button>
+      <button type="button" class="media-tab" id="tabMediaGoes" onclick="showMediaTab('goes')">🛰️ Satélite GOES-19</button>
+      <button type="button" class="media-tab" id="tabMediaWindy" onclick="showMediaTab('windy')">🌍 Windy (24 h)</button>
+    </div>
+
+    <div class="media-panel active" id="radarCard">
+      <p class="small">Lluvia estimada por radar (~70 km alrededor de Piura; no llega a la sierra).</p>
+      <div class="radar-btns">
+        <button id="btnRadarStill" class="active" onclick="showRadar('still')">Foto actual</button>
+        <button id="btnRadarFast" onclick="showRadar('fast')">Animación 3 h</button>
+        <button type="button" class="btn-expand" onclick="openMediaLightbox('radar')">🔍 Ampliar</button>
+      </div>
+      <div id="radarFast" class="radar-media-box" style="display:none"><video id="radarFastVideo" muted loop playsinline preload="none" poster="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png" aria-label="Animación de radar de lluvia de las últimas 3 horas"></video><img id="radarFastImg" style="display:none" alt="Animación de radar de lluvia de las últimas 3 horas"></div>
+      <div id="radarStill" class="radar-media-box"><img id="radarStillImg" src="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png" alt="Imagen actual del radar de lluvia UDEP"></div>
+      <p class="small" id="radarUpdated"></p>
+      <p class="source">Fuente: UDEP / ECRMM, radar. <a href="https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif" target="_blank" rel="noopener">Animación original UDEP →</a> · <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">Web del radar →</a></p>
+    </div>
+
+    <div class="media-panel" id="goesCard">
+      <p class="small">Infrarrojo sobre la costa norte: rojo y morado son nubes altas de tormenta (lluvia probable); gris es cielo despejado o nube baja.</p>
+      <div class="radar-btns">
+        <button id="btnGoesStill" class="active" onclick="showGoes('still')">Foto actual</button>
+        <button id="btnGoesAnim" onclick="showGoes('anim')">Animación 3 h</button>
+        <button type="button" class="btn-expand" onclick="openMediaLightbox('goes')">🔍 Ampliar</button>
+      </div>
+      <div id="goesAnim" class="radar-media-box" style="display:none"><video id="goesVideo" muted loop playsinline preload="none" poster="https://raw.githubusercontent.com/renzo1001/meteopiura/media/assets/goes-costa-norte.jpg" aria-label="Animación satelital GOES-19 infrarrojo de las últimas 3 horas"></video></div>
+      <div id="goesStill" class="radar-media-box"><img id="goesStillImg" src="https://raw.githubusercontent.com/renzo1001/meteopiura/media/assets/goes-costa-norte.jpg" alt="Imagen satelital GOES-19 infrarrojo de la costa norte del Perú"></div>
+      <p class="small" id="goesUpdated"></p>
+      <p class="source">Fuente: SENAMHI, satélite GOES-19 (NOAA/NASA), infrarrojo canal 13. <span id="goesSourceTime"></span> <a href="https://www.senamhi.gob.pe/?p=satelites-goes19" target="_blank" rel="noopener">Ver en SENAMHI →</a></p>
+    </div>
+
+    <div class="media-panel" id="windyPanel">
+      <p class="small">Movimiento de nubes de las últimas 24 h en Windy. Toca <b>INF</b> (abajo a la izquierda) para infrarrojo. Su reloj usa la hora de tu teléfono.</p>
+      <iframe id="windyFrame" class="windy-frame" title="Satélite Windy sobre Piura" data-src="https://embed.windy.com/embed2.html?lat=-5.800&amp;lon=-79.900&amp;detailLat=-5.194&amp;detailLon=-80.633&amp;width=1000&amp;height=500&amp;zoom=7&amp;level=surface&amp;overlay=satellite&amp;product=ecmwf&amp;menu=&amp;message=&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;metricWind=default&amp;metricTemp=default&amp;radarRange=-1" loading="lazy"></iframe>
+      <p class="source">Fuente: Windy.com, satélite ECMWF. <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">Abrir en Windy →</a> · A este zoom la costa norte se rotula como Máncora; Tumbes queda justo al norte.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💧 Lluvia acumulada — últimos días</h2>
+    <p class="small">Las estaciones UDEP muestran las últimas 6 h / 24 h hasta ahora; el SENAMHI publica el total del día cerrado (07:00 a 07:00). Cuando faltan días en una estación, se omite el acumulado de 7 o 30 días para no inventar totales parciales.</p>
     <div class="grid" id="rainGrid"></div>
+    <p class="station-map-cta">¿Buscas otra estación? <button type="button" onclick="openStationMap()">Ver mapa completo de estaciones SENAMHI y UDEP →</button></p>
     <p class="source" id="rainSourceSenamhi">Fuente SENAMHI: SENAMHI Perú.</p>
   </div>
 
-
-
   <div class="card">
-    <h2>✈️ ¿Llueve en el aeropuerto?</h2>
-    <p>El METAR dice si llueve en ese momento en el aeropuerto, pero no sustituye al pluviómetro para los milímetros.</p>
+    <h2>✈️ Aeropuertos (tiempo actual)</h2>
+    <p class="small">Indica si llueve en este momento en el aeropuerto (no mide milímetros como un pluviómetro).</p>
     <div class="metar-grid" id="metarGrid"></div>
-    <h3>¿Cómo se lee?</h3>
-    <p>☀️ soleado · 🌤️ parcialmente nublado · ☁️ nublado · 🌧️ lluvia · 🌦️ garúa · ⛈️ tormenta · 🌫️ neblina</p>
-    <p class="source">Fuente: NOAA Aviation Weather Center, METAR. Cada aeropuerto muestra su última observación en hora local de Perú.</p>
-  </div>
-
-  <div class="card radar" id="radarCard">
-    <h2>📡 Radar de lluvia UDEP</h2>
-    <p>Mapa de lluvia estimada por radar, no medida en el suelo. Cubre unos 70 km alrededor de Piura. No llega a la sierra: Huancabamba queda fuera.</p>
-    <div class="radar-btns">
-      <button id="btnRadarFast" onclick="showRadar('fast')">Animación 3 h rápida</button>
-      <button id="btnRadarStill" class="active" onclick="showRadar('still')">Foto actual</button>
-    </div>
-    <div id="radarFast" style="display:none"><video id="radarFastVideo" muted loop playsinline preload="none" poster="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png" aria-label="Animación de radar de lluvia de las últimas 3 horas"></video><img id="radarFastImg" style="display:none" alt="Animación de radar de lluvia de las últimas 3 horas"></div>
-    <div id="radarStill"><img id="radarStillImg" src="https://ecrmm.udep.edu.pe/Radar/src/live/radar.png" alt="Imagen actual del radar de lluvia UDEP"></div>
-    <p class="small" id="radarUpdated"></p>
-    <p class="source">Fuente: UDEP / ECRMM, radar. <a href="https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif" target="_blank" rel="noopener">Ver la animación original en la UDEP →</a> · <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">Página del radar UDEP →</a></p>
-  </div>
-
-  <div class="card radar" id="goesCard">
-    <h2>🛰️ Satélite GOES-19 — infrarrojo sobre la costa norte</h2>
-    <p>Cómo se lee: los colores fríos (rojo, morado) son nubes altas de tormenta, con lluvia probable; el gris es cielo despejado o nube cálida.</p>
-    <div class="radar-btns">
-      <button id="btnGoesAnim" onclick="showGoes('anim')">Animación 3 h</button>
-      <button id="btnGoesStill" class="active" onclick="showGoes('still')">Foto actual</button>
-    </div>
-    <div id="goesAnim" style="display:none"><video id="goesVideo" muted loop playsinline preload="none" poster="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.jpg" aria-label="Animación satelital GOES-19 infrarrojo de las últimas 3 horas"></video></div>
-    <div id="goesStill"><img id="goesStillImg" src="https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/goes-costa-norte.jpg" alt="Imagen satelital GOES-19 infrarrojo de la costa norte del Perú"></div>
-    <p class="small" id="goesUpdated"></p>
-    <p class="source">Fuente: SENAMHI, satélite GOES-19 (NOAA/NASA), canal infrarrojo 13. <span id="goesSourceTime"></span> <a href="https://www.senamhi.gob.pe/?p=satelites-goes19" target="_blank" rel="noopener">Ver en SENAMHI →</a></p>
-  </div>
-
-  <div class="card">
-    <h2>🛰️ Satélite — nubes sobre Piura y el norte</h2>
-    <p>Vista de satélite de Windy (modelo ECMWF). La imagen es del momento: dale play para ver el movimiento de nubes (satélite) en las últimas 24 horas.</p>
-    <p class="small">El reloj de Windy usa la hora de tu teléfono, no la de Perú.</p>
-    <iframe class="windy-frame" title="Satélite Windy sobre Piura" src="https://embed.windy.com/embed2.html?lat=-5.800&amp;lon=-79.900&amp;detailLat=-5.194&amp;detailLon=-80.633&amp;width=1000&amp;height=500&amp;zoom=7&amp;level=surface&amp;overlay=satellite&amp;product=ecmwf&amp;menu=&amp;message=&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;metricWind=default&amp;metricTemp=default&amp;radarRange=-1" loading="lazy"></iframe>
-    <p class="small">El mapa arranca en modo BLUE (color). Toca <b>INF</b>, abajo a la izquierda del mapa, para ver el infrarrojo.</p>
-    <p class="source">Fuente: Windy.com, satélite ECMWF. <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">Abrir en Windy →</a> · A este zoom la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
+    <p class="small" style="margin-top:8px">☀️ soleado · 🌤️ parc. nublado · ☁️ nublado · 🌧️ lluvia · 🌦️ garúa · ⛈️ tormenta · 🌫️ neblina</p>
+    <p class="source">Fuente: NOAA Aviation Weather Center (observaciones horarias METAR, hora local de Perú).</p>
   </div>
 </section>
 
@@ -117,7 +133,7 @@
 <section class="view" id="view-temperatura">
   <div class="card">
     <h2>🌡️ Temperaturas hoy</h2>
-    <div class="zone-row"><label><b>Departamento:</b> <select id="tempDept" class="zone-select" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select></label><label><b>Provincia:</b> <select id="tempProv" class="zone-select" onchange="showTempProv(this.value)">
+    <div class="zone-row legacy-select-hidden"><label><b>Departamento:</b> <select id="tempDept" class="zone-select" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select></label><label><b>Provincia:</b> <select id="tempProv" class="zone-select" onchange="showTempProv(this.value)">
       <option value="piura" selected>Piura</option>
       <option value="huancabamba">Huancabamba</option>
       <option value="morropon">Morropón</option>
@@ -127,13 +143,13 @@
     </select></label></div>
     <div id="tempUdepBlock">
       <p class="small">Datos: UDEP y SENAMHI · actualizado <span class="temp-updated">foto del 28 dic 2026, 11:10–11:30 en Perú</span></p>
-      <details class="meta-details"><summary>ⓘ Más sobre estos datos</summary><p class="small">Temperatura medida en cada estación, no estimada por un modelo. Al abrir la página se intenta actualizar en vivo desde la UDEP. Las tarjetas SENAMHI muestran solo la temperatura actual en vivo de la estación automática más cercana.</p></details>
+      <details class="meta-details"><summary>ⓘ Más sobre estos datos</summary><p class="small">Temperatura medida en cada estación, no estimada por un modelo. Al abrir la página se intenta actualizar en vivo desde la UDEP. El «punto de rocío» indica qué tan bochornoso se siente el aire (sobre 24 °C se siente mucho bochorno).</p></details>
       <div class="grid" id="tempGrid"></div>
-      <p class="source">Fuente: UDEP / ECRMM, api/latest. El viento es en km/h. Chávez: carretera Piura–Chulucanas, km 35, cerca de Recreo, CP 20300. · SENAMHI — API Observatorio, clima actual.</p>
+      <p class="source" id="tempSourceLine">Fuente: UDEP / ECRMM (api/latest) y SENAMHI (API Observatorio, clima actual). Viento en km/h.</p>
     </div>
     <div id="tempAirportBlock" style="display:none">
       <div class="grid" id="airportTempGrid"></div>
-      <p class="source">Fuente: NOAA Aviation Weather Center, METAR (observación horaria). La humedad se calcula con la temperatura y el punto de rocío; el viento viene en nudos en el METAR y se pasa a km/h. La lluvia en el aeropuerto solo se indica como llueve o no llueve: el METAR no da milímetros por hora. · SENAMHI — API Observatorio, clima actual.</p>
+      <p class="source">Fuente: NOAA Aviation Weather Center (aeropuertos, observación horaria) y SENAMHI (clima actual). La humedad se calcula desde temperatura y punto de rocío; el viento se convierte a km/h.</p>
     </div>
   </div>
 </section>
@@ -141,17 +157,17 @@
 <!-- ============ RÍOS HOY ============ -->
 <section class="view" id="view-rios">
   <div class="card">
-    <h2>🌊 Ríos hoy</h2>
-    <p>Caudal y nivel medidos en cada río, no estimados por un modelo.</p>
+    <h2>🌊 Ríos y presas hoy</h2>
     <div class="rmap-top-row">
-      <p style="margin:0"><label><b>Departamento:</b> <select id="riverDept" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select></label></p>
+      <p class="small" style="margin:0">Caudales y niveles medidos en cada río, ordenados de cuenca alta a cuenca baja.</p>
+      <select id="riverDept" class="legacy-select-hidden" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select>
       <a class="rmap-jump-btn" href="#piuraRivers" onclick="scrollToRiverCards(event)">📈 Ver gráficos ↓</a>
     </div>
   </div>
   <div class="alert-ok"><p class="alert-dept" data-dept="piura"><b>Hoy: el río Chira en Puente Simón Rodríguez está en peligro (1.269,47 m³/s, 10 dic 13:00), por encima del umbral naranja; el río Piura en Tambogrande está en vigilancia (767,67 m³/s, 10 dic 12:00), por encima del umbral amarillo, y la presa Ejidos también está en vigilancia según el PECHP (1.011 m³/s, 10 dic 12:00), por encima del amarillo y bajando.</b></p><p class="alert-dept" data-dept="lamb" style="display:none">En Lambayeque, el río La Leche en Puchaca está en 2,7 m (10 dic 10:00), por debajo del umbral amarillo, y el Chancay-Lambayeque sigue bajo (71,46 m³/s en Cirato, 10 dic 12:00).</p><p class="alert-dept" data-dept="tumb" style="display:none">En Tumbes, el río Tumbes está por debajo del umbral amarillo en El Tigre (509,48 m³/s, 10 dic 13:00) y sigue por debajo del amarillo en Cabo Inga (476,37 m³/s, 9 dic 14:00).</p><p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p><p class="share-row"><a id="shareWa" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p></div>
   <div class="card" id="riverMapCard">
     <h2 id="riverMapTitle">🗺️ Mapa de ríos y canales — Piura</h2>
-    <p class="small" id="riverMapSubtitle" style="margin:0 0 6px">Todos los ríos (en celeste) y canales (línea punteada) monitoreados en el departamento. Toca cualquier pin para ver la variación, fecha, hora e ir directo a su gráfico abajo.</p>
+    <p class="small" id="riverMapSubtitle" style="margin:0 0 6px">Filtra por río o presa para ver el mapa y los gráficos de esa cuenca. Toca cualquier punto para ver fecha, hora, tendencia e ir directo a su gráfico.</p>
     <div class="rmap-filters" id="riverMapFilters"></div>
     <div id="riverMap" class="rmap-canvas"><div class="rmap-loading">Cargando mapa interactivo…</div></div>
     <div class="rmap-legend">
@@ -165,23 +181,23 @@
     </div>
     <p class="source">Mapa base: Esri World Topo · Cauces: OpenStreetMap · Estaciones: PHISIS (SENAMHI), PECHP / COER y GORE Piura.</p>
   </div>
-  <div class="card" data-dept="piura">
+  <div class="card" data-dept="piura" data-basin="piura">
     <h2>🌊 Río Piura — caudal en m³/s</h2>
-    <p>1 m³/s = 1.000 litros por segundo pasando por ese punto. Los puntos están ordenados de río arriba a río abajo, como baja el agua hacia el mar. Cada tarjeta separa los datos por fuente y fecha: la última hora de PHISIS (SENAMHI), el informe diario del GORE y, en Tambogrande y la presa Ejidos, la última lectura del PECHP (vía COER Piura). Son puntos distintos: el PECHP mide la salida de la presa Ejidos, aguas arriba, y PHISIS mide en el puente Eguiguren, ya en la ciudad; por eso tienen tarjetas separadas.</p>
+    <p class="small">1 m³/s = 1.000 litros por segundo. Ordenado de cuenca alta (sierra) a cuenca baja (Piura ciudad). Cada tarjeta destaca la lectura más reciente (PHISIS, PECHP o GORE) y deja la segunda fuente solo como referencia.</p>
     <p class="small" id="goreReportDate">Dato del informe del jueves 10 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
     <div class="river-grid" id="piuraRivers"></div>
-    <p class="source">Fuente: GORE Piura, datosh. PECHP (Proyecto Especial Chira Piura), vía COER Piura.</p>
+    <p class="source">Fuente: PHISIS / SENAMHI, PECHP (vía COER Piura) y GORE Piura (datosh). Ejidos (PECHP) y puente Eguiguren (PHISIS) son puntos distintos y tienen tarjetas separadas.</p>
   </div>
-  <div class="card" data-dept="piura">
+  <div class="card" data-dept="piura" data-basin="chira">
     <h2>🌊 Río Chira — caudal en m³/s</h2>
-    <p>El Chira es el río grande del norte de Piura: nace en Ecuador, pasa por Poechos y Sullana y llega al mar por Paita.</p>
+    <p class="small">Ordenado desde la frontera con Ecuador hasta Paita, pasando por Poechos y Sullana.</p>
     <div class="river-grid" id="chiraRivers"></div>
     <p class="source" id="chiraGoreSource">Fuente: GORE Piura, datosh. Informe del jueves 10 dic 2026, hora no publicada por el GORE. Canal Principal figura sin dato cuando permanece cerrado.</p>
   </div>
-  <div class="card" data-dept="piura">
-    <details class="canal-details">
+  <div class="card" data-dept="piura" data-basin="canal">
+    <details class="canal-details" id="canalDetails">
       <summary><h2>💧 Canales — caudal en m³/s</h2></summary>
-      <p>Canales que sacan agua del río para riego y para las ciudades. Son caudales pequeños comparados con el río, por eso su balde usa otra escala (0–60 m³/s).</p>
+      <p>Canales que sacan agua del río para riego y para las ciudades. Son caudales pequeños comparados con el río, por eso su escala es menor (0–60 m³/s).</p>
       <div class="river-grid" id="canalRivers"></div>
       <p class="source" id="canalGoreSource">Fuente: GORE Piura, datosh, 10 dic 2026.</p>
     </details>
@@ -199,40 +215,40 @@
     <p class="source" id="lechePhisisSource">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. Puchaca: 12 dic 2026, 18:00.</p>
   </div>
   <div class="card" data-dept="tumb" style="display:none">
-    <h2>🌊 Ríos Tumbes</h2>
-    <p>El río Tumbes, con datos por hora de PHISIS (SENAMHI). El río Zarumilla no tiene estación pública en PHISIS. Cabo Inga volvió a transmitir el 12 dic (PHISIS la publica cada 4 horas).</p>
+    <h2>🌊 Río Tumbes — caudal en m³/s</h2>
+    <p>Ordenado de cuenca alta a cuenca baja, con datos por hora de PHISIS (SENAMHI). El río Zarumilla no tiene estación pública en PHISIS.</p>
     <div class="river-grid" id="tumbRivers"></div>
     <p class="source" id="tumbesPhisisSource">Fuente: SENAMHI, PHISIS — monitoreo hidrológico. El Tigre: 13 dic 2026, 04:00. Cabo Inga: 12 dic 2026, 18:00.</p>
   </div>
-  <div class="card" data-dept="piura">
+  <div class="card" data-dept="piura" data-basin="presas">
     <h2>🏞️ Presa Poechos — agua guardada</h2>
     <p class="loc">📍 Lancones, Sullana · Río Chira</p>
     <p><span class="big" id="poechosBig">69,50 MMC</span><br><span class="small" id="poechosPct">volumen guardado en la presa · 16,3 % de su capacidad útil (426,3 MMC)</span></p>
     <p id="poechosChange"><b>Cambio: +1,70 MMC vs ayer.</b> La presa tiene 1,70 millones de metros cúbicos más que ayer.</p>
     <p id="poechosDetail">Cota 96,20 msnm · Aporte 3.011,20 m³/s · Salida total 1.900,08 m³/s (aliviadero 1.800 m³/s) — boletín PECHP, 11 dic, 06:00.</p>
-    <p>Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande. El caudal es el agua que pasa por un punto; el volumen es el agua que está guardada.</p>
+    <p class="small">MMC = millones de metros cúbicos (agua guardada, como un gran tanque; distinto del caudal que pasa por un río).</p>
     <div class="river-grid">
       <div>
         <h3 style="margin-top:14px">💧 Agua guardada y sedimento</h3>
         <div id="poechosChart"></div>
-        <p>El sedimento ocupa el fondo de la presa y el agua guardada está por encima de él: la capacidad útil actual (426,3 MMC) es el espacio entre el tope del sedimento y la línea de 885 MMC.</p>
+        <p class="small">El sedimento ocupa el fondo de la presa y el agua guardada va encima: la capacidad útil actual (426,3 MMC) es el espacio entre el sedimento y la línea de 885 MMC.</p>
       </div>
       <div>
         <h3 style="margin-top:14px">🚰 Agua liberada por la presa</h3>
         <p id="poechosReleaseNow"><span class="big">1.900,08 m³/s</span><br><span class="small">salida total del momento · boletín PECHP, 11 dic, 06:00 (aliviadero 1.800 + río Chira 100 + canales 0,08 m³/s)</span></p>
         <div id="poechosRelease"></div>
-        <p id="poechosReleaseNote">El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). El gráfico mezcla dos cosas etiquetadas: el promedio diario del GORE hasta el 10 dic y, como último punto, la salida del momento del boletín PECHP del 11 dic, 06:00, que no es un promedio diario.</p>
+        <p class="small" id="poechosReleaseNote">El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá).</p>
       </div>
     </div>
-    <p id="poechosYearAgo">Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: unas 5,1 veces más que el último dato (69,50 MMC, 14 dic).</p>
+    <p class="small" id="poechosYearAgo">Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: unas 5,1 veces más que el último dato (69,50 MMC, 14 dic).</p>
     <p class="source" id="poechosGoreSource">Fuente: PECHP (Proyecto Especial Chira Piura), boletín del 11 dic, 06:00, vía COER Piura. Salidas diarias: GORE Piura, datosh, 10 dic 2026. Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.</p>
   </div>
-  <div class="card" data-dept="piura">
+  <div class="card" data-dept="piura" data-basin="presas">
     <h2>🏞️ Presa San Lorenzo — agua guardada</h2>
     <p class="loc">📍 Las Lomas, Piura · Río Chipillico</p>
     <p><span class="big" id="sanLorenzoBig">144,50 MMC</span><br><span class="small" id="sanLorenzoPct">volumen guardado en la presa · 73,9 % de su capacidad útil (195,6 MMC)</span></p>
     <p id="sanLorenzoChange"><b>Cambio: −1,93 MMC vs ayer.</b> La presa tiene 1,93 millones de metros cúbicos menos que ayer.</p>
-    <p>San Lorenzo está en el río Chipillico, afluente del Chira. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
+    <p class="small">En el río Chipillico, afluente del Chira. Volumen de agua guardada (MMC = millones de metros cúbicos).</p>
     <div id="sanLorenzoChart"></div>
     <!-- La fecha de la fuente se escribe desde DATA.sanLorenzoDaily (última entrada) al renderizar; el control de reservorios actualiza ese array. -->
     <p class="source" id="sanLorenzoSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 14 dic 2026. Capacidad útil máxima 195,6 MMC (SENAMHI).</p>
@@ -242,7 +258,7 @@
     <p class="loc">📍 Chongoyape, Chiclayo · Río Chancay-Lambayeque</p>
     <p><span class="big" id="tinajonesBig">195,30 MMC</span><br><span class="small" id="tinajonesPct">volumen guardado en la presa · 58,9 % de su capacidad útil (331,6 MMC)</span></p>
     <p id="tinajonesChange"><b>Cambio: +1,54 MMC vs ayer.</b> La presa tiene 1,54 millones de metros cúbicos más que ayer.</p>
-    <p>Tinajones está en el río Chancay-Lambayeque, en Chongoyape, y lo gestiona el PEOT. Esto no es un caudal: es el agua guardada en la presa, como el agua de un tanque grande.</p>
+    <p class="small">En el río Chancay-Lambayeque (Chongoyape), gestionada por el PEOT. Volumen de agua guardada en MMC.</p>
     <div id="tinajonesChart"></div>
     <!-- La fecha de la fuente se escribe desde DATA.tinajonesDaily (última entrada) al renderizar; el control de reservorios actualiza ese array. -->
     <p class="source" id="tinajonesSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), 14 dic 2026. Capacidad útil máxima 331,6 MMC (SENAMHI).</p>
@@ -250,9 +266,163 @@
   <div class="card">
     <h2>📏 ¿Qué significan los colores?</h2>
     <p><span class="chip y">Amarillo</span> vigilancia. <span class="chip o">Naranja</span> peligro, prepárate. <span class="chip r">Rojo</span> peligro alto, sigue las indicaciones oficiales. <span class="chip d">Gris oscuro</span> desborde de 2017.</p>
-    <p>La línea gris oscura marca el último desborde grande: 27 de marzo de 2017, 3.468 m³/s en Sánchez Cerro. Cuando el río llegó a ese nivel, se desbordó e inundó Piura, Castilla y Catacaos.</p>
-    <p class="source">Fuente: Mesa Técnica COER Piura. Umbrales Sánchez Cerro: amarillo 900, naranja 1.300, rojo 1.900 m³/s. En el plan anterior el naranja era 1.290.</p>
+    <p class="small">La línea gris oscura marca el último desborde grande: 27 de marzo de 2017, 3.468 m³/s en Sánchez Cerro, que inundó Piura, Castilla y Catacaos.</p>
+    <p class="station-map-cta">¿Quieres explorar toda la red de sensores? <button type="button" onclick="openStationMap()">Ver mapa completo de estaciones SENAMHI y UDEP →</button></p>
+    <p class="source">Fuente: Mesa Técnica COER Piura. Umbrales Sánchez Cerro: amarillo 900, naranja 1.300, rojo 1.900 m³/s.</p>
   </div>
+</section>
+
+<!-- ============ DENGUE ============ -->
+<section class="view" id="view-dengue">
+  <div class="card">
+    <h2>🦟 Casos de dengue en el norte y el Perú</h2>
+    <p class="dengue-cut-line" id="dengueCutLine">📅 Reporte oficial CDC-MINSA: <b>28 dic 2026, 8:00 a. m.</b> · Se actualiza de lunes a viernes</p>
+    <div class="dengue-grid" id="dengueCompare"></div>
+    <p class="share-row"><a id="shareWaDengue" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p>
+    <div class="dengue-update">
+      <h3>🔄 Actualización de estos datos</h3>
+      <p style="margin:0">La Sala Situacional Diaria del CDC-MINSA se actualiza de lunes a viernes, excepto feriados, con corte a las 8:00 a. m. Los datos que ves aquí son del último reporte publicado: <b>28 dic 2026, 8:00 a. m.</b> (comprobado el 28 dic en la Sala Situacional). Las cifras son provisionales y pueden cambiar.</p>
+      <p class="small" id="dengueFreshness" style="display:none"></p>
+    </div>
+    <h3>Evolución de los 3 últimos reportes (acumulado 2026)</h3>
+    <div class="dengue-grid" id="dengueGrid"></div>
+  </div>
+
+  <div class="card">
+    <h2>🦟 Detalle por departamento</h2>
+    <p id="dengueDeptIntro">Casos de los últimos 15 días (SE 51–52 · 20 dic 2026–2 ene 2027), confirmados + probables, ordenados de mayor a menor.</p>
+    <p style="margin-bottom:4px"><label><b>Periodo:</b> <select id="dengueWindow" onchange="changeDengueWindow(this.value)">
+      <option value="week">Semana en curso (SE 52 · 27 dic–2 ene, parcial)</option>
+      <option value="fortnight" selected>Últimos 15 días (SE 51–52 · 20 dic–2 ene)</option>
+      <option value="month">Último mes (SE 49–52 · 6 dic–2 ene)</option>
+      <option value="months2">Últimos 2 meses (SE 44–52 · 1 nov–2 ene)</option>
+      <option value="year">Último año (acumulado 2026)</option>
+    </select></label></p>
+    <p class="small" style="margin-top:0">SE = semana epidemiológica con la que agrupa reportes el Ministerio de Salud.</p>
+    <div class="dengue-split">
+      <div>
+        <table class="stack">
+          <thead><tr><th>#</th><th>Departamento</th><th>Casos</th></tr></thead>
+          <tbody id="dengueDeptTable"></tbody>
+        </table>
+      </div>
+      <div class="dengue-map-col">
+        <h3 style="margin-top:0">🗺️ Mapa del Perú por casos</h3>
+        <p class="small">Toca un departamento para ver sus casos en el periodo elegido.</p>
+        <div id="dengueMap"><p class="small">Cargando mapa nacional…</p></div>
+        <p id="dengueMapDetail" class="small"></p>
+        <div id="dengueMapLegend" class="map-legend"></div>
+      </div>
+    </div>
+    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m., 28 dic 2026. Lima 34.652 incluye DIRIS Lima Norte 15.995, Lima Sur 9.812, Lima Centro 5.393, Lima Este 1.552 y Lima Región 1.900. Huancavelica tiene 2 casos; Tacna y Moquegua no figuran en este corte. La SE 51 ya cerró (20–26 dic) y la SE 52 está en curso (27 dic–2 ene, corte 28 dic 08:00); las últimas semanas pueden subir con notificaciones tardías.</p>
+  </div>
+
+  <div class="card">
+    <h2>📈 ¿Cómo cambió entre reportes?</h2>
+    <p class="small">Diferencia entre el último reporte publicado y el reporte anterior. Incluye casos notificados con retraso, por lo que puede subir más que los contagios de un solo día.</p>
+    <table class="stack">
+      <thead><tr><th>Lugar</th><th>Último reporte</th><th>Anterior</th><th>Cambio</th></tr></thead>
+      <tbody id="dengueTable"></tbody>
+    </table>
+    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, reportes del 28 dic 2026 (t) y 24 dic 2026 (t-1), corte 8:00 a. m. El cambio se calcula desde los totales de cada reporte (último menos anterior), no es un dato publicado aparte.</p>
+  </div>
+
+  <div class="card">
+    <h2>⚠️ Para cuidarse</h2>
+    <p>Ante síntomas —fiebre alta, dolor de cabeza, dolor detrás de los ojos, dolor muscular— acude a un establecimiento de salud; no te automediques. Elimina el agua estancada donde se cría el zancudo (baldes, llantas, floreros).</p>
+    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m., 28 dic 2026. Las alertas oficiales de salud son del MINSA, no de esta web.</p>
+  </div>
+</section>
+
+<!-- ============ PRONÓSTICO ============ -->
+<section class="view" id="view-pronostico">
+  <div class="card">
+    <h2>🔮 Pronóstico a 5 días</h2>
+    <div class="zone-row legacy-select-hidden"><label><b>Departamento:</b> <select id="forecastDept" class="zone-select" onchange="setGlobalDept(this.value)" aria-label="Departamento del pronóstico">
+      <option value="Piura" selected>Piura</option>
+      <option value="Tumbes">Tumbes</option>
+      <option value="Lambayeque">Lambayeque</option>
+    </select></label><label><b>Provincia:</b> <select id="forecastProv" class="zone-select" onchange="changeForecastProv(this.value)" aria-label="Provincia del pronóstico">
+      <option value="piura" selected>Piura</option>
+      <option value="huancabamba">Huancabamba</option>
+      <option value="morropon">Morropón</option>
+      <option value="paita">Paita</option>
+      <option value="sechura">Sechura</option>
+      <option value="sullana">Sullana</option>
+      <option value="talara">Talara</option>
+    </select></label></div>
+    <p class="small">Comparamos los dos modelos globales más usados (<b>Europeo / ECMWF</b> y <b>EE. UU. / GFS</b>). Cuando no coinciden en la lluvia, mostramos ambos sin ocultar la diferencia.</p>
+    <div id="forecastCities"></div>
+    <p class="zone-status" id="forecastStatus"></p>
+    <p class="share-row"><a id="shareWaPronostico" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p>
+    <p class="source" id="forecastSource">Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Consulta del 10 dic 2026, 15:10 en Piura. El pronóstico es por punto Piura (-5,19, -80,63), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.</p>
+    <details class="meta-details"><summary>ⓘ El pronóstico es por punto, no por distrito ni provincia</summary><p class="small">Para Miraflores y Chulucanas la coordenada es la de la estación; para Piura y las demás ciudades es el punto de la ciudad, aproximado. Europeo (ECMWF): celda de ~9 km; EE. UU. (GFS): celda de 11–27 km.</p></details>
+  </div>
+</section>
+
+<!-- ============ INFO, FUENTES, MÉTODO Y AVISO LEGAL ============ -->
+<section class="view" id="view-fuentes">
+  <div class="card">
+    <h2>📚 Fuentes, método y aviso legal</h2>
+    <p>Todo dato de esta web tiene fecha, hora y fuente verificable. Cuando una estación no reporta, se indica «sin reportar»; nada se inventa.</p>
+    <div class="info-anchors">
+      <a href="#aviso-legal">⚖️ Aviso legal</a>
+      <a href="#sec-metodo">⚙️ Cómo se calculan</a>
+      <a href="#stationMapCard">🗺️ Mapa de estaciones</a>
+      <a href="#sec-fuentes">📋 Fuentes (16)</a>
+    </div>
+
+    <div id="sec-metodo" class="method-acc">
+      <h3>Cómo se calculan los datos</h3>
+      <details class="meta-details">
+        <summary>🌧️ Lluvia (UDEP, SENAMHI y lluvia en vivo)</summary>
+        <p class="small"><b>Lluvia UDEP (6 h / 24 h / 7 d / 30 d):</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). Son ventanas móviles hasta ahora, no totales de un día fijo.</p>
+        <p class="small"><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y muestra la fecha real. Si un acumulado de 7 o 30 días no se puede calcular porque faltan días, ese cuadro se omite. Si una estación tiene dos sensores, se muestra el mayor valor.</p>
+        <p class="small"><b>Lluvia ahora, en vivo (SENAMHI):</b> intensidad instantánea (mm/h) de la estación automática más cercana a menos de 10 km. Un 0,0 mm/h solo indica que en el momento de la lectura no llovía, no que el día haya estado seco.</p>
+      </details>
+      <details class="meta-details">
+        <summary>📡 Radar UDEP, satélite GOES-19 y Windy</summary>
+        <p class="small"><b>Animación rápida del radar UDEP:</b> el GIF original de 3 h (91 cuadros) se convierte a video a resolución completa y ~7× más rápido para ver el desplazamiento de tormentas. La etiqueta bajo el radar muestra la última actualización real en hora de Perú.</p>
+        <p class="small"><b>Satélite GOES-19 (SENAMHI):</b> canal infrarrojo 13 sobre la costa norte, refrescado cada 30 min. Los tonos rojos y morados señalan nubes altas y frías asociadas a lluvias fuertes.</p>
+        <p class="small"><b>Satélite Windy:</b> mapa incrustado oficial de Windy (ECMWF), cargado solo cuando abres su pestaña. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte.</p>
+      </details>
+      <details class="meta-details">
+        <summary>🌊 Ríos, umbrales, gráficos y presas</summary>
+        <p class="small"><b>Siempre el dato más fresco:</b> cada estación puede tener hasta tres fuentes (PHISIS por hora, PECHP cada pocas horas e informe diario del GORE). El valor grande, la insignia, el gráfico y el pin del mapa usan siempre la fuente con la lectura más reciente; la segunda fuente queda debajo como referencia.</p>
+        <p class="small"><b>Orden y gráficos:</b> las estaciones van siempre de cuenca alta a cuenca baja. El eje vertical va de 0 hasta el umbral rojo + 500 m³/s (o +20 % sobre el máximo sin umbral rojo), con las líneas amarilla, naranja y roja por encima del área azul. Las presas Poechos, San Lorenzo y Tinajones muestran su volumen guardado en millones de metros cúbicos (MMC) frente a su capacidad útil.</p>
+      </details>
+      <details class="meta-details">
+        <summary>🦟 Datos de dengue (CDC-MINSA)</summary>
+        <p class="small">Se muestran los tres últimos reportes publicados por la Sala Situacional Diaria del CDC-MINSA (días laborables, corte 8:00 a. m.). Son casos acumulados en todo 2026 (confirmados + probables) y el cambio entre reportes se calcula restando ambos totales (incluye notificaciones tardías).</p>
+      </details>
+      <details class="meta-details">
+        <summary>📖 Glosario rápido y ubicaciones UDEP</summary>
+        <p class="small"><b>1 mm de lluvia</b> = 1 litro de agua por m². · <b>1 m³/s</b> = 1.000 litros por segundo. · <b>msnm</b> = metros sobre el nivel del mar. · <b>MMC</b> = millones de metros cúbicos. · <b>SE</b> = semana epidemiológica del MINSA.</p>
+        <p class="small"><b>Estaciones UDEP:</b> Chávez (Chulucanas, Morropón, km 35 carretera Piura–Chulucanas, cerca de Recreo) · Paita · Morropón · Negritos (La Brea, Talara) · Huancabamba · Bayóvar (Sechura).</p>
+      </details>
+    </div>
+
+    <h3 id="sec-fuentes">Fuentes oficiales y abiertas (16)</h3>
+    <ol>
+      <li><b>UDEP / ECRMM — estaciones meteorológicas.</b> Temperatura, humedad, rocío, viento y lluvia de 6 estaciones. <a href="https://ecrmm.udep.edu.pe/Meteorologico/estaciones.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Meteorologico/estaciones.html</a> · API: <a href="https://ecrmm.udep.edu.pe/api/latest" target="_blank" rel="noopener">api/latest</a></li>
+      <li><b>UDEP / ECRMM — radar de lluvia.</b> Mapa de lluvia estimada, cada pocos minutos, ~70 km alrededor de Piura. <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Radar/lluvia.html</a></li>
+      <li><b>GORE Piura — datosh.</b> Informe diario (imagen/mapa) de ríos Piura y Chira y de la presa Poechos. <a href="https://servicios.regionpiura.gob.pe/datosh" target="_blank" rel="noopener">servicios.regionpiura.gob.pe/datosh</a></li>
+      <li><b>PECHP (Proyecto Especial Chira Piura), vía COER Piura.</b> Partes de caudal del río Piura en Tambogrande y en la presa Ejidos, y boletines de las presas Poechos y Sullana. <a href="https://www.facebook.com/coerpiura" target="_blank" rel="noopener">facebook.com/coerpiura</a></li>
+      <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora de estaciones en Piura, Chira, Tumbes y Lambayeque (Salitral, Bigote, Tambogrande, Ñacara, Eguiguren, Pte. Internacional, Ciruelo, Alamor, La Ardilla, Simón Rodríguez, El Tigre, Cabo Inga, Cirato y Puchaca). <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=monitoreo-hidrologico</a></li>
+      <li><b>SENAMHI Perú en Facebook.</b> Avisos hidrológicos cuando un río cruza un umbral; se usan como respaldo de PHISIS cuando este no carga. <a href="https://www.facebook.com/senamhiperu" target="_blank" rel="noopener">facebook.com/senamhiperu</a></li>
+      <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> Volumen guardado diario de San Lorenzo, Tinajones y Poechos con su capacidad útil máxima. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica</a></li>
+      <li><b>SENAMHI — Observatorio, lluvia diaria acumulada.</b> Lluvia del día (07:00–07:00) de todas las estaciones de Piura, Tumbes y Lambayeque que reportaron. API pública del Observatorio del SENAMHI.</li>
+      <li><b>SENAMHI — Observatorio, clima actual.</b> Lluvia por hora (mm/h) y temperatura en vivo de la estación automática más cercana (&lt; 10 km). API pública del Observatorio del SENAMHI.</li>
+      <li><b>SENAMHI / NOAA / NASA — Satélite GOES-19 (infrarrojo C13).</b> Imagen y animación de las últimas 3 horas sobre la costa norte, refrescadas cada 30 minutos. <a href="https://www.senamhi.gob.pe/?p=satelites-goes19" target="_blank" rel="noopener">senamhi.gob.pe/?p=satelites-goes19</a></li>
+      <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
+      <li><b>Open-Meteo — ECMWF IFS y GFS.</b> Pronóstico por punto (modelos europeo y estadounidense). <a href="https://open-meteo.com/" target="_blank" rel="noopener">open-meteo.com</a></li>
+      <li><b>Windy.com — satélite.</b> Vista satelital ECMWF con movimiento de nubes de las últimas 24 horas. <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">windy.com</a></li>
+      <li><b>SENAMHI.</b> Alertas oficiales meteorológicas e hidrológicas. <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">senamhi.gob.pe</a></li>
+      <li><b>INDECI / COER Piura.</b> Alertas y umbrales oficiales de emergencia.</li>
+      <li><b>CDC-MINSA — Sala Situacional Diaria de Dengue.</b> Casos acumulados (confirmados + probables) por departamento, actualizada cada día laborable a las 8:00 a. m.</li>
+    </ol>
+  </div>
+
   <div class="card" id="stationMapCard">
     <details class="canal-details" id="stationMapDetails">
       <summary><h2>🗺️ Mapa de estaciones SENAMHI y UDEP</h2></summary>
@@ -277,147 +447,26 @@
       <p class="source">Coordenadas: fichas de la red de estaciones del Observatorio SENAMHI y puntos UDEP de MeteoPiura. En sitios con estación automática y convencional se muestra un solo pin. Mapa base: Esri World Topo.</p>
     </details>
   </div>
-</section>
 
-<!-- ============ DENGUE ============ -->
-<section class="view" id="view-dengue">
-  <div class="card">
-    <h2>🦟 Avance de casos de dengue por departamentos</h2>
-    <div class="dengue-update">
-      <h3>🔄 Actualización de estos datos</h3>
-      <p style="margin:0">La Sala Situacional Diaria del CDC-MINSA se actualiza de lunes a viernes, excepto feriados, con corte a las 8:00 a. m. Los datos que ves aquí son del último reporte publicado: <b>28 dic 2026, 8:00 a. m.</b> (comprobado el 28 dic en la Sala Situacional). Las cifras son provisionales y pueden cambiar.</p>
-      <p class="small" id="dengueFreshness" style="display:none"></p>
-    </div>
-    <p>Casos acumulados en 2026, confirmados + probables. Se actualiza cada día laborable con la Sala Situacional del CDC-MINSA.</p>
-    <h3>🦟 Tumbes, Piura y Lambayeque</h3>
-    <div class="dengue-grid" id="dengueCompare"></div>
-    <p class="share-row"><a id="shareWaDengue" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p>
-    <div class="dengue-grid" id="dengueGrid"></div>
-  </div>
-
-  <div class="card">
-    <h2>🦟 Detalle por departamento</h2>
-    <p id="dengueDeptIntro">Casos de los últimos 15 días (SE 51–52 · 20 dic 2026–2 ene 2027), confirmados + probables, ordenados de mayor a menor.</p>
-    <p><label><b>Periodo:</b> <select id="dengueWindow" onchange="changeDengueWindow(this.value)">
-      <option value="week">Semana en curso (SE 52 · 27 dic–2 ene, parcial)</option>
-      <option value="fortnight" selected>Últimos 15 días (SE 51–52 · 20 dic–2 ene)</option>
-      <option value="month">Último mes (SE 49–52 · 6 dic–2 ene)</option>
-      <option value="months2">Últimos 2 meses (SE 44–52 · 1 nov–2 ene)</option>
-      <option value="year">Último año (acumulado 2026)</option>
-    </select></label></p>
-    <table class="stack">
-      <thead><tr><th>#</th><th>Departamento</th><th>Casos</th></tr></thead>
-      <tbody id="dengueDeptTable"></tbody>
-    </table>
-    <h3>🗺️ Mapa del Perú por casos</h3>
-    <p class="small">Toca un departamento para ver sus casos en el periodo elegido.</p>
-    <div id="dengueMap"><p class="small">Cargando mapa nacional…</p></div>
-    <p id="dengueMapDetail" class="small"></p>
-    <div id="dengueMapLegend" class="map-legend"></div>
-    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m., 28 dic 2026. Lima 34.652 incluye DIRIS Lima Norte 15.995, Lima Sur 9.812, Lima Centro 5.393, Lima Este 1.552 y Lima Región 1.900. Huancavelica tiene 2 casos; Tacna y Moquegua no figuran en este corte. La SE 51 ya cerró (20–26 dic) y la SE 52 está en curso (27 dic–2 ene, corte 28 dic 08:00); las últimas semanas pueden subir con notificaciones tardías.</p>
-  </div>
-
-  <div class="card">
-    <h2>¿Cómo cambió entre reportes?</h2>
-    <p>Comparación del último reporte (t) con el reporte anterior (t-1). El cambio entre reportes incluye casos notificados tarde, así que el total puede subir aunque en esos días no haya habido tantos casos nuevos.</p>
-    <table class="stack">
-      <thead><tr><th>Lugar</th><th>Último reporte (t)</th><th>Anterior (t-1)</th><th>Cambio</th></tr></thead>
-      <tbody id="dengueTable"></tbody>
-    </table>
-    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, reportes del 28 dic 2026 (t) y 24 dic 2026 (t-1), corte 8:00 a. m. El cambio se calcula desde los totales de cada reporte (último menos anterior), no es un dato publicado aparte.</p>
-  </div>
-
-  <div class="card">
-    <h2>⚠️ Para cuidarse</h2>
-    <p>Ante síntomas —fiebre alta, dolor de cabeza, dolor detrás de los ojos, dolor muscular— acude a un establecimiento de salud; no te automediques. Elimina el agua estancada donde se cría el zancudo (baldes, llantas, floreros).</p>
-    <p class="source">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue, corte 8:00 a. m., 28 dic 2026. Las alertas oficiales de salud son del MINSA, no de esta web.</p>
-  </div>
-</section>
-
-<!-- ============ PRONÓSTICO ============ -->
-<section class="view" id="view-pronostico">
-  <div class="card">
-    <h2>🔮 Pronósticos por ciudad</h2>
-    <div class="zone-row"><label><b>Departamento:</b> <select id="forecastDept" class="zone-select" onchange="setGlobalDept(this.value)" aria-label="Departamento del pronóstico">
-      <option value="Piura" selected>Piura</option>
-      <option value="Tumbes">Tumbes</option>
-      <option value="Lambayeque">Lambayeque</option>
-    </select></label><label><b>Provincia:</b> <select id="forecastProv" class="zone-select" onchange="changeForecastProv(this.value)" aria-label="Provincia del pronóstico">
-      <option value="piura" selected>Piura</option>
-      <option value="huancabamba">Huancabamba</option>
-      <option value="morropon">Morropón</option>
-      <option value="paita">Paita</option>
-      <option value="sechura">Sechura</option>
-      <option value="sullana">Sullana</option>
-      <option value="talara">Talara</option>
-    </select></label></div>
-    <p class="share-row"><a id="shareWaPronostico" class="wa" href="https://wa.me/?text=MeteoPiura" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>Compartir por WhatsApp</a> <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeteopiura.pages.dev" target="_blank" rel="noopener"><svg class="share-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>Compartir en Facebook</a></p>
-    <p>Los modelos no siempre están de acuerdo en la lluvia: se muestran los dos, no se esconde la diferencia.</p>
-    <div id="forecastCities"></div>
-    <p class="zone-status" id="forecastStatus"></p>
-    <p class="source" id="forecastSource">Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Consulta del 10 dic 2026, 15:10 en Piura. El pronóstico es por punto Piura (-5,19, -80,63), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.</p>
-    <details class="meta-details"><summary>ⓘ El pronóstico es por punto, no por distrito ni provincia</summary><p class="small">Para Miraflores y Chulucanas la coordenada es la de la estación; para Piura y las demás ciudades es el punto de la ciudad, aproximado. ECMWF celda ~9 km, GFS 11–27 km.</p></details>
-  </div>
-
-</section>
-
-<!-- ============ FUENTES Y MÉTODO ============ -->
-<section class="view" id="view-fuentes">
-  <div class="card">
-    <h2>📚 Fuentes y método</h2>
-    <p>Todo dato de esta web tiene fecha, hora y fuente. Cuando una estación no reporta, se dice «sin reportar»; cuando una fuente no publica un dato, ese dato no aparece (no se muestra un «No hay datos» en su lugar). Nada se inventa.</p>
-    <h3>Fuentes</h3>
-    <ol>
-      <li><b>UDEP / ECRMM — estaciones meteorológicas.</b> Temperatura, humedad, rocío, viento y lluvia de 6 estaciones. <a href="https://ecrmm.udep.edu.pe/Meteorologico/estaciones.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Meteorologico/estaciones.html</a> · API: <a href="https://ecrmm.udep.edu.pe/api/latest" target="_blank" rel="noopener">api/latest</a></li>
-      <li><b>UDEP / ECRMM — radar de lluvia.</b> Mapa de lluvia estimada, cada pocos minutos, ~70 km alrededor de Piura. <a href="https://ecrmm.udep.edu.pe/Radar/lluvia.html" target="_blank" rel="noopener">ecrmm.udep.edu.pe/Radar/lluvia.html</a></li>
-      <li><b>GORE Piura — datosh.</b> Informe diario (imagen/mapa) de ríos Piura y Chira y de la presa Poechos. <a href="https://servicios.regionpiura.gob.pe/datosh" target="_blank" rel="noopener">servicios.regionpiura.gob.pe/datosh</a></li>
-      <li><b>PECHP (Proyecto Especial Chira Piura), vía COER Piura.</b> Partes de caudal del río Piura en Tambogrande y en la presa Ejidos (puente Sánchez Cerro), cada pocas horas durante las crecidas, con su tendencia y clasificación del COER; y boletines de la presa Poechos (volumen, aporte y salidas) y de la salida de la presa Sullana. <a href="https://www.facebook.com/coerpiura" target="_blank" rel="noopener">facebook.com/coerpiura</a></li>
-      <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora de estaciones en Piura, Chira, Tumbes y Lambayeque (Salitral, Bigote, Tambogrande, Ñacara, Eguiguren, Pte. Internacional, Ciruelo, Alamor, La Ardilla, Simón Rodríguez, El Tigre, Cabo Inga, Cirato y Puchaca). <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=monitoreo-hidrologico</a></li>
-      <li><b>SENAMHI Perú en Facebook.</b> Avisos hidrológicos cuando un río cruza un umbral; se usan como respaldo de PHISIS cuando este no carga. <a href="https://www.facebook.com/senamhiperu" target="_blank" rel="noopener">facebook.com/senamhiperu</a></li>
-      <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> Volumen guardado diario de las presas San Lorenzo (Piura) y Tinajones (Lambayeque), y de Poechos cuando su dato es más reciente que el del GORE y el del PECHP, con su capacidad útil máxima. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica</a></li>
-      <li><b>SENAMHI — Observatorio, lluvia diaria acumulada.</b> Lluvia del día (07:00–07:00) de todas las estaciones de Piura, Tumbes y Lambayeque que reportaron, con un día de retraso y la fecha real publicada. API pública del Observatorio del SENAMHI.</li>
-      <li><b>SENAMHI — Observatorio, clima actual.</b> Lluvia por hora (mm/h) de la estación automática más cercana a cada punto, con la hora de la lectura; solo se muestra si la estación está a menos de 10 km. API pública del Observatorio del SENAMHI.</li>
-      <li><b>SENAMHI / NOAA / NASA — Satélite GOES-19 (infrarrojo C13).</b> Imagen y animación de las últimas 3 horas sobre la costa norte del Perú, refrescadas cada 30 minutos. <a href="https://www.senamhi.gob.pe/?p=satelites-goes19" target="_blank" rel="noopener">senamhi.gob.pe/?p=satelites-goes19</a></li>
-      <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos (temperatura, viento, nubes, lluvia en ese momento). <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">aviationweather.gov/api/data/metar</a></li>
-      <li><b>Open-Meteo — ECMWF IFS y GFS.</b> Pronóstico por punto Piura ciudad. <a href="https://open-meteo.com/" target="_blank" rel="noopener">open-meteo.com</a></li>
-      <li><b>Windy.com — satélite.</b> Vista de satélite (ECMWF) con Piura en el centro, incrustada gratis con el configurador oficial de Windy. La imagen es del momento y la línea de tiempo permite ver las últimas 24 horas y 1 hora adelante; el pronóstico se ve al cambiar la capa a «Nubes» o «Lluvia, truenos». <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">windy.com</a></li>
-      <li><b>SENAMHI.</b> Alertas oficiales de lluvia y ríos. <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">senamhi.gob.pe</a></li>
-      <li><b>INDECI / COER Piura.</b> Alertas y umbrales de emergencia. Las alertas oficiales son de ellos, no de esta web.</li>
-      <li><b>CDC-MINSA — Sala Situacional Diaria de Dengue.</b> Casos acumulados de dengue (confirmados + probables) por departamento, provincia y distrito, actualizada cada día laborable con corte a las 8:00 a. m. Los datos de las semanas recientes son provisionales.</li>
-    </ol>
-    <h3>Método</h3>
-    <p><b>Lluvia UDEP (6 h / 24 h / 7 d / 30 d):</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). La ventana de 6 h es la suma de las últimas 6 horas desde la última medición. Son ventanas móviles hasta ahora, no totales de un día fijo: solo la UDEP publica estas cuatro ventanas.</p>
-    <p><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y la fecha real se muestra en el encabezado del bloque y en cada tarjeta. Las estaciones se ordenan por nombre (A-Z). La tarjeta muestra solo lo que publica el SENAMHI: el total del día, y los acumulados de 7 y 30 días desde el historial que guarda esta web. No hay ventana de 6 h: el SENAMHI no publica lluvia por horas. Si un acumulado no se puede calcular porque faltan días, ese cuadro no aparece. Si una estación tiene dos sensores, se muestra el mayor valor, que es el que usa la infografía diaria del SENAMHI.</p>
-    <p><b>Lluvia ahora, en vivo (SENAMHI):</b> intensidad de lluvia en este momento, en milímetros por hora (mm/h), de la estación automática más cercana a cada punto; las lecturas llegan cada hora con poco retraso. Solo se muestra el valor si la estación está a menos de 10 km; si está más lejos, se dice «sin estación cercana». No es el acumulado del día ni de las últimas 6 horas: es lo fuerte que llueve en el momento de la lectura. Por eso un 0,0 mm/h no significa que no haya llovido en las últimas 6 horas: solo dice que en el momento de la lectura no llovía. La lluvia en vivo va en su propio bloque, separada de los acumulados.</p>
-    <p><b>Gráficos de tendencia (24 h):</b> cada río con datos por hora de PHISIS muestra un gráfico con la evolución de las últimas 24 horas. El eje horizontal es el tiempo, con la hora local; el eje vertical es el caudal (o el nivel, en metros, en Puchaca) y va de 0 hasta el umbral rojo + 500 m³/s; donde no hay umbral rojo, el tope es un 20 % más que el mayor entre el promedio y el valor más alto del periodo que muestra el gráfico. El área azul es el nivel del agua. Las líneas de alerta amarilla, naranja y roja van por encima del área, para que se vea claramente cuándo fueron superadas. Los ríos que solo tienen el dato diario del GORE también tienen su gráfico, con días en el eje horizontal y una ventana de 7 días; se actualiza cuando sale un informe diario nuevo, no cada hora. Si algún valor supera el tope del eje, el eje se estira un poco para que la línea no se corte. Puchaca solo transmite algunas lecturas al día: su gráfico usa la última lectura de cada día. La presa Poechos tiene su propio gráfico: el sedimento en el fondo, el agua guardada por encima y las líneas de capacidad útil de diseño (885 MMC) y total de diseño (1.025 MMC), como umbrales. Debajo, otro gráfico con el agua liberada por día, en m³/s (total salida del reservorio según el GORE). Las presas San Lorenzo (Piura) y Tinajones (Lambayeque) tienen su propio gráfico de volumen guardado de los últimos 7 días, con la línea de su capacidad útil máxima.</p>
-    <p><b>Ríos: siempre el dato más fresco.</b> Cada punto puede tener hasta tres fuentes (PHISIS por hora, PECHP cada pocas horas e informe diario del GORE). El valor en grande, la insignia, el gráfico y el pin del mapa usan siempre la fuente con la lectura más reciente, y el gráfico solo grafica esa fuente, rotulada encima; la segunda fuente más fresca queda debajo con su fecha y hora, y ninguna tarjeta muestra más de 2 fuentes. PHISIS se revisa cada hora y los partes del PECHP cada 2 horas.</p>
-    <p><b>Ríos: última hora y día anterior:</b> cada tarjeta separa la última hora de PHISIS (SENAMHI), con su fecha y hora, del informe diario del GORE, con su valor, su cambio frente al informe anterior (↑ creció / ↓ bajó / → igual) y la fecha del informe. Los ríos sin estación PHISIS muestran solo el informe diario; los que no están en el informe GORE, solo la última hora. Si el informe anterior no trae dato para un punto, no hay comparación: no se inventa.</p>
-    <p><b>Dengue (t, t-1, t-2):</b> solo se muestran los tres últimos reportes publicados por el CDC-MINSA. El cambio t vs t-1 se calcula en la página restando los totales acumulados de cada reporte; no es un dato publicado aparte. Son casos acumulados en todo 2026, no casos nuevos de un solo día, y el cambio diario incluye casos notificados tarde.</p>
-    <p><b>Satélite Windy:</b> el mapa incrustado es de Windy (ECMWF), no un dato propio: se ve tal como Windy lo sirve, con su logo visible. A zoom 7 la costa norte se rotula como Máncora; Tumbes queda justo al norte de ahí.</p>
-    <p><b>Animación rápida del radar:</b> el GIF original de 3 h de la UDEP (91 imágenes, 1 por segundo) se aceleró a ~140 ms por imagen, unas 7 veces más rápido. Si el archivo acelerado no está disponible, se muestra el GIF original. La animación rápida se regenera cada 15 minutos a partir del GIF actual de la UDEP, para que no quede fosilizada. La etiqueta bajo el radar muestra la última actualización de cada imagen según la UDEP, en hora local de Perú. Cada imagen lleva además la hora de su versión en la dirección, para que el navegador no muestre una copia guardada antigua.</p>
-    <h3>Glosario</h3>
-    <p>1 mm de lluvia = 1 litro de agua por cada metro cuadrado. 1 m³/s = 1.000 litros por segundo pasando por ese punto. msnm = metros sobre el nivel del mar (altura del agua en la presa). MMC = millones de metros cúbicos.</p>
-    <h3>Ubicaciones de las estaciones UDEP</h3>
-    <p>Chávez (Chulucanas, Morropón): carretera Piura–Chulucanas km 35, cerca de Recreo, -5,137359, -80,305831, CP 20300 · Paita (Paita, Paita) · Morropón (Morropón, Morropón) · Negritos (La Brea, Talara) · Huancabamba (Huancabamba, Huancabamba) · Bayóvar (Sechura, Sechura).</p>
-    <p class="source">Esta web es solo para consulta. Ante una emergencia, sigue las indicaciones de SENAMHI, INDECI y COER Piura.</p>
-    <h3>Aviso legal</h3>
-    <p>MeteoPiura es una web informativa y no oficial. No pertenece a SENAMHI, INDECI, UDEP, GORE Piura ni NOAA. Los datos pertenecen a sus fuentes y se muestran con su crédito y su enlace; no se presentan como propios. Los datos pueden tener retrasos o errores y no sustituyen los avisos oficiales: ante una emergencia, sigue siempre las indicaciones de SENAMHI, INDECI y COER Piura. Esta web no recoge datos personales, no usa cookies de seguimiento y no muestra publicidad.</p>
-  </div>
-</section>
-
-<!-- ============ AVISO LEGAL ============ -->
-<section class="view" id="view-legal">
-  <div class="card">
+  <div class="card" id="aviso-legal">
     <h2>⚖️ Aviso legal</h2>
     <p>MeteoPiura es una web informativa y no oficial. No pertenece a SENAMHI, INDECI, UDEP, GORE Piura ni NOAA.</p>
     <p>Los datos pertenecen a sus fuentes y se muestran con su crédito y su enlace; no se presentan como propios. Los datos pueden tener retrasos o errores y no sustituyen los avisos oficiales: ante una emergencia, sigue siempre las indicaciones de SENAMHI, INDECI y COER Piura.</p>
     <p>Esta web no recoge datos personales, no usa cookies de seguimiento y no muestra publicidad.</p>
-    <p class="source">Fuente: UDEP / ECRMM, SENAMHI, GORE Piura, NOAA, Open-Meteo, ECMWF, GFS y CDC-MINSA. Ver 📚 Fuentes y método.</p>
+    <p class="source">Fuentes: UDEP / ECRMM, SENAMHI, GORE Piura, NOAA, Open-Meteo, ECMWF, GFS y CDC-MINSA.</p>
   </div>
 </section>
 </main>
+<div id="mediaLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" onclick="if(event.target===this) closeMediaLightbox()">
+  <div class="lightbox-bar">
+    <p class="lightbox-title" id="lightboxTitle">Vista ampliada</p>
+    <button type="button" class="lightbox-close" onclick="closeMediaLightbox()">✕ Cerrar</button>
+  </div>
+  <div class="lightbox-body" id="lightboxBody"></div>
+  <p class="lightbox-hint">Resolución original completa · Toca «Cerrar» o presiona Esc para volver</p>
+</div>
 <footer>
-  <p><b>Contacto y sugerencias</b><br>Renzo García Farfán<br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg> Instagram: <a href="https://www.instagram.com/renzo.phd/" target="_blank" rel="noopener">@renzo.phd</a><br><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">in</text></svg> LinkedIn: <a href="https://www.linkedin.com/in/renzogarciafarfan/" target="_blank" rel="noopener">Renzo García Farfán</a><br><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" style="vertical-align:-3px"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> Código de esta web en GitHub: <a href="https://github.com/renzo1001/meteopiura" target="_blank" rel="noopener">renzo1001/meteopiura</a></p>
+  <p><b>Contacto y sugerencias</b><br>Renzo García Farfán<br><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg> Instagram: <a href="https://www.instagram.com/renzo.phd/" target="_blank" rel="noopener">@renzo.phd</a><br><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">in</text></svg> LinkedIn: <a href="https://www.linkedin.com/in/renzogarciafarfan/" target="_blank" rel="noopener">Renzo García Farfán</a><br><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" style="vertical-align:-3px"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> Código de esta web en GitHub: <a href="https://github.com/renzo1001/meteopiura" target="_blank" rel="noopener">renzo1001/meteopiura</a> · <button type="button" class="footer-legal-btn" onclick="showView('legal')">⚖️ Aviso legal</button></p>
   <p class="small" style="color:#cdd6ea">MeteoPiura · Datos de UDEP, SENAMHI, GORE Piura, NOAA, Open-Meteo, Windy y CDC-MINSA. · Diseñada y gestionada automáticamente por Muse AI y Claude.</p>
 </footer>
 <script>
@@ -790,13 +839,12 @@ function top5Html(station){
   const lecturas = (reg && reg.stations && station) ? reg.stations[station] : null;
   if(!lecturas || !lecturas.length) return "";
   const desde = diaCorto(reg.since);
-  const titulo = `<p class="small" style="margin:0 0 4px;font-weight:700;color:var(--navy)">Horas más intensas desde el ${desde}</p>`;
   const top = lecturas.filter(r=>r && r[1]>0)
     .sort((a,b)=>(b[1]-a[1]) || (a[0]<b[0]?1:-1)).slice(0,5);
-  const cuerpo = top.length
-    ? `<table style="font-size:.85rem"><tbody>${top.map(r=>`<tr><td style="padding:3px 6px 3px 0">${diaCorto(r[0])}</td><td style="padding:3px 6px">${String(r[0]).slice(11,16)}</td><td style="padding:3px 0 3px 6px;text-align:right"><b>${fmtH(r[1])} mm/h</b></td></tr>`).join("")}</tbody></table>`
-    : `<p class="small" style="margin:0">Aún sin lluvia registrada desde el ${desde}.</p>`;
-  return `<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">${titulo}${cuerpo}</div>`;
+  if(!top.length) return `<p class="small" style="margin:6px 0 0">Sin picos de lluvia registrados desde el ${desde}.</p>`;
+  const pico = top[0];
+  const filas = top.map(r=>`<tr><td style="padding:3px 6px 3px 0">${diaCorto(r[0])}</td><td style="padding:3px 6px">${String(r[0]).slice(11,16)}</td><td style="padding:3px 0 3px 6px;text-align:right"><b>${fmtH(r[1])} mm/h</b></td></tr>`).join("");
+  return `<details class="top5-details"><summary><span>📊 Pico desde ${desde}: <b>${fmtH(pico[1])} mm/h</b> (${diaCorto(pico[0])})</span></summary><table><tbody>${filas}</tbody></table></details>`;
 }
 function renderNow(){
   /* Bloque "Lluvia ahora (en vivo)": solo intensidad instantánea
@@ -950,10 +998,10 @@ function renderDaily(){
     const piuraPin = suma && suma.mm!==null
       ? {name:"Piura", loc:"Castilla, Piura", mm:suma.mm, d7:suma.d7, d30:suma.d30,
          small:`total del ${suma.fecha}, de ${senPeriod}`,
-         nota:"Suma de las 24 lecturas horarias SENAMHI (mm/h) de esta estación automática, que no publica total diario oficial." + ((suma.d7===null && suma.d30===null) ? " Sin acumulado de 7 ni 30 días: faltan lecturas horarias en la ventana y no se suma un total parcial." : (suma.d30===null ? " Sin acumulado de 30 días: faltan lecturas horarias en la ventana y no se suma un total parcial." : ""))}
+         nota:"Suma de 24 lecturas horarias SENAMHI (esta estación automática no publica total diario oficial)."}
       : {name:"Piura", loc:"Castilla, Piura", mm:null, d7:null, d30:null,
-         nota: suma ? `Faltan lecturas horarias SENAMHI de esta ventana, así que no se suma un total parcial. Esta estación automática no publica total diario oficial; su lluvia horaria está en «Lluvia ahora».`
-                    : "Esta estación automática del SENAMHI no publica total diario 07:00–07:00; su lluvia horaria está en «Lluvia ahora»."};
+         nota: suma ? "Faltan lecturas horarias en esta ventana; revisa su intensidad en «Lluvia ahora»."
+                    : "Esta estación automática no publica total diario 07:00–07:00; revisa «Lluvia ahora»."};
     [piuraPin,
      {name:"Miraflores", loc:"Castilla, Piura", nota:"No reportó en la publicación diaria del SENAMHI de esta fecha."}]
     .filter(pin=>provOk(pin) && !senStations.some(s=>s.name===pin.name))
@@ -965,12 +1013,7 @@ function renderDaily(){
     if(s.d30!==null && s.d30!==undefined) boxes.push(`<div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>`);
     const ind = rainScale(s.mm);
     boxes.push(`<div class="rain-ind"><b>${ind[0]}</b><span>${ind[1]}</span></div>`);
-    const falta = s.nota ? s.nota
-      : ((s.d7===null||s.d7===undefined) && (s.d30===null||s.d30===undefined))
-        ? "Sin acumulado de 7 ni 30 días: faltan días de esta estación en la publicación diaria del SENAMHI y no se suma un total parcial."
-        : ((s.d30===null||s.d30===undefined)
-          ? "Sin acumulado de 30 días: faltan días de esta estación en la publicación diaria del SENAMHI y no se suma un total parcial."
-          : "");
+    const falta = s.nota || "";
     cards.push({name:s.name, pin:(RAIN_DEPT==="Piura" && s.name==="Piura") ? 0 : ((RAIN_DEPT==="Piura" && s.name==="Miraflores") ? 1 : 99), html:`
     <div class="card station${s.mm>0?" wet":""}" data-station="${s.name}" style="margin:0"><h3>${s.name}</h3><p class="loc">📍 ${s.loc || locText(s.name) || s.dept}</p>
     <p><span class="big">${fmtSen(s.mm)}</span><br><span class="small">${s.small || `total del ${senDate}, de ${senPeriod}`}</span></p>
@@ -999,14 +1042,22 @@ function renderDaily(){
   if(dl2 && DATA.senamhi) dl2.textContent = "Datos SENAMHI: lluvia del " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
   updateRainMetaLine();
 }
+/* Pista cotidiana de bochorno según el punto de rocío (°C). */
+function dewComfort(dew){
+  if(dew===null||dew===undefined||!isFinite(dew)) return "";
+  if(dew >= 24) return " (bochornoso)";
+  if(dew >= 20) return " (húmedo)";
+  if(dew >= 16) return " (templado)";
+  return " (fresco)";
+}
 /* Tarjeta de temperatura: la misma plantilla para UDEP y SENAMHI
-   (a pedido de Renzo, 7 dic 2026). */
+   (a pedido de Renzo, 7 dic 2026), con decimales legibles para ciudadanos. */
 function tempCardHtml(s){
   return `
     <div class="card station" style="margin:0"${s.sen?` data-senamhi="1" data-t="${s.t}"`:""}><h3>${s.name}</h3>
     <p class="loc">📍 ${s.loc}</p>
-    <p><span class="big">${fmtES(s.t, 2)} °C</span><br><span class="small">último dato: ${s.time} en Perú</span></p>
-    <p>Humedad ${s.hum===null||s.hum===undefined?"sin dato":fmtES(s.hum, 2)+"%"} · Punto de rocío ${s.dew===null||s.dew===undefined?"sin dato":fmtES(s.dew, 2)+" °C"}<br>Viento ${s.wind===null||s.wind===undefined?"sin dato":fmtES(s.wind, 2)+" km/h"} · Lluvia actual ${s.rain===null||s.rain===undefined?"sin dato":fmtES(s.rain, 1)+" mm/h"}${s.note?"<br>"+s.note:""}</p>
+    <p><span class="big">${fmtES(s.t, 1)} °C</span><br><span class="small">último dato: ${s.time} en Perú</span></p>
+    <p>Humedad ${s.hum===null||s.hum===undefined?"sin dato":fmtES(s.hum, 0)+"%"} · Rocío ${s.dew===null||s.dew===undefined?"sin dato":fmtES(s.dew, 1)+" °C"+dewComfort(s.dew)}<br>Viento ${s.wind===null||s.wind===undefined?"sin dato":fmtES(s.wind, 0)+" km/h"} · Lluvia actual ${s.rain===null||s.rain===undefined?"sin dato":fmtES(s.rain, 1)+" mm/h"}${s.note?"<br>"+s.note:""}</p>
     </div>`;
 }
 /* Tarjetas SENAMHI de temperatura en vivo ("Solo actual en vivo",
@@ -1043,6 +1094,11 @@ function renderTemp(){
   document.getElementById("tempGrid").innerHTML = [...udep, ...sen].map(s=>tempCardHtml(s)).join("");
   const tu = document.querySelector("#view-temperatura .temp-updated");
   if(tu) tu.textContent = shortUpdatedTime(tu.textContent);
+  const ts = document.getElementById("tempSourceLine");
+  if(ts){
+    const hasChavez = udep.some(s=>s.name==="Chávez");
+    ts.textContent = "Fuente: UDEP / ECRMM (api/latest) y SENAMHI (API Observatorio, clima actual). Viento en km/h." + (hasChavez ? " Chávez: carretera Piura–Chulucanas, km 35, cerca de Recreo." : "");
+  }
 }
 function fmtPeru(iso){ if(!iso) return ""; try{ return new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date(iso)); }catch(e){ return ""; } }
 /* Humedad relativa (%) a partir de temperatura y punto de rocío (fórmula de Magnus).
@@ -1085,12 +1141,46 @@ function renderAirportTemp(dept){
     </div>`;
   }).join("") + sen.map(s=>tempCardHtml(s)).join("");
 }
+/* Traduce siglas aeronáuticas METAR (-RA, -DZ, TSRA, etc.) a español cotidiano. */
+function humanMetarLabel(raw){
+  if(!raw) return {human:"Sin reporte", code:""};
+  const parts = String(raw).split("·").map(x=>x.trim()).filter(Boolean);
+  const wxMap = {
+    "-DZ":"garúa ligera", "DZ":"garúa", "+DZ":"garúa fuerte",
+    "-RA":"lluvia ligera", "RA":"lluvia", "+RA":"lluvia fuerte",
+    "-SHRA":"chubasco ligero", "SHRA":"chubascos", "+SHRA":"chubasco fuerte",
+    "TSRA":"tormenta con lluvia", "-TSRA":"tormenta con lluvia ligera", "+TSRA":"tormenta fuerte",
+    "TS":"tormenta", "VCTS":"tormenta cercana", "VCSH":"lluvia cercana",
+    "BR":"neblina", "FG":"niebla", "HZ":"calima"
+  };
+  let foundCode = "";
+  const cleanParts = [];
+  parts.forEach(p=>{
+    const tokens = p.split(/\s+/);
+    const isAllCodes = tokens.every(t=>wxMap[t]);
+    if(isAllCodes){
+      foundCode = p;
+      const tr = tokens.map(t=>wxMap[t]).join(" y ");
+      cleanParts.push(tr.charAt(0).toUpperCase() + tr.slice(1));
+    } else {
+      cleanParts.push(p);
+    }
+  });
+  // Evitar redundancia ("Garúa · Garúa ligera" -> "Garúa ligera"; "Lluvia · Lluvia ligera" -> "Lluvia ligera")
+  if(cleanParts.length >= 2 && cleanParts[1].toLowerCase().startsWith(cleanParts[0].toLowerCase())){
+    cleanParts.shift();
+  }
+  return {human: cleanParts.join(" · "), code: foundCode};
+}
 function renderMetar(){
   const METAR_DEPT = {SPUR:"Piura", SPYL:"Piura", SPME:"Tumbes", SPHI:"Lambayeque"};
-  document.getElementById("metarGrid").innerHTML = DATA.metar.filter(m=>m.code!=="SPRU" && METAR_DEPT[m.code]===RAIN_DEPT).map(m=>`
+  document.getElementById("metarGrid").innerHTML = DATA.metar.filter(m=>m.code!=="SPRU" && METAR_DEPT[m.code]===RAIN_DEPT).map(m=>{
+    const ml = humanMetarLabel(m.label);
+    return `
     <div class="card station" style="margin:0"><span class="emoji-big">${m.emoji}</span>
-    <div class="metar-body"><h3>${m.city}</h3>${locLine(m.code)}<p><b>${m.label}</b><br>${fmtES(m.t, 1)} °C · Rocío ${fmtES(m.dew, 1)} °C · ${metarWindText(m.wind)}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p></div>
-    <details class="meta-details"><summary>ⓘ Código y presión</summary><p class="small">Código OACI: ${m.code} · Presión: ${m.q||"sin dato"}</p></details></div>`).join("");
+    <div class="metar-body"><h3>${m.city}</h3>${locLine(m.code)}<p><b>${ml.human}</b><br>${fmtES(m.t, 1)} °C · Rocío ${fmtES(m.dew, 1)} °C${dewComfort(m.dew)} · ${metarWindText(m.wind)}${m.obs?`<br><small>Actualizado: ${fmtPeru(m.obs)} (hora local)</small>`:""}</p></div>
+    <details class="meta-details"><summary>ⓘ Código técnico y presión</summary><p class="small">Aeropuerto OACI: ${m.code}${ml.code?` · Tiempo METAR: ${ml.code}`:""} · Presión: ${m.q||"sin dato"}</p></details></div>`;
+  }).join("");
 }
 const fmtFlow = v => fmtES(v, 2);
 function niceStep(raw){
@@ -1331,6 +1421,14 @@ function refDynamicText(r, gd, todayPeru, primary){
   else cmp = fmtFlow(dif) + " m³/s (" + fmtES(pct,1) + " %) por encima de " + refTxt + ". Superar esa referencia no declara por sí solo una alerta: eso lo declara el COER.";
   return " Ahora: " + fmtFlow(val) + " m³/s (" + fecha + "), " + cmp + linea;
 }
+/* Nombre legible para ciudadanos (quita prefijo técnico «E.H.» en títulos visibles,
+   manteniendo intacto el nombre interno en data-river y DATA.rivers). */
+function displayRiverName(name){
+  if(!name) return "";
+  if(name==="E.H. Bigote (Hacienda Barrios)") return "Río Bigote (Hacienda Barrios)";
+  if(name==="E.H. Ñacara") return "Ñácara";
+  return String(name).replace(/^E\.H\.\s+/i, "");
+}
 function flowCard(r){
   const u = r.unit||"m³/s";
   const refChips = (r.refLines||[]).map(l=>`<span class="chip" style="background:#ede9fe;color:#5b21b6;border:1px dashed #7C3AED;white-space:normal;display:inline-block;max-width:100%;box-sizing:border-box;text-align:left;line-height:1.35">${l.l}</span>`).join(" ");
@@ -1339,43 +1437,40 @@ function flowCard(r){
   const { primary, all } = riverFreshest(r);
   const gd = goreReportDate();
   /* Muestra SIEMPRE en grande (.flow-big) la fuente más fresca de la estación
-     (PHISIS, PECHP o GORE diario según su fecha/hora real), y las demás fuentes
-     debajo en formato compacto, ordenadas de más reciente a más antigua. */
+     (PHISIS, PECHP o GORE diario según su fecha/hora real), y la segunda fuente
+     en una línea discreta de referencia (.flow-ref) para evitar confusión visual. */
   const renderSourceBlock = (item, isMain) => {
     if(item.src === "PHISIS"){
-      const title = "Última hora (PHISIS)";
       const sub = `${item.time} · PHISIS / SENAMHI${item.station?` (${item.station})`:""}`;
       return isMain
-        ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small">${sub}</p></div>`
-        : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b></p><p class="small">${sub}</p></div>`;
+        ? `<div class="flow-sub"><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small">Última hora · ${sub}</p></div>`
+        : `<p class="flow-ref">Otra referencia (PHISIS): <b>${fmtFlow(item.v)} ${u}</b> · ${item.time}</p>`;
     }
     if(item.src === "PECHP"){
       const pechpAgeH = item.ms ? (Date.now()-item.ms)/3600000 : 0;
       const pechpStale = pechpAgeH > 72;
-      const title = pechpStale ? "Último parte PECHP" : "Última hora (PECHP)";
       const staleNote = pechpStale ? `<p class="small tl-stale">⚠️ Parte de hace ${Math.floor(pechpAgeH/24)} días; el PECHP no ha publicado uno más reciente.</p>` : "";
       const tr = item.trend==="up" ? "↑ subiendo" : item.trend==="down" ? "↓ bajando" : "→ igual";
       const dot = {y:"🟡 amarillo", o:"🟠 naranja", r:"🔴 rojo", g:"🟢 normal"}[item.coerLevel] || "";
       const meta = `${tr}${dot?` · ${dot} (COER)`:""}`;
-      const sub = `${item.time} · Proyecto Especial Chira Piura (PECHP)`;
+      const sub = `${item.time} · PECHP / COER Piura`;
       return isMain
-        ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small"><b>${meta}</b> · ${sub}</p>${staleNote}${item.note?`<p class="small">${item.note}</p>`:""}</div>`
-        : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b> · ${meta}</p><p class="small">${sub}</p>${item.note?`<p class="small">${item.note}</p>`:""}</div>`;
+        ? `<div class="flow-sub"><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small"><b>${meta}</b> · ${sub}</p>${staleNote}${item.note?`<p class="small">${item.note}</p>`:""}</div>`
+        : `<p class="flow-ref">Otra referencia (PECHP): <b>${fmtFlow(item.v)} ${u}</b> · ${meta} · ${item.time}</p>`;
     }
-    const title = "Informe diario (GORE)";
     const d = (item.prev!==null&&item.prev!==undefined) ? item.v - item.prev : null;
     const tr = d===null ? "" : (d===0 ? " · → igual que ayer" : ` · ${d>0?"↑":"↓"} ${fmtFlow(Math.abs(d))} ${u} vs ayer`);
     const dateLine = gd ? `informe del ${gd}` : "informe diario GORE";
     return isMain
-      ? `<div class="flow-sub"><h4>${title}</h4><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small">${dateLine}${tr}</p></div>`
-      : `<div class="flow-sub"><h4>${title}</h4><p><b>${fmtFlow(item.v)} ${u}</b>${tr}${gd?` · informe del ${gd}`:""}</p></div>`;
+      ? `<div class="flow-sub"><p class="flow-big">${fmtFlow(item.v)} <small>${u}</small></p><p class="small">Informe diario (GORE) · ${dateLine}${tr}</p></div>`
+      : `<p class="flow-ref">Otra referencia (GORE diario): <b>${fmtFlow(item.v)} ${u}</b>${tr}${gd?` · ${gd}`:""}</p>`;
   };
   /* PECHP secundario con más de 3 días se oculta (ya hay fuente más fresca);
      si el PECHP es la fuente principal se mantiene, rotulado como último parte. */
   const visibleSrc = all.filter((item, idx) => !(item.src === "PECHP" && idx > 0 && item.ms && (Date.now()-item.ms)/3600000 > 72)).slice(0, 2); /* máximo las 2 fuentes más frescas (Renzo, 27 dic 2026) */
   const blocksHTML = visibleSrc.length
     ? visibleSrc.map((item, idx) => renderSourceBlock(item, idx === 0)).join("")
-    : `<div class="flow-sub"><h4>Último dato</h4><p>Sin dato publicado en el informe vigente.</p></div>`;
+    : `<div class="flow-sub"><p class="small">Sin dato publicado en el informe vigente.</p></div>`;
   const lv = riverLevel(r);
   const status = (yellow && lv==="g") ? `<p class="flow-legend">✅ Muy por debajo del amarillo.</p>` : "";
   // Explicación dinámica Sullana vs La Ardilla: se calcula con los números vigentes.
@@ -1405,12 +1500,12 @@ function flowCard(r){
   const frozen = streak >= 6 ? `<p class="small tl-stale">⚠️ Lectura repetida durante ${streak} h seguidas en PHISIS (posible sensor congelado)${r.pechp?"; contrastar con PECHP / COER":""}.</p>` : "";
   const ch = chartHTML(r);
   const chartOrNote = ch || (r.pechp && Number.isFinite(r.pechp.value) ? `<p class="small flow-nochart">📉 Sin gráfico todavía: solo se cuenta con la última lectura del PECHP; el gráfico aparecerá al acumularse 2 o más mediciones.</p>` : "");
-  return `<div class="flow-card" data-river="${r.name}"><h3>${r.name}</h3>
+  return `<div class="flow-card" data-river="${r.name}"><h3>${displayRiverName(r.name)}</h3>
   ${locLine(r.name)}${badge}${stale}${frozen}
   ${blocksHTML}
   ${legend}${status}
   ${chartOrNote}
-  <p class="flow-explain">${r.explain}${dynamic}</p>${DATA.riversUpdated?`<p class="small">Última verificación de los datos: ${DATA.riversUpdated} (hora de Perú).</p>`:""}</div>`;
+  <p class="flow-explain">${r.explain}${dynamic}</p>${DATA.riversUpdated?`<p class="small">Última verificación: ${DATA.riversUpdated} (hora Perú).</p>`:""}</div>`;
 }
 /* Detecta si una estación horaria PHISIS repite exactamente el mismo valor
    (> 0) durante varias horas seguidas (posible sensor congelado, ej. Tambogrande). */
@@ -1569,6 +1664,7 @@ function syncRiverAlertsSummary(){
     {code:"tumb",  label:"Tumbes", groups:["tumb"]}
   ];
   const lvlTxt = {r:"en alerta alta (umbral rojo)", o:"en peligro (umbral naranja)", y:"en vigilancia (umbral amarillo)"};
+  const dotMap = {r:"🔴", o:"🟠", y:"🟡"};
   depts.forEach(({code, label, groups})=>{
     const p = document.querySelector(`#view-rios .alert-dept[data-dept="${code}"]`);
     if(!p) return;
@@ -1580,10 +1676,18 @@ function syncRiverAlertsSummary(){
     const active = list.filter(x=>x.d.k!=="g").sort((a,b)=>(TL_RANK[b.d.k]-TL_RANK[a.d.k]) || ((b.d.v||0)-(a.d.v||0)));
     if(active.length){
       const parts = active.map(({r,d})=>`${tlRiverLabel(r.name)} está ${lvlTxt[d.k]} (${fmtFlow(d.v)} ${r.unit||"m³/s"}, ${d.whenShort}, ${d.src})`);
-      p.innerHTML = `<b>Hoy en ${label}: ${parts.join("; ")}.</b>`;
+      p.dataset.shareText = `Hoy en ${label}: ${parts.join("; ")}.`;
+      const chips = active.map(({r,d})=>{
+        const safe = r.name.replace(/'/g,"\\'");
+        const u = r.unit||"m³/s";
+        const val = u==="m" ? fmtES(d.v,2)+" m" : fmtES(d.v, d.v>=100?0:1)+" "+u;
+        return `<button type="button" class="ralert-chip lv-${d.k}" onclick="jumpFromMapToRiver('${safe}')">${dotMap[d.k]} ${shortStationLabel(r.name)} · ${val}</button>`;
+      }).join("");
+      p.innerHTML = `<b>${active.length} ${active.length>1?"estaciones en alerta":"estación en alerta"} en ríos de ${label} (toca para ir al gráfico):</b><div class="river-alert-chips">${chips}</div>`;
     } else {
-      const parts = list.slice(0,3).map(({r,d})=>`${r.name.replace(/\s*\([^)]*\)/,"")} (${fmtFlow(d.v)} ${r.unit||"m³/s"}, ${d.whenShort})`);
-      p.innerHTML = `<b>En ${label}, los ríos monitoreados están por debajo del umbral amarillo: ${parts.join(" · ")}.</b>`;
+      const parts = list.slice(0,3).map(({r,d})=>`${displayRiverName(r.name).replace(/\s*\([^)]*\)/,"")} (${fmtFlow(d.v)} ${r.unit||"m³/s"}, ${d.whenShort})`);
+      p.dataset.shareText = `En ${label}, los ríos monitoreados están por debajo del umbral amarillo: ${parts.join(" · ")}.`;
+      p.innerHTML = `<b>🟢 En ${label}, los ríos monitoreados están en nivel normal: ${parts.join(" · ")}.</b>`;
     }
   });
   const sel = document.getElementById("riverDept");
@@ -1751,7 +1855,9 @@ function dengueCard(d,label){
 }
 function renderDengue(){
   const dg = DATA.dengue; if(!dg) return;
-  const days = [["Último reporte (t)",dg.t],["Reporte anterior (t-1)",dg.t1],["Reporte previo (t-2)",dg.t2]];
+  const cut = document.getElementById("dengueCutLine");
+  if(cut && dg.t && dg.t.fecha) cut.innerHTML = `📅 Reporte oficial CDC-MINSA: <b>${dg.t.fecha}, 8:00 a. m.</b> · Se actualiza de lunes a viernes`;
+  const days = [["Último reporte",dg.t],["Reporte anterior",dg.t1],["Hace 2 reportes",dg.t2]];
   document.getElementById("dengueGrid").innerHTML = days.map(([l,d])=>dengueCard(d,l)).join("");
   renderDengueCompare();
   updateDengueFreshness();
@@ -1764,7 +1870,7 @@ function renderDengue(){
       const d=a-b, p=b?d/b*100:0;
       ch = d===0 ? "→ igual" : `${d>0?"↑ +":"↓ −"}${fmtInt(Math.abs(d))} (${p>0?"+":""}${fmtES(p, 1)}%)`;
     }
-    return `<tr><td data-label="Lugar"><b>${name}</b></td><td data-label="Último reporte (t)">${fmtInt(a)}</td><td data-label="Anterior (t-1)">${fmtInt(b)}</td><td data-label="Cambio">${ch}</td></tr>`;
+    return `<tr><td data-label="Lugar"><b>${name}</b></td><td data-label="Último reporte">${fmtInt(a)}</td><td data-label="Anterior">${fmtInt(b)}</td><td data-label="Cambio">${ch}</td></tr>`;
   }).join("");
   renderDengueDept();
 }
@@ -1819,12 +1925,13 @@ function renderDengueCompare(){
   const cards = ["Tumbes","Piura","Lambayeque"].map(name=>{
     const k = keyMap[name];
     const a = dg.t[k], b = dg.t1 ? dg.t1[k] : null;
+    const recent15 = dg.weekly ? dengueCasesFor(name, "fortnight") : null;
     let ch = "sin dato";
     if(a!==null&&a!==undefined&&b!==null&&b!==undefined){ const d=a-b; ch = d===0 ? "→ igual que el reporte anterior" : (d>0?"↑ +":"↓ −")+fmtInt(Math.abs(d))+" vs reporte anterior"; }
     return `<div class="dengue-mini${name===GLOBAL_DEPT?" sel":""}"><h3>${name}${name===GLOBAL_DEPT?' <span class="dept-tag">seleccionado</span>':""}</h3>
-    <p><b>${fmtInt(a)}</b><br><span class="small">casos acumulados en 2026</span><br><span class="small">${ch}</span></p></div>`;
+    <p style="margin:4px 0 0"><b>${fmtInt(a)}</b> <span class="small">acumulados 2026</span><br><span class="small">${ch}</span>${recent15!==null?`<br><span class="dengue-15d">Últimos 15 días: ${fmtInt(recent15)}</span>`:""}</p></div>`;
   }).join("");
-  box.innerHTML = cards + `<p class="small" style="grid-column:1/-1">Ante fiebre alta, dolor de cabeza o dolor detrás de los ojos, acude a un establecimiento de salud; no te automediques. Elimina el agua estancada donde se cría el zancudo.</p>`;
+  box.innerHTML = cards + `<p class="small" style="grid-column:1/-1;margin:2px 0 0">Ante fiebre alta, dolor de cabeza o dolor detrás de los ojos, acude a un establecimiento de salud y no te automediques.</p>`;
 }
 /* Fecha de un reporte ("4 dic 2026") como instante UTC: el reporte es
    de las 08:00 en Perú (UTC-5). */
@@ -1893,12 +2000,36 @@ function fmtDay(d){
   return wd.charAt(0).toUpperCase() + wd.slice(1) + " " + dm;
 }
 function fmtVal(v, unit){ return (v===null||v===undefined) ? "sin dato" : fmtES(v, 1) + " " + unit; }
+function fcIntensityTag(mm){
+  if(mm===null||mm===undefined||!isFinite(mm)||mm<0.5) return "";
+  if(mm<=5) return ` <span class="fc-lvl l-vl">muy leve</span>`;
+  if(mm<=15) return ` <span class="fc-lvl l-l">leve</span>`;
+  if(mm<=30) return ` <span class="fc-lvl l-m">moderada</span>`;
+  if(mm<=60) return ` <span class="fc-lvl l-f">fuerte</span>`;
+  return ` <span class="fc-lvl l-i">intensa</span>`;
+}
+function fcSummaryLine(rows){
+  if(!rows || !rows.length) return "";
+  const f = rows[1] || rows[0];
+  const cuando = rows[1] ? `Mañana (${fmtDay(f.day)})` : `Hoy (${fmtDay(f.day)})`;
+  const rVals = [f.ecmwf, f.gfs].filter(v=>v!==null&&v!==undefined&&isFinite(v));
+  const tVals = [f.emax, f.gmax].filter(v=>v!==null&&v!==undefined&&isFinite(v));
+  if(!rVals.length) return "";
+  const rMin = Math.min(...rVals), rMax = Math.max(...rVals);
+  let rainTxt;
+  if(rMax < 1) rainTxt = "sin lluvia significativa";
+  else if(rMax <= 5) rainTxt = `lluvia muy leve (hasta ${fmtES(rMax,1)} mm)`;
+  else if(rMax <= 15) rainTxt = `posible lluvia leve (${fmtES(rMin,1)}–${fmtES(rMax,1)} mm según modelo)`;
+  else if(rMax <= 30) rainTxt = `lluvia moderada posible (${fmtES(rMin,1)}–${fmtES(rMax,1)} mm)`;
+  else if(rMax <= 60) rainTxt = `lluvia fuerte posible (${fmtES(rMin,1)}–${fmtES(rMax,1)} mm)`;
+  else rainTxt = `lluvia intensa posible (${fmtES(rMin,1)}–${fmtES(rMax,1)} mm)`;
+  const tTxt = tVals.length ? ` · máx. ~${fmtES(Math.max(...tVals),0)} °C` : "";
+  return `<p class="fc-summary"><b>${cuando}:</b> ${rainTxt}${tTxt}.</p>`;
+}
 function renderForecast(){
-  /* Pronóstico por provincia: una sección por ciudad de la provincia
-     (en el orden fijo de Renzo), cada una con su "Ahora en..." y su
-     tabla de 5 días. Sin filtro de ciudad. FORECAST_ZONE queda en la
-     primera ciudad de la provincia (para el botón de compartir y el
-     estado de la actualización en vivo). */
+  /* Pronóstico por provincia: agrupa localidades que comparten exactamente
+     la misma celda de pronóstico (ej. Piura y Miraflores) en una sola tabla
+     con ambas estaciones en vivo arriba, evitando duplicación en móvil. */
   const zones = Object.keys(FORECAST_ZONES).filter(k=>FORECAST_ZONES[k].dept===FORECAST_DEPT && normProv(provOf(FORECAST_ZONES[k].loc))===FORECAST_PROV);
   const box = document.getElementById("forecastCities");
   if(!zones.length){ box.innerHTML = `<p><b>Sin pronóstico para esta provincia.</b></p>`; return; }
@@ -1906,40 +2037,53 @@ function renderForecast(){
   const nowLine = key => {
     const z = FORECAST_ZONES[key];
     const now = DATA.temp[key];
-    const sen = (!now && key==="piura") ? ((DATA.senamhi_now||{}).points||[]).find(p=>p.zone==="piura" && p.near && p.temp_c!==null && p.temp_c!==undefined) : null;
+    const sen = !now ? ((DATA.senamhi_now||{}).points||[]).find(p=>p.zone===key && p.near && p.temp_c!==null && p.temp_c!==undefined) : null;
     const met = !now && !sen && z.metar ? (DATA.metar||[]).find(m=>m.code===z.metar) : null;
     const t = now ? fmtES(now.t, 1)+" °C" : (sen ? fmtES(sen.temp_c, 1)+" °C" : (met && met.t!==null && met.t!==undefined ? fmtES(met.t, 1)+" °C" : "sin dato"));
-    const when = now && now.time ? "último dato: " + now.time + " en Perú" : (sen ? "último dato: " + sen.time + ", " + sen.date + " en Perú" : (met && met.obs ? "último dato: " + fmtPeru(met.obs) + " en Perú" : "sin hora de lectura"));
-    const src = sen ? "SENAMHI, estación " + sen.station : (met ? "METAR" : "UDEP");
-    return `Dato en vivo ahora en <b>${key==="piura"?"Piura":z.name}</b> — ${src}, ${when}: <b>${t}</b>.`;
+    const when = now && now.time ? now.time + " en Perú" : (sen ? sen.time + ", " + sen.date : (met && met.obs ? fmtPeru(met.obs) : "sin hora"));
+    const src = sen ? "SENAMHI (" + sen.station + ")" : (met ? "Aeropuerto" : "UDEP");
+    return `<li><b>${z.name}</b> ahora: <b>${t}</b> <span class="small">· ${src}, ${when}</span></li>`;
   };
   const rowsHTML = key => {
     const rows = DATA.forecasts[key];
     if(!rows || !rows.length) return `<tr><td data-label="Día" colspan="5"><b>Sin pronóstico guardado para esta zona todavía.</b> Elige otra zona o vuelve a intentarlo más tarde; no se muestra un dato inventado.</td></tr>`;
     return rows.map(f=>{
-      return `<tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="ECMWF (lluvia)">${fmtVal(f.ecmwf,"mm")}</td><td data-label="GFS (lluvia)">${fmtVal(f.gfs,"mm")}</td>
-      <td data-label="Máx / mín ECMWF">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Máx / mín GFS">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`;
+      return `<tr><td data-label="Día"><b>${fmtDay(f.day)}</b></td><td data-label="Europeo (ECMWF)">${fmtVal(f.ecmwf,"mm")}${fcIntensityTag(f.ecmwf)}</td><td data-label="EE. UU. (GFS)">${fmtVal(f.gfs,"mm")}${fcIntensityTag(f.gfs)}</td>
+      <td data-label="Temp. Europeo">${fmtVal(f.emax,"/")} ${fmtVal(f.emin,"°C")}</td><td data-label="Temp. EE. UU.">${fmtVal(f.gmax,"/")} ${fmtVal(f.gmin,"°C")}</td></tr>`;
     }).join("");
   };
   const fcSig = key => {
     const rows = DATA.forecasts[key];
     return (rows && rows.length) ? JSON.stringify(rows) : "";
   };
-  const seenSigs = new Map();
-  box.innerHTML = zones.map(key=>{
-    const z = FORECAST_ZONES[key];
+  const groups = [];
+  const bySig = new Map();
+  zones.forEach(key=>{
     const sig = fcSig(key);
-    const sameAs = (sig && seenSigs.has(sig)) ? seenSigs.get(sig) : null;
-    if(sig && !seenSigs.has(sig)) seenSigs.set(sig, key);
-    const sameNote = sameAs ? `<p class="small fc-same-cell">ℹ️ Misma celda de pronóstico que ${FORECAST_ZONES[sameAs].name}; cambia la estación en vivo.</p>` : "";
-    return `<h3>${z.name}</h3>
-    <p class="loc">📍 ${z.loc}</p>
-    <p>${nowLine(key)}</p>${sameNote}
-    <div class="table-wrap"><table class="stack"><thead><tr><th>Día</th><th>ECMWF (lluvia)</th><th>GFS (lluvia)</th><th>Máx / mín ECMWF</th><th>Máx / mín GFS</th></tr></thead>
-    <tbody class="forecastBody" data-zone="${key}">${rowsHTML(key)}</tbody></table></div>`;
+    if(sig && bySig.has(sig)){
+      bySig.get(sig).keys.push(key);
+    } else {
+      const grp = {keys:[key], sig};
+      groups.push(grp);
+      if(sig) bySig.set(sig, grp);
+    }
+  });
+  box.innerHTML = groups.map(grp=>{
+    const primaryKey = grp.keys[0];
+    const names = grp.keys.map(k=>FORECAST_ZONES[k].name);
+    const title = names.length > 1 ? names.join(" y ") : names[0];
+    const locs = [...new Set(grp.keys.map(k=>FORECAST_ZONES[k].loc))];
+    const sharedNote = grp.keys.length > 1 ? `<p class="small fc-same-cell">ℹ️ Comparten la misma celda de pronóstico (~9 km); se muestran ambas lecturas en vivo arriba y una sola tabla.</p>` : "";
+    const sumHtml = fcSummaryLine(DATA.forecasts[primaryKey]);
+    return `<div class="fc-city-block"><h3>${title}</h3>
+    <p class="loc">📍 ${locs.join(" · ")}</p>
+    <ul class="fc-now-list">${grp.keys.map(nowLine).join("")}</ul>
+    ${sharedNote}${sumHtml}
+    <div class="table-wrap"><table class="stack"><thead><tr><th>Día</th><th>Europeo (ECMWF)</th><th>EE. UU. (GFS)</th><th>Temp. Europeo</th><th>Temp. EE. UU.</th></tr></thead>
+    <tbody class="forecastBody" data-zone="${primaryKey}">${rowsHTML(primaryKey)}</tbody></table></div></div>`;
   }).join("");
   const src = document.getElementById("forecastSource");
-  src.textContent = "Fuente: Open-Meteo, modelos ECMWF IFS y GFS. Pronóstico por punto para cada ciudad de la provincia (coordenada de la estación en Miraflores y Chulucanas; punto de la ciudad, aproximado, en Piura y las demás), celda de ~9 km en ECMWF y 11–27 km en GFS, no por distrito ni por provincia.";
+  src.textContent = "Fuente: Open-Meteo, modelos Europeo (ECMWF IFS, celda ~9 km) y EE. UU. (GFS, 11–27 km). Pronóstico por punto, no por distrito ni por provincia.";
   updateSharePronostico();
 }
 function fillForecastProv(){
@@ -1958,6 +2102,7 @@ function fillForecastProv(){
   });
   if(!FORECAST_PROV || !map.has(FORECAST_PROV)) FORECAST_PROV = pickDefault(map, normProv(FORECAST_DEPT));
   document.getElementById("forecastProv").innerHTML = [...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${k===FORECAST_PROV?" selected":""}>${v}</option>`).join("");
+  if(typeof syncLocBar==="function") syncLocBar();
 }
 function renderForecastProvince(){
   /* Sin filtro de ciudad: se muestran todas las ciudades de la provincia
@@ -2016,6 +2161,7 @@ function fillTempProv(){
   else if(TEMP_DEPT==="lambayeque") add("Chiclayo");
   if(!TEMP_PROV || !map.has(TEMP_PROV)) TEMP_PROV = pickDefault(map, TEMP_DEPT);
   document.getElementById("tempProv").innerHTML = [...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${k===TEMP_PROV?" selected":""}>${v}</option>`).join("");
+  if(typeof syncLocBar==="function") syncLocBar();
 }
 function showTempProv(v){ TEMP_PROV = v; savePrefs(); renderTemp(); }
 function showTempDept(d){
@@ -2054,15 +2200,57 @@ function loadPrefs(){
     if(p.forecastProv) FORECAST_PROV = p.forecastProv;
   }catch(e){}
 }
+let CURRENT_VIEW = "lluvia";
+let ACTIVE_MEDIA_TAB = "radar";
+function syncLocBar(view){
+  const v = view || CURRENT_VIEW || "lluvia";
+  const bar = document.getElementById("locBar");
+  const deptSel = document.getElementById("globalDeptSel");
+  const provWrap = document.getElementById("globalProvWrap");
+  const provSel = document.getElementById("globalProvSel");
+  if(!bar) return;
+  if(v === "fuentes"){ bar.style.display = "none"; return; }
+  bar.style.display = "";
+  if(deptSel) deptSel.value = GLOBAL_DEPT;
+  const provSourceId = v==="lluvia" ? "rainProv" : (v==="temperatura" ? "tempProv" : (v==="pronostico" ? "forecastProv" : null));
+  if(!provSourceId){
+    bar.classList.add("dept-only");
+    if(provWrap) provWrap.style.display = "none";
+    return;
+  }
+  bar.classList.remove("dept-only");
+  if(provWrap) provWrap.style.display = "";
+  const src = document.getElementById(provSourceId);
+  if(src && provSel){
+    provSel.innerHTML = src.innerHTML;
+    provSel.value = src.value;
+  }
+}
+function onGlobalDeptBar(dept){
+  setGlobalDept(dept);
+}
+function onGlobalProvBar(prov){
+  const v = CURRENT_VIEW || "lluvia";
+  // Aplica a la pestaña activa y sincroniza las demás si esa provincia existe allí
+  const trySync = (selId, fn) => {
+    const s = document.getElementById(selId);
+    if(s && [...s.options].some(o=>o.value===prov)){ s.value = prov; fn(prov); }
+  };
+  if(v==="lluvia"){ showRainProv(prov); trySync("tempProv", showTempProv); trySync("forecastProv", changeForecastProv); }
+  else if(v==="temperatura"){ showTempProv(prov); trySync("rainProv", showRainProv); trySync("forecastProv", changeForecastProv); }
+  else if(v==="pronostico"){ changeForecastProv(prov); trySync("rainProv", showRainProv); trySync("tempProv", showTempProv); }
+  syncLocBar(v);
+}
 function setGlobalDept(name){
   if(!DEPT_MAP[name]) return;
   GLOBAL_DEPT = name;
   const m = DEPT_MAP[name];
   const setSel = (id,v)=>{ const el=document.getElementById(id); if(el) el.value=v; };
-  setSel("rainDept", m.rain); setSel("tempDept", m.temp); setSel("riverDept", m.river); setSel("forecastDept", m.forecast);
+  setSel("rainDept", m.rain); setSel("tempDept", m.temp); setSel("riverDept", m.river); setSel("forecastDept", m.forecast); setSel("globalDeptSel", name);
   showRainDept(m.rain); showTempDept(m.temp); showDept(m.river); changeForecastDept(m.forecast);
   savePrefs();
   renderTrafficLight(); renderDengueCompare(); updateShareDengue();
+  syncLocBar();
 }
 let RAIN_DEPT = "Piura";
 /* Por defecto, provincia Piura. */
@@ -2097,17 +2285,94 @@ function fillRainProv(){
   ((DATA.senamhi_now||{}).points||[]).filter(p=>p.dept===RAIN_DEPT).forEach(p=>add((FORECAST_ZONES[p.zone]||{}).loc));
   if(!RAIN_PROV || isJunkGeo(RAIN_PROV) || !map.has(RAIN_PROV)) RAIN_PROV = pickDefault(map, normProv(RAIN_DEPT));
   document.getElementById("rainProv").innerHTML = [...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${k===RAIN_PROV?" selected":""}>${v}</option>`).join("");
+  if(typeof syncLocBar==="function") syncLocBar();
 }
 function showRainProv(v){ RAIN_PROV = v; savePrefs(); renderRain(); }
+function showMediaTab(which){
+  const isPiura = RAIN_DEPT==="Piura";
+  if(which==="radar" && !isPiura) which = "goes";
+  ACTIVE_MEDIA_TAB = which;
+  const map = {radar:["tabMediaRadar","radarCard"], goes:["tabMediaGoes","goesCard"], windy:["tabMediaWindy","windyPanel"]};
+  Object.entries(map).forEach(([k,[tId,pId]])=>{
+    const tb = document.getElementById(tId), pn = document.getElementById(pId);
+    if(tb) tb.classList.toggle("active", k===which);
+    if(pn) pn.classList.toggle("active", k===which);
+  });
+  const rv = document.getElementById("radarFastVideo");
+  const gv = document.getElementById("goesVideo");
+  if(which!=="radar" && rv) rv.pause();
+  if(which!=="goes" && gv) gv.pause();
+  if(which==="windy"){
+    const fr = document.getElementById("windyFrame");
+    if(fr && !fr.getAttribute("src") && fr.dataset.src) fr.setAttribute("src", fr.dataset.src);
+  }
+}
+function openMediaLightbox(kind){
+  const lb = document.getElementById("mediaLightbox");
+  const body = document.getElementById("lightboxBody");
+  const title = document.getElementById("lightboxTitle");
+  if(!lb || !body) return;
+  let html = "", t = "Vista ampliada";
+  if(kind==="radar"){
+    const fastOn = document.getElementById("radarFast") && document.getElementById("radarFast").style.display !== "none";
+    const vid = document.getElementById("radarFastVideo");
+    const imgF = document.getElementById("radarFastImg");
+    const imgS = document.getElementById("radarStillImg");
+    if(fastOn && vid && vid.style.display !== "none" && vid.src){
+      t = "📡 Radar UDEP — Animación 3 h (resolución completa)";
+      html = `<video src="${vid.src}" controls autoplay loop muted playsinline></video>`;
+    } else if(fastOn && imgF && imgF.src){
+      t = "📡 Radar UDEP — Animación 3 h (resolución completa)";
+      html = `<img src="${imgF.src}" alt="Radar UDEP animación">`;
+    } else if(imgS){
+      t = "📡 Radar UDEP — Foto actual (resolución completa)";
+      html = `<img src="${imgS.src}" alt="Radar UDEP foto actual">`;
+    }
+  } else {
+    const animOn = document.getElementById("goesAnim") && document.getElementById("goesAnim").style.display !== "none";
+    const vid = document.getElementById("goesVideo");
+    const imgS = document.getElementById("goesStillImg");
+    if(animOn && vid && vid.src){
+      t = "🛰️ Satélite GOES-19 — Animación 3 h (resolución completa)";
+      html = `<video src="${vid.src}" controls autoplay loop muted playsinline></video>`;
+    } else if(imgS){
+      t = "🛰️ Satélite GOES-19 — Foto actual (resolución completa)";
+      html = `<img src="${imgS.src}" alt="Satélite GOES-19 foto actual">`;
+    }
+  }
+  if(!html) return;
+  if(title) title.textContent = t;
+  body.innerHTML = html;
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeMediaLightbox(){
+  const lb = document.getElementById("mediaLightbox");
+  const body = document.getElementById("lightboxBody");
+  if(lb) lb.classList.remove("open");
+  if(body) body.innerHTML = "";
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeMediaLightbox(); });
+function openStationMap(){
+  showView("fuentes");
+  setTimeout(()=>{
+    const det = document.getElementById("stationMapDetails");
+    if(det && !det.open){ det.open = true; initStationMap(); }
+    const card = document.getElementById("stationMapCard");
+    if(card) card.scrollIntoView({behavior:"smooth", block:"start"});
+  }, 60);
+}
 function showRainDept(d){
-  /* Las estaciones de lluvia en vivo y el radar son solo de Piura (UDEP).
-     En Tumbes y Lambayeque queda el aeropuerto (METAR) y el satélite.
-     La cuadrícula mezcla UDEP (solo Piura) y SENAMHI diaria (cada
-     departamento); por eso la línea "Datos SENAMHI" se ve siempre. */
+  /* El radar UDEP cubre ~70 km alrededor de Piura; en Tumbes y Lambayeque
+     el hub visual pasa automáticamente al satélite GOES-19. */
   RAIN_DEPT = d;
   const isPiura = d==="Piura";
-  document.getElementById("rainDataUdep").style.display = isPiura ? "" : "none";
-  document.getElementById("radarCard").style.display = isPiura ? "" : "none";
+  const udepNote = document.getElementById("rainDataUdep");
+  if(udepNote) udepNote.style.display = isPiura ? "" : "none";
+  const tabRadar = document.getElementById("tabMediaRadar");
+  if(tabRadar) tabRadar.style.display = isPiura ? "" : "none";
+  showMediaTab(isPiura ? (ACTIVE_MEDIA_TAB || "radar") : (ACTIVE_MEDIA_TAB==="windy" ? "windy" : "goes"));
   fillRainProv();
   renderRain();
   renderMetar();
@@ -2263,8 +2528,8 @@ function tlRiverShortName(name){
 }
 function tlRiverLabel(name){
   const rio = (LOC[name]||{}).rio;
-  const clean = name.replace(/\s*\([^)]*\)/,"").trim();
-  return rio ? `El ${rio.replace(/^Río /,"río ")} en ${clean}` : `La estación ${name}`;
+  const clean = displayRiverName(name).replace(/\s*\([^)]*\)/,"").trim();
+  return rio ? `El ${rio.replace(/^Río /,"río ")} en ${clean}` : `La estación ${displayRiverName(name)}`;
 }
 /* Titular, frase y 2 acciones según la causa real activa. Sin frases
    con "o": cada caso nombra su fenómeno (río, lluvia o ambos). */
@@ -2311,7 +2576,7 @@ function tlAlertItem(a){
   const click = `tlJumpToAlert('${a.kind}','${esc(a.name)}','${esc(a.loc)}')`;
   if(a.kind==="river"){
     const lbl = a.k==="r" ? "Río en alerta alta" : (a.k==="o" ? "Río en peligro" : "Río en vigilancia");
-    return `<li><button type="button" class="tl-jump" onclick="${click}">${TL_LEVELS[a.k][0]} ${lbl}: ${a.name} (${a.loc}) — ${fmtFlow(a.v)} ${a.u} · ${a.when} (${a.src}) <span class="tl-go">Ver →</span></button></li>`;
+    return `<li><button type="button" class="tl-jump" onclick="${click}">${TL_LEVELS[a.k][0]} ${lbl}: ${displayRiverName(a.name)} (${a.loc}) — ${fmtFlow(a.v)} ${a.u} · ${a.when} (${a.src}) <span class="tl-go">Ver →</span></button></li>`;
   }
   const lbl = a.k==="o" ? "Lluvia intensa" : "Lluvia fuerte";
   return `<li><button type="button" class="tl-jump" onclick="${click}">${TL_LEVELS[a.k][0]} ${lbl} (orientativa): ${a.name} (${a.loc}) — ${fmt(a.mm)} en 24 h · ${a.when} (${a.src}) <span class="tl-go">Ver →</span></button></li>`;
@@ -2344,7 +2609,7 @@ function renderTrafficLight(){
         (rest.length ? `<details class="meta-details"><summary>Ver ${rest.length} ${rest.length>1?"estaciones":"estación"} más en alerta</summary><ul class="tl-list">${rest.map(tlAlertItem).join("")}</ul></details>` : "");
     }
   }
-  const previewNames = alerts.slice(0,2).map(a=>a.name).join(", ") + (alerts.length>2 ? "…" : "");
+  const previewNames = alerts.slice(0,2).map(a=>displayRiverName(a.name)).join(", ") + (alerts.length>2 ? "…" : "");
   const avisos = (DATA.senamhi_avisos && DATA.senamhi_avisos.by_dept && DATA.senamhi_avisos.by_dept[D]) || [];
   const dpSlug = D.toLowerCase();
   const senMetUrl = `https://www.senamhi.gob.pe/main.php?dp=${dpSlug}&p=aviso-meteorologico`;
@@ -2354,40 +2619,62 @@ function renderTrafficLight(){
   if(avisos.length){
     const top = avisos[0];
     const dot = (TL_LEVELS[top.level]||["🟡"])[0];
-    const extra = avisos.length > 1 ? ` (+${avisos.length-1} más)` : "";
-    officialStrip = `<p class="tl-official">🏛️ <b>SENAMHI oficial:</b> ${dot} Aviso N.º ${top.num} — ${top.title} (${top.level_label})${extra} · <a href="${top.url}" target="_blank" rel="noopener">Ver →</a></p>`;
+    const extra = avisos.length > 1 ? ` (+${avisos.length-1})` : "";
+    officialStrip = `<p class="tl-official"><span class="tl-off-txt">🏛️ <b>SENAMHI:</b> ${dot} Aviso ${top.num} — ${top.title}${extra}</span><a href="${top.url}" target="_blank" rel="noopener">Ver →</a></p>`;
     officialList = `<p class="small"><b>Avisos meteorológicos oficiales vigentes (SENAMHI):</b></p><ul class="tl-list">${avisos.map(a=>`<li>${(TL_LEVELS[a.level]||["🟡"])[0]} <a href="${a.url}" target="_blank" rel="noopener">Aviso N.º ${a.num}: ${a.title}</a> (${a.level_label} · vigencia ${fmtDay(a.start)}–${fmtDay(a.end)})</li>`).join("")}</ul>`;
   }
   const summaryLabel = alerts.length
     ? `📋 Ver ${alerts.length} ${alerts.length>1?"estaciones":"estación"} en alerta (${previewNames}) · ⓘ Cálculo`
     : `ⓘ Cómo se calcula este semáforo · Avisos oficiales`;
   el.innerHTML = `<div class="alert-ok tl ${cls}"><p class="tl-head"><b>${c.title}</b> — ${c.sentence}</p>
-  <p class="tl-actions">✅ ${c.a1}<br>✅ ${c.a2}</p>
+  <p class="tl-actions">✅ ${c.a1}<span class="tl-a2-inline"><br>✅ ${c.a2}</span></p>
   ${officialStrip}
   <details class="tl-more"><summary>${summaryLabel}</summary>
+  <p class="small">✅ ${c.a2}</p>
   ${detailBody}
   ${officialList}
   <p class="small">Las alertas oficiales son de <a href="${senMetUrl}" target="_blank" rel="noopener">SENAMHI (meteorológicos)</a>, <a href="${senHidUrl}" target="_blank" rel="noopener">SENAMHI (hidrológicos)</a>, INDECI y COER; esta web es solo para consulta.</p>
   <p class="small"><b>Cómo se calcula:</b> El nivel es el máximo entre los ríos con umbral oficial del departamento y la lluvia diaria. Solo un río que supere su umbral rojo puede llevar el semáforo a rojo; la lluvia es orientativa y está topada en naranja (más de 60 mm: peligro; 30–60 mm: vigilancia; menos de 30 mm: normal) y nunca genera alarma de desborde. Umbrales oficiales PHISIS / SENAMHI: Tambogrande 760 / 1.100 / 1.600 m³/s y Ñacara 647 / 830 / 1.100 m³/s (actualizados el 7 dic 2026); los demás, los publicados por PHISIS para cada estación. La presa Ejidos y el puente Eguiguren son puntos distintos: en Ejidos el dato es del PECHP (vía COER Piura) y en la ciudad la estación de PHISIS es Eguiguren. El nivel de cada tarjeta es el peor entre sus fuentes, con los umbrales de su leyenda. Los datos de PHISIS llegan con 6–7 h de retraso; el informe diario del GORE es del día anterior. Poechos, San Lorenzo y Tinajones no entran en este semáforo: miden agua guardada (abastecimiento), no desborde.</p></details></div>`;
 }
-function renderAll(){ renderRain(); renderTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); showDept(document.getElementById("riverDept").value); showTempDept(document.getElementById("tempDept").value); showRainDept(document.getElementById("rainDept").value); renderTrafficLight(); if(window.STATION_MAP) renderStationMapLayer(); }
+function renderAll(){ renderRain(); renderTemp(); renderMetar(); renderRivers(); renderDengue(); renderForecast(); showDept(document.getElementById("riverDept").value); showTempDept(document.getElementById("tempDept").value); showRainDept(document.getElementById("rainDept").value); renderTrafficLight(); syncLocBar(); if(window.STATION_MAP) renderStationMapLayer(); }
 function showView(v){
+  const jumpLegal = (v === "legal");
+  const target = jumpLegal ? "fuentes" : v;
+  CURRENT_VIEW = target;
   document.querySelectorAll(".view").forEach(s=>s.classList.remove("active"));
-  document.getElementById("view-"+v).classList.add("active");
-  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
-  window.scrollTo({top:0});
-  if(v==="rios" && typeof maybeRenderRiverMap==="function") maybeRenderRiverMap();
-  if(v==="dengue" && dengueLastRows) renderDengueMap(dengueLastRows);
+  const sec = document.getElementById("view-"+target);
+  if(sec) sec.classList.add("active");
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===target));
+  syncLocBar(target);
+  if(jumpLegal){
+    setTimeout(()=>{ const lg = document.getElementById("aviso-legal"); if(lg) lg.scrollIntoView({behavior:"smooth", block:"start"}); }, 40);
+  } else {
+    window.scrollTo({top:0});
+  }
+  if(target==="rios" && typeof maybeRenderRiverMap==="function") maybeRenderRiverMap();
+  if(target==="dengue" && dengueLastRows) renderDengueMap(dengueLastRows);
+}
+function applyRiverBasinFilter(code){
+  document.querySelectorAll("#view-rios .card[data-dept]").forEach(c=>{
+    if(c.dataset.dept !== code){ c.style.display = "none"; return; }
+    if(code !== "piura" || RIVER_MAP_FILTER === "all"){ c.style.display = ""; return; }
+    c.style.display = (c.dataset.basin === RIVER_MAP_FILTER) ? "" : "none";
+  });
+  const cd = document.getElementById("canalDetails");
+  if(cd && code==="piura"){
+    if(RIVER_MAP_FILTER==="canal") cd.open = true;
+  }
 }
 function showDept(d){
   /* El selector usa el nombre del departamento; las tarjetas y las
      alertas usan el código interno (piura / tumb / lamb). */
   const code = {Piura:"piura", Tumbes:"tumb", Lambayeque:"lamb"}[d] || d;
-  document.querySelectorAll("#view-rios .card[data-dept]").forEach(c=>{ c.style.display = c.dataset.dept===code ? "" : "none"; });
+  RIVER_MAP_FILTER = "all";
+  applyRiverBasinFilter(code);
   document.querySelectorAll("#view-rios .alert-dept").forEach(p=>{ p.style.display = p.dataset.dept===code ? "" : "none"; });
   applyRiverAlertBoxColor(code);
   updateShare();
-  if(typeof refreshRiverMapIfVisible==="function"){ RIVER_MAP_FILTER="all"; refreshRiverMapIfVisible(); }
+  if(typeof refreshRiverMapIfVisible==="function"){ refreshRiverMapIfVisible(); }
 }
 
 /* ============ MAPA DEPARTAMENTAL DE RÍOS Y CANALES (LEAFLET, LAZY LOAD) ============ */
@@ -2516,6 +2803,12 @@ function shortStationLabel(name){
 function jumpFromMapToRiver(name){
   const card = [...document.querySelectorAll("#view-rios .flow-card")].find(c=>c.dataset.river===name);
   if(!card) return;
+  const parentCard = card.closest(".card[data-dept]");
+  if(parentCard && parentCard.style.display==="none"){
+    RIVER_MAP_FILTER = "all";
+    applyRiverBasinFilter(parentCard.dataset.dept);
+    if(typeof renderRiverMap==="function") renderRiverMap();
+  }
   const det = card.closest("details");
   if(det && !det.open) det.open = true;
   card.scrollIntoView({behavior:"smooth", block:"center"});
@@ -2525,6 +2818,9 @@ function jumpFromMapToRiver(name){
 }
 function setRiverMapFilter(f){
   RIVER_MAP_FILTER = f;
+  const sel = document.getElementById("riverDept");
+  const code = {Piura:"piura", Tumbes:"tumb", Lambayeque:"lamb"}[sel ? sel.value : "Piura"] || "piura";
+  applyRiverBasinFilter(code);
   renderRiverMap();
 }
 function refreshRiverMapIfVisible(){
@@ -2554,7 +2850,7 @@ function renderRiverMap(){
   const filtEl = document.getElementById("riverMapFilters");
   if(filtEl){
     if(dept==="Piura"){
-      const opts = [["all","Todos (ríos y canales)"],["piura","Río Piura"],["chira","Río Chira"],["canal","Canales"]];
+      const opts = [["all","Todos"],["piura","Río Piura (6)"],["chira","Río Chira (10)"],["presas","Presas (2)"],["canal","Canales (5)"]];
       filtEl.style.display = "";
       filtEl.innerHTML = opts.map(([k,lb])=>`<button type="button" class="rmap-fbtn${RIVER_MAP_FILTER===k?" active":""}" onclick="setRiverMapFilter('${k}')">${lb}</button>`).join("");
     } else {
@@ -2586,11 +2882,24 @@ function renderRiverMap(){
   }
 
   RIVER_MAP.invalidateSize();
-  const activeGroups = (dept==="Piura" && RIVER_MAP_FILTER!=="all") ? [RIVER_MAP_FILTER] : deptGroups;
+  const activeGroups = (dept==="Piura" && RIVER_MAP_FILTER!=="all" && RIVER_MAP_FILTER!=="presas") ? [RIVER_MAP_FILTER] : (RIVER_MAP_FILTER==="presas" ? ["presas"] : deptGroups);
   RIVER_MAP_STATE = { dept, activeGroups };
 
   // Guardar referencias y dibujar cauces + pines
   drawRiverMapWaterwaysAndFit(dept, activeGroups);
+}
+const PIURA_DAMS_GEO = [
+  {name:"Presa Poechos", short:"Presa Poechos", loc:"Lancones, Sullana · Río Chira", pos:[-4.6698, -80.5117], cap:426.3, dailyKey:"poechosDaily", cardAnchorId:"poechosBig", boxAnchor:[65, 58]},
+  {name:"Presa San Lorenzo", short:"Presa San Lorenzo", loc:"Las Lomas, Piura · Río Chipillico", pos:[-4.6764, -80.1982], cap:195.6, dailyKey:"sanLorenzoDaily", cardAnchorId:"sanLorenzoBig", boxAnchor:[65, -14]}
+];
+function jumpFromMapToDam(anchorId){
+  const el = document.getElementById(anchorId);
+  const card = el ? el.closest(".card") : null;
+  if(!card) return;
+  card.scrollIntoView({behavior:"smooth", block:"center"});
+  card.classList.remove("jump-flash");
+  void card.offsetWidth;
+  card.classList.add("jump-flash");
 }
 let RIVER_MAP_WATERWAYS = null, RIVER_MAP_MARKERS = null;
 function drawRiverMapWaterwaysAndFit(dept, activeGroups){
@@ -2599,7 +2908,27 @@ function drawRiverMapWaterwaysAndFit(dept, activeGroups){
   if(!RIVER_MAP_MARKERS) RIVER_MAP_MARKERS = L.layerGroup().addTo(RIVER_MAP);
   RIVER_MAP_WATERWAYS.clearLayers();
 
+  const isDamsOnly = (dept==="Piura" && activeGroups.length===1 && activeGroups[0]==="presas");
   const boundsPts = [];
+  if(isDamsOnly){
+    // Mostrar las dos presas de Piura (Poechos y San Lorenzo) con encuadre dedicado
+    PIURA_DAMS_GEO.forEach(d=>boundsPts.push(d.pos));
+    // Trazar suavemente el río Chira solo como contexto visual sin alterar el encuadre
+    (RIVER_GEO.waterways || []).filter(w=>w.dept==="Piura" && w.id==="rio-chira").forEach(w=>{
+      w.lines.forEach(line=>{
+        const ll = line.map(p=>[p[1], p[0]]);
+        L.polyline(ll, { color:"#7dd3fc", weight:3, opacity:0.65, lineCap:"round" }).addTo(RIVER_MAP_WATERWAYS);
+      });
+    });
+    const isMob = window.innerWidth <= 560;
+    RIVER_MAP.fitBounds(L.latLngBounds(boundsPts), {
+      padding: isMob ? [48, 52] : [60, 80],
+      maxZoom: isMob ? 10 : 10.5
+    });
+    drawRiverMapMarkers(dept, activeGroups);
+    return;
+  }
+
   (RIVER_GEO.waterways || []).filter(w=>w.dept===dept && activeGroups.includes(w.group)).forEach(w=>{
     const isCanal = w.kind === "canal";
     w.lines.forEach(line=>{
@@ -2633,6 +2962,40 @@ function drawRiverMapWaterwaysAndFit(dept, activeGroups){
 function drawRiverMapMarkers(dept, activeGroups){
   if(!RIVER_MAP || !RIVER_MAP_MARKERS || !RIVER_GEO) return;
   RIVER_MAP_MARKERS.clearLayers();
+  if(dept==="Piura" && activeGroups.length===1 && activeGroups[0]==="presas"){
+    const popOpts = { maxWidth: 235, autoPan: true, autoPanPaddingTopLeft: [14, 14], autoPanPaddingBottomRight: [14, 14] };
+    PIURA_DAMS_GEO.forEach(d=>{
+      const arr = (DATA[d.dailyKey] || []).filter(p=>p && Number.isFinite(p[1]));
+      const last = arr.length ? arr[arr.length-1] : null;
+      const prev = arr.length >= 2 ? arr[arr.length-2] : null;
+      const v = last ? last[1] : null;
+      const pct = (v!==null) ? (v / d.cap * 100) : null;
+      const diff = (v!==null && prev) ? (v - prev[1]) : null;
+      const dir = diff===null ? "flat" : (diff > 0.005 ? "up" : (diff < -0.005 ? "down" : "flat"));
+      const sym = dir==="up" ? "▲" : (dir==="down" ? "▼" : "►");
+      const diffTxt = diff===null ? "" : (diff===0 ? "Sin cambio vs ayer" : `${diff>0?"+":"−"}${fmtES(Math.abs(diff),2)} MMC vs ayer`);
+      const valStr = v!==null ? `${fmtES(v,1)} MMC` : "Sin dato";
+      const pctStr = pct!==null ? `${fmtES(pct,1)} % útil` : "";
+      const popupHTML = `<div class="rmap-pop">
+        <div class="rmap-pop-title">🏞️ ${d.name}</div>
+        <div class="rmap-pop-loc">📍 ${d.loc}</div>
+        <div class="rmap-pop-val" style="color:#0369a1">${valStr} ${pctStr?`<span style="font-size:12px;font-weight:700">(${pctStr})</span>`:""}</div>
+        ${diffTxt ? `<div class="rmap-pop-meta">${sym} ${diffTxt}</div>` : ""}
+        <div class="rmap-pop-meta">Capacidad útil: ${fmtES(d.cap,1)} MMC${last?` · último dato: ${last[0]}`:""}</div>
+        <button type="button" class="rmap-pop-btn" onclick="jumpFromMapToDam('${d.cardAnchorId}')">📈 Ver gráfico de esta presa ↓</button>
+      </div>`;
+      L.circleMarker(d.pos, { radius: 8, color: "#ffffff", weight: 2.5, fillColor: "#0284c7", fillOpacity: 1 })
+        .bindPopup(popupHTML, popOpts).addTo(RIVER_MAP_MARKERS);
+      const htmlBox = `<div class="rmap-box lv-dam">
+        <div class="rmap-name">🏞️ ${d.short}</div>
+        <div class="rmap-row"><span class="rmap-val">${valStr}</span><span class="rmap-tr ${dir}">${sym}</span></div>
+        <div class="rmap-time">${pctStr}${last?` · ${last[0]}`:""}</div>
+      </div>`;
+      const icon = L.divIcon({ className:"rmap-pin-wrap", iconSize:[0,0], iconAnchor:d.boxAnchor, html:htmlBox });
+      L.marker(d.pos, { icon, zIndexOffset: 600 }).bindPopup(popupHTML, popOpts).addTo(RIVER_MAP_MARKERS);
+    });
+    return;
+  }
   const zoom = RIVER_MAP.getZoom();
   const isMob = window.innerWidth <= 640;
   // Compacto en vista amplia de Piura (muchas estaciones) para evitar solapes; completo al acercar o en Tumbes/Lambayeque
@@ -2644,6 +3007,7 @@ function drawRiverMapMarkers(dept, activeGroups){
   // Desplazamientos suaves para separar estaciones vecinas en vista completa
   const offsets = {
     "E.H. Salitral": [12, 8],
+    "E.H. Bigote (Hacienda Barrios)": [12, -16],
     "E.H. Ñacara": [10, 8],
     "E.H. Tambogrande": [-142, -32],
     "Pte. Eguiguren (Sánchez Cerro)": [-148, 8],
@@ -2682,7 +3046,7 @@ function drawRiverMapMarkers(dept, activeGroups){
     }
     const safeName = r.name.replace(/'/g, "\\'");
     const popupHTML = `<div class="rmap-pop">
-      <div class="rmap-pop-title">${r.name}</div>
+      <div class="rmap-pop-title">${displayRiverName(r.name)}</div>
       ${locTxt ? `<div class="rmap-pop-loc">${locTxt}</div>` : ""}
       <div><span class="tl-badge tl-${info.k}">${badgeTxt[info.k]}</span></div>
       <div class="rmap-pop-val" style="color:${pinColor}">${valStr} <span class="rmap-tr ${info.dir}">${info.sym} ${info.dirTxt}</span></div>
@@ -2692,7 +3056,7 @@ function drawRiverMapMarkers(dept, activeGroups){
       <button type="button" class="rmap-pop-btn" onclick="jumpFromMapToRiver('${safeName}')">📈 Ver gráfico de esta estación ↓</button>
     </div>`;
 
-    // Punto exacto en el río/canal
+    // Punto exacto en el río/canal (siempre presente e interactivo)
     const popOpts = { maxWidth: 230, autoPan: true, autoPanPaddingTopLeft: [14, 14], autoPanPaddingBottomRight: [14, 14] };
     L.circleMarker(pos, {
       radius: info.k==="r" ? 7.5 : (info.k==="y"||info.k==="o" ? 6.5 : (r.group==="canal" ? 4.8 : 5.5)),
@@ -2700,28 +3064,34 @@ function drawRiverMapMarkers(dept, activeGroups){
       fillColor: pinColor, fillOpacity: 1
     }).bindPopup(popupHTML, popOpts).addTo(RIVER_MAP_MARKERS);
 
-    // En vista departamental amplia de Piura ("Todos"), los canales muestran su punto interactivo
-    // y revelan su caja de texto al acercar (zoom >= 10) o al elegir el filtro "Canales".
-    if(useCompact && RIVER_MAP_FILTER==="all" && (r.group==="canal" || r.name==="Check 29+900" || r.name==="C.H. Curumuy")) return;
+    const isAlert = (info.k==="r" || info.k==="o" || info.k==="y");
+    // En vista departamental amplia de Piura ("Todos"), para evitar etiquetas amontonadas,
+    // muestran rótulo flotante las estaciones en alerta y los puntos principales de referencia;
+    // las demás conservan su punto clicable y revelan su caja al acercar zoom o filtrar cuenca.
+    const keyAnchors = new Set(["E.H. Tambogrande","Pte. Eguiguren (Sánchez Cerro)","Pte. Simón Rodríguez","E.H. Pte. Internacional"]);
+    if(useCompact && RIVER_MAP_FILTER==="all" && !isAlert && !keyAnchors.has(r.name)) return;
 
     // Cuadro de etiqueta (compacto en vista amplia de Piura; completo al acercar o en Tumbes/Lambayeque)
     let htmlBox = "", anchor = [0, 0];
-    const isAlert = (info.k==="r" || info.k==="o" || info.k==="y");
     if(useCompact){
-      const miniName = isAlert ? `<span class="rmap-name-mini">${shortStationLabel(r.name)}</span>` : "";
+      const miniName = `<span class="rmap-name-mini">${shortStationLabel(r.name)}</span>`;
       htmlBox = `<div class="rmap-box compact lv-${info.k}"><div class="rmap-row">${miniName}<span class="rmap-val">${valShort}</span><span class="rmap-tr ${info.dir}">${info.sym}</span></div></div>`;
       const compactAnchors = {
-        "Pte. Simón Rodríguez": [14, 28],
-        "E.H. Tambogrande": [-10, 24],
-        "Pte. Eguiguren (Sánchez Cerro)": [42, -8],
-        "Presa Ejidos": [-10, 22],
-        "Río Chira (Sullana)": [12, -10],
-        "Entrada a Poechos": [62, 16],
-        "E.H. Alamor": [92, 18],
-        "E.H. La Ardilla": [-10, -4],
-        "E.H. Salitral": [-8, 12]
+        "Pte. Simón Rodríguez": [32, 28],
+        "E.H. Tambogrande": [-14, 24],
+        "E.H. Ñacara": [-12, -10],
+        "E.H. Bigote (Hacienda Barrios)": [-12, 10],
+        "Pte. Eguiguren (Sánchez Cerro)": [94, -14],
+        "Presa Ejidos": [-10, 4],
+        "Río Chira (Sullana)": [88, 12],
+        "Entrada a Poechos": [88, 18],
+        "E.H. Alamor": [96, 34],
+        "E.H. La Ardilla": [104, 4],
+        "Ciruelo": [74, 20],
+        "E.H. Pte. Internacional": [100, -14],
+        "E.H. Salitral": [-12, -12]
       };
-      anchor = compactAnchors[r.name] || [-8, 10];
+      anchor = compactAnchors[r.name] || [-10, 12];
     } else {
       const off = offsets[r.name] || [10, -24];
       anchor = [-off[0], -off[1]];
@@ -2739,7 +3109,7 @@ function updateShare(){
   const sel=document.getElementById("riverDept");
   const label=sel?sel.options[sel.selectedIndex].text:"Piura";
   const vis=[...document.querySelectorAll("#view-rios .alert-dept")].find(p=>p.style.display!=="none");
-  const txt=vis?vis.textContent.replace(/\s+/g," ").replace(/\.([A-ZÁÉÍÓÚÑ])/g,". $1").trim():"";
+  const txt=vis?((vis.dataset.shareText || vis.textContent).replace(/\s+/g," ").replace(/\.([A-ZÁÉÍÓÚÑ])/g,". $1").trim()):"";
   const fecha=new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date());
   const msg="MeteoPiura (no oficial) — "+fecha+" (hora Perú). "+label+": "+txt+" https://meteopiura.pages.dev";
   const a=document.getElementById("shareWa"); if(a) a.href="https://wa.me/?text="+encodeURIComponent(msg);
@@ -2794,8 +3164,8 @@ function updateSharePronostico(){
   setWa("shareWaPronostico","MeteoPiura (no oficial) — "+fechaHoraPeru()+" (hora Perú). "+txt+" https://meteopiura.pages.dev");
 }
 function showRadar(which){
-  document.getElementById("radarFast").style.display = which==="fast"?"block":"none";
-  document.getElementById("radarStill").style.display = which==="still"?"block":"none";
+  document.getElementById("radarFast").style.display = which==="fast"?"":"none";
+  document.getElementById("radarStill").style.display = which==="still"?"":"none";
   document.getElementById("btnRadarFast").classList.toggle("active", which==="fast");
   document.getElementById("btnRadarStill").classList.toggle("active", which==="still");
   const vid = document.getElementById("radarFastVideo");
@@ -2811,18 +3181,17 @@ function showRadar(which){
         vid.dataset.src = want;
         vid.onerror = ()=>{
           vid.style.display = "none";
-          if(img){ img.style.display = "block"; img.src = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif" + (DATA.radar_gif_updated ? "?v="+encodeURIComponent(DATA.radar_gif_updated) : ""); }
+          if(img){ img.style.display = "block"; img.src = "https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif"; }
         };
       }
       vid.play().catch(()=>{});
     } else if(img){
       if(vid) vid.style.display = "none";
       img.style.display = "block";
-      const want = "https://raw.githubusercontent.com/renzo1001/meteopiura/main/assets/radar-3h-rapido.gif" + (DATA.radar_gif_updated ? "?v="+encodeURIComponent(DATA.radar_gif_updated) : "");
+      const want = "https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif";
       if(img.dataset.src !== want){
         img.src = want;
         img.dataset.src = want;
-        img.onerror = ()=>{ img.onerror = null; img.src = "https://ecrmm.udep.edu.pe/Radar/src/lluvia_3h/3h.gif"; };
       }
     }
   } else if(vid){
@@ -2835,10 +3204,10 @@ function showRadar(which){
 }
 /* Satélite GOES-19 (SENAMHI, Costa Norte, infrarrojo C13): la VM
    procesa foto y animación MP4 cada 30 min y escribe data/goes.json
-   con la hora de la imagen; soporta tanto rama main como rama huérfana media. */
+   con la hora de la imagen; usa la rama huérfana media por defecto. */
 let GOES = null;
 function goesBaseUrl(){
-  const br = (GOES && GOES.media_branch) ? GOES.media_branch : "main";
+  const br = (GOES && GOES.media_branch) ? GOES.media_branch : "media";
   return "https://raw.githubusercontent.com/renzo1001/meteopiura/" + encodeURIComponent(br) + "/assets/";
 }
 function applyGoes(j){
@@ -2860,8 +3229,8 @@ function applyGoes(j){
   if(st) st.textContent = "Imagen de las " + hhmm(j.image_peru) + " en Perú.";
 }
 function showGoes(which){
-  document.getElementById("goesAnim").style.display = which==="anim"?"block":"none";
-  document.getElementById("goesStill").style.display = which==="still"?"block":"none";
+  document.getElementById("goesAnim").style.display = which==="anim"?"":"none";
+  document.getElementById("goesStill").style.display = which==="still"?"":"none";
   document.getElementById("btnGoesAnim").classList.toggle("active", which==="anim");
   document.getElementById("btnGoesStill").classList.toggle("active", which==="still");
   const vid = document.getElementById("goesVideo");
@@ -2930,7 +3299,7 @@ function applyDataPayload(j){
     const want = "https://ecrmm.udep.edu.pe/Radar/src/live/radar.png?v=" + encodeURIComponent(j.radar_png_updated);
     if(im && im.dataset.ver !== j.radar_png_updated){ im.dataset.ver = j.radar_png_updated; im.src = want; }
   }
-  if(document.getElementById("radarFast") && document.getElementById("radarFast").style.display === "block") showRadar("fast");
+  if(document.getElementById("radarFast") && document.getElementById("radarFast").style.display !== "none") showRadar("fast");
   if(j.updated) document.querySelectorAll(".rain-updated,.temp-updated").forEach(e=>e.textContent=j.updated);
 }
 function saveCachedData(j){
@@ -3141,6 +3510,8 @@ fetchForecastZone(FORECAST_ZONE || "piura");
       const h=c.querySelector("h2"), big=c.querySelector(":scope>p .big"); if(!h||!big) return;
       const name=Object.keys(caps).find(n=>h.textContent.includes("Presa "+n)); if(!name) return;
       const pct=Math.min(100,num(big.textContent)/caps[name]*100); if(!Number.isFinite(pct)) return;
+      const ex=c.querySelector(".tank i");
+      if(ex){ ex.style.width=pct+"%"; return; }
       big.parentElement.insertAdjacentHTML("afterend",`<div class="tank" role="img" aria-label="Nivel de llenado frente a la capacidad útil"><i style="width:${pct}%"></i></div>`);
     });
   }
@@ -3160,7 +3531,7 @@ fetchForecastZone(FORECAST_ZONE || "piura");
     });
   }
   const after=(name,fn)=>{ const o=window[name]; window[name]=function(...a){ const x=o.apply(this,a); fn(...a); return x; }; };
-  after("renderRain",rain); after("renderTemp",temp); after("renderRivers",rivers);
+  after("renderRain",rain); after("renderTemp",temp); after("renderRivers",()=>{ rivers(); tanks(); });
   after("showDept",alertColor); after("renderDengueDept",dengue); after("renderForecast",forecast);
   tanks(); renderAll();
 })();
