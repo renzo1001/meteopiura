@@ -1662,12 +1662,12 @@ function updatePoechosRelease(){
     if(pr){
       // Regla de la fuente más fresca: si el PECHP manda, el gráfico es solo
       // PECHP (su serie de boletines), sin mezclar el promedio diario GORE.
-      pr.innerHTML = chartHTML({unit:"m³/s", lines:[], pechp:{value:pp.outflow, time:pp.time, series:pp.series||null}});
+      pr.innerHTML = chartHTML({unit:"m³/s", lines:[], refLines:[{v:2945, l:"Abril 2023: 2.945 — descarga del aliviadero que desbordó el río aguas abajo (referencia histórica, no umbral)", short:"Ref. histórica abr 2023: 2.945"}], pechp:{value:pp.outflow, time:pp.time, series:pp.series||null}});
     }
     if(note) note.textContent = base + "El gráfico sigue la fuente más reciente, el boletín PECHP del " + pp.time + " (salida del momento, no promedio diario); el promedio diario del GORE" + (lastRel ? " va hasta el " + lastRel[0] : "") + ".";
   } else if(lastRel){
     if(now) now.innerHTML = `<span class="big">${fmtFlow(lastRel[1])} m³/s</span><br><span class="small">promedio diario liberado · informe GORE, ${lastRel[0]}</span>`;
-    if(pr) pr.innerHTML = chartHTML({unit:"m³/s", value:lastRel[1], daily:rel, lines:[]});
+    if(pr) pr.innerHTML = chartHTML({unit:"m³/s", value:lastRel[1], daily:rel, lines:[], refLines:[{v:2945, l:"Abril 2023: 2.945 — descarga del aliviadero que desbordó el río aguas abajo (referencia histórica, no umbral)", short:"Ref. histórica abr 2023: 2.945"}]});
     if(note) note.textContent = base + "El gráfico es el promedio diario del GORE hasta el " + lastRel[0] + "." + ((ppMs !== null && (Date.now()-ppMs)/3600000 <= 72) ? " La última salida del momento del boletín PECHP fue " + fmtFlow(pp.outflow) + " m³/s el " + pp.time + "." : "");
   }
 }
