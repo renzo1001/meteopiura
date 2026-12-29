@@ -914,12 +914,12 @@ function renderNow(){
       if(!raining) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
       <p class="loc">📍 ${loc}</p>
       <p><b>0,0 mm/h · No llueve ahora.</b></p>
-      <p class="small">${temp}${stLbl}${when}</p>${rainSubBoxes(h6FromIntensity(udep.name.startsWith("UDEP ")?udep.name:`UDEP ${udep.name}`),(DATA.rain[p.zone]||{}).d7,(DATA.rain[p.zone]||{}).d30)}${top5}</div>`;
+      <p class="small">${temp}${stLbl}${when}</p>${rainSubBoxes((DATA.rain[p.zone]||{}).h6,(DATA.rain[p.zone]||{}).d7,(DATA.rain[p.zone]||{}).d30)}${top5}</div>`;
       return `<div class="card station wet" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
       <p class="loc">📍 ${loc}</p>
       <p><span class="big">${fmtH(udep.rain)} mm/h</span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
       <p>${temp}${stLbl}${when}</p>
-      <p>🌧️ Llueve ahora.</p>${rainSubBoxes(h6FromIntensity(udep.name.startsWith("UDEP ")?udep.name:`UDEP ${udep.name}`),(DATA.rain[p.zone]||{}).d7,(DATA.rain[p.zone]||{}).d30)}${top5}</div>`;
+      <p>🌧️ Llueve ahora.</p>${rainSubBoxes((DATA.rain[p.zone]||{}).h6,(DATA.rain[p.zone]||{}).d7,(DATA.rain[p.zone]||{}).d30)}${top5}</div>`;
     }
     usedSen = true;
     if(!p.near) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
