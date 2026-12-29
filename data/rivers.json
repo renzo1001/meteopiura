@@ -1,5 +1,5 @@
 {
-  "riversUpdated": "28 dic 2026, 19:05",
+  "riversUpdated": "28 dic 2026, 20:13",
   "rivers": [
     {"group":"piura","name":"E.H. Salitral","value":1.59,"prev":null,"scale":6,"unit":"m","lines":[{"v":3.5,"k":"y","l":"Amarillo 3,50 m"},{"v":4,"k":"o","l":"Naranja 4,00 m"},{"v":4.5,"k":"r","l":"Rojo 4,50 m"}],"explain":"Mide el NIVEL del río Piura en Salitral, en metros, no el caudal. Cuenca alta del Piura.","src":"phisis","date":"28 dic 2026, 18:00, PHISIS / SENAMHI.","daily":[["18 dic",0.96],["19 dic",0.95],["20 dic",0.96],["21 dic",0.93],["22 dic",0.91],["23 dic",0.9],["24 dic",0.94],["25 dic",2.53],["26 dic",1.95],["27 dic",3.84],["28 dic",1.59]]},
     {"group":"piura","name":"E.H. Bigote (Hacienda Barrios)","value":72.65,"prev":null,"scale":850,"lines":[{"v":160,"k":"y","l":"Amarillo 160"},{"v":300,"k":"o","l":"Naranja 300"},{"v":350,"k":"r","l":"Rojo 350"}],"explain":"Mide el caudal del río Bigote, afluente del río Piura en la cuenca media. Avisa si viene crecida por ese afluente.","src":"phisis","date":"28 dic 2026, 18:00, PHISIS / SENAMHI.","series":[["27 dic, 19:00",72.65],["27 dic, 20:00",56.26],["27 dic, 21:00",68.22],["27 dic, 22:00",72.65],["27 dic, 23:00",66.09],["28 dic, 00:00",66.09],["28 dic, 01:00",68.22],["28 dic, 02:00",74.96],["28 dic, 03:00",184.33],["28 dic, 04:00",377.32],["28 dic, 05:00",null],["28 dic, 06:00",169.86],["28 dic, 07:00",152.07],["28 dic, 08:00",117.7],["28 dic, 09:00",92.89],["28 dic, 10:00",79.76],["28 dic, 11:00",72.65],["28 dic, 12:00",70.41],["28 dic, 13:00",68.22],["28 dic, 14:00",68.22],["28 dic, 15:00",95.73],["28 dic, 16:00",84.81],["28 dic, 17:00",77.33],["28 dic, 18:00",72.65]]},
@@ -29,8 +29,8 @@
   ],
   "aliviadero": 1008.33,
   "poechosDaily": [["22 dic", 49.8],["23 dic", 52.1],["24 dic", 52.1],["25 dic", 90.2],["26 dic", 89.4],["27 dic", 66.9],["28 dic", 68.4]],
-  "sanLorenzoDaily": [["18 dic",132.9],["19 dic",130.022],["20 dic",127.699],["21 dic",126.4],["22 dic",125],["23 dic",124.6],["24 dic",124.8]],
-  "tinajonesDaily": [["18 dic",203.3],["19 dic",206.027],["20 dic",208.42],["21 dic",210.6],["22 dic",212],["23 dic",213.5],["24 dic",215.1]],
+  "sanLorenzoDaily": [["22 dic",125],["23 dic",124.6],["24 dic",124.8],["25 dic",126.955],["26 dic",130.7],["27 dic",141.52],["28 dic",163.6]],
+  "tinajonesDaily": [["22 dic",212],["23 dic",213.5],["24 dic",215.1],["25 dic",217.335],["26 dic",219.85],["27 dic",222.6],["28 dic",227.2]],
   "poechosReleased": [["22 dic", 485.95],["23 dic", 646.39],["24 dic", 735.99],["25 dic", 836.2],["26 dic", 1496.82],["27 dic", 1428.13],["28 dic", 1111.18]],
   "poechosPechp": {"volume":96.1,"cota":96.2,"time":"11 dic, 06:00","inflow":3011.195,"outflow":1900.084,"spillway":1800,"riverOut":100,"canals":0.084,"series":[["11 dic, 06:00",1900.084]]},
   "goreReportDate": "28 dic 2026"
