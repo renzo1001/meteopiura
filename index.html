@@ -114,7 +114,7 @@
 
   <div class="card">
     <h2>💧 Lluvia acumulada — últimos días</h2>
-    <p class="small">Las estaciones UDEP muestran las últimas 6 h / 24 h hasta ahora; el SENAMHI publica el total del día cerrado (07:00 a 07:00). Cuando faltan días en una estación, se omite el acumulado de 7 o 30 días para no inventar totales parciales.</p>
+    <p class="small">Las estaciones UDEP muestran las últimas 6 h / 24 h hasta ahora; el SENAMHI publica el total del día cerrado (07:00 a 07:00). Toda tarjeta muestra últimas 6 h, última semana y último mes: donde la fuente no brinda el dato se acumula en MeteoPiura (registro horario propio e historial diario) y donde aún no hay datos suficientes dice «no disponible», sin inventar totales parciales.</p>
     <div class="grid" id="rainGrid"></div>
     <p class="station-map-cta">¿Buscas otra estación? <button type="button" onclick="openStationMap()">Ver mapa completo de estaciones SENAMHI y UDEP →</button></p>
     <p class="source" id="rainSourceSenamhi">Fuente SENAMHI: SENAMHI Perú.</p>
@@ -377,7 +377,7 @@
       <details class="meta-details">
         <summary>🌧️ Lluvia (UDEP, SENAMHI y lluvia en vivo)</summary>
         <p class="small"><b>Lluvia UDEP (6 h / 24 h / 7 d / 30 d):</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). Son ventanas móviles hasta ahora, no totales de un día fijo.</p>
-        <p class="small"><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y muestra la fecha real. Si un acumulado de 7 o 30 días no se puede calcular porque faltan días, ese cuadro se omite. Si una estación tiene dos sensores, se muestra el mayor valor.</p>
+        <p class="small"><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 de cada estación que reportó, según la API del Observatorio del SENAMHI; se publica con un día de retraso y muestra la fecha real. Las últimas 6 h se acumulan del registro horario propio de MeteoPiura; si un acumulado no se puede calcular porque faltan datos, el cuadro dice «no disponible». Si una estación tiene dos sensores, se muestra el mayor valor.</p>
         <p class="small"><b>Lluvia ahora, en vivo (SENAMHI):</b> intensidad instantánea (mm/h) de la estación automática más cercana a menos de 10 km. Un 0,0 mm/h solo indica que en el momento de la lectura no llovía, no que el día haya estado seco.</p>
       </details>
       <details class="meta-details">
@@ -834,6 +834,42 @@ function diaCorto(iso){ /* "2026-12-11" o "2026-12-11 03:00" -> "11 dic" */
   const m = String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? `${parseInt(m[3],10)} ${MESES_CORTOS[parseInt(m[2],10)-1]}` : "";
 }
+
+/* Subtarjetas de acumulados (29 dic 2026, pedido de Renzo): TODA
+   tarjeta de lluvia muestra últimas 6 h, última semana y último mes.
+   Si la fuente no brinda el dato, se acumula aquí: las 6 h SENAMHI
+   salen del registro propio de intensidad horaria (data/intensity.json,
+   suma de las 6 lecturas horarias completas más recientes) y semana/mes
+   del historial diario acumulado en data.json. Donde aún no hay datos
+   suficientes se pone «no disponible», nunca un total parcial. */
+const fmtSub = v => (v===null||v===undefined) ? "no disponible" : fmt(v);
+function h6FromIntensity(station){
+  const lecturas = (INTENSITY && INTENSITY.stations) ? INTENSITY.stations[station] : null;
+  if(!lecturas || !lecturas.length) return null;
+  const byTs={}; let maxTs="";
+  lecturas.forEach(r=>{ if(r && r[0] && r[1]!==null && r[1]!==undefined){ byTs[r[0]]=Number(r[1]); if(r[0]>maxTs) maxTs=r[0]; } });
+  if(!maxTs) return null;
+  const fin = Date.UTC(+maxTs.slice(0,4),+maxTs.slice(5,7)-1,+maxTs.slice(8,10),+maxTs.slice(11,13));
+  let suma=0;
+  for(let i=5;i>=0;i--){
+    const d=new Date(fin-i*3600000);
+    const ts=d.toISOString().slice(0,10)+" "+d.toISOString().slice(11,16);
+    if(byTs[ts]===undefined) return null;
+    suma+=byTs[ts];
+  }
+  return Math.round(suma*10)/10;
+}
+function dailyAccum(station){
+  const st=(DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).find(x=>x.name===station);
+  return st ? {d7:st.d7, d30:st.d30} : {d7:null, d30:null};
+}
+function rainSubBoxes(h6,d7,d30){
+  return `<div class="rainrow">
+      <div><b>${fmtSub(h6)}</b><span>últimas 6 h</span></div>
+      <div><b>${fmtSub(d7)}</b><span>última semana (7 d)</span></div>
+      <div><b>${fmtSub(d30)}</b><span>último mes (30 d)</span></div>
+    </div>`;
+}
 function top5Html(station){
   const reg = INTENSITY;
   const lecturas = (reg && reg.stations && station) ? reg.stations[station] : null;
@@ -878,12 +914,12 @@ function renderNow(){
       if(!raining) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
       <p class="loc">📍 ${loc}</p>
       <p><b>0,0 mm/h · No llueve ahora.</b></p>
-      <p class="small">${temp}${stLbl}${when}</p>${top5}</div>`;
+      <p class="small">${temp}${stLbl}${when}</p>${rainSubBoxes(h6FromIntensity(udep.name.startsWith("UDEP ")?udep.name:`UDEP ${udep.name}`),(DATA.rain[p.zone]||{}).d7,(DATA.rain[p.zone]||{}).d30)}${top5}</div>`;
       return `<div class="card station wet" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
       <p class="loc">📍 ${loc}</p>
       <p><span class="big">${fmtH(udep.rain)} mm/h</span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
       <p>${temp}${stLbl}${when}</p>
-      <p>🌧️ Llueve ahora.</p>${top5}</div>`;
+      <p>🌧️ Llueve ahora.</p>${rainSubBoxes(h6FromIntensity(udep.name.startsWith("UDEP ")?udep.name:`UDEP ${udep.name}`),(DATA.rain[p.zone]||{}).d7,(DATA.rain[p.zone]||{}).d30)}${top5}</div>`;
     }
     usedSen = true;
     if(!p.near) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
@@ -893,18 +929,18 @@ function renderNow(){
     if(p.mm_h === null || p.mm_h === undefined) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
     <p class="loc">📍 ${loc}</p>
     <p><b>Sin dato en vivo.</b></p>
-    <p>Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>${top5Html(p.station)}</div>`;
+    <p>Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>${(()=>{const a=dailyAccum(p.station);return rainSubBoxes(h6FromIntensity(p.station),a.d7,a.d30);})()}${top5Html(p.station)}</div>`;
     const raining = p.mm_h > 0;
     const temp = (p.temp_c!==null && p.temp_c!==undefined) ? `🌡️ ${fmtH(p.temp_c)} °C · ` : "";
     if(!raining) return `<div class="card station" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
     <p class="loc">📍 ${loc}</p>
     <p><b>0,0 mm/h · No llueve ahora.</b></p>
-    <p class="small">${temp}Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>${top5Html(p.station)}</div>`;
+    <p class="small">${temp}Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>${(()=>{const a=dailyAccum(p.station);return rainSubBoxes(h6FromIntensity(p.station),a.d7,a.d30);})()}${top5Html(p.station)}</div>`;
     return `<div class="card station wet" data-station="${p.name}" style="margin:0"><h3>${p.name}</h3>
     <p class="loc">📍 ${loc}</p>
     <p><span class="big">${fmtH(p.mm_h)} mm/h</span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
     <p>${temp}Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>
-    <p>🌧️ Llueve ahora.</p>${top5Html(p.station)}</div>`;
+    <p>🌧️ Llueve ahora.</p>${(()=>{const a=dailyAccum(p.station);return rainSubBoxes(h6FromIntensity(p.station),a.d7,a.d30);})()}${top5Html(p.station)}</div>`;
   }).join("");
   if(ns){
     ns.style.display = "";
@@ -974,12 +1010,12 @@ function renderDaily(){
   const cards = [];
   if(RAIN_DEPT==="Piura") STATION_ORDER.filter(k=>DATA.rain[k]).map(k=>({key:k, s:DATA.rain[k]})).filter(({s})=>provOk(s)).forEach(({key,s})=>cards.push({name:s.name, html:`
     <div class="card station" data-key="${key}" data-station="${s.name}" style="margin:0"><h3>${s.name}</h3><p class="loc">📍 ${s.loc}</p>
-    ${s.nodata ? `<p><b>Sin pluviómetro.</b> Esta estación no mide lluvia: se muestra “sin dato”, no un cero.</p>` : `
+    ${s.nodata ? `<p><b>Sin pluviómetro.</b> Esta estación no mide lluvia: se muestra “sin dato”, no un cero.</p>${rainSubBoxes(null,null,null)}` : `
     <p><span class="big">${fmt(s.h6)}</span><br><span class="small">últimas 6 h</span></p>
     <div class="rainrow">
-      <div><b>${fmt(s.h24)}</b><span>últimas 24 h</span></div>
-      <div><b>${fmt(s.d7)}</b><span>última semana (7 d)</span></div>
-      <div><b>${fmt(s.d30)}</b><span>último mes (30 d)</span></div>
+      <div><b>${fmtSub(s.h24)}</b><span>últimas 24 h</span></div>
+      <div><b>${fmtSub(s.d7)}</b><span>última semana (7 d)</span></div>
+      <div><b>${fmtSub(s.d30)}</b><span>último mes (30 d)</span></div>
       <div class="rain-ind"><b>${rainScale(s.h24)[0]}</b><span>${rainScale(s.h24)[1]}</span></div>
     </div>`}
     </div>`}));
@@ -1009,8 +1045,9 @@ function renderDaily(){
   }
   senStations.forEach(s=>{
     const boxes = [];
-    if(s.d7!==null && s.d7!==undefined) boxes.push(`<div><b>${fmtSen(s.d7)}</b><span>última semana (7 d)</span></div>`);
-    if(s.d30!==null && s.d30!==undefined) boxes.push(`<div><b>${fmtSen(s.d30)}</b><span>último mes (30 d)</span></div>`);
+    boxes.push(`<div><b>${fmtSub(s.h6!==undefined && s.h6!==null ? s.h6 : h6FromIntensity(s.name))}</b><span>últimas 6 h</span></div>`);
+    boxes.push(`<div><b>${fmtSub(s.d7)}</b><span>última semana (7 d)</span></div>`);
+    boxes.push(`<div><b>${fmtSub(s.d30)}</b><span>último mes (30 d)</span></div>`);
     const ind = rainScale(s.mm);
     boxes.push(`<div class="rain-ind"><b>${ind[0]}</b><span>${ind[1]}</span></div>`);
     const falta = s.nota || "";
