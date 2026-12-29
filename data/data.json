@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-29 07:40",
-  "updated": "29 dic 2026, 07:40 en Perú",
+  "generated_at_peru": "2026-12-29 07:58",
+  "updated": "29 dic 2026, 07:58 en Perú",
   "rain": {
     "piura": {
       "d30": 466.8,
@@ -39,7 +39,7 @@
       "d30": 397.6,
       "d7": 218.0,
       "h24": 35.6,
-      "h6": 28.4,
+      "h6": 26.8,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.98,
-      "hum": 99.2,
-      "dew": 24.88,
-      "wind": 2.4,
+      "t": 24.81,
+      "hum": 99.01,
+      "dew": 24.68,
+      "wind": 1.2,
       "rain": 0.0,
-      "time": "07:10"
+      "time": "07:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,12 +84,12 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 25.84,
+      "t": 25.26,
       "hum": 100.0,
-      "dew": 25.88,
+      "dew": 25.29,
       "wind": null,
       "rain": null,
-      "time": "07:10"
+      "time": "07:40"
     },
     "morropon": {
       "name": "Morropón",
@@ -2826,9 +2826,9 @@
       "gfs_24h": 80.1
     }
   },
-  "radar_gif_updated": "2026-12-29T12:29:13+00:00",
-  "radar_png_updated": "2026-12-29T12:39:08+00:00",
-  "radar_mp4_updated": "2026-12-29T12:29:13+00:00",
+  "radar_gif_updated": "2026-12-29T12:44:29+00:00",
+  "radar_png_updated": "2026-12-29T12:58:38+00:00",
+  "radar_mp4_updated": "2026-12-29T12:44:29+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -2839,7 +2839,7 @@
     "senamhi": "ok (18 estaciones, 28 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 2887 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 2897 KB) y publicado en rama media",
     "senamhi_now": "ok (9 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
