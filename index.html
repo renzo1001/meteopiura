@@ -1652,7 +1652,7 @@ function updatePoechosRelease(){
   const ppMs = (pp && Number.isFinite(pp.outflow)) ? parseEsDateTime(pp.time) : null;
   const relMs = lastRel ? parseEsDateTime(lastRel[0] + " 2026, 23:59") : null;
   const ppNewer = ppMs !== null && (relMs === null || ppMs > relMs);
-  const base = "El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). ";
+  const base = "El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). Ojo: <mark style='background:#FFF3B0;color:inherit;font-weight:700;padding:0 2px;border-radius:3px'>en abril de 2023, una descarga de 2.945 m³/s desde el aliviadero de Poechos desbordó el río en distritos aguas abajo</mark> (COEN/INDECI). ";
   if(ppNewer){
     const parts = [];
     if(Number.isFinite(pp.spillway)) parts.push("aliviadero " + fmtFlow(pp.spillway));
@@ -1664,11 +1664,11 @@ function updatePoechosRelease(){
       // PECHP (su serie de boletines), sin mezclar el promedio diario GORE.
       pr.innerHTML = chartHTML({unit:"m³/s", lines:[], refLines:[{v:2945, l:"Abril 2023: 2.945 — descarga del aliviadero que desbordó el río aguas abajo (referencia histórica, no umbral)", short:"Ref. histórica abr 2023: 2.945"}], pechp:{value:pp.outflow, time:pp.time, series:pp.series||null}});
     }
-    if(note) note.textContent = base + "El gráfico sigue la fuente más reciente, el boletín PECHP del " + pp.time + " (salida del momento, no promedio diario); el promedio diario del GORE" + (lastRel ? " va hasta el " + lastRel[0] : "") + ".";
+    if(note) note.innerHTML = base + "El gráfico sigue la fuente más reciente, el boletín PECHP del " + pp.time + " (salida del momento, no promedio diario); el promedio diario del GORE" + (lastRel ? " va hasta el " + lastRel[0] : "") + ".";
   } else if(lastRel){
     if(now) now.innerHTML = `<span class="big">${fmtFlow(lastRel[1])} m³/s</span><br><span class="small">promedio diario liberado · informe GORE, ${lastRel[0]}</span>`;
     if(pr) pr.innerHTML = chartHTML({unit:"m³/s", value:lastRel[1], daily:rel, lines:[], refLines:[{v:2945, l:"Abril 2023: 2.945 — descarga del aliviadero que desbordó el río aguas abajo (referencia histórica, no umbral)", short:"Ref. histórica abr 2023: 2.945"}]});
-    if(note) note.textContent = base + "El gráfico es el promedio diario del GORE hasta el " + lastRel[0] + "." + ((ppMs !== null && (Date.now()-ppMs)/3600000 <= 72) ? " La última salida del momento del boletín PECHP fue " + fmtFlow(pp.outflow) + " m³/s el " + pp.time + "." : "");
+    if(note) note.innerHTML = base + "El gráfico es el promedio diario del GORE hasta el " + lastRel[0] + "." + ((ppMs !== null && (Date.now()-ppMs)/3600000 <= 72) ? " La última salida del momento del boletín PECHP fue " + fmtFlow(pp.outflow) + " m³/s el " + pp.time + "." : "");
   }
 }
 function renderRivers(){
