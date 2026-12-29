@@ -1643,9 +1643,9 @@ function reservoirChart(daily, cap, name){
    va como último punto etiquetado «HH:MM PECHP», nunca mezclado en silencio
    con la serie diaria GORE. */
 function updatePoechosRelease(){
-  const pr = document.getElementById("poechosRelease");
-  const now = document.getElementById("poechosReleaseNow");
-  const note = document.getElementById("poechosReleaseNote");
+  const prs = ["poechosRelease","poechosRelease2"].map(id=>document.getElementById(id)).filter(Boolean);
+  const nows = ["poechosReleaseNow","poechosReleaseNow2"].map(id=>document.getElementById(id)).filter(Boolean);
+  const notes = ["poechosReleaseNote","poechosReleaseNote2"].map(id=>document.getElementById(id)).filter(Boolean);
   const rel = (DATA.poechosReleased||[]).filter(p=>p && Number.isFinite(p[1]));
   const pp = DATA.poechosPechp;
   const lastRel = rel.length ? rel[rel.length-1] : null;
@@ -1658,23 +1658,19 @@ function updatePoechosRelease(){
     if(Number.isFinite(pp.spillway)) parts.push("aliviadero " + fmtFlow(pp.spillway));
     if(Number.isFinite(pp.riverOut)) parts.push("río Chira " + fmtFlow(pp.riverOut));
     if(Number.isFinite(pp.canals)) parts.push("canales " + fmtES(pp.canals, 2));
-    if(now) now.innerHTML = `<span class="big">${fmtFlow(pp.outflow)} m³/s</span><br><span class="small">salida total del momento · boletín PECHP, ${pp.time}${parts.length ? " (" + parts.join(" + ") + " m³/s)" : ""}</span>`;
-    if(pr){
-      // Regla de la fuente más fresca: si el PECHP manda, el gráfico es solo
-      // PECHP (su serie de boletines), sin mezclar el promedio diario GORE.
-      pr.innerHTML = chartHTML({unit:"m³/s", lines:[], refLines:[{v:2945, l:"Abril 2023: 2.945 — descarga del aliviadero que desbordó el río aguas abajo (referencia histórica, no umbral)", short:"Ref. histórica abr 2023: 2.945"}], pechp:{value:pp.outflow, time:pp.time, series:pp.series||null}});
-    }
-    if(note) note.innerHTML = base + "El gráfico sigue la fuente más reciente, el boletín PECHP del " + pp.time + " (salida del momento, no promedio diario); el promedio diario del GORE" + (lastRel ? " va hasta el " + lastRel[0] : "") + ".";
+    nows.forEach(now=>now.innerHTML = `<span class="big">${fmtFlow(pp.outflow)} m³/s</span><br><span class="small">salida total del momento · boletín PECHP, ${pp.time}${parts.length ? " (" + parts.join(" + ") + " m³/s)" : ""}</span>`);
+    prs.forEach(pr=>{ pr.innerHTML = chartHTML({unit:"m³/s", lines:[], refLines:[{v:2945, l:"Abril 2023: 2.945 — descarga del aliviadero que desbordó el río aguas abajo (referencia histórica, no umbral)", short:"Ref. histórica abr 2023: 2.945"}], pechp:{value:pp.outflow, time:pp.time, series:pp.series||null}}); });
+    notes.forEach(note=>note.innerHTML = base + "El gráfico sigue la fuente más reciente, el boletín PECHP del " + pp.time + " (salida del momento, no promedio diario); el promedio diario del GORE" + (lastRel ? " va hasta el " + lastRel[0] : "") + ".");
   } else if(lastRel){
-    if(now) now.innerHTML = `<span class="big">${fmtFlow(lastRel[1])} m³/s</span><br><span class="small">promedio diario liberado · informe GORE, ${lastRel[0]}</span>`;
-    if(pr) pr.innerHTML = chartHTML({unit:"m³/s", value:lastRel[1], daily:rel, lines:[], refLines:[{v:2945, l:"Abril 2023: 2.945 — descarga del aliviadero que desbordó el río aguas abajo (referencia histórica, no umbral)", short:"Ref. histórica abr 2023: 2.945"}]});
-    if(note) note.innerHTML = base + "El gráfico es el promedio diario del GORE hasta el " + lastRel[0] + "." + ((ppMs !== null && (Date.now()-ppMs)/3600000 <= 72) ? " La última salida del momento del boletín PECHP fue " + fmtFlow(pp.outflow) + " m³/s el " + pp.time + "." : "");
+    nows.forEach(now=>now.innerHTML = `<span class="big">${fmtFlow(lastRel[1])} m³/s</span><br><span class="small">promedio diario liberado · informe GORE, ${lastRel[0]}</span>`);
+    prs.forEach(pr=>{ pr.innerHTML = chartHTML({unit:"m³/s", value:lastRel[1], daily:rel, lines:[], refLines:[{v:2945, l:"Abril 2023: 2.945 — descarga del aliviadero que desbordó el río aguas abajo (referencia histórica, no umbral)", short:"Ref. histórica abr 2023: 2.945"}]}); });
+    notes.forEach(note=>note.innerHTML = base + "El gráfico es el promedio diario del GORE hasta el " + lastRel[0] + "." + ((ppMs !== null && (Date.now()-ppMs)/3600000 <= 72) ? " La última salida del momento del boletín PECHP fue " + fmtFlow(pp.outflow) + " m³/s el " + pp.time + "." : ""));
   }
 }
 function renderRivers(){
   const g = grp => DATA.rivers.filter(r=>r.group===grp).map(flowCard).join("");
   document.getElementById("piuraRivers").innerHTML = g("piura");
-  document.getElementById("chiraRivers").innerHTML = g("chira");
+  document.getElementById("chiraRivers").innerHTML = DATA.rivers.filter(r=>r.group==="chira").map(r=>flowCard(r) + (r.name==="Entrada a Poechos" ? `<div class="card river-card"><h3>🚰 Salida de Poechos — agua liberada por la presa</h3><p id="poechosReleaseNow2"></p><div id="poechosRelease2"></div><p class="small" id="poechosReleaseNote2"></p></div>` : "")).join("");
   document.getElementById("canalRivers").innerHTML = g("canal");
   const gl = pred => DATA.rivers.filter(r=>r.group==="lamb" && pred(r)).map(flowCard).join("");
   document.getElementById("chancayRivers").innerHTML = gl(r=>r.name.includes("Cirato"));
