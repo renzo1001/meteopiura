@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-28 21:10",
-  "updated": "28 dic 2026, 21:10 en Perú",
+  "generated_at_peru": "2026-12-28 21:40",
+  "updated": "28 dic 2026, 21:40 en Perú",
   "rain": {
     "piura": {
       "d30": 466.8,
@@ -28,10 +28,10 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 421.0,
-      "d7": 396.6,
-      "h24": 101.6,
-      "h6": 13.8,
+      "d30": 424.2,
+      "d7": 399.8,
+      "h24": 102.8,
+      "h6": 17.0,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 26.42,
-      "hum": 97.26,
-      "dew": 25.98,
-      "wind": 6.01,
+      "t": 26.16,
+      "hum": 97.81,
+      "dew": 25.82,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "20:40"
+      "time": "21:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 25.6,
-      "hum": 94.9,
-      "dew": 24.75,
-      "wind": 3.61,
+      "t": 25.21,
+      "hum": 95.4,
+      "dew": 24.45,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "21:00"
+      "time": "21:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.92,
-      "hum": 88.6,
-      "dew": 26.88,
+      "t": 28.67,
+      "hum": 88.9,
+      "dew": 26.69,
       "wind": null,
       "rain": null,
-      "time": "20:40"
+      "time": "21:10"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 25.87,
-      "hum": 98.6,
-      "dew": 25.66,
-      "wind": 6.01,
-      "rain": 3.2,
-      "time": "20:50"
+      "t": 25.82,
+      "hum": 99.0,
+      "dew": 25.68,
+      "wind": 1.2,
+      "rain": 6.0,
+      "time": "21:20"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 27.72,
-      "hum": 89.72,
-      "dew": 25.91,
-      "wind": 24.05,
+      "t": 27.96,
+      "hum": 89.53,
+      "dew": 26.11,
+      "wind": 26.45,
       "rain": 0.0,
-      "time": "21:00"
+      "time": "21:30"
     }
   },
   "metar": [
@@ -3237,9 +3237,9 @@
       "gfs_24h": 8.0
     }
   },
-  "radar_gif_updated": "2026-12-29T02:05:58+00:00",
-  "radar_png_updated": "2026-12-29T02:10:27+00:00",
-  "radar_mp4_updated": "2026-12-29T02:05:58+00:00",
+  "radar_gif_updated": "2026-12-29T02:36:26+00:00",
+  "radar_png_updated": "2026-12-29T02:38:57+00:00",
+  "radar_mp4_updated": "2026-12-29T02:36:26+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3250,7 +3250,7 @@
     "senamhi": "ok (52 estaciones, 27 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 2015 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 2048 KB) y publicado en rama media",
     "senamhi_now": "ok (9 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
