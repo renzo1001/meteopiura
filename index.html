@@ -1344,10 +1344,13 @@ function chartHTML(r){
     const anchor = (i===s.length-1) ? "end" : (i===0 && chartSrc==="PECHP" ? "start" : "middle");
     xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}" font-size="9.5" fill="#5b6b82">${hour}</text>`;
   });
-  // Tramos continuos sin huecos (null corta la línea y el área).
-  let runs = [], cur = [];
-  s.forEach((p,i)=>{ if(p[1]===null||p[1]===undefined){ if(cur.length) runs.push(cur); cur=[]; } else cur.push(i); });
-  if(cur.length) runs.push(cur);
+  // Línea del nivel/caudal uniendo las lecturas válidas aunque haya
+  // huecos null entre ellas (p. ej. Cabo Inga publica cada 4 h y la
+  // serie trae null en las horas sin parte: cortar ahí dejaba solo
+  // puntos azules sueltos, sin línea de nivel; corregido 29 dic 2026).
+  let runs = [];
+  const validIdx = s.map((p,i)=>i).filter(i=>s[i][1]!==null&&s[i][1]!==undefined);
+  if(validIdx.length) runs.push(validIdx);
   let shapes = "";
   runs.forEach(run=>{
     if(run.length===1){
@@ -2151,8 +2154,10 @@ function renderForecastProvince(){
 }
 function changeForecastProv(prov){
   FORECAST_PROV = prov;
+  const sel=document.getElementById("forecastProv"); if(sel) sel.value=prov;
   savePrefs();
   renderForecastProvince();
+  if(typeof syncLocBar==="function") syncLocBar();
 }
 function changeForecastDept(dept){
   FORECAST_DEPT = dept;
@@ -2200,7 +2205,7 @@ function fillTempProv(){
   document.getElementById("tempProv").innerHTML = [...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${k===TEMP_PROV?" selected":""}>${v}</option>`).join("");
   if(typeof syncLocBar==="function") syncLocBar();
 }
-function showTempProv(v){ TEMP_PROV = v; savePrefs(); renderTemp(); }
+function showTempProv(v){ TEMP_PROV = v; const sel=document.getElementById("tempProv"); if(sel) sel.value=v; savePrefs(); renderTemp(); if(typeof syncLocBar==="function") syncLocBar(); }
 function showTempDept(d){
   TEMP_DEPT = {Piura:"piura", Tumbes:"tumbes", Lambayeque:"lambayeque"}[d] || d;
   const udep = document.getElementById("tempUdepBlock");
@@ -2324,7 +2329,7 @@ function fillRainProv(){
   document.getElementById("rainProv").innerHTML = [...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).map(([k,v])=>`<option value="${k}"${k===RAIN_PROV?" selected":""}>${v}</option>`).join("");
   if(typeof syncLocBar==="function") syncLocBar();
 }
-function showRainProv(v){ RAIN_PROV = v; savePrefs(); renderRain(); }
+function showRainProv(v){ RAIN_PROV = v; const sel=document.getElementById("rainProv"); if(sel) sel.value=v; savePrefs(); renderRain(); if(typeof syncLocBar==="function") syncLocBar(); }
 function showMediaTab(which){
   const isPiura = RAIN_DEPT==="Piura";
   if(which==="radar" && !isPiura) which = "goes";
