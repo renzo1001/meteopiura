@@ -625,6 +625,15 @@
         <button type="button" data-format="story" onclick="setShareCardFormat('story')">Historia 9:16</button>
       </div>
     </div>
+    <div id="shareRiverControls" style="display:none">
+      <span class="share-links-label" style="flex:0 0 auto">Cuenca:</span>
+      <div class="share-ranking-view" id="shareRiverBasinSwitch" role="tablist" aria-label="Cuenca para la tarjeta de ríos">
+        <button type="button" data-basin="all" class="active" onclick="setShareRiverBasin('all')">Todos</button>
+        <button type="button" data-basin="piura" onclick="setShareRiverBasin('piura')">Río Piura</button>
+        <button type="button" data-basin="chira" onclick="setShareRiverBasin('chira')">Río Chira</button>
+        <button type="button" data-basin="presas" onclick="setShareRiverBasin('presas')">Presas</button>
+      </div>
+    </div>
     <div id="shareRankingControls" style="display:none">
       <label class="share-ranking-period"><b>Periodo:</b>
         <select id="shareRankingWindow" onchange="changeShareRankingWindow(this.value)"></select>
