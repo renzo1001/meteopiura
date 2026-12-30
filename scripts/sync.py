@@ -1330,7 +1330,7 @@ def main():
                                 import imageio_ffmpeg  # noqa: F401
                             ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
                         ff = subprocess.run(
-                            [ffmpeg_bin, "-y", "-framerate", "1000/240",
+                            [ffmpeg_bin, "-y", "-stream_loop", "2", "-framerate", "1000/240",
                              "-i", os.path.join(tmpdir, "f_%03d.png"),
                              "-c:v", "libx264", "-pix_fmt", "yuv420p",
                              "-crf", "23", "-preset", "fast",
