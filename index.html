@@ -1408,7 +1408,7 @@ function chartHTML(r){
   }
   const spanH = s.length>1 ? (((parseEsDateTime(s[s.length-1][0])||0) - (parseEsDateTime(s[0][0])||0)) / 3600000) : 0;
   const srcNote = chartSrc === "PECHP"
-    ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: lecturas PECHP de los partes del COER, últimas 48 h (no es una serie continua).</p>`
+    ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: lecturas PECHP de los partes del COER, ${spanH > 48 ? "partes de diciembre (no es una serie continua)" : "últimas 48 h (no es una serie continua)"}.</p>`
     : chartSrc === "GORE"
       ? `<p class="small" style="margin:0 0 4px">Gráfico de evolución: promedio diario GORE (últimos 7 días).</p>`
       : chartSrc === "PHISIS"
