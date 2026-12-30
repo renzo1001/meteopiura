@@ -481,11 +481,11 @@ function renderDaily(){
     const suma = piuraSumaHoraria();
     const piuraPin = suma && suma.mm!==null
       ? {name:"Piura", loc:"Castilla, Piura", mm:suma.mm, d7:suma.d7, d30:suma.d30,
-         small:`total del ${suma.fecha}, de ${senPeriod}`,
+         small:senamhiRainPeriodLabel(),
          nota:"Suma de 24 lecturas horarias SENAMHI (esta estación automática no publica total diario oficial)."}
       : {name:"Piura", loc:"Castilla, Piura", mm:null, d7:null, d30:null,
          nota: suma ? "Faltan lecturas horarias en esta ventana; revisa su intensidad en «Lluvia ahora»."
-                    : "Esta estación automática no publica total diario 07:00–07:00; revisa «Lluvia ahora»."};
+                    : "Esta estación automática no publica total diario de 24 h (7:00 a. m. a 7:00 a. m. del día siguiente); revisa «Lluvia ahora»."};
     [piuraPin, {name:"Miraflores", loc:"Castilla, Piura", nota:"No reportó en la publicación diaria del SENAMHI de esta fecha."}]
       .filter(pin=>provOk(pin) && !senStations.some(s=>s.name===pin.name))
       .forEach(pin=>senStations.push(Object.assign({dept:"Piura"}, pin)));
@@ -501,7 +501,7 @@ function renderDaily(){
       html: `<div class="card station${s.mm>0?" wet":""}" data-station="${s.name}">
         <div class="st-head"><h3>${s.name}</h3><span class="st-pill tone-${ind[2]}">${ind[1]}</span></div>
         <p class="loc">${pinIco} ${s.loc || locText(s.name) || s.dept}</p>
-        <p><span class="big tnum">${fmtSen(s.mm)}</span><br><span class="small">${s.small || `total del ${senDate}, de ${senPeriod}`}</span></p>
+        <p><span class="big tnum">${fmtSen(s.mm)}</span><br><span class="small">${s.small || `${senamhiRainPeriodLabel()}`}</span></p>
         ${rainSubBoxes(h6v, s.d7, s.d30)}
         ${falta ? `<p class="small">${falta}</p>` : ""}
       </div>`
@@ -525,9 +525,9 @@ function renderDaily(){
   }
 
   const src = document.getElementById("rainSourceSenamhi");
-  if(src && DATA.senamhi) src.textContent = (RAIN_DEPT==="Piura" ? "Fuentes: UDEP / ECRMM (api/latest e histórico — Paita no tiene pluviómetro) y " : "Fuente SENAMHI: ") + DATA.senamhi.source + ", " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". Datos preliminares, sujetos a validación.";
+  if(src && DATA.senamhi) src.textContent = (RAIN_DEPT==="Piura" ? "Fuentes: UDEP / ECRMM (api/latest e histórico — Paita no tiene pluviómetro) y " : "Fuente SENAMHI: ") + DATA.senamhi.source + ". " + senamhiRainPeriodLabel() + ". Datos preliminares, sujetos a validación.";
   const dl2 = document.getElementById("rainDataSenamhi");
-  if(dl2 && DATA.senamhi) dl2.textContent = "Datos SENAMHI: lluvia del " + DATA.senamhi.date + ", " + DATA.senamhi.period + ". El aeropuerto muestra su última observación METAR.";
+  if(dl2 && DATA.senamhi) dl2.textContent = "Datos SENAMHI: " + senamhiRainPeriodLabel().toLowerCase() + ". El aeropuerto muestra su última observación METAR.";
   updateRainMetaLine();
 }
 
@@ -1703,7 +1703,7 @@ function buildShareText(mode){
       const sts = (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT && s.mm!==null && s.mm!==undefined);
       if(sts.length){
         const m = sts.reduce((a,b)=>(b.mm||0)>(a.mm||0)?b:a);
-        body = "Lluvia en "+RAIN_DEPT+": mayor total diario "+m.name+", "+fmt(m.mm)+" ("+DATA.senamhi.date+", "+DATA.senamhi.period+").";
+        body = "Lluvia en "+RAIN_DEPT+": mayor total diario "+m.name+", "+fmt(m.mm)+" ("+senamhiRainPeriodLabel()+").";
       }
     }
   }
