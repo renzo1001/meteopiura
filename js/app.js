@@ -1660,6 +1660,19 @@ function buildShareText(mode){
     const txt = vis ? ((vis.dataset.shareText || vis.textContent).replace(/\s+/g," ").replace(/\.([A-ZÁÉÍÓÚÑ])/g,". $1").trim()) : "";
     return prefix + label + ": " + txt + suffix;
   }
+  if(mode === "dengue-ranking"){
+    if(typeof dengueRankingData !== "function") return prefix + "Top 10 dengue en Perú." + suffix;
+    const rk = dengueRankingData();
+    const view = (typeof SHARE_RANKING_VIEW !== "undefined") ? SHARE_RANKING_VIEW : "ambos";
+    let txt = prefix + "Top 10 dengue en Perú. Periodo: " + rk.periodLabel + ". Corte CDC-MINSA: " + rk.fecha + ". Total Perú: " + fmtInt(rk.total) + " casos (" + fmtES(rk.totalRate,1) + " por 100 mil hab.).";
+    if(view !== "tasa"){
+      txt += "\nTop 10 casos totales:\n" + rk.topCases.map((r,i)=>(i+1)+". "+r.name+": "+fmtInt(r.cases)).join("\n");
+    }
+    if(view !== "casos"){
+      txt += "\nTop 10 por cada 100 mil hab.:\n" + rk.topRate.map((r,i)=>(i+1)+". "+r.name+": "+fmtES(r.rate,1)).join("\n");
+    }
+    return txt + suffix;
+  }
   if(mode === "dengue"){
     const dg = DATA.dengue;
     if(!dg || !dg.t) return prefix + "Dengue en el norte del Perú." + suffix;
