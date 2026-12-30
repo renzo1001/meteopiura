@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-30 17:40",
-  "updated": "30 dic 2026, 17:40 en Perú",
+  "generated_at_peru": "2026-12-30 18:10",
+  "updated": "30 dic 2026, 18:10 en Perú",
   "rain": {
     "piura": {
       "d30": 550.6,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 803.0,
       "d7": 406.8,
-      "h24": 143.0,
+      "h24": 142.4,
       "h6": 0.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -64,75 +64,75 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 31.97,
-      "hum": 73.8,
-      "dew": 26.74,
-      "wind": 8.42,
+      "t": 31.41,
+      "hum": 75.22,
+      "dew": 26.53,
+      "wind": 10.82,
       "rain": 0.0,
-      "time": "17:10"
+      "time": "17:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 30.32,
-      "hum": 82.3,
-      "dew": 26.99,
+      "t": 27.6,
+      "hum": 85.8,
+      "dew": 25.04,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "17:30"
+      "time": "18:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 30.9,
-      "hum": 81.8,
-      "dew": 27.46,
+      "t": 30.67,
+      "hum": 82.5,
+      "dew": 27.38,
       "wind": null,
       "rain": null,
-      "time": "17:10"
+      "time": "17:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 30.57,
-      "hum": 73.4,
-      "dew": 25.3,
-      "wind": 7.21,
+      "t": 30.17,
+      "hum": 76.0,
+      "dew": 25.5,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "17:10"
+      "time": "18:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 30.08,
-      "hum": 81.92,
-      "dew": 26.69,
-      "wind": 8.42,
+      "t": 29.63,
+      "hum": 83.25,
+      "dew": 26.52,
+      "wind": 7.21,
       "rain": 0.0,
-      "time": "17:30"
+      "time": "18:00"
     }
   },
   "metar": [
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
-      "t": 32,
-      "dew": 25,
-      "obs": "2026-12-30T22:00:00.000Z",
-      "wind": "220° a 10 kt",
-      "q": "Q1005"
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
+      "t": 31,
+      "dew": 26,
+      "obs": "2026-12-30T23:00:00.000Z",
+      "wind": "220° a 11 kt",
+      "q": "Q1006"
     },
     {
       "city": "Tumbes",
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 30,
+      "t": 29,
       "dew": 26,
-      "obs": "2026-12-30T22:00:00.000Z",
-      "wind": "290° a 8 kt",
+      "obs": "2026-12-30T23:00:00.000Z",
+      "wind": "300° a 5 kt",
       "q": "Q1006"
     },
     {
@@ -142,20 +142,20 @@
       "label": "Nublado · Sin lluvia",
       "t": 29,
       "dew": 26,
-      "obs": "2026-12-30T22:00:00.000Z",
-      "wind": "250° a 8 kt",
-      "q": "Q1006"
+      "obs": "2026-12-30T23:00:00.000Z",
+      "wind": "280° a 7 kt",
+      "q": "Q1007"
     },
     {
       "city": "Chiclayo",
       "code": "SPHI",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 31,
+      "t": 30,
       "dew": 24,
-      "obs": "2026-12-30T22:00:00.000Z",
-      "wind": "200° a 14 kt",
-      "q": "Q1005"
+      "obs": "2026-12-30T23:00:00.000Z",
+      "wind": "180° a 14 kt",
+      "q": "Q1006"
     }
   ],
   "senamhi": {
@@ -3631,9 +3631,7 @@
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (58 estaciones, 29 dic 2026; historial 30 días)",
-    "radar_gif": "ok",
-    "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 2170 KB) y publicado en rama media",
+    "radar_gif": "sin dato nuevo: <urlopen error [Errno -3] Temporary failure in name resolution>",
     "senamhi_now": "ok (8 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
