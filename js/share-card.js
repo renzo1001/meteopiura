@@ -464,10 +464,27 @@ function drawShareCard(mode, format){
       ctx.fillText(k.val, x + 24, y + 128);
 
       ctx.fillStyle = "rgba(255,255,255,0.82)";
-      ctx.font = "600 18px 'Plus Jakarta Sans', system-ui, sans-serif";
-      let sub = k.sub || "";
-      while(sub.length > 10 && ctx.measureText(sub).width > cardW - 44) sub = sub.slice(0,-2) + "…";
-      ctx.fillText(sub, x + 24, y + 186);
+      /* Sub-línea sin recorte: abrevia fuentes largas y, si aún no cabe
+         en una línea, baja la fuente y envuelve en 2 líneas. */
+      let sub = (k.sub || "")
+        .replace(/PHISIS\s*\/\s*SENAMHI/g, "PHISIS")
+        .replace(/SENAMHI\s*\/\s*PHISIS/g, "PHISIS")
+        .replace(/PECHP\s*\/\s*COER/g, "PECHP")
+        .replace(/COER\s*\/\s*PECHP/g, "PECHP")
+        .replace(/GORE Piura/g, "GORE");
+      let subPx = 18, subLines = [];
+      for(const px of [18, 17, 16, 15, 14]){
+        subPx = px;
+        ctx.font = `600 ${px}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+        subLines = wrapCanvasLines(ctx, sub, cardW - 40, 0);
+        if(subLines.length <= 2) break;
+      }
+      if(subLines.length <= 1){
+        ctx.fillText(subLines[0] || "", x + 24, y + 186);
+      } else {
+        ctx.fillText(subLines[0], x + 24, y + 168);
+        ctx.fillText(subLines.slice(1).join(" "), x + 24, y + 168 + subPx + 6);
+      }
     });
 
     ctx.fillStyle = "rgba(7,15,32,0.52)";
@@ -480,9 +497,11 @@ function drawShareCard(mode, format){
     ctx.font = "800 25px 'Plus Jakarta Sans', system-ui, sans-serif";
     ctx.fillText("meteopiura.pages.dev", 48, H - 68);
     ctx.fillStyle = "rgba(255,255,255,0.78)";
-    ctx.font = "500 17px 'Plus Jakarta Sans', system-ui, sans-serif";
     let ftr = info.footer;
-    while(ftr.length > 16 && ctx.measureText(ftr).width > W - 360) ftr = ftr.slice(0, -2) + "…";
+    for(const px of [17, 16, 15, 14]){
+      ctx.font = `500 ${px}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+      if(ctx.measureText(ftr).width <= W - 360) break;
+    }
     ctx.fillText(ftr, 48, H - 30);
 
     drawRenzoBadge(ctx, W - 48 - 248, H - 93, 248, 68);
