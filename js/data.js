@@ -392,6 +392,20 @@ function fmtDay(d){
 function fechaHoraPeru(){
   return new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Lima"}).format(new Date());
 }
+/* Presentación 12 h (a. m. / p. m.): solo para mostrar al usuario.
+   Los datos y parseEsDateTime() siguen en 24 h (HH:MM). */
+function fmtTime12h(str){
+  if(str===null||str===undefined) return str;
+  const s=String(str);
+  if(/[ap]\.\s*m\./i.test(s)) return s;
+  return s.replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g,(m,hh,mm)=>{
+    const h=parseInt(hh,10);
+    const suf=h<12 ? "a. m." : "p. m.";
+    const h12=h%12===0 ? 12 : h%12;
+    return h12+":"+mm+" "+suf;
+  });
+}
+function fechaHoraPeru12h(){ return fmtTime12h(fechaHoraPeru()); }
 function todayIsoLima(){
   return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Lima",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 }
@@ -628,6 +642,44 @@ function riverFreshest(r){
   });
   return { primary: cands[0] || null, all: cands };
 }
+/* Tendencia vs medición inmediatamente anterior, misma regla que el mapa
+   de ríos: PECHP usa pechp.trend o los últimos 2 puntos de su serie; PHISIS
+   los últimos 2 de r.series o r.daily; GORE los últimos 2 de r.daily o
+   value vs prev. Sin dato previo comparable: dir null (no inventar). */
+function riverTrend(r){
+  const primary = riverFreshest(r).primary;
+  if(!primary) return {dir:null, delta:null, prevTxt:""};
+  const u = r.unit || "m³/s";
+  const lastTwo = arr => {
+    const pts = (arr||[]).filter(p=>p && p[1]!==null && p[1]!==undefined && Number.isFinite(p[1]));
+    return pts.length >= 2 ? [pts[pts.length-2], pts[pts.length-1]] : null;
+  };
+  const fromPair = (pair, prevLabel) => {
+    const d = pair[1][1] - pair[0][1];
+    return {dir: d>0?"up":(d<0?"down":"flat"), delta:d,
+            prevTxt: fmtFlow(pair[0][1])+" "+u+" ("+prevLabel+")"};
+  };
+  if(primary.src==="PECHP" && r.pechp){
+    if(r.pechp.trend){
+      const dir = r.pechp.trend==="up" ? "up" : (r.pechp.trend==="down" ? "down" : "flat");
+      return {dir, delta:null, prevTxt: dir==="up" ? "en aumento (COER)" : (dir==="down" ? "en descenso (COER)" : "estable (COER)")};
+    }
+    const pair = lastTwo(r.pechp.series);
+    if(pair) return fromPair(pair, shortDateTime(pair[0][0]));
+  } else if(primary.src==="PHISIS"){
+    const pair = lastTwo(r.series) || lastTwo(r.daily);
+    if(pair) return fromPair(pair, shortDateTime(pair[0][0]));
+  } else if(primary.src==="GORE" && Number.isFinite(primary.v)){
+    const pair = lastTwo(r.daily);
+    if(pair) return fromPair(pair, pair[0][0]);
+    if(Number.isFinite(r.prev)){
+      const d = primary.v - r.prev;
+      return {dir: d>0?"up":(d<0?"down":"flat"), delta:d,
+              prevTxt: fmtFlow(r.prev)+" "+u+" (día anterior)"};
+    }
+  }
+  return {dir:null, delta:null, prevTxt:""};
+}
 function riverDriving(r){
   const L=(r.lines||[]).filter(l=>"yor".includes(l.k));
   if(!L.length) return null;
@@ -681,7 +733,7 @@ function deptRiverAlerts(dept){
     const info = riverLevelInfo(r);
     if(!info || info.k==="g") return;
     const w = riverWhenShort(r);
-    out.push({kind:"river", k:info.k, name:r.name, loc:locText(r.name), v:info.v, u:info.u, when:w.when, src:w.src});
+    out.push({kind:"river", k:info.k, name:r.name, loc:locText(r.name), v:info.v, u:info.u, when:w.when, src:w.src, trend:riverTrend(r)});
   });
   return out;
 }
