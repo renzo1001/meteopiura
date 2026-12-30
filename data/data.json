@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-30 01:10",
-  "updated": "30 dic 2026, 01:10 en Perú",
+  "generated_at_peru": "2026-12-30 01:40",
+  "updated": "30 dic 2026, 01:40 en Perú",
   "rain": {
     "piura": {
       "d30": 466.8,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 793.2,
-      "d7": 394.8,
-      "h24": 150.8,
-      "h6": 129.4,
+      "d30": 795.6,
+      "d7": 397.2,
+      "h24": 153.2,
+      "h6": 131.8,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -28,17 +28,17 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 521.6,
-      "d7": 489.2,
-      "h24": 89.8,
-      "h6": 89.8,
+      "d30": 525.2,
+      "d7": 492.8,
+      "h24": 93.4,
+      "h6": 90.2,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
     "negritos": {
       "d30": 401.4,
       "d7": 210.8,
-      "h24": 36.4,
+      "h24": 32.2,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 25.06,
-      "hum": 99.32,
-      "dew": 24.99,
-      "wind": 4.81,
+      "t": 24.94,
+      "hum": 99.96,
+      "dew": 24.96,
+      "wind": 1.2,
       "rain": null,
-      "time": "00:40"
+      "time": "01:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.1,
-      "hum": 98.3,
-      "dew": 23.85,
+      "t": 23.59,
+      "hum": 98.6,
+      "dew": 23.39,
       "wind": 0.0,
-      "rain": 32.0,
-      "time": "01:00"
+      "rain": 9.2,
+      "time": "01:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 28.15,
-      "hum": 91.9,
-      "dew": 26.74,
+      "t": 27.9,
+      "hum": 93.5,
+      "dew": 26.79,
       "wind": null,
       "rain": null,
-      "time": "00:40"
+      "time": "01:10"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.82,
-      "hum": 99.5,
-      "dew": 24.77,
-      "wind": 1.2,
-      "rain": 18.0,
-      "time": "00:40"
+      "t": 24.53,
+      "hum": 99.6,
+      "dew": 24.5,
+      "wind": 7.21,
+      "rain": 6.8,
+      "time": "01:10"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.78,
-      "hum": 90.81,
-      "dew": 25.19,
+      "t": 26.76,
+      "hum": 89.82,
+      "dew": 24.98,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "01:00"
+      "time": "01:30"
     }
   },
   "metar": [
@@ -3606,8 +3606,8 @@
       "gfs_24h": 23.4
     }
   },
-  "radar_gif_updated": "2026-12-30T05:56:09+00:00",
-  "radar_png_updated": "2026-12-30T06:09:22+00:00",
+  "radar_gif_updated": "2026-12-30T06:26:30+00:00",
+  "radar_png_updated": "2026-12-30T06:40:52+00:00",
   "radar_mp4_updated": "2026-12-30T05:56:09+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
@@ -3619,7 +3619,7 @@
     "senamhi": "ok (55 estaciones, 28 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 1779 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 1935 KB) (no se pudo publicar en media: Command '['git', '-c', 'http.https://github.com/.extraheader=AUTHORIZATION: basic eC1hY2Nlc3MtdG9rZW46Z2hzXzE1MzY4X2V5SmhiR2NpT2lKRlV6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUpoZFdRaU9pSmhkWFJvYm1RaUxDSmpkSGdpT2lKUldrcGZkVEJxVTNOZlozTjJZbVZGYW5sc2FFZDVXRWwwU0cxdWVVdzJNRFJYWWpOd1ZGTjZlR2hLTTA1SGJqVjNhSGRNTUc1Sklpd2laWGh3SWpveE56azROakUyTkRNNExDSnBZWFFpT2pFM09UZzJNVEk0TXpnc0ltbHpjeUk2SW1kcGRHaDFZaUlzSW1wMGFTSTZJakU0T1dabFpqWmpMV1F5T0RBdE5EWmhPQzA0Tmpjd0xUWmxNemc1T0RCbU1UVTRZU0lzSW5abGNpSTZNMzAuT0hOanFCc1BBRTV5SUdMQXh2NHE3dkdXb3BwS29zSmxQWW9XalB4dzhrdW1JbG5JbG1kT0dwLWFkNWJPWWc5MWV3MWRUMTMtRGt6b0x2V09yclhET2c=', 'push', '--force', 'origin', 'media:media']' returned non-zero exit status 1.)",
     "senamhi_now": "ok (8 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
