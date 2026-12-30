@@ -462,6 +462,9 @@
         <div id="dengueMapLegend" class="map-legend"></div>
       </div>
     </div>
+    <div class="share-row">
+      <button type="button" class="share-btn share-primary" onclick="openShareCard('dengue-ranking')"><svg class="share-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir ranking (Top 10)</button>
+    </div>
     <p class="source" id="dengueDeptSource">Fuente: CDC-MINSA, Sala Situacional Diaria de Dengue.</p>
   </div>
 
@@ -615,10 +618,21 @@
         <button type="button" data-mode="rios" onclick="drawShareCard('rios')">🌊 Ríos</button>
         <button type="button" data-mode="pronostico" onclick="drawShareCard('pronostico')">🔮 Pronóstico</button>
         <button type="button" data-mode="dengue" onclick="drawShareCard('dengue')">🦟 Dengue</button>
+        <button type="button" data-mode="dengue-ranking" onclick="drawShareCard('dengue-ranking')">📊 Top 10 Dengue</button>
       </div>
       <div class="share-format-switch" id="shareCardFormatTabs" role="tablist" aria-label="Formato de imagen">
         <button type="button" data-format="post" class="active" onclick="setShareCardFormat('post')">Post / Chat</button>
         <button type="button" data-format="story" onclick="setShareCardFormat('story')">Historia 9:16</button>
+      </div>
+    </div>
+    <div id="shareRankingControls" style="display:none">
+      <label class="share-ranking-period"><b>Periodo:</b>
+        <select id="shareRankingWindow" onchange="changeShareRankingWindow(this.value)"></select>
+      </label>
+      <div class="share-ranking-view" role="tablist" aria-label="Vista del ranking">
+        <button type="button" data-view="ambos" class="active" onclick="setShareRankingView('ambos')">Ambos</button>
+        <button type="button" data-view="casos" onclick="setShareRankingView('casos')">Casos</button>
+        <button type="button" data-view="tasa" onclick="setShareRankingView('tasa')">× 100k</button>
       </div>
     </div>
     <div class="share-canvas-wrap">
