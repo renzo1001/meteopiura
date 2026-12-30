@@ -286,35 +286,68 @@ function drawShareCard(mode){
   }
 }
 
+function setShareCardHint(msg){
+  const el = document.getElementById("shareCardHint");
+  if(!el) return;
+  if(!msg){ el.style.display = "none"; el.textContent = ""; return; }
+  el.textContent = msg;
+  el.style.display = "";
+}
+
 function openShareCard(mode){
   const modal = document.getElementById("shareCardModal");
   if(!modal) return;
+  setShareCardHint("");
   drawShareCard(mode || "lluvia");
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
-  const nativeBtn = document.getElementById("shareCardNativeBtn");
-  if(nativeBtn) nativeBtn.style.display = (navigator.share && navigator.canShare) ? "" : "none";
 }
 
 function closeShareCard(){
   const modal = document.getElementById("shareCardModal");
   if(modal) modal.classList.remove("open");
+  setShareCardHint("");
   document.body.style.overflow = "";
 }
 
-async function shareShareCardNative(){
+async function shareShareCard(target){
   const canvas = document.getElementById("shareCardCanvas");
-  if(!canvas || !navigator.share) return;
+  if(!canvas) return;
+  const info = buildShareCardData(SHARE_CARD_MODE);
+  const filename = `meteopiura-${SHARE_CARD_MODE}-${(GLOBAL_DEPT||"piura").toLowerCase()}.png`;
+  const shareText = `MeteoPiura — ${info.title} (${info.time}). Más detalle en https://meteopiura.pages.dev`;
+
   try{
     const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
-    if(!blob) return;
-    const file = new File([blob], `meteopiura-${SHARE_CARD_MODE}.png`, {type:"image/png"});
-    if(navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({
-        title: "MeteoPiura — Resumen en vivo",
-        text: `Reporte actualizado de ${GLOBAL_DEPT} en https://meteopiura.pages.dev`,
-        files: [file]
-      });
+    if(blob && navigator.share && navigator.canShare){
+      const file = new File([blob], filename, {type:"image/png"});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({
+          title: `MeteoPiura — ${info.title}`,
+          text: shareText,
+          files: [file]
+        });
+        setShareCardHint("");
+        return;
+      }
     }
-  }catch(e){}
+    // En escritorio o navegadores sin API de compartir archivos:
+    // descarga automáticamente la imagen PNG y abre WhatsApp / Facebook listo para adjuntarla.
+    const dl = document.getElementById("shareCardDownload");
+    if(dl){
+      dl.href = canvas.toDataURL("image/png");
+      dl.download = filename;
+      dl.click();
+    }
+    if(target === "fb"){
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://meteopiura.pages.dev"), "_blank", "noopener");
+      setShareCardHint("Imagen descargada en tu dispositivo: súbela ahora en tu publicación o historia de Facebook.");
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank", "noopener");
+      setShareCardHint("Imagen descargada en tu dispositivo: adjúntala en tu chat o estado de WhatsApp.");
+    }
+  }catch(e){
+    if(e && e.name === "AbortError") return;
+    setShareCardHint("Usa «Descargar imagen» para guardarla y compartirla desde tu galería.");
+  }
 }

@@ -290,7 +290,7 @@ function drawRiverMapWaterwaysAndFit(dept, activeGroups){
   if(boundsPts.length){
     const isMob = window.innerWidth <= 560;
     RIVER_MAP.fitBounds(L.latLngBounds(boundsPts), {
-      padding: isMob ? [18, 18] : [30, 38],
+      padding: isMob ? [28, 28] : [42, 62],
       maxZoom: dept==="Tumbes" ? 10 : (RIVER_MAP_FILTER!=="all" ? 10 : 9.5)
     });
   }
@@ -343,25 +343,25 @@ function drawRiverMapMarkers(dept, activeGroups){
   const zRank = {n:100, g:200, y:500, o:700, r:900};
   const badgeTxt = {r:"Alerta alta (rojo)", o:"Peligro (naranja)", y:"Vigilancia (amarillo)", g:"Normal", n:"Sin dato"};
   const offsets = {
-    "E.H. Salitral": [12, 8],
-    "E.H. Bigote (Hacienda Barrios)": [12, -16],
-    "E.H. Ñacara": [10, 8],
-    "E.H. Tambogrande": [-142, -32],
-    "Presa Los Ejidos (PECHP)": [14, -46],
-    "Pte. Eguiguren (puente rojo)": [-148, 8],
-    "Pte. Sánchez Cerro (PECHP)": [10, -14],
-    "Pte. Simón Rodríguez": [-20, -60],
-    "Río Chira (Sullana)": [12, 10],
-    "Entrada a Poechos": [-142, -46],
-    "E.H. Alamor": [-138, -32],
-    "E.H. La Ardilla": [14, -8],
-    "Ciruelo": [-128, -22],
-    "E.H. Pte. Internacional": [-14, 14],
-    "Paraje Grande": [14, -16],
-    "E.H. El Tigre (río Tumbes)": [-148, -26],
-    "E.H. Cabo Inga (río Tumbes)": [14, -22],
-    "E.H. Puchaca (La Leche)": [-148, -28],
-    "E.H. Cirato (Chancay)": [-148, 10]
+    "E.H. Salitral": [-134, -44],
+    "E.H. Bigote (Hacienda Barrios)": [-154, -22],
+    "E.H. Ñacara": [14, -14],
+    "E.H. Tambogrande": [-156, -24],
+    "Presa Los Ejidos (PECHP)": [14, -52],
+    "Pte. Eguiguren (puente rojo)": [-162, 6],
+    "Pte. Sánchez Cerro (PECHP)": [14, 6],
+    "Pte. Simón Rodríguez": [-18, -62],
+    "Río Chira (Sullana)": [14, 12],
+    "Entrada a Poechos": [-148, -48],
+    "E.H. Alamor": [-146, -34],
+    "E.H. La Ardilla": [14, -10],
+    "Ciruelo": [-134, -24],
+    "E.H. Pte. Internacional": [-142, 12],
+    "Paraje Grande": [-142, -16],
+    "E.H. El Tigre (río Tumbes)": [-156, -26],
+    "E.H. Cabo Inga (río Tumbes)": [-156, -22],
+    "E.H. Puchaca (La Leche)": [-156, -28],
+    "E.H. Cirato (Chancay)": [-156, 10]
   };
 
   const stations = DATA.rivers.filter(r=>activeGroups.includes(r.group) && stationGeoPos(r.name));
@@ -406,7 +406,22 @@ function drawRiverMapMarkers(dept, activeGroups){
     if(useCompact){
       const miniName = `<span class="rmap-name-mini">${shortStationLabel(r.name)}</span>`;
       htmlBox = `<div class="rmap-box compact lv-${info.k}"><div class="rmap-row">${miniName}<span class="rmap-val">${valShort}</span><span class="rmap-tr ${info.dir}">${info.sym}</span></div></div>`;
-      const compactAnchors = {
+      const compactAnchors = isMob ? {
+        "Pte. Simón Rodríguez": [36, 26],
+        "E.H. Tambogrande": [68, 26],
+        "E.H. Ñacara": [54, -14],
+        "E.H. Bigote (Hacienda Barrios)": [102, 14],
+        "Presa Los Ejidos (PECHP)": [-10, 30],
+        "Pte. Eguiguren (puente rojo)": [-10, -18],
+        "Pte. Sánchez Cerro (PECHP)": [-10, 6],
+        "Río Chira (Sullana)": [78, 12],
+        "Entrada a Poechos": [88, 18],
+        "E.H. Alamor": [92, 34],
+        "E.H. La Ardilla": [98, 4],
+        "Ciruelo": [74, 20],
+        "E.H. Pte. Internacional": [96, -14],
+        "E.H. Salitral": [92, -10]
+      } : {
         "Pte. Simón Rodríguez": [36, 26],
         "E.H. Tambogrande": [116, 24],
         "E.H. Ñacara": [82, -10],

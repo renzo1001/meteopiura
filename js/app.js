@@ -1367,6 +1367,108 @@ function closeMediaLightbox(){
   document.body.style.overflow = "";
 }
 
+/* ===== Descarga y compartir animaciones MP4 (Radar UDEP y Satélite GOES-19) =====
+   Descarga el archivo MP4 original de la fuente (sin añadir logos propios). */
+const MEDIA_VIDEO_CACHE = new Map();
+
+function mediaVideoMeta(kind){
+  if(kind === "goes"){
+    const v = GOES && GOES.image_utc ? "?v=" + encodeURIComponent(GOES.image_utc) : "";
+    const hh = GOES && GOES.image_peru ? String(GOES.image_peru).slice(11, 16) : "";
+    return {
+      url: goesBaseUrl() + "goes-costa-norte.mp4" + v,
+      filename: "satelite-goes19-costa-norte-3h.mp4",
+      title: "Satélite GOES-19 — Animación 3 h (SENAMHI)",
+      text: `Animación satelital GOES-19 (últimas 3 h${hh ? ", " + hh + " Perú" : ""}) · Fuente: SENAMHI / NOAA. Consulta en vivo: https://meteopiura.pages.dev`,
+      statusId: "goesShareStatus"
+    };
+  }
+  const v = DATA.radar_mp4_updated ? "?v=" + encodeURIComponent(DATA.radar_mp4_updated) : "";
+  const hh = DATA.radar_mp4_updated ? fmtPeru(DATA.radar_mp4_updated) : "";
+  return {
+    url: "https://raw.githubusercontent.com/renzo1001/meteopiura/media/assets/radar-3h-rapido.mp4" + v,
+    filename: "radar-lluvia-udep-3h.mp4",
+    title: "Radar de lluvia UDEP — Animación 3 h",
+    text: `Animación del radar de lluvia de Piura (últimas 3 h${hh ? ", " + hh : ""}) · Fuente: UDEP / ECRMM. Consulta en vivo: https://meteopiura.pages.dev`,
+    statusId: "radarShareStatus"
+  };
+}
+
+function setMediaShareStatus(id, msg){
+  const el = document.getElementById(id);
+  if(!el) return;
+  if(!msg){ el.style.display = "none"; el.textContent = ""; return; }
+  el.textContent = msg;
+  el.style.display = "";
+}
+
+async function fetchMediaVideoBlob(url){
+  if(MEDIA_VIDEO_CACHE.has(url)) return MEDIA_VIDEO_CACHE.get(url);
+  const resp = await fetch(url, {cache:"no-store"});
+  if(!resp.ok) throw new Error("HTTP " + resp.status);
+  const buf = await resp.arrayBuffer();
+  const blob = new Blob([buf], {type:"video/mp4"});
+  MEDIA_VIDEO_CACHE.set(url, blob);
+  return blob;
+}
+
+function triggerBlobDownload(blob, filename){
+  const objUrl = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = objUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(objUrl), 6000);
+}
+
+async function downloadMediaVideo(kind, btn){
+  const meta = mediaVideoMeta(kind);
+  const orig = btn ? btn.innerHTML : "";
+  if(btn){ btn.disabled = true; btn.textContent = "Descargando…"; }
+  setMediaShareStatus(meta.statusId, "");
+  try{
+    const blob = await fetchMediaVideoBlob(meta.url);
+    triggerBlobDownload(blob, meta.filename);
+    setMediaShareStatus(meta.statusId, `Video descargado (${meta.filename}).`);
+  }catch(e){
+    setMediaShareStatus(meta.statusId, "No se pudo descargar el video ahora. Revisa tu conexión e inténtalo nuevamente.");
+  }finally{
+    if(btn){ btn.disabled = false; btn.innerHTML = orig; }
+  }
+}
+
+async function shareMediaVideo(kind, target, btn){
+  const meta = mediaVideoMeta(kind);
+  const orig = btn ? btn.innerHTML : "";
+  if(btn){ btn.disabled = true; btn.textContent = "Preparando video…"; }
+  setMediaShareStatus(meta.statusId, "");
+  try{
+    const blob = await fetchMediaVideoBlob(meta.url);
+    if(navigator.share && navigator.canShare){
+      const file = new File([blob], meta.filename, {type:"video/mp4"});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({title: meta.title, text: meta.text, files:[file]});
+        return;
+      }
+    }
+    triggerBlobDownload(blob, meta.filename);
+    if(target === "fb"){
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://meteopiura.pages.dev"), "_blank", "noopener");
+      setMediaShareStatus(meta.statusId, `Video MP4 descargado (${meta.filename}): súbelo ahora a tu publicación o historia de Facebook.`);
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(meta.text), "_blank", "noopener");
+      setMediaShareStatus(meta.statusId, `Video MP4 descargado (${meta.filename}): adjúntalo en tu chat o estado de WhatsApp.`);
+    }
+  }catch(e){
+    if(e && e.name === "AbortError") return;
+    setMediaShareStatus(meta.statusId, "No se pudo preparar el video ahora. Intenta usar «Descargar video (MP4)».");
+  }finally{
+    if(btn){ btn.disabled = false; btn.innerHTML = orig; }
+  }
+}
+
 /* ===== Navegación, selectores de ubicación y enlaces WhatsApp ===== */
 function syncLocBar(view){
   const v = view || CURRENT_VIEW || "lluvia";
