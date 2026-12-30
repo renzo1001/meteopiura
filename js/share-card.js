@@ -200,7 +200,7 @@ function buildShareCardData(mode){
     kpis.push({ label:`Mayor lluvia · ${topN.name}`, val:fmt(topN.mm), sub:`${topN.src} · ${fmtTime12h(topN.when)}`, tone:topN.k });
   } else {
     const sts = (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===D && s.mm!==null && s.mm!==undefined).sort((a,b)=>(b.mm||0)-(a.mm||0));
-    if(sts[0]) kpis.push({ label:`Mayor lluvia · ${sts[0].name}`, val:fmt(sts[0].mm), sub:`SENAMHI · ${fmtTime12h(DATA.senamhi.date)}`, tone:"g" });
+    if(sts[0]) kpis.push({ label:`Mayor lluvia · ${sts[0].name}`, val:fmt(sts[0].mm), sub:`SENAMHI · ${senWhenShort()}`, tone:"g" });
   }
   if(rAlerts.length){
     const topR = rAlerts.sort((a,b)=>(TL_RANK[b.k]-TL_RANK[a.k]) || ((b.v||0)-(a.v||0)))[0];
