@@ -1878,6 +1878,31 @@ html[data-theme="dark"] .share-format-switch button.active {
   background: var(--accent);
   color: #081226;
 }
+#shareRankingControls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px;
+  margin: 0 0 10px; max-width: 100%;
+}
+.share-ranking-period { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; min-width: 0; flex: 1 1 220px; }
+.share-ranking-period select {
+  min-width: 0; flex: 1 1 auto; max-width: 100%;
+  border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--ink);
+  border-radius: 999px; padding: 5px 9px; font-size: 0.78rem; font-weight: 600;
+}
+.share-ranking-view {
+  display: inline-flex; background: var(--surface-2);
+  border: 1px solid var(--border-strong); border-radius: 999px; padding: 2px; gap: 2px;
+}
+.share-ranking-view button {
+  border: 0; background: transparent; color: var(--muted);
+  font-size: 0.73rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+}
+.share-ranking-view button.active { background: #14264A; color: #ffffff; }
+html[data-theme="dark"] .share-ranking-view button.active { background: var(--accent); color: #081226; }
+@media (max-width: 639px) {
+  .share-ranking-period { flex: 1 0 100%; }
+  .share-ranking-view { flex: 1 0 100%; }
+  .share-ranking-view button { flex: 1 1 0; }
+}
 .share-canvas-wrap {
   background: var(--bg);
   border: 1px solid var(--border);
