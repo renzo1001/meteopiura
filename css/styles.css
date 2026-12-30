@@ -1878,7 +1878,7 @@ html[data-theme="dark"] .share-format-switch button.active {
   background: var(--accent);
   color: #081226;
 }
-#shareRankingControls {
+#shareRiverControls, #shareRankingControls {
   display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px;
   margin: 0 0 10px; max-width: 100%;
 }
@@ -1901,7 +1901,7 @@ html[data-theme="dark"] .share-ranking-view button.active { background: var(--ac
 @media (max-width: 639px) {
   .share-ranking-period { flex: 1 0 100%; }
   .share-ranking-view { flex: 1 0 100%; }
-  .share-ranking-view button { flex: 1 1 0; }
+  .share-ranking-view button { flex: 1 1 0; padding: 4px 6px; }
 }
 .share-canvas-wrap {
   background: var(--bg);
