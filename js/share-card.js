@@ -60,7 +60,7 @@ function wrapCanvasLines(ctx, text, maxW, maxLines){
 
 function buildShareCardData(mode){
   const D = GLOBAL_DEPT || "Piura";
-  const nowStr = fechaHoraPeru() + " Perú";
+  const nowStr = fechaHoraPeru12h() + " Perú";
 
   if(mode === "rios"){
     const groups = D === "Piura" ? ["piura","chira"] : (D === "Tumbes" ? ["tumb"] : ["lamb"]);
@@ -78,7 +78,7 @@ function buildShareCardData(mode){
     alerts.slice(0, 3).forEach(a=>{
       const u = a.u || "m³/s";
       const val = u==="m" ? fmtES(a.v,2)+" m" : fmtES(a.v, a.v>=100?0:1)+" "+u;
-      kpis.push({ label: shortStationLabel(a.name), val, sub: `${TL_LEVELS[a.k][1]} · ${a.when}`, tone: a.k });
+      kpis.push({ label: shortStationLabel(a.name), val, sub: `${TL_LEVELS[a.k][1]} · ${fmtTime12h(a.when)} · ${a.src}`, tone: a.k, trend: a.trend || null });
     });
     if(kpis.length < 3){
       rivers.forEach(r=>{
@@ -87,7 +87,7 @@ function buildShareCardData(mode){
         if(!p || kpis.some(k=>k.label===shortStationLabel(r.name))) return;
         const u = r.unit || "m³/s";
         const val = u==="m" ? fmtES(p.v,2)+" m" : fmtES(p.v, p.v>=100?0:1)+" "+u;
-        kpis.push({ label: shortStationLabel(r.name), val, sub: `${p.src} · ${p.whenShort}`, tone: p.k || "g" });
+        kpis.push({ label: shortStationLabel(r.name), val, sub: `${p.src} · ${fmtTime12h(p.whenShort)}`, tone: p.k || "g", trend: riverTrend(r) });
       });
     }
     if(D === "Piura" && kpis.length < 3 && DATA.poechosDaily && DATA.poechosDaily.length){
@@ -142,7 +142,7 @@ function buildShareCardData(mode){
     return {
       theme: "o",
       kicker: "METEOPIURA · TOP 5 DENGUE PERÚ",
-      time: rk.fecha ? `Corte CDC-MINSA: ${rk.fecha}` : nowStr,
+      time: rk.fecha ? `Corte CDC-MINSA: ${fmtTime12h(rk.fecha)}` : nowStr,
       title: "Top 5 dengue en Perú",
       subtitle: "Periodo: " + rk.periodLabel,
       kpis: [],
@@ -169,7 +169,7 @@ function buildShareCardData(mode){
     return {
       theme: "o",
       kicker: "METEOPIURA · DENGUE NORTE DEL PERÚ",
-      time: t.fecha ? `Corte CDC-MINSA: ${t.fecha}` : nowStr,
+      time: t.fecha ? `Corte CDC-MINSA: ${fmtTime12h(t.fecha)}` : nowStr,
       title: `Perú acumula ${fmtInt(t.total)} casos en 2026`,
       subtitle: "Ante fiebre alta, dolor de cabeza o detrás de los ojos, acude a un centro de salud.",
       kpis,
@@ -191,21 +191,21 @@ function buildShareCardData(mode){
     kpis.push({
       label: `${pLive.name} ahora`,
       val: (pLive.mm_h!==null && pLive.mm_h!==undefined) ? `${fmtH(pLive.mm_h)} mm/h` : "Sin dato",
-      sub: (pLive.temp_c!==null && pLive.temp_c!==undefined) ? `${fmtH(pLive.temp_c)} °C · ${pLive.time}` : pLive.time,
+      sub: (pLive.temp_c!==null && pLive.temp_c!==undefined) ? `${fmtH(pLive.temp_c)} °C · ${fmtTime12h(pLive.time)}` : fmtTime12h(pLive.time),
       tone: (pLive.mm_h > 0) ? "info" : "g"
     });
   }
   if(nAlerts.length){
     const topN = nAlerts.sort((a,b)=>(b.mm||0)-(a.mm||0))[0];
-    kpis.push({ label:`Mayor lluvia · ${topN.name}`, val:fmt(topN.mm), sub:`${topN.src} · ${topN.when}`, tone:topN.k });
+    kpis.push({ label:`Mayor lluvia · ${topN.name}`, val:fmt(topN.mm), sub:`${topN.src} · ${fmtTime12h(topN.when)}`, tone:topN.k });
   } else {
     const sts = (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===D && s.mm!==null && s.mm!==undefined).sort((a,b)=>(b.mm||0)-(a.mm||0));
-    if(sts[0]) kpis.push({ label:`Mayor lluvia · ${sts[0].name}`, val:fmt(sts[0].mm), sub:`SENAMHI · ${DATA.senamhi.date}`, tone:"g" });
+    if(sts[0]) kpis.push({ label:`Mayor lluvia · ${sts[0].name}`, val:fmt(sts[0].mm), sub:`SENAMHI · ${fmtTime12h(DATA.senamhi.date)}`, tone:"g" });
   }
   if(rAlerts.length){
     const topR = rAlerts.sort((a,b)=>(TL_RANK[b.k]-TL_RANK[a.k]) || ((b.v||0)-(a.v||0)))[0];
     const u = topR.u || "m³/s";
-    kpis.push({ label:`Río · ${shortStationLabel(topR.name)}`, val:fmtES(topR.v, u==="m"?2:0)+" "+u, sub:`${TL_LEVELS[topR.k][1]} · ${topR.when}`, tone:topR.k });
+    kpis.push({ label:`Río · ${shortStationLabel(topR.name)}`, val:fmtES(topR.v, u==="m"?2:0)+" "+u, sub:`${TL_LEVELS[topR.k][1]} · ${fmtTime12h(topR.when)} · ${topR.src}`, tone:topR.k, trend: topR.trend || null });
   } else if(D === "Piura" && DATA.poechosDaily && DATA.poechosDaily.length){
     const last = DATA.poechosDaily[DATA.poechosDaily.length-1];
     kpis.push({ label:"Presa Poechos", val:fmtES(last[1],1)+" MMC", sub:fmtES(last[1]/426.3*100,1)+" % útil", tone:"info" });
@@ -251,6 +251,30 @@ function drawRenzoBadge(ctx, bx, by, badgeW, badgeH){
   const w2 = ctx.measureText(".").width;
   ctx.fillStyle = "#F4EDE1";
   ctx.fillText("phd", textStartX + w1 + w2, ty);
+}
+
+/* Insignia de tendencia hidrológica: ▲ rojo Subió / ▸ neutro Igual / ▼ verde Bajó.
+   Sin flecha si no hay medición anterior comparable (dir null). */
+function trendPillSpec(trend){
+  if(!trend || !trend.dir) return null;
+  return {
+    up:   {txt:"▲ Subió", col:"#f87171", bg:"rgba(248,113,113,0.18)"},
+    flat: {txt:"▸ Igual", col:"#cbd5e1", bg:"rgba(148,163,184,0.18)"},
+    down: {txt:"▼ Bajó",  col:"#4ade80", bg:"rgba(74,222,128,0.18)"}
+  }[trend.dir] || null;
+}
+function drawTrendPill(ctx, trend, rightX, topY, fontPx, pillH){
+  const spec = trendPillSpec(trend);
+  if(!spec) return 0;
+  ctx.font = `800 ${fontPx}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+  const w = Math.ceil(ctx.measureText(spec.txt).width) + Math.round(fontPx * 1.1);
+  ctx.fillStyle = spec.bg;
+  drawRoundRect(ctx, rightX - w, topY, w, pillH, pillH / 2); ctx.fill();
+  ctx.strokeStyle = spec.col;
+  ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = spec.col;
+  ctx.fillText(spec.txt, rightX - w + Math.round(fontPx * 0.55), topY + Math.round(pillH * 0.68));
+  return w;
 }
 
 function drawShareCard(mode, format){
@@ -350,9 +374,13 @@ function drawShareCard(mode, format){
       ctx.fillStyle = dotCol[k.tone] || "#38bdf8";
       drawRoundRect(ctx, padX + 24, y + 30, 10, cardH - 60, 5); ctx.fill();
 
+      const pillW = drawTrendPill(ctx, k.trend, padX + cardW - 24, y + 26, 26, 46);
       ctx.fillStyle = "rgba(255,255,255,0.88)";
       ctx.font = "700 30px 'Plus Jakarta Sans', system-ui, sans-serif";
-      ctx.fillText(k.label, padX + 58, y + 62);
+      let lblS = k.label;
+      const lblMaxS = cardW - 58 - 24 - (pillW ? pillW + 18 : 0);
+      while(lblS.length > 8 && ctx.measureText(lblS).width > lblMaxS) lblS = lblS.slice(0,-2) + "…";
+      ctx.fillText(lblS, padX + 58, y + 62);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "800 70px 'Plus Jakarta Sans', system-ui, sans-serif";
@@ -422,10 +450,12 @@ function drawShareCard(mode, format){
       ctx.fillStyle = dotCol[k.tone] || "#38bdf8";
       ctx.beginPath(); ctx.arc(x + 28, y + 38, 7, 0, Math.PI * 2); ctx.fill();
 
+      const pillW = drawTrendPill(ctx, k.trend, x + cardW - 14, y + 14, 17, 34);
       ctx.fillStyle = "rgba(255,255,255,0.88)";
       ctx.font = "700 20px 'Plus Jakarta Sans', system-ui, sans-serif";
       let lbl = k.label;
-      while(lbl.length > 8 && ctx.measureText(lbl).width > cardW - 60) lbl = lbl.slice(0,-2) + "…";
+      const lblMax = cardW - 46 - 14 - (pillW ? pillW + 10 : 0);
+      while(lbl.length > 8 && ctx.measureText(lbl).width > lblMax) lbl = lbl.slice(0,-2) + "…";
       ctx.fillText(lbl, x + 46, y + 45);
 
       ctx.fillStyle = "#ffffff";
