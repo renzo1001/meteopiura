@@ -1439,6 +1439,17 @@ async function downloadMediaVideo(kind, btn){
   }
 }
 
+function openInstagramApp(){
+  const ua = navigator.userAgent || "";
+  if(/Android|iPhone|iPad|iPod/i.test(ua)){
+    const t = setTimeout(()=>{ if(!document.hidden) window.open("https://www.instagram.com/", "_blank", "noopener"); }, 1600);
+    window.addEventListener("pagehide", ()=>clearTimeout(t), {once:true});
+    window.location.href = "instagram://camera";
+  } else {
+    window.open("https://www.instagram.com/", "_blank", "noopener");
+  }
+}
+
 async function shareMediaVideo(kind, target, btn){
   const meta = mediaVideoMeta(kind);
   const orig = btn ? btn.innerHTML : "";
@@ -1446,7 +1457,7 @@ async function shareMediaVideo(kind, target, btn){
   setMediaShareStatus(meta.statusId, "");
   try{
     const blob = await fetchMediaVideoBlob(meta.url);
-    if(navigator.share && navigator.canShare){
+    if(target !== "ig" && navigator.share && navigator.canShare){
       const file = new File([blob], meta.filename, {type:"video/mp4"});
       if(navigator.canShare({files:[file]})){
         await navigator.share({title: meta.title, text: meta.text, files:[file]});
@@ -1455,7 +1466,7 @@ async function shareMediaVideo(kind, target, btn){
     }
     triggerBlobDownload(blob, meta.filename);
     if(target === "ig"){
-      window.open("https://www.instagram.com/", "_blank", "noopener");
+      openInstagramApp();
       setMediaShareStatus(meta.statusId, `Video MP4 descargado (${meta.filename}): súbelo ahora a tu historia o publicación de Instagram.`);
     } else if(target === "fb"){
       window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://meteopiura.pages.dev"), "_blank", "noopener");
@@ -1776,11 +1787,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 else initApp();
 
 async function shareInstagramLink(btn){
-  const shareData = {title:"MeteoPiura", text:"Lluvia, ríos y alertas en Tumbes, Piura y Lambayeque en vivo", url:"https://meteopiura.pages.dev"};
-  try{
-    if(navigator.share){ await navigator.share(shareData); return; }
-    await navigator.clipboard.writeText(shareData.url);
-    window.open("https://www.instagram.com/", "_blank", "noopener");
-    if(btn){ const o=btn.innerHTML; btn.textContent="Enlace copiado"; setTimeout(()=>{btn.innerHTML=o;},2500); }
-  }catch(e){ if(e && e.name!=="AbortError") window.open("https://www.instagram.com/", "_blank", "noopener"); }
+  try{ await navigator.clipboard.writeText("https://meteopiura.pages.dev"); }catch(e){}
+  if(btn){ const o=btn.innerHTML; btn.textContent="Enlace copiado"; setTimeout(()=>{btn.innerHTML=o;},2500); }
+  openInstagramApp();
 }
