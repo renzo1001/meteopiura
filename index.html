@@ -1510,7 +1510,7 @@ function flowCard(r){
   };
   /* PECHP secundario con más de 3 días se oculta (ya hay fuente más fresca);
      si el PECHP es la fuente principal se mantiene, rotulado como último parte. */
-  const visibleSrc = all.filter((item, idx) => !(item.src === "PECHP" && idx > 0 && item.ms && (Date.now()-item.ms)/3600000 > 72)).slice(0, 2); /* máximo las 2 fuentes más frescas (Renzo, 27 dic 2026) */
+  const visibleSrc = all.filter((item, idx) => !(item.src === "PECHP" && idx > 0 && item.ms && (Date.now()-item.ms)/3600000 > 72) && !(r.name.includes("Eguiguren") && item.src === "GORE" && idx > 0)).slice(0, 2); /* máximo las 2 fuentes más frescas (Renzo, 27 dic 2026) */
   const blocksHTML = visibleSrc.length
     ? visibleSrc.map((item, idx) => renderSourceBlock(item, idx === 0)).join("")
     : `<div class="flow-sub"><p class="small">Sin dato publicado en el informe vigente.</p></div>`;
