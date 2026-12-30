@@ -369,12 +369,30 @@ function shortDateTime(txt){
   return m ? m[1] + " " + m[2] + ", " + m[3] : (txt||"");
 }
 function udepUpdatedShort(){ return shortDateTime(DATA.updated || ""); }
+/* Periodo diario SENAMHI: 24 h de 7:00 a. m. a 7:00 a. m. del día siguiente.
+   Solo presentación; el dato sigue siendo el total 07:00-07:00. */
+function senamhiRainWindow(){
+  const s = DATA.senamhi || {};
+  let y, mo, da;
+  const iso = String(s.date_iso||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(iso){ y=+iso[1]; mo=+iso[2]-1; da=+iso[3]; }
+  else{
+    const dm = String(s.date||"").match(/(\d{1,2})\s+([a-z]{3})\s+(\d{4})/i);
+    if(!dm) return null;
+    da=+dm[1]; mo=MESES_CORTOS.indexOf(dm[2].toLowerCase()); y=+dm[3];
+    if(mo<0) return null;
+  }
+  const ini = new Date(Date.UTC(y, mo, da));
+  const fin = new Date(Date.UTC(y, mo, da+1));
+  const f = dt => dt.getUTCDate() + " " + MESES_CORTOS[dt.getUTCMonth()];
+  return f(ini) + " 7:00 a. m. \u2192 " + f(fin) + " 7:00 a. m.";
+}
+function senamhiRainPeriodLabel(){
+  const w = senamhiRainWindow();
+  return w ? "Lluvia en 24 h: " + w : "Lluvia en 24 h";
+}
 function senWhenShort(){
-  const d = DATA.senamhi ? DATA.senamhi.date : "";
-  const p = DATA.senamhi ? DATA.senamhi.period : "";
-  const dm = String(d||"").match(/(\d{1,2})\s+([a-z]{3})/i);
-  const ds = dm ? dm[1] + " " + dm[2] : d;
-  return p ? ds + ", " + p : ds;
+  return senamhiRainWindow() || (DATA.senamhi ? DATA.senamhi.date : "");
 }
 function fmtPeru(iso){
   if(!iso) return "";
