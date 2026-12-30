@@ -1607,9 +1607,12 @@ td.rain.gfs {
   transition: transform 0.14s ease, opacity 0.15s ease;
 }
 .share-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+.share-btn.share-primary { background: #14264A; color: #ffffff; }
+html[data-theme="dark"] .share-btn.share-primary { background: var(--accent); color: #081226; }
+.share-btn.share-dl { background: var(--accent); color: #ffffff; }
+html[data-theme="dark"] .share-btn.share-dl { color: #081226; }
 .share-btn.wa { background: #16a34a; color: #ffffff; }
 .share-btn.fb { background: #1877f2; color: #ffffff; }
-.share-btn.ig { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #ffffff; }
 .share-btn.png { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--border-strong); }
 .share-ico { width: 15px; height: 15px; flex-shrink: 0; }
 
@@ -1794,55 +1797,95 @@ footer a { color: #7dd3fc; font-weight: 700; }
   color: var(--ink);
   border: 1px solid var(--border-strong);
   border-radius: 20px;
-  padding: 16px;
+  padding: 13px 14px;
   box-shadow: var(--shadow-md);
-  max-height: 92vh;
+  max-height: 94vh;
   overflow-y: auto;
 }
+@media (min-width: 640px) { .share-modal-box { padding: 16px; } }
 .share-modal-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
-.share-modal-head h3 { margin: 0 0 2px; font-size: 1.02rem; font-weight: 800; }
+.share-modal-head h3 { margin: 0 0 2px; font-size: 0.98rem; font-weight: 800; }
 .share-modal-close {
-  width: 32px; height: 32px;
+  width: 30px; height: 30px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
   color: var(--ink);
   font-weight: 800;
   cursor: pointer;
+  flex-shrink: 0;
+}
+.share-modal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin: 9px 0 10px;
 }
 .share-modal-tabs {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: wrap;
-  margin: 12px 0;
 }
 .share-modal-tabs button {
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
   color: var(--ink-soft);
   border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 0.8rem;
+  padding: 4px 8px;
+  font-size: 0.73rem;
   font-weight: 700;
   cursor: pointer;
+}
+@media (min-width: 640px) {
+  .share-modal-tabs { gap: 5px; }
+  .share-modal-tabs button { padding: 5px 11px; font-size: 0.78rem; }
 }
 .share-modal-tabs button.active {
   background: var(--accent);
   color: #ffffff;
   border-color: transparent;
 }
+.share-format-switch {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.share-format-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.share-format-switch button.active {
+  background: #14264A;
+  color: #ffffff;
+}
+html[data-theme="dark"] .share-format-switch button.active {
+  background: var(--accent);
+  color: #081226;
+}
 .share-canvas-wrap {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 10px;
+  padding: 8px;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 #shareCardCanvas {
   width: 100%;
@@ -1850,12 +1893,44 @@ footer a { color: #7dd3fc; font-weight: 700; }
   border-radius: 10px;
   display: block;
 }
+#shareCardCanvas.is-story {
+  width: auto;
+  max-width: 100%;
+  max-height: 36vh;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+@media (min-width: 640px) {
+  #shareCardCanvas.is-story { max-height: 45vh; }
+}
 .share-modal-actions {
   display: flex;
   gap: 8px;
   justify-content: flex-end;
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: 10px;
+}
+.share-modal-links {
+  display: flex;
+  align-items: center;
+  gap: 6px 8px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.share-links-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.share-modal-links .share-btn {
+  padding: 6px 11px;
+  font-size: 0.77rem;
+}
+@media (max-width: 639px) {
+  .share-modal-actions .share-btn { flex: 1 1 auto; justify-content: center; }
+  .share-links-label { flex: 1 0 100%; }
+  .share-modal-links .share-btn { flex: 1 1 0; justify-content: center; }
 }
 .share-modal-hint, .media-share-status {
   margin: 8px 0 0 !important;
