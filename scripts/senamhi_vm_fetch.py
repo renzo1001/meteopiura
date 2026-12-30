@@ -512,7 +512,7 @@ def update_goes():
                                "JPEG", quality=85)
             anim = os.path.join(tmpdir, "goes-costa-norte.mp4")
             proc = subprocess.run(
-                ["ffmpeg", "-y", "-framerate", f"1000/{GOES_FRAME_MS}",
+                ["ffmpeg", "-y", "-stream_loop", "2", "-framerate", f"1000/{GOES_FRAME_MS}",
                  "-i", os.path.join(tmpdir, "frame_%02d.jpg"),
                  "-vf", "scale=720:-2", "-c:v", "libx264",
                  "-pix_fmt", "yuv420p", "-crf", "29", "-preset", "medium",
