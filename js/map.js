@@ -79,40 +79,9 @@ function riverMapReading(r){
     whenShort = primary.whenShort;
     src = primary.src;
   }
-  let dir = "flat", prevTxt = "";
-  const lastTwo = arr => {
-    const pts = (arr||[]).filter(p=>p && p[1]!==null && p[1]!==undefined && Number.isFinite(p[1]));
-    return pts.length >= 2 ? [pts[pts.length-2], pts[pts.length-1]] : null;
-  };
-  if(src === "PECHP" && r.pechp){
-    const pair = r.pechp.trend ? null : lastTwo(r.pechp.series);
-    if(pair){
-      const d = pair[1][1] - pair[0][1];
-      dir = d > 0 ? "up" : (d < 0 ? "down" : "flat");
-      prevTxt = `${fmtFlow(pair[0][1])} ${u} (${shortDateTime(pair[0][0])})`;
-    } else if(r.pechp.trend){
-      dir = r.pechp.trend==="up" ? "up" : (r.pechp.trend==="down" ? "down" : "flat");
-      prevTxt = dir==="up" ? "en aumento (COER)" : (dir==="down" ? "en descenso (COER)" : "estable (COER)");
-    }
-  } else if(src === "PHISIS"){
-    const pair = lastTwo(r.series) || lastTwo(r.daily);
-    if(pair){
-      const d = pair[1][1] - pair[0][1];
-      dir = d > 0 ? "up" : (d < 0 ? "down" : "flat");
-      prevTxt = `${fmtFlow(pair[0][1])} ${u} (${shortDateTime(pair[0][0])})`;
-    }
-  } else if(src === "GORE" && Number.isFinite(v)){
-    const pair = lastTwo(r.daily);
-    if(pair){
-      const d = pair[1][1] - pair[0][1];
-      dir = d > 0 ? "up" : (d < 0 ? "down" : "flat");
-      prevTxt = `${fmtFlow(pair[0][1])} ${u} (${pair[0][0]})`;
-    } else if(Number.isFinite(r.prev)){
-      const d = v - r.prev;
-      dir = d > 0 ? "up" : (d < 0 ? "down" : "flat");
-      prevTxt = `${fmtFlow(r.prev)} ${u} (día anterior)`;
-    }
-  }
+  const trend = riverTrend(r);
+  const dir = trend.dir || "flat";
+  const prevTxt = trend.prevTxt || "";
   const sym = dir==="up" ? "▲" : (dir==="down" ? "▼" : "►");
   const dirTxt = dir==="up" ? "Subió" : (dir==="down" ? "Bajó" : "Sin cambio");
   return {k, v, u, whenShort, src, dir, sym, dirTxt, prevTxt, others: all.slice(1)};
