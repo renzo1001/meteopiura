@@ -339,7 +339,10 @@ async function shareShareCard(target){
       dl.download = filename;
       dl.click();
     }
-    if(target === "fb"){
+    if(target === "ig"){
+      window.open("https://www.instagram.com/", "_blank", "noopener");
+      setShareCardHint("Imagen descargada en tu dispositivo: súbela ahora a tu historia o publicación de Instagram.");
+    } else if(target === "fb"){
       window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://meteopiura.pages.dev"), "_blank", "noopener");
       setShareCardHint("Imagen descargada en tu dispositivo: súbela ahora en tu publicación o historia de Facebook.");
     } else {
