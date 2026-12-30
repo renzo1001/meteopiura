@@ -494,10 +494,10 @@ function renderStationMapLayer(){
       const r = by[s.key]; if(r) withData++;
       add(s.lat,s.lon,r?stationMapFmt(r.mm):"—",stationMapRainColor(r?r.mm:null),s.missing?"smap-miss":"",
         stationMapPopup(s,r
-          ? '<p class="rmap-pop-val">'+stationMapFmt(r.mm)+' mm acumulados</p><p class="rmap-pop-meta">Periodo: '+DATA.senamhi.date+', 07:00–07:00<br>Fuente: SENAMHI diario</p>'
-          : '<p class="rmap-pop-meta">Sin dato en el último día publicado ('+DATA.senamhi.date+', 07:00–07:00). No significa que no llovió.</p>'));
+          ? '<p class="rmap-pop-val">'+stationMapFmt(r.mm)+' mm acumulados</p><p class="rmap-pop-meta">Periodo: '+senamhiRainWindow()+'<br>Fuente: SENAMHI diario</p>'
+          : '<p class="rmap-pop-meta">Sin dato en el último día publicado ('+senamhiRainWindow()+'). No significa que no llovió.</p>'));
     });
-    if(status) status.innerHTML = "<b>Lluvia acumulada "+DATA.senamhi.date+", 07:00–07:00:</b> "+withData+" sitios SENAMHI con dato en esta vista. Gris = no publicado ese día, no cero.";
+    if(status) status.innerHTML = "<b>"+senamhiRainPeriodLabel()+":</b> "+withData+" sitios SENAMHI con dato en esta vista. Gris = no publicado ese día, no cero.";
   }
   if(STATION_MAP_LAYER==="rainNow" || STATION_MAP_LAYER==="temp"){
     const pts = (DATA.senamhi_now && DATA.senamhi_now.points) || [];
