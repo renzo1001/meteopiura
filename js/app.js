@@ -1439,25 +1439,14 @@ async function downloadMediaVideo(kind, btn){
   }
 }
 
-function openInstagramApp(){
-  const ua = navigator.userAgent || "";
-  if(/Android|iPhone|iPad|iPod/i.test(ua)){
-    const t = setTimeout(()=>{ if(!document.hidden) window.open("https://www.instagram.com/", "_blank", "noopener"); }, 1600);
-    window.addEventListener("pagehide", ()=>clearTimeout(t), {once:true});
-    window.location.href = "instagram://camera";
-  } else {
-    window.open("https://www.instagram.com/", "_blank", "noopener");
-  }
-}
-
-async function shareMediaVideo(kind, target, btn){
+async function shareMediaVideo(kind, btn){
   const meta = mediaVideoMeta(kind);
   const orig = btn ? btn.innerHTML : "";
   if(btn){ btn.disabled = true; btn.textContent = "Preparando video…"; }
   setMediaShareStatus(meta.statusId, "");
   try{
     const blob = await fetchMediaVideoBlob(meta.url);
-    if(target !== "ig" && navigator.share && navigator.canShare){
+    if(navigator.share && navigator.canShare){
       const file = new File([blob], meta.filename, {type:"video/mp4"});
       if(navigator.canShare({files:[file]})){
         await navigator.share({title: meta.title, text: meta.text, files:[file]});
@@ -1465,16 +1454,7 @@ async function shareMediaVideo(kind, target, btn){
       }
     }
     triggerBlobDownload(blob, meta.filename);
-    if(target === "ig"){
-      openInstagramApp();
-      setMediaShareStatus(meta.statusId, `Video MP4 descargado (${meta.filename}): súbelo ahora a tu historia o publicación de Instagram.`);
-    } else if(target === "fb"){
-      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://meteopiura.pages.dev"), "_blank", "noopener");
-      setMediaShareStatus(meta.statusId, `Video MP4 descargado (${meta.filename}): súbelo ahora a tu publicación o historia de Facebook.`);
-    } else {
-      window.open("https://wa.me/?text=" + encodeURIComponent(meta.text), "_blank", "noopener");
-      setMediaShareStatus(meta.statusId, `Video MP4 descargado (${meta.filename}): adjúntalo en tu chat o estado de WhatsApp.`);
-    }
+    setMediaShareStatus(meta.statusId, `Video MP4 descargado (${meta.filename}): ya puedes compartirlo en WhatsApp, Instagram o Facebook.`);
   }catch(e){
     if(e && e.name === "AbortError") return;
     setMediaShareStatus(meta.statusId, "No se pudo preparar el video ahora. Intenta usar «Descargar video (MP4)».");
@@ -1667,54 +1647,60 @@ function showView(v){
   if(target==="dengue" && dengueLastRows) renderDengueMap(dengueLastRows);
 }
 
-/* ===== Enlaces de compartir WhatsApp ===== */
+/* ===== Texto de resumen para compartir enlace / WhatsApp ===== */
 function setWa(id, msg){ const a=document.getElementById(id); if(a) a.href="https://wa.me/?text="+encodeURIComponent(msg); }
 
-function updateShare(){
-  const sel = document.getElementById("riverDept");
-  const label = sel ? sel.options[sel.selectedIndex].text : "Piura";
-  const vis = [...document.querySelectorAll("#view-rios .alert-dept")].find(p=>p.style.display!=="none");
-  const txt = vis ? ((vis.dataset.shareText || vis.textContent).replace(/\s+/g," ").replace(/\.([A-ZÁÉÍÓÚÑ])/g,". $1").trim()) : "";
-  setWa("shareWa", "MeteoPiura (no oficial) — "+fechaHoraPeru()+" (hora Perú). "+label+": "+txt+" https://meteopiura.pages.dev");
-}
-
-function updateShareLluvia(){
-  if(!DATA.rain) return;
-  let body;
-  if(RAIN_DEPT==="Piura"){
-    const cands = STATION_ORDER.filter(k=>DATA.rain[k] && !DATA.rain[k].nodata && DATA.rain[k].h24!==null && DATA.rain[k].h24!==undefined);
-    if(cands.length){
-      const m = cands.map(k=>DATA.rain[k]).reduce((a,b)=>(b.h24||0)>(a.h24||0)?b:a);
-      body = (m.h24||0)>0 ? "Lluvia en Piura: mayor acumulado UDEP en 24 h: "+m.name+", "+fmt(m.h24)+"." : "Lluvia en Piura: sin lluvia en estaciones UDEP en las últimas 24 h.";
-    } else body = "Lluvia en Piura: sin dato UDEP de las últimas 24 h.";
-  } else {
-    const sts = (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT && s.mm!==null && s.mm!==undefined);
-    if(sts.length){
-      const m = sts.reduce((a,b)=>(b.mm||0)>(a.mm||0)?b:a);
-      body = "Lluvia en "+RAIN_DEPT+": mayor total diario "+m.name+", "+fmt(m.mm)+" ("+DATA.senamhi.date+", "+DATA.senamhi.period+").";
-    } else body = "Lluvia en "+RAIN_DEPT+": sin estaciones con lluvia reportada en la última publicación del SENAMHI.";
+function buildShareText(mode){
+  const prefix = "MeteoPiura (no oficial) — " + fechaHoraPeru() + " (hora Perú). ";
+  const suffix = " https://meteopiura.pages.dev";
+  if(mode === "rios"){
+    const sel = document.getElementById("riverDept");
+    const label = sel ? sel.options[sel.selectedIndex].text : (GLOBAL_DEPT || "Piura");
+    const vis = [...document.querySelectorAll("#view-rios .alert-dept")].find(p=>p.style.display!=="none");
+    const txt = vis ? ((vis.dataset.shareText || vis.textContent).replace(/\s+/g," ").replace(/\.([A-ZÁÉÍÓÚÑ])/g,". $1").trim()) : "";
+    return prefix + label + ": " + txt + suffix;
   }
-  setWa("shareWaLluvia", "MeteoPiura (no oficial) — "+fechaHoraPeru()+" (hora Perú). "+body+" https://meteopiura.pages.dev");
+  if(mode === "dengue"){
+    const dg = DATA.dengue;
+    if(!dg || !dg.t) return prefix + "Dengue en el norte del Perú." + suffix;
+    const key = {Piura:"piura", Tumbes:"tumbes", Lambayeque:"lambayeque"}[GLOBAL_DEPT] || "piura";
+    return prefix + "Dengue: " + GLOBAL_DEPT + " " + fmtInt(dg.t[key]) + " casos acumulados en 2026 (último reporte " + (dg.t.fecha||"sin fecha") + "); Perú " + fmtInt(dg.t.total) + "." + suffix;
+  }
+  if(mode === "pronostico"){
+    const rows = DATA.forecasts && DATA.forecasts[FORECAST_ZONE];
+    const z = FORECAST_ZONES[FORECAST_ZONE];
+    const mm = v => (v===null||v===undefined) ? "sin dato" : fmtES(v, 1)+" mm";
+    if(z && rows && rows.length){
+      const f = rows[1] || rows[0];
+      const cuando = rows[1] ? "mañana ("+fmtDay(f.day)+")" : "hoy ("+fmtDay(f.day)+")";
+      return prefix + "Pronóstico para " + z.name + ", " + cuando + ": ECMWF " + mm(f.ecmwf) + ", GFS " + mm(f.gfs) + "." + suffix;
+    }
+    return prefix + "Pronóstico a 5 días para " + (z ? z.name : GLOBAL_DEPT) + "." + suffix;
+  }
+  // lluvia
+  let body = "Consulta en vivo de lluvia y ríos en " + (RAIN_DEPT || "Piura") + ".";
+  if(DATA.rain){
+    if(RAIN_DEPT==="Piura"){
+      const cands = STATION_ORDER.filter(k=>DATA.rain[k] && !DATA.rain[k].nodata && DATA.rain[k].h24!==null && DATA.rain[k].h24!==undefined);
+      if(cands.length){
+        const m = cands.map(k=>DATA.rain[k]).reduce((a,b)=>(b.h24||0)>(a.h24||0)?b:a);
+        body = (m.h24||0)>0 ? "Lluvia en Piura: mayor acumulado UDEP en 24 h: "+m.name+", "+fmt(m.h24)+"." : "Lluvia en Piura: sin lluvia en estaciones UDEP en las últimas 24 h.";
+      }
+    } else {
+      const sts = (DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).filter(s=>s.dept===RAIN_DEPT && s.mm!==null && s.mm!==undefined);
+      if(sts.length){
+        const m = sts.reduce((a,b)=>(b.mm||0)>(a.mm||0)?b:a);
+        body = "Lluvia en "+RAIN_DEPT+": mayor total diario "+m.name+", "+fmt(m.mm)+" ("+DATA.senamhi.date+", "+DATA.senamhi.period+").";
+      }
+    }
+  }
+  return prefix + body + suffix;
 }
 
-function updateShareDengue(){
-  const dg = DATA.dengue; if(!dg || !dg.t) return;
-  const key = {Piura:"piura", Tumbes:"tumbes", Lambayeque:"lambayeque"}[GLOBAL_DEPT] || "piura";
-  setWa("shareWaDengue", "MeteoPiura (no oficial) — "+fechaHoraPeru()+" (hora Perú). Dengue: "+GLOBAL_DEPT+" "+fmtInt(dg.t[key])+" casos acumulados en 2026 (último reporte "+(dg.t.fecha||"sin fecha")+"); Perú "+fmtInt(dg.t.total)+". https://meteopiura.pages.dev");
-}
-
-function updateSharePronostico(){
-  const rows = DATA.forecasts && DATA.forecasts[FORECAST_ZONE];
-  const z = FORECAST_ZONES[FORECAST_ZONE]; if(!z) return;
-  const mm = v => (v===null||v===undefined) ? "sin dato" : fmtES(v, 1)+" mm";
-  let txt;
-  if(rows && rows.length){
-    const f = rows[1] || rows[0];
-    const cuando = rows[1] ? "mañana ("+fmtDay(f.day)+")" : "hoy ("+fmtDay(f.day)+")";
-    txt = "Pronóstico para "+z.name+", "+cuando+": ECMWF "+mm(f.ecmwf)+", GFS "+mm(f.gfs)+".";
-  } else txt = "Pronóstico para "+z.name+": sin pronóstico guardado todavía.";
-  setWa("shareWaPronostico", "MeteoPiura (no oficial) — "+fechaHoraPeru()+" (hora Perú). "+txt+" https://meteopiura.pages.dev");
-}
+function updateShare(){ if(typeof syncShareModalLinks==="function") syncShareModalLinks(); }
+function updateShareLluvia(){ if(typeof syncShareModalLinks==="function") syncShareModalLinks(); }
+function updateShareDengue(){ if(typeof syncShareModalLinks==="function") syncShareModalLinks(); }
+function updateSharePronostico(){ if(typeof syncShareModalLinks==="function") syncShareModalLinks(); }
 
 /* ===== Reloj, estado de sincronización y arranque ===== */
 function tickClock(){
@@ -1785,9 +1771,3 @@ function initApp(){
 
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", initApp);
 else initApp();
-
-async function shareInstagramLink(btn){
-  try{ await navigator.clipboard.writeText("https://meteopiura.pages.dev"); }catch(e){}
-  if(btn){ const o=btn.innerHTML; btn.textContent="Enlace copiado"; setTimeout(()=>{btn.innerHTML=o;},2500); }
-  openInstagramApp();
-}
