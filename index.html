@@ -1362,7 +1362,7 @@ function chartHTML(r){
     }
     const line = run.map(i=>X(i).toFixed(1)+","+Y(s[i][1]).toFixed(1)).join(" ");
     const area = X(run[0]).toFixed(1)+","+(MT+PH)+" "+line+" "+X(run[run.length-1]).toFixed(1)+","+(MT+PH);
-    shapes += `<polygon points="${area}" fill="rgba(43,95,199,0.18)"/><polyline points="${line}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` + run.map(i=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(s[i][1]).toFixed(1)}" r="2.2" fill="#2B5FC7" stroke="#fff" stroke-width="0.8"/>`).join("");
+    shapes += `<polygon points="${area}" fill="rgba(43,95,199,0.18)"/><polyline points="${line}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` + run.map(i=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(s[i][1]).toFixed(1)}" r="2.4" fill="#7DD3FC" stroke="#2B5FC7" stroke-width="0.8"/>`).join("");
   });
   // Líneas de alerta amarilla, naranja y roja, por encima del área.
   let tlines = "";
@@ -1593,7 +1593,7 @@ function poechosVolumeChart(){
   const sed = `<rect x="${ML}" y="${Y(SED).toFixed(1)}" width="${PW}" height="${(Y(0)-Y(SED)).toFixed(1)}" fill="#d8c3a5"/><text x="${ML+4}" y="${(Y(SED)+15).toFixed(1)}" font-size="10" font-weight="600" fill="#7a5c3e">Sedimento acumulado (~459 MMC)</text>`;
   /* Agua: área entre el tope del sedimento y la superficie (sedimento + volumen). */
   const surf = s.map((p,i)=>X(i).toFixed(1)+","+Y(SED+p[1]).toFixed(1)).join(" ");
-  const water = `<polygon points="${X(0).toFixed(1)},${Y(SED).toFixed(1)} ${surf} ${X(s.length-1).toFixed(1)},${Y(SED).toFixed(1)}" fill="rgba(43,95,199,0.18)"/><polyline points="${surf}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` + s.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(SED+p[1]).toFixed(1)}" r="2.2" fill="#2B5FC7" stroke="#fff" stroke-width="0.8"/>`).join("");
+  const water = `<polygon points="${X(0).toFixed(1)},${Y(SED).toFixed(1)} ${surf} ${X(s.length-1).toFixed(1)},${Y(SED).toFixed(1)}" fill="rgba(43,95,199,0.18)"/><polyline points="${surf}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` + s.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(SED+p[1]).toFixed(1)}" r="2.4" fill="#7DD3FC" stroke="#2B5FC7" stroke-width="0.8"/>`).join("");
   /* Líneas de capacidad, como umbrales. */
   const lines = [[CAP_U,"Capacidad útil de diseño 885 MMC"],[CAP_T,"Capacidad total de diseño 1.025 MMC"]].map(([v,label])=>
     `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${ML+2}" y="${(Y(v)-4).toFixed(1)}" text-anchor="start" font-size="9" font-weight="600" fill="#5b6b82">${label}</text>`).join("");
@@ -1629,7 +1629,7 @@ function reservoirChart(daily, cap, name){
     xticks += `<line x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}" stroke="#eef2f7" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}" font-size="9.5" fill="#5b6b82">${p[0]}</text>`;
   });
   const surf = daily.map((p,i)=>X(i).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ");
-  const water = `<polygon points="${X(0).toFixed(1)},${Y(0).toFixed(1)} ${surf} ${X(daily.length-1).toFixed(1)},${Y(0).toFixed(1)}" fill="rgba(43,95,199,0.18)"/><polyline points="${surf}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` + daily.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.2" fill="#2B5FC7" stroke="#fff" stroke-width="0.8"/>`).join("");
+  const water = `<polygon points="${X(0).toFixed(1)},${Y(0).toFixed(1)} ${surf} ${X(daily.length-1).toFixed(1)},${Y(0).toFixed(1)}" fill="rgba(43,95,199,0.18)"/><polyline points="${surf}" fill="none" stroke="#2B5FC7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` + daily.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.4" fill="#7DD3FC" stroke="#2B5FC7" stroke-width="0.8"/>`).join("");
   /* Etiquetas sin solape: la capacidad va ENCIMA de su línea y «Hoy» encima
      del punto, salvo que el volumen se acerque a la capacidad, donde «Hoy»
      baja debajo del punto para no pisar la etiqueta de capacidad. */
