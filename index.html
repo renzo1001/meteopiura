@@ -142,7 +142,7 @@
       <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia diaria acumulada.</p>
       <p class="small">1 mm de lluvia = 1 litro de agua por cada metro cuadrado.</p>
       <p class="small"><b>Lluvia ahora (en vivo):</b> intensidad instantánea en milímetros por hora (mm/h), medida por la estación automática más cercana.</p>
-      <p class="small"><b>Lluvia acumulada:</b> las tarjetas UDEP muestran ventanas móviles hasta ahora (6 h, 24 h, 7 d y 30 d); las del SENAMHI muestran el total del día publicado (07:00 a 07:00), más acumulados de 7 y 30 días.</p>
+      <p class="small"><b>Lluvia acumulada:</b> las tarjetas UDEP muestran ventanas móviles hasta ahora (6 h, 24 h, 7 d y 30 d); las del SENAMHI muestran la lluvia en 24 h del día publicado (7:00 a. m. a 7:00 a. m. del día siguiente), más acumulados de 7 y 30 días.</p>
       <p class="small"><b>Escala orientativa diaria:</b> 0 mm sin lluvia · 0,1–5 mm muy leve · 5–15 mm leve · 15–30 mm moderada · 30–60 mm fuerte · &gt; 60 mm intensa.</p>
     </details>
   </div>
@@ -206,7 +206,7 @@
     <div class="card-head">
       <h2><svg class="ico ico-h2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Lluvia acumulada — últimos días</span></h2>
     </div>
-    <p class="small">Las estaciones UDEP muestran ventanas móviles (6 h, 24 h, 7 d y 30 d); el SENAMHI publica el total del día cerrado (07:00 a 07:00). Donde aún no hay datos suficientes se indica «no disponible», sin inventar totales parciales.</p>
+    <p class="small">Las estaciones UDEP muestran ventanas móviles (6 h, 24 h, 7 d y 30 d); el SENAMHI publica la lluvia en 24 h del día cerrado (7:00 a. m. a 7:00 a. m. del día siguiente). Donde aún no hay datos suficientes se indica «no disponible», sin inventar totales parciales.</p>
     <div class="grid" id="rainGrid"></div>
     <p class="station-map-cta">¿Buscas otra estación? <button type="button" onclick="openStationMap()">Ver mapa completo de estaciones SENAMHI y UDEP →</button></p>
     <p class="source" id="rainSourceSenamhi">Fuente SENAMHI: SENAMHI Perú.</p>
@@ -511,7 +511,7 @@
       <details class="meta-details">
         <summary>🌧️ Lluvia (UDEP, SENAMHI y lluvia en vivo)</summary>
         <p class="small"><b>Lluvia UDEP (6 h / 24 h / 7 d / 30 d):</b> suma de los bloques del servicio histórico de la UDEP (10 min para 24 h, 1 h para 7 días, 2 h para 30 días). Son ventanas móviles hasta ahora.</p>
-        <p class="small"><b>Lluvia diaria SENAMHI:</b> total acumulado del día 07:00–07:00 según la API del Observatorio del SENAMHI. Las últimas 6 h se acumulan del registro horario propio de MeteoPiura; donde faltan datos dice «no disponible».</p>
+        <p class="small"><b>Lluvia diaria SENAMHI:</b> lluvia acumulada en 24 h (7:00 a. m. a 7:00 a. m. del día siguiente) según la API del Observatorio del SENAMHI. Las últimas 6 h se acumulan del registro horario propio de MeteoPiura; donde faltan datos dice «no disponible».</p>
         <p class="small"><b>Lluvia ahora, en vivo (SENAMHI):</b> intensidad instantánea (mm/h) de la estación automática más cercana a menos de 10 km.</p>
       </details>
       <details class="meta-details">
@@ -545,7 +545,7 @@
       <li><b>SENAMHI — PHISIS, monitoreo hidrológico.</b> Nivel y caudal por hora en Piura, Chira, Tumbes y Lambayeque. <a href="https://www.senamhi.gob.pe/servicios/?p=monitoreo-hidrologico" target="_blank" rel="noopener">PHISIS</a></li>
       <li><b>SENAMHI Perú en Facebook.</b> Avisos hidrológicos de respaldo. <a href="https://www.facebook.com/senamhiperu" target="_blank" rel="noopener">SENAMHI Perú</a></li>
       <li><b>SENAMHI — PHISIS, volúmenes de represas.</b> San Lorenzo, Tinajones y Poechos. <a href="https://www.senamhi.gob.pe/servicios/?p=mapa-reservorios-grafica" target="_blank" rel="noopener">Reservorios</a></li>
-      <li><b>SENAMHI — Observatorio, lluvia diaria acumulada.</b> Total diario (07:00–07:00) de Piura, Tumbes y Lambayeque.</li>
+      <li><b>SENAMHI — Observatorio, lluvia diaria acumulada.</b> Total en 24 h (7:00 a. m. a 7:00 a. m. del día siguiente) de Piura, Tumbes y Lambayeque.</li>
       <li><b>SENAMHI — Observatorio, clima actual.</b> Lluvia por hora (mm/h) y temperatura en vivo (&lt; 10 km).</li>
       <li><b>SENAMHI / NOAA / NASA — Satélite GOES-19 (infrarrojo C13).</b> Imagen y animación cada 30 min. <a href="https://www.senamhi.gob.pe/?p=satelites-goes19" target="_blank" rel="noopener">GOES-19</a></li>
       <li><b>METAR — NOAA Aviation Weather Center.</b> Observaciones horarias de aeropuertos. <a href="https://aviationweather.gov/api/data/metar" target="_blank" rel="noopener">METAR API</a></li>
