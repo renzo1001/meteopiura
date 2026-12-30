@@ -1651,14 +1651,26 @@ function showView(v){
 function setWa(id, msg){ const a=document.getElementById(id); if(a) a.href="https://wa.me/?text="+encodeURIComponent(msg); }
 
 function buildShareText(mode){
-  const prefix = "MeteoPiura (no oficial) — " + fechaHoraPeru() + " (hora Perú). ";
+  const nowStr = (typeof fechaHoraPeru12h === "function") ? fechaHoraPeru12h() : fechaHoraPeru();
+  const fmtT = s => (typeof fmtTime12h === "function") ? fmtTime12h(s) : s;
+  const prefix = "MeteoPiura (no oficial) — " + nowStr + " (hora Perú). ";
   const suffix = " https://meteopiura.pages.dev";
   if(mode === "rios"){
+    if(typeof buildShareCardData === "function"){
+      const info = buildShareCardData("rios");
+      const items = (info.kpis || []).slice(0, 4).map(k => {
+        const arrow = k.trend && k.trend.dir ? ({up:"▲ subió", down:"▼ bajó", flat:"▸ igual"}[k.trend.dir] || "") : "";
+        return `${k.label}: ${k.val}${arrow ? " (" + arrow + ")" : ""} [${k.sub}]`;
+      });
+      if(items.length){
+        return prefix + info.title + ". " + items.join("; ") + "." + suffix;
+      }
+    }
     const sel = document.getElementById("riverDept");
     const label = sel ? sel.options[sel.selectedIndex].text : (GLOBAL_DEPT || "Piura");
     const vis = [...document.querySelectorAll("#view-rios .alert-dept")].find(p=>p.style.display!=="none");
-    const txt = vis ? ((vis.dataset.shareText || vis.textContent).replace(/\s+/g," ").replace(/\.([A-ZÁÉÍÓÚÑ])/g,". $1").trim()) : "";
-    return prefix + label + ": " + txt + suffix;
+    const txt = vis ? fmtT((vis.dataset.shareText || vis.textContent).replace(/\s+/g," ").replace(/\.([A-ZÁÉÍÓÚÑ])/g,". $1").trim()) : "";
+    return prefix + (txt.toLowerCase().startsWith("hoy en ") ? txt : (label + ": " + txt)) + suffix;
   }
   if(mode === "dengue-ranking"){
     if(typeof dengueRankingData !== "function") return prefix + "Top 5 dengue en Perú." + suffix;
