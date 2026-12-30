@@ -1,9 +1,9 @@
 {
-  "generated_at_peru": "2026-12-30 12:40",
-  "updated": "30 dic 2026, 12:40 en Perú",
+  "generated_at_peru": "2026-12-30 13:10",
+  "updated": "30 dic 2026, 13:10 en Perú",
   "rain": {
     "piura": {
-      "d30": 559.2,
+      "d30": 553.6,
       "d7": 176.6,
       "h24": 48.2,
       "h6": 0.0,
@@ -11,7 +11,7 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 805.0,
+      "d30": 803.4,
       "d7": 406.8,
       "h24": 143.2,
       "h6": 0.0,
@@ -36,7 +36,7 @@
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 399.2,
+      "d30": 390.6,
       "d7": 210.8,
       "h24": 0.0,
       "h6": 0.0,
@@ -64,64 +64,64 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 32.08,
-      "hum": 68.37,
-      "dew": 25.55,
-      "wind": 1.2,
+      "t": 31.71,
+      "hum": 71.41,
+      "dew": 25.93,
+      "wind": 0.0,
       "rain": 0.0,
-      "time": "12:10"
+      "time": "12:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 32.79,
-      "hum": 72.1,
-      "dew": 27.13,
+      "t": 35.85,
+      "hum": 65.9,
+      "dew": 28.5,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "12:30"
+      "time": "13:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.97,
-      "hum": 86.9,
-      "dew": 27.58,
+      "t": 30.8,
+      "hum": 85.5,
+      "dew": 28.12,
       "wind": null,
       "rain": null,
-      "time": "12:10"
+      "time": "12:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 31.08,
-      "hum": 76.6,
-      "dew": 26.51,
-      "wind": 6.01,
+      "t": 31.46,
+      "hum": 74.4,
+      "dew": 26.38,
+      "wind": 4.81,
       "rain": 0.0,
-      "time": "12:20"
+      "time": "12:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 30.77,
-      "hum": 80.06,
-      "dew": 26.96,
-      "wind": 13.23,
+      "t": 30.28,
+      "hum": 79.4,
+      "dew": 26.34,
+      "wind": 14.43,
       "rain": 0.0,
-      "time": "12:30"
+      "time": "13:00"
     }
   },
   "metar": [
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "🌤️",
-      "label": "Parcialmente nublado · Sin lluvia",
+      "emoji": "☁️",
+      "label": "Nublado · Sin lluvia",
       "t": 32,
-      "dew": 25,
-      "obs": "2026-12-30T17:00:00.000Z",
-      "wind": "VRB° a 3 kt",
+      "dew": 24,
+      "obs": "2026-12-30T18:00:00.000Z",
+      "wind": "350° a 3 kt",
       "q": "Q1008"
     },
     {
@@ -149,12 +149,12 @@
     {
       "city": "Chiclayo",
       "code": "SPHI",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
-      "t": 32,
+      "emoji": "☀️",
+      "label": "Soleado · Sin lluvia",
+      "t": 33,
       "dew": 24,
-      "obs": "2026-12-30T17:00:00.000Z",
-      "wind": "210° a 8 kt",
+      "obs": "2026-12-30T18:00:00.000Z",
+      "wind": "200° a 11 kt",
       "q": "Q1007"
     }
   ],
@@ -3152,9 +3152,9 @@
       "gfs_24h": 23.4
     }
   },
-  "radar_gif_updated": "2026-12-30T17:32:30+00:00",
-  "radar_png_updated": "2026-12-30T17:39:32+00:00",
-  "radar_mp4_updated": "2026-12-30T17:32:30+00:00",
+  "radar_gif_updated": "2026-12-30T18:02:40+00:00",
+  "radar_png_updated": "2026-12-30T18:09:32+00:00",
+  "radar_mp4_updated": "2026-12-30T18:02:40+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3165,7 +3165,7 @@
     "senamhi": "ok (32 estaciones, 29 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 128 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 148 KB) y publicado en rama media",
     "senamhi_now": "ok (8 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
