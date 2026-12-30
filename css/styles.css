@@ -1609,6 +1609,7 @@ td.rain.gfs {
 .share-btn:hover { opacity: 0.92; transform: translateY(-1px); }
 .share-btn.wa { background: #16a34a; color: #ffffff; }
 .share-btn.fb { background: #1877f2; color: #ffffff; }
+.share-btn.ig { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #ffffff; }
 .share-btn.png { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--border-strong); }
 .share-ico { width: 15px; height: 15px; flex-shrink: 0; }
 
