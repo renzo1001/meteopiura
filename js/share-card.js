@@ -2,7 +2,7 @@
    e Historia / Estado vertical 1080×1920 9:16) con marca @renzo.phd.
    100 % en el navegador con Canvas (sin servidor ni coste). */
 
-let SHARE_CARD_MODE = "lluvia";   /* "lluvia" | "rios" | "pronostico" | "dengue" */
+let SHARE_CARD_MODE = "lluvia";   /* "lluvia" | "rios" | "pronostico" | "dengue" | "dengue-ranking" */
 let SHARE_CARD_FORMAT = "post";   /* "post" (1080×640) | "story" (1080×1920) */
 let RENZO_LOGO_IMG = null;
 
@@ -134,6 +134,20 @@ function buildShareCardData(mode){
       subtitle: "Comparativa diaria de lluvia estimada: Europeo (ECMWF) vs EE. UU. (GFS).",
       kpis: kpis.slice(0, 3),
       footer: "Fuente: Open-Meteo (ECMWF IFS y GFS) · Pronóstico referencial por punto"
+    };
+  }
+
+  if(mode === "dengue-ranking"){
+    const rk = dengueRankingData();
+    return {
+      theme: "o",
+      kicker: "METEOPIURA · TOP 10 DENGUE PERÚ",
+      time: rk.fecha ? `Corte CDC-MINSA: ${rk.fecha}` : nowStr,
+      title: "Top 10 dengue en Perú",
+      subtitle: "Periodo: " + rk.periodLabel,
+      kpis: [],
+      ranking: rk,
+      footer: `Fuentes: CDC-MINSA (corte ${rk.fecha}) e INEI · Consulta ciudadana no oficial`
     };
   }
 
@@ -276,7 +290,9 @@ function drawShareCard(mode, format){
   ctx.fillStyle = rad;
   ctx.fillRect(0, 0, W, H);
 
-  if(isStory){
+  if(SHARE_CARD_MODE === "dengue-ranking"){
+    drawDengueRanking(ctx, info, isStory, W, H);
+  } else if(isStory){
     /* ======= FORMATO HISTORIA / ESTADO (9:16 — 1080×1920) ======= */
     const padX = 72;
     let y = 136;
@@ -452,8 +468,9 @@ function drawShareCard(mode, format){
   const dl = document.getElementById("shareCardDownload");
   if(dl){
     dl.href = canvas.toDataURL("image/png");
-    dl.download = `meteopiura-${SHARE_CARD_MODE}-${SHARE_CARD_FORMAT}-${(GLOBAL_DEPT||"piura").toLowerCase()}.png`;
+    dl.download = shareCardFilename();
   }
+  syncShareRankingControls();
   syncShareModalLinks();
 }
 
@@ -506,7 +523,7 @@ async function shareShareCardNative(){
   const canvas = document.getElementById("shareCardCanvas");
   if(!canvas) return;
   const info = buildShareCardData(SHARE_CARD_MODE);
-  const filename = `meteopiura-${SHARE_CARD_MODE}-${SHARE_CARD_FORMAT}-${(GLOBAL_DEPT||"piura").toLowerCase()}.png`;
+  const filename = shareCardFilename();
   const shareText = typeof buildShareText === "function"
     ? buildShareText(SHARE_CARD_MODE)
     : `MeteoPiura — ${info.title} (${info.time}). https://meteopiura.pages.dev`;
@@ -531,5 +548,255 @@ async function shareShareCardNative(){
   }catch(e){
     if(e && e.name === "AbortError") return;
     setShareCardHint("Usa «Descargar imagen» para guardarla y compartirla desde tu galería.");
+  }
+}
+
+/* ===== Ranking Top 10 dengue por departamento ===== */
+let SHARE_RANKING_VIEW = "ambos"; /* "ambos" | "casos" | "tasa" */
+
+function dengueRankingData(){
+  const dg = DATA.dengue || {};
+  const w = dengueWindow || "fortnight";
+  const sel = document.getElementById("dengueWindow");
+  let periodLabel = (DENGUE_WINDOWS[w] && DENGUE_WINDOWS[w].label) || w;
+  if(sel && sel.value === w && sel.selectedIndex >= 0){
+    periodLabel = sel.options[sel.selectedIndex].textContent.trim() || periodLabel;
+  }
+  const rows = (dg.departamentos || []).map(d=>{
+    const cases = dengueCasesFor(d.name, w);
+    const pop = PERU_POP_2026[d.name] || null;
+    return {name:d.name, cases, pop, rate: pop ? cases / pop * 100000 : 0};
+  });
+  const byCases = [...rows].sort((a,b)=>(b.cases-a.cases) || (b.rate-a.rate));
+  const byRate = [...rows].sort((a,b)=>(b.rate-a.rate) || (b.cases-a.cases));
+  const total = rows.reduce((s,r)=>s+r.cases, 0);
+  const D = GLOBAL_DEPT || "Piura";
+  return {
+    window: w, periodLabel, fecha: (dg.t && dg.t.fecha) || "",
+    rows, topCases: byCases.slice(0,10), topRate: byRate.slice(0,10),
+    total, totalRate: PERU_POP_TOTAL_2026 ? total / PERU_POP_TOTAL_2026 * 100000 : 0,
+    dept: D,
+    rankCases: byCases.findIndex(r=>r.name===D) + 1,
+    rankRate: byRate.findIndex(r=>r.name===D) + 1
+  };
+}
+
+function shareCardFilename(){
+  if(SHARE_CARD_MODE === "dengue-ranking"){
+    return `meteopiura-dengue-top10-${SHARE_RANKING_VIEW}-${dengueWindow}-${SHARE_CARD_FORMAT}.png`;
+  }
+  return `meteopiura-${SHARE_CARD_MODE}-${SHARE_CARD_FORMAT}-${(GLOBAL_DEPT||"piura").toLowerCase()}.png`;
+}
+
+function syncShareRankingControls(){
+  const box = document.getElementById("shareRankingControls");
+  if(!box) return;
+  const show = SHARE_CARD_MODE === "dengue-ranking";
+  box.style.display = show ? "" : "none";
+  if(!show) return;
+  const sel = document.getElementById("shareRankingWindow");
+  if(sel){
+    sel.innerHTML = Object.entries(DENGUE_WINDOWS).map(([k,v])=>
+      `<option value="${k}">${v.label || k}</option>`).join("");
+    sel.value = dengueWindow;
+  }
+  box.querySelectorAll(".share-ranking-view button").forEach(b=>{
+    b.classList.toggle("active", b.dataset.view === SHARE_RANKING_VIEW);
+  });
+}
+
+function setShareRankingView(v){
+  SHARE_RANKING_VIEW = ["ambos","casos","tasa"].includes(v) ? v : "ambos";
+  drawShareCard("dengue-ranking", SHARE_CARD_FORMAT);
+}
+
+function changeShareRankingWindow(w){
+  const sel = document.getElementById("dengueWindow");
+  if(sel) sel.value = w;
+  if(typeof changeDengueWindow === "function") changeDengueWindow(w);
+  else dengueWindow = w;
+  drawShareCard("dengue-ranking", SHARE_CARD_FORMAT);
+}
+
+function rankingRow(ctx, x, y, w, h, rank, r, metric, maxVal, fontPx, dept){
+  const isDept = r.name === dept;
+  if(isDept){
+    ctx.fillStyle = "rgba(249,115,22,0.24)";
+    drawRoundRect(ctx, x, y, w, h, Math.min(14, h/3)); ctx.fill();
+    ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 2; ctx.stroke();
+  }
+  const val = metric === "rate" ? r.rate : r.cases;
+  const valTxt = metric === "rate" ? fmtES(r.rate, 1) : fmtInt(r.cases);
+  const rankW = fontPx * 1.7, valW = fontPx * 4.4;
+  ctx.fillStyle = isDept ? "#fdba74" : "rgba(255,255,255,0.75)";
+  ctx.font = `800 ${fontPx}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+  ctx.textAlign = "right";
+  ctx.fillText(rank + ".", x + rankW, y + h/2 + fontPx*0.36);
+  ctx.textAlign = "left";
+  const nameX = x + rankW + 10;
+  const barX = nameX + w * 0.34;
+  const barW = Math.max(30, x + w - valW - barX - 12);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `${isDept ? 800 : 600} ${fontPx}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+  let nm = r.name;
+  while(nm.length > 4 && ctx.measureText(nm).width > w*0.33) nm = nm.slice(0,-2) + "…";
+  ctx.fillText(nm, nameX, y + h/2 + fontPx*0.36);
+  const bh = Math.max(8, h * 0.34);
+  ctx.fillStyle = "rgba(255,255,255,0.16)";
+  drawRoundRect(ctx, barX, y + (h-bh)/2, barW, bh, bh/2); ctx.fill();
+  ctx.fillStyle = isDept ? "#fb923c" : (metric === "rate" ? "#38bdf8" : "#f97316");
+  const fw = maxVal > 0 ? Math.max(6, barW * val / maxVal) : 6;
+  drawRoundRect(ctx, barX, y + (h-bh)/2, fw, bh, bh/2); ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 ${fontPx}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+  ctx.textAlign = "right";
+  ctx.fillText(valTxt, x + w - 8, y + h/2 + fontPx*0.36);
+  ctx.textAlign = "left";
+}
+
+function rankingBlock(ctx, x, y, w, title, sub, list, metric, rowH, gap, fontPx, dept, outsideNote){
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 ${Math.round(fontPx*1.08)}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+  ctx.fillText(title, x, y + fontPx);
+  if(sub){
+    ctx.fillStyle = "rgba(226,232,240,0.85)";
+    ctx.font = `600 ${Math.round(fontPx*0.82)}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+    ctx.textAlign = "right"; ctx.fillText(sub, x + w, y + fontPx); ctx.textAlign = "left";
+  }
+  const maxVal = Math.max(0.1, ...list.map(r=> metric === "rate" ? r.rate : r.cases));
+  let ry = y + fontPx + 12;
+  list.forEach((r,i)=>{ rankingRow(ctx, x, ry, w, rowH, i+1, r, metric, maxVal, fontPx, dept); ry += rowH + gap; });
+  if(outsideNote){
+    ctx.fillStyle = "#fdba74";
+    ctx.font = `700 ${Math.round(fontPx*0.85)}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+    ctx.fillText(outsideNote, x, ry + fontPx*0.7);
+    ry += fontPx;
+  }
+  return ry;
+}
+
+function drawDengueRanking(ctx, info, isStory, W, H){
+  const rk = info.ranking;
+  const view = SHARE_RANKING_VIEW;
+  if(isStory){
+    const padX = 64, cardW = W - padX*2;
+    let y = 124;
+    ctx.font = "800 25px 'Plus Jakarta Sans', system-ui, sans-serif";
+    const kw = Math.min(cardW, ctx.measureText(info.kicker).width + 82);
+    ctx.fillStyle = "rgba(255,255,255,0.13)";
+    drawRoundRect(ctx, padX, y, kw, 58, 29); ctx.fill();
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath(); ctx.arc(padX+31, y+29, 10, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.fillText(info.kicker, padX+55, y+38);
+    y += 128;
+    ctx.font = "800 58px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillText("Top 10 dengue en Perú", padX, y);
+    y += 26;
+    ctx.font = "800 30px 'Plus Jakarta Sans', system-ui, sans-serif";
+    const pLines = wrapCanvasLines(ctx, "Periodo: " + rk.periodLabel, cardW - 48, 2);
+    const pillH = pLines.length * 40 + 24;
+    ctx.fillStyle = "#f97316";
+    drawRoundRect(ctx, padX, y, cardW, pillH, 20); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    pLines.forEach((ln,i)=>ctx.fillText(ln, padX+24, y + 44 + i*40));
+    y += pillH + 46;
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.font = "600 27px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillText(`Total Perú: ${fmtInt(rk.total)} casos · Promedio: ${fmtES(rk.totalRate,1)} / 100 mil hab. · Corte ${rk.fecha}`, padX, y);
+    const noteC = rk.rankCases > 10 ? `${rk.dept}: ${rk.rankCases}.º en casos` : "";
+    const noteR = rk.rankRate > 10 ? `${rk.dept}: ${rk.rankRate}.º por 100 mil hab.` : "";
+    if(view === "ambos"){
+      rankingBlock(ctx, padX, 382, cardW, "TOP 10 · CASOS TOTALES", "", rk.topCases, "cases", 46, 6, 27, rk.dept, noteC);
+      rankingBlock(ctx, padX, 996, cardW, "TOP 10 · POR CADA 100 MIL HAB.", "", rk.topRate, "rate", 46, 6, 27, rk.dept, noteR);
+    } else {
+      const list = view === "casos" ? rk.topCases : rk.topRate;
+      const metric = view === "casos" ? "cases" : "rate";
+      const title = view === "casos" ? "TOP 10 · CASOS TOTALES" : "TOP 10 · POR CADA 100 MIL HAB.";
+      const maxVal = Math.max(0.1, ...list.map(r=> metric==="rate" ? r.rate : r.cases));
+      ctx.fillStyle = "#fff";
+      ctx.font = "800 34px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText(title, padX, 430);
+      let ry = 452;
+      list.forEach((r,i)=>{
+        rankingRow(ctx, padX, ry, cardW, 84, i+1, r, metric, maxVal, 34, rk.dept);
+        ctx.fillStyle = "rgba(226,232,240,0.85)";
+        ctx.font = "600 24px 'Plus Jakarta Sans', system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(metric === "rate" ? `${fmtInt(r.cases)} casos` : `${fmtES(r.rate,1)} / 100 mil hab.`, padX + cardW - 8, ry + 76);
+        ctx.textAlign = "left";
+        ry += 96;
+      });
+      const note = view === "casos" ? noteC : noteR;
+      if(note){ ctx.fillStyle = "#fdba74"; ctx.font = "700 26px 'Plus Jakarta Sans', system-ui, sans-serif"; ctx.fillText(note, padX, ry + 30); }
+    }
+    const footY = 1618;
+    ctx.fillStyle = "rgba(7,15,32,0.52)";
+    drawRoundRect(ctx, padX, footY, cardW, 180, 30); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.font = "800 34px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillText("meteopiura.pages.dev", padX+34, footY+64);
+    ctx.fillStyle = "rgba(226,232,240,0.82)";
+    ctx.font = "500 22px 'Plus Jakarta Sans', system-ui, sans-serif";
+    wrapCanvasLines(ctx, info.footer, cardW - 360, 2).forEach((ln,i)=>ctx.fillText(ln, padX+34, footY+110+i*30));
+    drawRenzoBadge(ctx, padX + cardW - 306, footY + 49, 276, 82);
+  } else {
+    const padX = 40;
+    ctx.font = "700 19px 'Plus Jakarta Sans', system-ui, sans-serif";
+    const kw = ctx.measureText(info.kicker).width + 60;
+    ctx.fillStyle = "rgba(255,255,255,0.13)";
+    drawRoundRect(ctx, padX, 20, kw, 42, 21); ctx.fill();
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath(); ctx.arc(padX+22, 41, 7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.fillText(info.kicker, padX+40, 48);
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.font = "600 19px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("Corte CDC-MINSA: " + rk.fecha, W - padX, 48);
+    ctx.textAlign = "left";
+    let title = "Top 10 dengue en Perú · " + rk.periodLabel;
+    ctx.fillStyle = "#fff";
+    ctx.font = "800 34px 'Plus Jakarta Sans', system-ui, sans-serif";
+    if(ctx.measureText(title).width > W - padX*2) ctx.font = "800 27px 'Plus Jakarta Sans', system-ui, sans-serif";
+    if(ctx.measureText(title).width > W - padX*2) ctx.font = "800 23px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillText(title, padX, 104);
+    const noteC = rk.rankCases > 10 ? `${rk.dept}: ${rk.rankCases}.º en casos` : "";
+    const noteR = rk.rankRate > 10 ? `${rk.dept}: ${rk.rankRate}.º ×100k` : "";
+    if(view === "ambos"){
+      rankingBlock(ctx, padX, 124, 488, "TOP 10 · CASOS TOTALES", fmtInt(rk.total), rk.topCases, "cases", 33, 4, 20, rk.dept, noteC);
+      rankingBlock(ctx, padX + 512, 124, 488, "TOP 10 · POR 100 MIL HAB.", fmtES(rk.totalRate,1), rk.topRate, "rate", 33, 4, 20, rk.dept, noteR);
+    } else {
+      const list = view === "casos" ? rk.topCases : rk.topRate;
+      const metric = view === "casos" ? "cases" : "rate";
+      const maxVal = Math.max(0.1, ...list.map(r=> metric==="rate" ? r.rate : r.cases));
+      ctx.fillStyle = "#fff";
+      ctx.font = "800 22px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText(view === "casos" ? "TOP 10 · CASOS TOTALES" : "TOP 10 · POR 100 MIL HAB.", padX, 146);
+      [[list.slice(0,5), padX, 1],[list.slice(5,10), padX+512, 6]].forEach(([part, cx, start])=>{
+        let ry = 160;
+        part.forEach((r,i)=>{
+          rankingRow(ctx, cx, ry, 488, 62, start+i, r, metric, maxVal, 23, rk.dept);
+          ctx.fillStyle = "rgba(226,232,240,0.85)";
+          ctx.font = "600 17px 'Plus Jakarta Sans', system-ui, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(metric === "rate" ? `${fmtInt(r.cases)} casos` : `${fmtES(r.rate,1)} / 100 mil hab.`, cx + 480, ry + 56);
+          ctx.textAlign = "left";
+          ry += 72;
+        });
+      });
+      const note = view === "casos" ? noteC : noteR;
+      if(note){ ctx.fillStyle = "#fdba74"; ctx.font = "700 18px 'Plus Jakarta Sans', system-ui, sans-serif"; ctx.fillText(note, padX, 532); }
+    }
+    ctx.fillStyle = "rgba(7,15,32,0.52)";
+    ctx.fillRect(0, 542, W, 98);
+    ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0,542); ctx.lineTo(W,542); ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.font = "800 25px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillText("meteopiura.pages.dev", padX, 586);
+    ctx.fillStyle = "rgba(255,255,255,0.78)";
+    ctx.font = "500 17px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillText(info.footer, padX, 618);
+    drawRenzoBadge(ctx, W - padX - 248, 557, 248, 68);
   }
 }
