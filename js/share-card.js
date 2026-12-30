@@ -319,7 +319,7 @@ async function shareShareCard(target){
 
   try{
     const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
-    if(blob && navigator.share && navigator.canShare){
+    if(target !== "ig" && blob && navigator.share && navigator.canShare){
       const file = new File([blob], filename, {type:"image/png"});
       if(navigator.canShare({files:[file]})){
         await navigator.share({
@@ -340,7 +340,7 @@ async function shareShareCard(target){
       dl.click();
     }
     if(target === "ig"){
-      window.open("https://www.instagram.com/", "_blank", "noopener");
+      if(typeof openInstagramApp==="function") openInstagramApp(); else window.open("https://www.instagram.com/", "_blank", "noopener");
       setShareCardHint("Imagen descargada en tu dispositivo: súbela ahora a tu historia o publicación de Instagram.");
     } else if(target === "fb"){
       window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://meteopiura.pages.dev"), "_blank", "noopener");
