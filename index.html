@@ -327,9 +327,14 @@
         <p id="poechosReleaseNow"></p>
         <div id="poechosRelease"></div>
         <p class="small" id="poechosReleaseNote"></p>
+        <div class="st-card-foot"><button type="button" class="flow-share-btn" onclick="openShareReservoir('poechos-release')" aria-label="Compartir agua liberada por Poechos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir salida</button></div>
       </div>
     </div>
     <p class="small" id="poechosYearAgo"></p>
+    <div class="res-share-row">
+      <button type="button" class="flow-share-btn" onclick="openShareReservoir('poechos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir Poechos</button>
+      <button type="button" class="flow-share-btn res-both-btn" onclick="openShareReservoir('piura-both')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir ambas presas (Piura)</button>
+    </div>
     <p class="source" id="poechosGoreSource">Fuente: PECHP / SENAMHI / GORE Piura.</p>
   </div>
 
@@ -341,6 +346,10 @@
     <p id="sanLorenzoChange"><b>Cambio: −1,93 MMC vs ayer.</b></p>
     <p class="small">En el río Chipillico, afluente del Chira. Volumen guardado en MMC.</p>
     <div id="sanLorenzoChart"></div>
+    <div class="res-share-row">
+      <button type="button" class="flow-share-btn" onclick="openShareReservoir('sanlorenzo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir San Lorenzo</button>
+      <button type="button" class="flow-share-btn res-both-btn" onclick="openShareReservoir('piura-both')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir ambas presas (Piura)</button>
+    </div>
     <p class="source" id="sanLorenzoSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte). Capacidad útil máxima 195,6 MMC.</p>
   </div>
 
@@ -352,6 +361,9 @@
     <p id="tinajonesChange"><b>Cambio: +1,54 MMC vs ayer.</b></p>
     <p class="small">En el río Chancay-Lambayeque (Chongoyape), gestionada por el PEOT.</p>
     <div id="tinajonesChart"></div>
+    <div class="res-share-row">
+      <button type="button" class="flow-share-btn" onclick="openShareReservoir('tinajones')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir Tinajones</button>
+    </div>
     <p class="source" id="tinajonesSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte). Capacidad útil máxima 331,6 MMC.</p>
   </div>
 
@@ -633,6 +645,12 @@
         <button type="button" data-basin="chira" onclick="setShareRiverBasin('chira')">Río Chira</button>
         <button type="button" data-basin="presas" onclick="setShareRiverBasin('presas')">Presas</button>
       </div>
+    </div>
+    <div id="shareStationControls" style="display:none">
+      <label class="share-ranking-period"><b id="shareStationLabel">Estación:</b>
+        <select id="shareStationSelect" onchange="changeShareItemSelect(this.value)"></select>
+      </label>
+      <button type="button" id="shareStationBackBtn" class="share-back-btn" onclick="shareStationGoBack()">← Resumen de ríos</button>
     </div>
     <div id="shareRankingControls" style="display:none">
       <label class="share-ranking-period"><b>Periodo:</b>
