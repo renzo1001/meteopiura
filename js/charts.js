@@ -35,6 +35,12 @@ function chartHTML(r){
   } else if(r.daily && validPts(r.daily).length >= 2){
     s = r.daily.slice(-7); isDaily = true; chartSrc = r.src==="phisis" ? "PHISIS" : "GORE";
   }
+  // Entrada a Poechos: solo 2 partes instantáneos PECHP; histórico = promedio diario GORE
+  // (12-30 dic) + último punto PECHP marcado, sin mezclarlos como si fueran lo mismo.
+  if(chartSrc === "PECHP" && s && validPts(s).length < 3 && r.daily && validPts(r.daily).length >= 7 && p){
+    s = r.daily.map(pt=>[pt[0] + ", 12:00", pt[1]]).concat([[p.time + " PECHP", p.v]]);
+    chartSrc = "GORE+PECHP";
+  }
   if(!s) return "";
   const pts = s.map(pt=>({t:pt[0], v:pt[1]})).filter(pt=>pt.v!==null && pt.v!==undefined);
   if(pts.length < 1) return "";
@@ -162,7 +168,9 @@ function chartHTML(r){
   const guide = lastPt ? `<line class="ch-guide" x1="${lastPt.x}" y1="${MT}" x2="${lastPt.x}" y2="${MT+PH}" opacity="0"/><circle class="ch-active-dot" cx="${lastPt.x}" cy="${lastPt.y}" r="4.5" opacity="0"/>` : "";
 
   const spanH = spanMs / 3600000;
-  const srcTxt = chartSrc === "PECHP"
+  const srcTxt = chartSrc === "GORE+PECHP"
+    ? "Promedio diario GORE · último punto PECHP"
+    : chartSrc === "PECHP"
     ? `PECHP / COER · ${spanH > 48 ? "partes de diciembre" : "últimas 48 h"}`
     : chartSrc === "GORE"
       ? "Promedio diario GORE · 7 días"
