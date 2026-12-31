@@ -163,10 +163,11 @@ def merge_senamhi_block(data, sen):
     data["senamhi_history"] = hist
     for s in data["senamhi"]["stations"]:
         sid = sync.senamhi_station_id(s.get("dept"), s.get("name"))
-        if s.get("d7") is None:
-            s["d7"] = sync.history_window_total(hist, sid,
-                                                sen["date_iso"], s["mm"], 7)
-        s["d30"] = sync.senamhi_month_total(hist, sid, sen["date_iso"])
+        tot, n = sync.history_window_total(hist, sid,
+                                            sen["date_iso"], s["mm"], 7)
+        if n >= (s.get("d7n") or 0):
+            s["d7"], s["d7n"] = tot, n
+        s["d30"], s["d30n"] = sync.senamhi_month_total(hist, sid, sen["date_iso"])
     status = data.get("status") or {}
     status["senamhi"] = (f"ok ({len(sen['stations'])} estaciones, "
                          f"{sen['date']}; historial {len(hist)} días)")
