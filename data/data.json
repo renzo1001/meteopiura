@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2026-12-31 04:37",
-  "updated": "31 dic 2026, 04:37 en Perú",
+  "generated_at_peru": "2026-12-31 04:47",
+  "updated": "31 dic 2026, 04:47 en Perú",
   "rain": {
     "piura": {
       "d30": 550.6,
@@ -13,8 +13,8 @@
     "chavez": {
       "d30": 940.8,
       "d7": 495.8,
-      "h24": 139.0,
-      "h6": 29.8,
+      "h24": 138.6,
+      "h6": 24.6,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -31,7 +31,7 @@
       "d30": 623.0,
       "d7": 583.4,
       "h24": 77.0,
-      "h6": 47.0,
+      "h6": 43.0,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
@@ -94,12 +94,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.82,
+      "t": 24.75,
       "hum": 99.2,
-      "dew": 24.72,
+      "dew": 24.65,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:10"
+      "time": "04:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -3723,9 +3723,9 @@
       "gfs_24h": 8.2
     }
   },
-  "radar_gif_updated": "2026-12-31T08:58:20+00:00",
-  "radar_png_updated": "2026-12-31T09:09:43+00:00",
-  "radar_mp4_updated": "2026-12-31T08:58:20+00:00",
+  "radar_gif_updated": "2026-12-31T09:43:58+00:00",
+  "radar_png_updated": "2026-12-31T09:45:44+00:00",
+  "radar_mp4_updated": "2026-12-31T09:43:58+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3734,7 +3734,9 @@
     "forecast_verify": "ok (vigente hoy)",
     "metar": "ok",
     "senamhi": "ok (58 estaciones, 29 dic 2026; historial 30 días)",
-    "radar_gif": "sin dato nuevo: <urlopen error [Errno -2] Name or service not known>",
+    "radar_gif": "ok",
+    "radar_png": "ok",
+    "radar_fast_mp4": "codificado (46 cuadros, 9487 KB) y publicado en rama media",
     "senamhi_now": "ok (8 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
