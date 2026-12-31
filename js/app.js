@@ -327,6 +327,12 @@ function renderTrafficLight(){
 }
 
 /* ===== Pestaña 1: LLUVIA ===== */
+const SHARE_ICO_MINI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+function escJsStr(s){ return String(s||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/"/g,"&quot;"); }
+function miniShareBtn(onclickExpr, label, aria){
+  return `<button type="button" class="flow-share-btn" onclick="${onclickExpr}" aria-label="${aria || label || "Compartir"}">${SHARE_ICO_MINI}${label || "Compartir"}</button>`;
+}
+
 function updateRainMetaLine(){
   const src = document.getElementById("rainMetaSources");
   if(src) src.textContent = RAIN_DEPT==="Piura" ? "UDEP y SENAMHI" : "SENAMHI";
@@ -392,18 +398,19 @@ function renderNow(){
       const when = udep.time ? ` · ${udep.time} Perú` : "";
       const top5 = top5Html(udep.name.startsWith("UDEP ") ? udep.name : `UDEP ${udep.name}`);
       const sub = rainSubBoxes((DATA.rain[p.zone]||{}).h6,(DATA.rain[p.zone]||{}).d7,(DATA.rain[p.zone]||{}).d30);
+      const sBtn = `<div class="st-card-foot">${miniShareBtn(`openShareRainCard('now','${escJsStr(p.zone || p.name)}')`, "Compartir", `Compartir lluvia en vivo de ${p.name}`)}</div>`;
       if(!raining){
         return `<div class="card station" data-station="${p.name}">
           <div class="st-head"><h3>${p.name}</h3><span class="st-pill dry">Sin lluvia</span></div>
           <p class="loc">${pinIco} ${loc}</p>
           <p class="st-live-dry tnum"><b>0,0 mm/h</b> · No llueve ahora</p>
-          <p class="small">${temp}${stLbl}${when}</p>${sub}${top5}</div>`;
+          <p class="small">${temp}${stLbl}${when}</p>${sub}${top5}${sBtn}</div>`;
       }
       return `<div class="card station wet" data-station="${p.name}">
         <div class="st-head"><h3>${p.name}</h3><span class="st-pill wet">Llueve ahora</span></div>
         <p class="loc">${pinIco} ${loc}</p>
         <p><span class="big tnum">${fmtH(udep.rain)} <small>mm/h</small></span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
-        <p class="small">${temp}${stLbl}${when}</p>${sub}${top5}</div>`;
+        <p class="small">${temp}${stLbl}${when}</p>${sub}${top5}${sBtn}</div>`;
     }
     usedSen = true;
     if(!p.near){
@@ -422,18 +429,19 @@ function renderNow(){
     }
     const raining = p.mm_h > 0;
     const temp = (p.temp_c!==null && p.temp_c!==undefined) ? `${fmtH(p.temp_c)} °C · ` : "";
+    const sBtn = `<div class="st-card-foot">${miniShareBtn(`openShareRainCard('now','${escJsStr(p.zone || p.name)}')`, "Compartir", `Compartir lluvia en vivo de ${p.name}`)}</div>`;
     if(!raining){
       return `<div class="card station" data-station="${p.name}">
         <div class="st-head"><h3>${p.name}</h3><span class="st-pill dry">Sin lluvia</span></div>
         <p class="loc">${pinIco} ${loc}</p>
         <p class="st-live-dry tnum"><b>0,0 mm/h</b> · No llueve ahora</p>
-        <p class="small">${temp}Estación ${p.station}, ${distTxt} · ${p.time}, ${p.date}</p>${sub}${top5Html(p.station)}</div>`;
+        <p class="small">${temp}Estación ${p.station}, ${distTxt} · ${p.time}, ${p.date}</p>${sub}${top5Html(p.station)}${sBtn}</div>`;
     }
     return `<div class="card station wet" data-station="${p.name}">
       <div class="st-head"><h3>${p.name}</h3><span class="st-pill wet">Llueve ahora</span></div>
       <p class="loc">${pinIco} ${loc}</p>
       <p><span class="big tnum">${fmtH(p.mm_h)} <small>mm/h</small></span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
-      <p class="small">${temp}Estación ${p.station}, ${distTxt} · ${p.time}, ${p.date}</p>${sub}${top5Html(p.station)}</div>`;
+      <p class="small">${temp}Estación ${p.station}, ${distTxt} · ${p.time}, ${p.date}</p>${sub}${top5Html(p.station)}${sBtn}</div>`;
   }).join("");
   if(ns){
     ns.style.display = "";
@@ -471,7 +479,8 @@ function renderDaily(){
                <div><b class="tnum">${fmtSub(s.h24)}</b><span>últimas 24 h</span>${meter("h24")}</div>
                <div><b class="tnum">${fmtSub(s.d7)}</b><span>última semana (7 d)</span>${meter("d7")}</div>
                <div><b class="tnum">${fmtSub(s.d30)}</b><span>último mes (30 d)</span>${meter("d30")}</div>
-             </div>`}
+             </div>
+             <div class="st-card-foot">${miniShareBtn(`openShareRainCard('udep','${escJsStr(key)}')`, "Compartir", `Compartir lluvia acumulada de ${s.name}`)}</div>`}
       </div>`});
     });
   }
@@ -497,6 +506,8 @@ function renderDaily(){
     const h6v = (s.h6!==undefined && s.h6!==null) ? s.h6 : h6FromIntensity(s.name);
     const ind = rainScale(s.mm);
     const falta = s.nota || "";
+    const canShareSen = (s.mm !== null && s.mm !== undefined);
+    const shareSen = canShareSen ? `<div class="st-card-foot">${miniShareBtn(`openShareRainCard('senamhi','${escJsStr(s.name)}')`, "Compartir", `Compartir lluvia acumulada de ${s.name}`)}</div>` : "";
     cards.push({
       name: s.name,
       pin: (RAIN_DEPT==="Piura" && s.name==="Piura") ? 0 : ((RAIN_DEPT==="Piura" && s.name==="Miraflores") ? 1 : 99),
@@ -506,6 +517,7 @@ function renderDaily(){
         <p><span class="big tnum">${fmtSen(s.mm)}</span><br><span class="small">${s.small || `${senamhiRainPeriodLabel()}`}</span></p>
         ${rainSubBoxes(h6v, s.d7, s.d30, s.d7n, s.d30n)}
         ${falta ? `<p class="small">${falta}</p>` : ""}
+        ${shareSen}
       </div>`
     });
   });
@@ -550,6 +562,7 @@ function renderMetar(){
         </div>
       </div>
       <details class="meta-details"><summary>ⓘ Código técnico y presión</summary><p class="small">Aeropuerto OACI: ${m.code}${ml.code ? ` · Tiempo METAR: ${ml.code}` : ""} · Presión: ${m.q||"sin dato"}</p></details>
+      <div class="st-card-foot">${miniShareBtn(`openShareTempCard('metar','${escJsStr(m.code)}')`, "Compartir", `Compartir tiempo en aeropuerto ${m.city}`)}</div>
     </div>`;
   }).join("");
 }
@@ -628,6 +641,13 @@ function flowCard(r){
     ? `<p class="small tl-stale">${svgIcon("alert","ico-inline")} Lectura repetida durante ${streak} h seguidas en PHISIS (posible sensor congelado)${r.pechp ? "; contrastar con PECHP / COER" : ""}.</p>` : "";
   const ch = chartHTML(r);
   const chartOrNote = ch || (r.pechp && Number.isFinite(r.pechp.value) ? `<p class="small flow-nochart">Sin gráfico todavía: solo se cuenta con la última lectura del PECHP.</p>` : "");
+  const safeName = r.name.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  const canShare = !!(primary && Number.isFinite(primary.v));
+  const shareBtn = canShare
+    ? `<button type="button" class="flow-share-btn" onclick="openShareRiverStation('${safeName}')" aria-label="Compartir resumen de ${displayRiverName(r.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir</button>`
+    : "";
+  const verifHTML = DATA.riversUpdated ? `<p class="small flow-verif">Verificado: ${DATA.riversUpdated}${/per[uú]/i.test(DATA.riversUpdated) ? "" : " (hora Perú)"}</p>` : "";
+  const footHTML = (verifHTML || shareBtn) ? `<div class="flow-card-foot">${verifHTML}${shareBtn}</div>` : "";
 
   return `<div class="flow-card${lv ? " s-"+lv : ""}" data-river="${r.name}">
     <div class="flow-card-head">
@@ -639,7 +659,7 @@ function flowCard(r){
     ${legend}${gaugeHTML}${status}
     ${chartOrNote}
     <p class="flow-explain">${r.explain}${dynamic}</p>
-    ${DATA.riversUpdated ? `<p class="small flow-verif">Última verificación: ${DATA.riversUpdated}${/per[uú]/i.test(DATA.riversUpdated) ? "" : " (hora Perú)"}.</p>` : ""}
+    ${footHTML}
   </div>`;
 }
 
@@ -649,7 +669,7 @@ function renderRivers(){
   set("piuraRivers", g("piura"));
   set("chiraRivers", DATA.rivers.filter(r=>r.group==="chira").map(r=>
     flowCard(r) + (r.name==="Entrada a Poechos"
-      ? `<div class="flow-card release-card"><h3>Salida de Poechos — agua liberada por la presa</h3><p id="poechosReleaseNow2"></p><div id="poechosRelease2"></div><p class="small" id="poechosReleaseNote2"></p></div>`
+      ? `<div class="flow-card release-card"><h3>Salida de Poechos — agua liberada por la presa</h3><p id="poechosReleaseNow2"></p><div id="poechosRelease2"></div><p class="small" id="poechosReleaseNote2"></p><div class="flow-card-foot"><p class="small flow-verif">Ref. histórica abr 2023: 2.945 m³/s</p>${miniShareBtn("openShareReservoir('poechos-release')", "Compartir", "Compartir agua liberada por Poechos")}</div></div>`
       : "")
   ).join(""));
   set("canalRivers", g("canal"));
@@ -958,12 +978,15 @@ function tempCardHtml(s){
     `<span>Lluvia actual <b>${s.rain===null||s.rain===undefined ? "sin dato" : fmtES(s.rain, 1)+" mm/h"}</b></span>`
   ];
   if(s.note) tiles.push(`<span class="wide">${s.note}</span>`);
+  const tKind = s.sen ? "senamhi" : "udep";
+  const tId = s.sen ? (s.name || s.zone) : (s._key || s.name);
   return `<div class="card station temp-card" style="--t:${col}"${s.sen ? ` data-senamhi="1" data-t="${s.t}"` : ""}>
     <h3>${s.name}</h3>
     <p class="loc">${pinIco} ${s.loc}</p>
     <p><span class="big tnum">${fmtES(s.t, 1)} <small>°C</small></span><br><span class="small">último dato: ${s.time} en Perú</span></p>
     <div class="thermo" aria-hidden="true"><i style="left:${pct}%"></i></div>
     <div class="tiles tnum">${tiles.join("")}</div>
+    <div class="st-card-foot">${miniShareBtn(`openShareTempCard('${tKind}','${escJsStr(tId)}')`, "Compartir", `Compartir temperatura de ${s.name}`)}</div>
   </div>`;
 }
 
@@ -989,7 +1012,7 @@ function senamhiTempCards(){
 }
 
 function renderTemp(){
-  const udep = STATION_ORDER.filter(k=>DATA.temp[k]).filter(k=>!TEMP_PROV || normProv(provOf(DATA.temp[k].loc))===TEMP_PROV).map(k=>DATA.temp[k]);
+  const udep = STATION_ORDER.filter(k=>DATA.temp[k]).filter(k=>!TEMP_PROV || normProv(provOf(DATA.temp[k].loc))===TEMP_PROV).map(k=>Object.assign({_key:k}, DATA.temp[k]));
   const sen = senamhiTempCards().filter(s=>s.dept.toLowerCase()===TEMP_DEPT && (!TEMP_PROV || s.prov===TEMP_PROV)).sort((a,b)=>a.name.localeCompare(b.name,"es",{sensitivity:"base"}));
   const grid = document.getElementById("tempGrid");
   if(grid) grid.innerHTML = [...udep, ...sen].map(tempCardHtml).join("");
@@ -1026,6 +1049,7 @@ function renderAirportTemp(dept){
         <span>Viento <b>${wind===null ? "sin dato" : fmtES(wind, 0)+" km/h"}</b></span>
         <span>Lluvia actual <b>${metarRaining(m) ? "llueve ahora" : "sin lluvia"}</b></span>
       </div>
+      <div class="st-card-foot">${miniShareBtn(`openShareTempCard('metar','${escJsStr(m.code)}')`, "Compartir", `Compartir temperatura del aeropuerto ${m.city}`)}</div>
     </div>`;
   }).join("") + sen.map(tempCardHtml).join("");
 }
@@ -1657,6 +1681,54 @@ function buildShareText(mode){
   const fmtT = s => (typeof fmtTime12h === "function") ? fmtTime12h(s) : s;
   const prefix = "MeteoPiura (no oficial) — " + nowStr + " (hora Perú). ";
   const suffix = " https://meteopiura.pages.dev";
+  if(mode === "reservoir"){
+    if(typeof buildReservoirCardData === "function"){
+      const rd = buildReservoirCardData();
+      if(rd){
+        if(rd.kind === "piura-both" && rd.items){
+          const parts = rd.items.map(it => `${it.name}: ${it.val} (${it.pctStr}${it.deltaShort ? ", " + it.deltaShort : ""})`);
+          return prefix + `Reservorios de Piura — ${parts.join("; ")}. Total: ${rd.totalStr}.` + suffix;
+        }
+        if(rd.kind === "poechos-release" && rd.station){
+          const st = rd.station;
+          const arrow = st.trend && st.trend.dir ? ({up:"▲ subió", down:"▼ bajó", flat:"▸ igual"}[st.trend.dir] || "") : "";
+          return prefix + `Salida de Poechos (agua liberada): ${st.val}${arrow ? " (" + arrow + ")" : ""} · ${st.whenLabel}.` + suffix;
+        }
+        return prefix + `${rd.name} (${rd.loc}): ${rd.val} (${rd.pctStr})${rd.deltaShort ? " · " + rd.deltaShort : ""} · ${rd.dateStr}.` + suffix;
+      }
+    }
+    return prefix + "Estado de los reservorios en el norte del Perú." + suffix;
+  }
+  if(mode === "rain-card"){
+    if(typeof buildRainCardData === "function"){
+      const rc = buildRainCardData();
+      if(rc){
+        return prefix + `Lluvia en ${rc.title}${rc.loc ? " (" + rc.loc + ")" : ""}: ${rc.mainVal} (${rc.mainSub}) · ${rc.statusLabel}${rc.whenLabel ? " · " + rc.whenLabel : ""}.` + suffix;
+      }
+    }
+    return prefix + "Monitoreo de lluvia en vivo." + suffix;
+  }
+  if(mode === "temp-card"){
+    if(typeof buildTempCardData === "function"){
+      const tc = buildTempCardData();
+      if(tc){
+        return prefix + `Temperatura en ${tc.title}${tc.loc ? " (" + tc.loc + ")" : ""}: ${tc.val}${tc.condLabel ? " (" + tc.condLabel + ")" : ""} · Humedad ${tc.hum} · Viento ${tc.wind} · ${tc.whenLabel}.` + suffix;
+      }
+    }
+    return prefix + "Temperatura actual en el norte del Perú." + suffix;
+  }
+  if(mode === "river-station"){
+    if(typeof buildRiverStationData === "function"){
+      const st = buildRiverStationData();
+      if(st){
+        const arrow = st.trend && st.trend.dir ? ({up:"▲ subió", down:"▼ bajó", flat:"▸ igual"}[st.trend.dir] || "") : "";
+        const loc = st.loc ? ` (${st.loc})` : "";
+        const lvTxt = st.statusLabel ? ` — ${st.statusLabel}` : "";
+        return prefix + `${st.title}${loc}: ${st.val}${lvTxt}${arrow ? " (" + arrow + ")" : ""} · ${st.whenLabel}.` + suffix;
+      }
+    }
+    return prefix + "Monitoreo de caudales en vivo." + suffix;
+  }
   if(mode === "rios"){
     if(typeof buildShareCardData === "function"){
       const info = buildShareCardData("rios");
