@@ -334,11 +334,13 @@ function updateRainMetaLine(){
   if(sp) sp.textContent = shortUpdatedTime(sp.textContent);
 }
 
-function rainSubBoxes(h6, d7, d30){
+function rainSubBoxes(h6, d7, d30, d7n, d30n){
+  const lbl7 = (d7n!==null && d7n!==undefined && d7n<7) ? `última semana (${d7n} de 7 días)` : "última semana (7 d)";
+  const lbl30 = (d30n!==null && d30n!==undefined && d30n<30) ? `último mes (${d30n} de 30 días)` : "último mes (30 d)";
   return `<div class="rainrow">
     <div><b class="tnum">${fmtSub(h6)}</b><span>últimas 6 h</span></div>
-    <div><b class="tnum">${fmtSub(d7)}</b><span>última semana (7 d)</span></div>
-    <div><b class="tnum">${fmtSub(d30)}</b><span>último mes (30 d)</span></div>
+    <div><b class="tnum">${fmtSub(d7)}</b><span>${lbl7}</span></div>
+    <div><b class="tnum">${fmtSub(d30)}</b><span>${lbl30}</span></div>
   </div>`;
 }
 
@@ -411,7 +413,7 @@ function renderNow(){
         <p class="small">La estación automática más próxima es ${p.station}, a ${fmtH(p.distance_km)} km. El dato en vivo solo se muestra a menos de 10 km.</p></div>`;
     }
     const acc = dailyAccum(p.station);
-    const sub = rainSubBoxes(h6FromIntensity(p.station), acc.d7, acc.d30);
+    const sub = rainSubBoxes(h6FromIntensity(p.station), acc.d7, acc.d30, acc.d7n, acc.d30n);
     if(p.mm_h === null || p.mm_h === undefined){
       return `<div class="card station" data-station="${p.name}">
         <div class="st-head"><h3>${p.name}</h3><span class="st-pill muted">Sin dato</span></div>
@@ -480,7 +482,7 @@ function renderDaily(){
   if(RAIN_DEPT==="Piura"){
     const suma = piuraSumaHoraria();
     const piuraPin = suma && suma.mm!==null
-      ? {name:"Piura", loc:"Castilla, Piura", mm:suma.mm, d7:suma.d7, d30:suma.d30,
+      ? {name:"Piura", loc:"Castilla, Piura", mm:suma.mm, d7:suma.d7, d30:suma.d30, d7n:suma.d7n, d30n:suma.d30n,
          small:senamhiRainPeriodLabel(),
          nota:"Suma de 24 lecturas horarias SENAMHI (esta estación automática no publica total diario oficial)."}
       : {name:"Piura", loc:"Castilla, Piura", mm:null, d7:null, d30:null,
@@ -502,7 +504,7 @@ function renderDaily(){
         <div class="st-head"><h3>${s.name}</h3><span class="st-pill tone-${ind[2]}">${ind[1]}</span></div>
         <p class="loc">${pinIco} ${s.loc || locText(s.name) || s.dept}</p>
         <p><span class="big tnum">${fmtSen(s.mm)}</span><br><span class="small">${s.small || `${senamhiRainPeriodLabel()}`}</span></p>
-        ${rainSubBoxes(h6v, s.d7, s.d30)}
+        ${rainSubBoxes(h6v, s.d7, s.d30, s.d7n, s.d30n)}
         ${falta ? `<p class="small">${falta}</p>` : ""}
       </div>`
     });
