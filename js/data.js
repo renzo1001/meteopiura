@@ -545,7 +545,7 @@ function h6FromIntensity(station){
 }
 function dailyAccum(station){
   const st=(DATA.senamhi && DATA.senamhi.stations ? DATA.senamhi.stations : []).find(x=>x.name===station);
-  return st ? {d7:st.d7, d30:st.d30} : {d7:null, d30:null};
+  return st ? {d7:st.d7, d30:st.d30, d7n:st.d7n, d30n:st.d30n} : {d7:null, d30:null, d7n:null, d30n:null};
 }
 function piuraSumaHoraria(){
   const lecturas = (INTENSITY && INTENSITY.stations) ? INTENSITY.stations["Piura"] : null;
@@ -566,13 +566,22 @@ function piuraSumaHoraria(){
     }
     return Math.round(suma*10)/10;
   };
+  const ventanaParcial = (finMs, dias) => {
+    let suma = 0, n = 0;
+    for(let dia = 0; dia < dias; dia++){
+      const v = ventana(finMs - dia*86400000, 1);
+      if(v !== null){ suma += v; n++; }
+    }
+    return n ? {mm:Math.round(suma*10)/10, n} : {mm:null, n:0};
+  };
   for(let atras = 0; atras < 7; atras++){
     const finMs = fin - atras*86400000;
     const dia = ventana(finMs, 1);
     if(dia !== null){
       const ini = new Date(finMs - 86400000);
       const fecha = `${ini.getUTCDate()} ${MESES_CORTOS[ini.getUTCMonth()]} ${ini.getUTCFullYear()}`;
-      return {mm:dia, d7:ventana(finMs,7), d30:ventana(finMs,30), fecha};
+      const p7 = ventanaParcial(finMs,7), p30 = ventanaParcial(finMs,30);
+      return {mm:dia, d7:p7.mm, d7n:p7.n, d30:p30.mm, d30n:p30.n, fecha};
     }
   }
   return {mm:null, d7:null, d30:null, fecha:null};
