@@ -685,8 +685,13 @@ def main():
         # día (el 6 dic 2026 se publicó con 14 y llegó a 59). Sin esto
         # el bloque queda congelado en la foto de la mañana.
         if sen["date_iso"] == day_iso:
-            prev_n = len((d.get("senamhi") or {}).get("stations") or [])
-            return len(sen.get("stations") or []) > prev_n
+            prev_sts = (d.get("senamhi") or {}).get("stations") or []
+            if len(sen.get("stations") or []) > len(prev_sts):
+                return True
+            # Migración suma parcial: reescribir si faltan conteos de
+            # días (d7n/d30n) para rotular «4 de 7 días» en la web.
+            return any(s.get("d7n") is None or s.get("d30n") is None
+                       for s in prev_sts)
         return False
 
     # ---- 4) fusionar y publicar sobre la copia FRESCA de main ----
