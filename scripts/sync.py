@@ -586,7 +586,7 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
     prev_hist = migrate_senamhi_history(prev_hist, stations)
     for s in stations:
         sid = senamhi_station_id(s.get("dept"), s.get("name"))
-        s["d7"] = history_window_total(prev_hist, sid,
+        s["d7"], s["d7n"] = history_window_total(prev_hist, sid,
                                        day_iso, s["mm"], 7)
         if time.time() - t_series > 90:
             continue
@@ -602,8 +602,10 @@ def fetch_senamhi_rain(prev_hist=None, prev_day_iso=None):
             for d_iso, mm in fetch_senamhi_series_points(key).items():
                 if d_iso not in pts or mm > pts[d_iso]:
                     pts[d_iso] = mm
-        if s["d7"] is None:
-            s["d7"] = senamhi_window_total(pts, day_iso, s["mm"], 7)
+        if (s.get("d7n") or 0) < 7:
+            tot, n = senamhi_window_total(pts, day_iso, s["mm"], 7)
+            if n > (s.get("d7n") or 0):
+                s["d7"], s["d7n"] = tot, n
         if sid and pts:
             for d_iso, mm in pts.items():
                 cur = history.setdefault(d_iso, {}).get(sid)
@@ -671,8 +673,9 @@ def senamhi_window_total(points, day_iso, day_mm, ndays):
     """Suma de lluvia de los últimos ndays días (07:00–07:00) de una
     estación, terminando en day_iso. points trae la serie diaria (sin
     el último día, que se toma de day_mm, el dato autorizado de
-    /observations, que llega antes que la serie). Si falta algún día
-    de la ventana, devuelve None: no se inventa un total parcial."""
+    /observations, que llega antes que la serie). Devuelve
+    (total, días_con_dato): si faltan días, el total es la suma
+    parcial de los disponibles y el conteo lo rotula en la web."""
     y, m, d = (int(x) for x in day_iso.split("-"))
     base = datetime(y, m, d)
     vals = []
@@ -680,22 +683,19 @@ def senamhi_window_total(points, day_iso, day_mm, ndays):
         day = (base - timedelta(days=i)).strftime("%Y-%m-%d")
         if i == 0:
             vals.append(float(day_mm))
-        elif day not in points:
-            return None
-        else:
+        elif day in points:
             vals.append(points[day])
-    return round(sum(vals), 1)
+    return (round(sum(vals), 1), len(vals)) if vals else (None, 0)
 
 
 def history_window_total(hist, sid, day_iso, day_mm, ndays):
     """Suma de lluvia de los últimos ndays días (07:00–07:00) de una
     estación, desde el historial acumulado en data.json, indexado por
     identidad de estación (senamhi_station_id). El último día se toma
-    de day_mm (el dato autorizado de /observations); los demás días
-    deben estar en el historial. None si falta algún día de la ventana:
-    no se suma un total parcial."""
-    if not sid or not hist:
-        return None
+    de day_mm (el dato autorizado de /observations). Devuelve
+    (total, días_con_dato): suma parcial rotulada si faltan días."""
+    if not sid:
+        return (None, 0)
     y, m, d = (int(x) for x in day_iso.split("-"))
     base = datetime(y, m, d)
     vals = []
@@ -704,11 +704,10 @@ def history_window_total(hist, sid, day_iso, day_mm, ndays):
         if i == 0:
             vals.append(float(day_mm))
         else:
-            mm = (hist.get(day) or {}).get(sid)
-            if mm is None:
-                return None
-            vals.append(float(mm))
-    return round(sum(vals), 1)
+            mm = ((hist or {}).get(day) or {}).get(sid)
+            if mm is not None:
+                vals.append(float(mm))
+    return (round(sum(vals), 1), len(vals)) if vals else (None, 0)
 
 
 def merge_senamhi_history(prev_hist, new_hist, day_iso, stations=None):
@@ -741,19 +740,18 @@ def merge_senamhi_history(prev_hist, new_hist, day_iso, stations=None):
 def senamhi_month_total(hist, sid, day_iso):
     """Total de lluvia de los últimos 30 días (07:00–07:00) de una
     estación, desde el historial acumulado indexado por identidad.
-    None si falta algún día de la ventana."""
+    Devuelve (total, días_con_dato): suma parcial si faltan días."""
     if not sid or not hist:
-        return None
+        return (None, 0)
     y, m, d = (int(x) for x in day_iso.split("-"))
     base = datetime(y, m, d)
     vals = []
     for i in range(29, -1, -1):
         day = (base - timedelta(days=i)).strftime("%Y-%m-%d")
         mm = (hist.get(day) or {}).get(sid)
-        if mm is None:
-            return None
-        vals.append(float(mm))
-    return round(sum(vals), 1)
+        if mm is not None:
+            vals.append(float(mm))
+    return (round(sum(vals), 1), len(vals)) if vals else (None, 0)
 
 
 def fetch_senamhi_now(prev_points):
@@ -1238,7 +1236,7 @@ def main():
         # del bloque anterior por la fusión de cobertura del mismo día,
         # cuya serie no se volvió a pedir). d7 y d30 salen "No hay
         # datos" hasta que el historial cubra su ventana o si falta
-        # algún día: nunca se publica un total parcial.
+        # algún día: el total parcial se rotula con los días disponibles.
         hist = merge_senamhi_history(prev.get("senamhi_history"),
                                      sen.get("history"), sen["date_iso"],
                                      out["senamhi"]["stations"])
@@ -1251,10 +1249,11 @@ def main():
         out["senamhi_history"] = hist
         for s in out["senamhi"]["stations"]:
             sid = senamhi_station_id(s.get("dept"), s.get("name"))
-            if s.get("d7") is None:
-                s["d7"] = history_window_total(hist, sid,
-                                               sen["date_iso"], s["mm"], 7)
-            s["d30"] = senamhi_month_total(hist, sid, sen["date_iso"])
+            tot, n = history_window_total(hist, sid,
+                                           sen["date_iso"], s["mm"], 7)
+            if n >= (s.get("d7n") or 0):
+                s["d7"], s["d7n"] = tot, n
+            s["d30"], s["d30n"] = senamhi_month_total(hist, sid, sen["date_iso"])
         n_sen = len(out["senamhi"]["stations"])
         status["senamhi"] = (f"ok ({n_sen} estaciones, "
                              f"{out['senamhi']['date']}; historial {len(hist)} días)")
