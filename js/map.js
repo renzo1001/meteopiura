@@ -87,6 +87,27 @@ function riverMapReading(r){
   return {k, v, u, whenShort, src, dir, sym, dirTxt, prevTxt, others: all.slice(1)};
 }
 
+
+/* Desfogue de Poechos: no vive en DATA.rivers sino en poechosReleased (GORE
+   diario) y poechosPechp (boletín PECHP). Pseudo-estación para el mapa con
+   la misma regla de fuente más fresca que la tarjeta Salida de Poechos. */
+function poechosReleaseStation(){
+  const rel = (DATA.poechosReleased||[]).filter(p=>p && Number.isFinite(p[1]));
+  const pp = DATA.poechosPechp;
+  const lastRel = rel.length ? rel[rel.length-1] : null;
+  const ppMs = (pp && Number.isFinite(pp.outflow)) ? parseEsDateTime(pp.time) : null;
+  const relMs = lastRel ? parseEsDateTime(lastRel[0] + " 2026, 23:59") : null;
+  const r = {group:"chira", name:"Salida de Poechos", value:lastRel?lastRel[1]:null,
+             prev:rel.length>1?rel[rel.length-2][1]:null, daily:rel, lines:[]};
+  if(ppMs !== null && (relMs === null || ppMs > relMs)){
+    r.pechp = {value:pp.outflow, time:pp.time, series:pp.series||null};
+    r.value = null;
+  } else if(ppMs !== null){
+    r.pechp = {value:pp.outflow, time:pp.time, series:pp.series||null};
+  }
+  return r;
+}
+
 function jumpFromMapToRiver(name){
   const card = [...document.querySelectorAll("#view-rios .flow-card")].find(c=>c.dataset.river===name);
   if(!card) return;
@@ -164,7 +185,7 @@ function renderRiverMap(){
   if(filtEl){
     if(dept==="Piura"){
       const nPiura = (DATA.rivers||[]).filter(r=>r.group==="piura").length;
-      const nChira = (DATA.rivers||[]).filter(r=>r.group==="chira").length;
+      const nChira = (DATA.rivers||[]).filter(r=>r.group==="chira").length + 1; /* + Salida de Poechos */
       const nCanal = (DATA.rivers||[]).filter(r=>r.group==="canal").length;
       const opts = [
         ["all","Todos"],
@@ -322,6 +343,7 @@ function drawRiverMapMarkers(dept, activeGroups){
     "Pte. Simón Rodríguez": [-18, -62],
     "Río Chira (Sullana)": [14, 12],
     "Entrada a Poechos": [-148, -48],
+    "Salida de Poechos": [-158, 14],
     "E.H. Alamor": [-146, -34],
     "E.H. La Ardilla": [14, -10],
     "Ciruelo": [-134, -24],
@@ -334,10 +356,12 @@ function drawRiverMapMarkers(dept, activeGroups){
   };
 
   const stations = DATA.rivers.filter(r=>activeGroups.includes(r.group) && stationGeoPos(r.name));
+  if(activeGroups.includes("chira") && stationGeoPos("Salida de Poechos")) stations.push(poechosReleaseStation());
   stations.forEach(r=>{
     const pos = stationGeoPos(r.name);
     const info = riverMapReading(r);
-    const pinColor = colPin[info.k] || "#16a34a";
+    const isPoechosOut = r.name==="Salida de Poechos";
+    const pinColor = isPoechosOut ? "#0284c7" : (colPin[info.k] || "#16a34a");
     const valStr = Number.isFinite(info.v) ? `${fmtFlow(info.v)} ${info.u}` : "Sin dato";
     const valShort = Number.isFinite(info.v) ? fmtES(info.v, info.v >= 100 ? 0 : 1) : "—";
     const locStr = locText(r.name);
@@ -353,12 +377,12 @@ function drawRiverMapMarkers(dept, activeGroups){
     const popupHTML = `<div class="rmap-pop">
       <div class="rmap-pop-title">${displayRiverName(r.name)}</div>
       ${locStr ? `<div class="rmap-pop-loc">${locStr}</div>` : ""}
-      <div><span class="tl-badge tl-${info.k}"><i class="lv-dot"></i>${badgeTxt[info.k]}</span></div>
+      <div><span class="tl-badge tl-${info.k}"><i class="lv-dot"></i>${isPoechosOut ? "Desfogue de la presa" : badgeTxt[info.k]}</span></div>
       <div class="rmap-pop-val" style="color:${pinColor}">${valStr} <span class="rmap-tr ${info.dir}">${info.sym} ${info.dirTxt}</span></div>
       <div class="rmap-pop-meta">${info.whenShort} · <b>${info.src}</b></div>
       ${info.prevTxt ? `<div class="rmap-pop-meta">Dato anterior: ${info.prevTxt}</div>` : ""}
       ${extraSrc}
-      <button type="button" class="rmap-pop-btn" onclick="jumpFromMapToRiver('${safeName}')">Ver gráfico de esta estación ↓</button>
+      <button type="button" class="rmap-pop-btn" onclick="${isPoechosOut ? "jumpFromMapToDam('poechosRelease2')" : `jumpFromMapToRiver('${safeName}')`}">Ver gráfico de esta estación ↓</button>
     </div>`;
 
     L.circleMarker(pos, {
