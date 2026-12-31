@@ -89,12 +89,22 @@ function chartHTML(r){
 
   let xticks = "";
   const spanMs = (!isDaily && s.length > 1) ? ((parseEsDateTime(s[s.length-1][0])||0) - (parseEsDateTime(s[0][0])||0)) : 0;
-  ticks.forEach(i=>{
-    const hour = (chartSrc==="PECHP" && spanMs <= 48*3600*1000)
-      ? (s[i][0].split(", ")[1] || s[i][0])
-      : (/PECHP$/.test(s[i][0]) ? s[i][0].split(",")[0] : (spanMs > 36*3600*1000 ? s[i][0].split(",")[0] : (s[i][0].split(", ")[1] || s[i][0])));
-    const anchor = (i === s.length - 1) ? "end" : (i === 0 && chartSrc === "PECHP" ? "start" : "middle");
-    xticks += `<line class="ch-vgrid" x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}"/><text class="ch-axis" x="${X(i).toFixed(1)}" y="${H-7}" text-anchor="${anchor}">${hour}</text>`;
+  if(!isDaily && s.length <= 6) ticks = s.map((_,i)=>i);
+  const sparse = !isDaily && s.length <= 6;
+  let lastLabelX = -Infinity;
+  ticks.forEach((i,ti)=>{
+    const lx = X(i);
+    const isLast = ti === ticks.length - 1;
+    if(!isLast && lx - lastLabelX < (sparse ? 62 : 44)) return;
+    if(!isLast && X(ticks[ticks.length-1]) - lx < (sparse ? 62 : 44)) return;
+    lastLabelX = lx;
+    const parts = String(s[i][0]).replace(/\s*PECHP$/,"").split(", ");
+    const hour = sparse && parts.length > 1 ? parts[0] + " " + parts[1]
+      : (chartSrc==="PECHP" && spanMs <= 48*3600*1000)
+      ? (parts[1] || parts[0])
+      : (/PECHP$/.test(s[i][0]) ? parts[0] : (spanMs > 36*3600*1000 ? parts[0] : (parts[1] || parts[0])));
+    const anchor = isLast ? "end" : (ti === 0 ? "start" : "middle");
+    xticks += `<line class="ch-vgrid" x1="${lx.toFixed(1)}" y1="${MT}" x2="${lx.toFixed(1)}" y2="${MT+PH}"/><text class="ch-axis" x="${lx.toFixed(1)}" y="${H-7}" text-anchor="${anchor}">${hour}</text>`;
   });
 
   const cid = "ch" + (++CHART_UID);
