@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2027-01-01 07:10",
-  "updated": "1 ene 2027, 07:10 en Perú",
+  "generated_at_peru": "2027-01-01 07:31",
+  "updated": "1 ene 2027, 07:31 en Perú",
   "rain": {
     "piura": {
       "d30": 550.6,
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 416.8,
       "d7": 81.0,
-      "h24": 0.2,
+      "h24": 0.0,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.96,
+      "t": 25.37,
       "hum": 100.0,
-      "dew": 24.99,
+      "dew": 25.4,
       "wind": 0.0,
       "rain": null,
-      "time": "06:40"
+      "time": "07:10"
     },
     "chavez": {
       "name": "Chávez",
@@ -84,22 +84,22 @@
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.57,
+      "t": 27.04,
       "hum": 97.4,
-      "dew": 26.16,
+      "dew": 26.63,
       "wind": null,
       "rain": null,
-      "time": "06:40"
+      "time": "07:10"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.12,
-      "hum": 97.3,
-      "dew": 23.7,
+      "t": 24.24,
+      "hum": 97.1,
+      "dew": 23.79,
       "wind": 2.4,
       "rain": 0.0,
-      "time": "06:40"
+      "time": "07:10"
     },
     "negritos": {
       "name": "Negritos",
@@ -3822,9 +3822,9 @@
       "gfs_24h": 60.5
     }
   },
-  "radar_gif_updated": "2027-01-01T11:58:29+00:00",
-  "radar_png_updated": "2027-01-01T12:10:03+00:00",
-  "radar_mp4_updated": "2027-01-01T11:58:29+00:00",
+  "radar_gif_updated": "2027-01-01T12:28:41+00:00",
+  "radar_png_updated": "2027-01-01T12:29:33+00:00",
+  "radar_mp4_updated": "2027-01-01T12:28:41+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3835,7 +3835,7 @@
     "senamhi": "ok (59 estaciones, 30 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 141 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 132 KB) y publicado en rama media",
     "senamhi_now": "ok (9 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
