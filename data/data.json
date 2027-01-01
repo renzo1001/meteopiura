@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2027-01-01 10:40",
-  "updated": "1 ene 2027, 10:40 en Perú",
+  "generated_at_peru": "2027-01-01 11:10",
+  "updated": "1 ene 2027, 11:10 en Perú",
   "rain": {
     "piura": {
       "d30": 550.6,
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 30.83,
-      "hum": 81.65,
-      "dew": 27.36,
+      "t": 30.77,
+      "hum": 77.29,
+      "dew": 26.36,
       "wind": 0.0,
       "rain": null,
-      "time": "10:10"
+      "time": "10:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 30.75,
-      "hum": 97.9,
-      "dew": 30.42,
+      "t": 32.64,
+      "hum": 98.2,
+      "dew": 32.36,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.21,
-      "hum": 89.4,
-      "dew": 27.33,
+      "t": 29.07,
+      "hum": 88.5,
+      "dew": 27.0,
       "wind": null,
       "rain": null,
-      "time": "10:10"
+      "time": "10:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 28.89,
-      "hum": 85.3,
-      "dew": 26.21,
-      "wind": 3.61,
+      "t": 30.65,
+      "hum": 80.3,
+      "dew": 26.89,
+      "wind": 2.4,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.44,
-      "hum": 83.19,
-      "dew": 26.32,
-      "wind": 15.63,
+      "t": 29.14,
+      "hum": 84.28,
+      "dew": 26.25,
+      "wind": 21.64,
       "rain": 0.0,
-      "time": "10:30"
+      "time": "11:00"
     }
   },
   "metar": [
@@ -118,10 +118,10 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 29,
+      "t": 31,
       "dew": 25,
-      "obs": "2027-01-01T15:00:00.000Z",
-      "wind": "320° a 4 kt",
+      "obs": "2027-01-01T16:00:00.000Z",
+      "wind": "80° a 3 kt",
       "q": "Q1011"
     },
     {
@@ -129,21 +129,21 @@
       "code": "SPME",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
-      "dew": 25,
-      "obs": "2027-01-01T15:00:00.000Z",
-      "wind": "360° a 3 kt",
-      "q": "Q1012"
+      "t": 29,
+      "dew": 24,
+      "obs": "2027-01-01T16:00:00.000Z",
+      "wind": "330° a 5 kt",
+      "q": "Q1011"
     },
     {
       "city": "Talara",
       "code": "SPYL",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 29,
       "dew": 25,
-      "obs": "2027-01-01T15:00:00.000Z",
-      "wind": "20° a 6 kt",
+      "obs": "2027-01-01T16:00:00.000Z",
+      "wind": "310° a 10 kt",
       "q": "Q1011"
     },
     {
@@ -152,9 +152,9 @@
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
       "t": 30,
-      "dew": 25,
-      "obs": "2027-01-01T15:00:00.000Z",
-      "wind": "VRB° a 1 kt",
+      "dew": 24,
+      "obs": "2027-01-01T16:00:00.000Z",
+      "wind": "0° a 0 kt",
       "q": "Q1010"
     }
   ],
@@ -3740,9 +3740,9 @@
       "gfs_24h": 60.5
     }
   },
-  "radar_gif_updated": "2027-01-01T15:29:47+00:00",
-  "radar_png_updated": "2027-01-01T15:38:35+00:00",
-  "radar_mp4_updated": "2027-01-01T15:29:47+00:00",
+  "radar_gif_updated": "2027-01-01T16:00:00+00:00",
+  "radar_png_updated": "2027-01-01T16:10:07+00:00",
+  "radar_mp4_updated": "2027-01-01T16:00:00+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3753,7 +3753,7 @@
     "senamhi": "ok (54 estaciones, 31 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 121 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 126 KB) y publicado en rama media",
     "senamhi_now": "ok (9 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
