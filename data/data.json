@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2027-01-01 05:10",
-  "updated": "1 ene 2027, 05:10 en Perú",
+  "generated_at_peru": "2027-01-01 05:40",
+  "updated": "1 ene 2027, 05:40 en Perú",
   "rain": {
     "piura": {
       "d30": 550.6,
@@ -38,7 +38,7 @@
     "negritos": {
       "d30": 416.8,
       "d7": 82.0,
-      "h24": 4.4,
+      "h24": 2.0,
       "h6": 0.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.85,
+      "t": 25.21,
       "hum": 100.0,
-      "dew": 24.89,
+      "dew": 25.25,
       "wind": 0.0,
       "rain": null,
-      "time": "04:40"
+      "time": "05:10"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.71,
+      "t": 23.38,
       "hum": 100.0,
-      "dew": 23.75,
+      "dew": 23.41,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "05:00"
+      "time": "05:30"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.57,
-      "hum": 96.8,
-      "dew": 26.06,
+      "t": 26.38,
+      "hum": 97.4,
+      "dew": 25.97,
       "wind": null,
       "rain": null,
-      "time": "04:40"
+      "time": "05:10"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 23.98,
-      "hum": 97.6,
-      "dew": 23.61,
+      "t": 24.22,
+      "hum": 97.5,
+      "dew": 23.83,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "04:40"
+      "time": "05:10"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.48,
-      "hum": 91.81,
-      "dew": 25.07,
+      "t": 27.1,
+      "hum": 92.09,
+      "dew": 25.74,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "05:00"
+      "time": "05:30"
     }
   },
   "metar": [
@@ -3227,16 +3227,16 @@
         "zone": "chavez",
         "name": "Chulucanas",
         "dept": "Piura",
-        "station": "Chulucanas",
-        "distance_km": 15.4,
+        "station": "Miraflores",
+        "distance_km": 34.7,
         "near": false,
         "mm_h": null,
-        "temp_c": 24.9,
-        "tmax_c": 24.9,
-        "tmin_c": 24.5,
+        "temp_c": 25.0,
+        "tmax_c": 25.2,
+        "tmin_c": 25.0,
         "humidity_pct": 100.0,
-        "wind_kmh": 2.2,
-        "wind_dir": "SSO",
+        "wind_kmh": null,
+        "wind_dir": null,
         "time": "04:00",
         "date": "1 ene 2027",
         "date_iso": "2027-01-01"
@@ -3822,9 +3822,9 @@
       "gfs_24h": 60.5
     }
   },
-  "radar_gif_updated": "2027-01-01T09:57:43+00:00",
-  "radar_png_updated": "2027-01-01T10:10:02+00:00",
-  "radar_mp4_updated": "2027-01-01T09:57:43+00:00",
+  "radar_gif_updated": "2027-01-01T10:27:54+00:00",
+  "radar_png_updated": "2027-01-01T10:40:02+00:00",
+  "radar_mp4_updated": "2027-01-01T10:27:54+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3835,7 +3835,7 @@
     "senamhi": "ok (59 estaciones, 30 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 187 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 157 KB) y publicado en rama media",
     "senamhi_now": "ok (9 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
