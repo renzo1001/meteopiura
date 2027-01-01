@@ -443,7 +443,10 @@ function parseEsDateTime(s){
   if(!m) return null;
   const mo=months[m[2].toLowerCase()]; if(mo===undefined) return null;
   const y=m[3]?parseInt(m[3],10):new Date().getFullYear();
-  return Date.UTC(y, mo, parseInt(m[1],10), parseInt(m[4],10)+5, parseInt(m[5],10));
+  let ms = Date.UTC(y, mo, parseInt(m[1],10), parseInt(m[4],10)+5, parseInt(m[5],10));
+  // Fechas sin año de diciembre leídas en enero: son del año anterior, no futuras.
+  if(!m[3] && ms - Date.now() > 2*24*3600*1000) ms = Date.UTC(y-1, mo, parseInt(m[1],10), parseInt(m[4],10)+5, parseInt(m[5],10));
+  return ms;
 }
 function normalize24(s){
   if(typeof s!=="string") return s;
