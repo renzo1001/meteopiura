@@ -881,7 +881,7 @@ function avisosVigentes(D){
     const id = String(a.start||"").slice(0,4) + "-" + a.num;
     if(vistos.has(id)) return false;
     vistos.add(id); return true;
-  }).sort((a,b)=>({r:3,o:2,y:1}[b.level]||0)-({r:3,o:2,y:1}[a.level]||0) || String(a.start).localeCompare(String(b.start)) || (b.num-a.num));
+  }).sort((a,b)=>({r:3,o:2,y:1}[b.level]||0)-({r:3,o:2,y:1}[a.level]||0) || String(b.start).localeCompare(String(a.start)) || (b.num-a.num));
 }
 /* Título oficial en mayúsculas -> frase corta y legible */
 function avisoTitulo(t){
