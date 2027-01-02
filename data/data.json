@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2027-01-02 03:40",
-  "updated": "2 ene 2027, 03:40 en Perú",
+  "generated_at_peru": "2027-01-02 04:10",
+  "updated": "2 ene 2027, 04:10 en Perú",
   "rain": {
     "piura": {
       "d30": 550.6,
@@ -12,9 +12,9 @@
     },
     "chavez": {
       "d30": 1052.2,
-      "d7": 494.0,
+      "d7": 493.6,
       "h24": 70.2,
-      "h6": 40.8,
+      "h6": 29.8,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -29,17 +29,17 @@
     },
     "morropon": {
       "d30": 765.2,
-      "d7": 610.8,
+      "d7": 609.8,
       "h24": 62.6,
-      "h6": 7.2,
+      "h6": 3.8,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 427.8,
-      "d7": 77.6,
-      "h24": 11.0,
-      "h6": 10.8,
+      "d30": 429.4,
+      "d7": 79.2,
+      "h24": 12.6,
+      "h6": 11.6,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,12 +64,12 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 24.81,
+      "t": 24.83,
       "hum": 100.0,
-      "dew": 24.84,
+      "dew": 24.86,
       "wind": 0.0,
       "rain": null,
-      "time": "03:10"
+      "time": "03:40"
     },
     "chavez": {
       "name": "Chávez",
@@ -79,49 +79,49 @@
       "dew": 23.6,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:30"
+      "time": "04:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.11,
-      "hum": 99.3,
-      "dew": 26.03,
+      "t": 26.33,
+      "hum": 98.7,
+      "dew": 26.14,
       "wind": null,
       "rain": null,
-      "time": "03:10"
+      "time": "03:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.03,
-      "hum": 98.8,
-      "dew": 23.86,
+      "t": 24.07,
+      "hum": 98.7,
+      "dew": 23.89,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "03:20"
+      "time": "03:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 24.85,
-      "hum": 95.48,
-      "dew": 24.11,
-      "wind": 9.62,
-      "rain": 6.6,
-      "time": "03:30"
+      "t": 25.21,
+      "hum": 95.08,
+      "dew": 24.4,
+      "wind": 1.2,
+      "rain": 7.0,
+      "time": "04:00"
     }
   },
   "metar": [
     {
       "city": "Piura",
       "code": "SPUR",
-      "emoji": "☁️",
-      "label": "Nublado · Sin lluvia",
+      "emoji": "🌤️",
+      "label": "Parcialmente nublado · Sin lluvia",
       "t": 26,
       "dew": 25,
-      "obs": "2027-01-02T08:00:00.000Z",
-      "wind": "10° a 9 kt",
+      "obs": "2027-01-02T09:00:00.000Z",
+      "wind": "320° a 3 kt",
       "q": "Q1010"
     },
     {
@@ -153,8 +153,8 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "obs": "2027-01-02T08:00:00.000Z",
-      "wind": "340° a 6 kt",
+      "obs": "2027-01-02T09:00:00.000Z",
+      "wind": "350° a 4 kt",
       "q": "Q1009"
     }
   ],
@@ -3612,9 +3612,9 @@
       "gfs_24h": 4.1
     }
   },
-  "radar_gif_updated": "2027-01-02T08:27:34+00:00",
-  "radar_png_updated": "2027-01-02T08:40:21+00:00",
-  "radar_mp4_updated": "2027-01-02T08:27:34+00:00",
+  "radar_gif_updated": "2027-01-02T08:57:54+00:00",
+  "radar_png_updated": "2027-01-02T09:10:21+00:00",
+  "radar_mp4_updated": "2027-01-02T08:57:54+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3625,7 +3625,7 @@
     "senamhi": "ok (54 estaciones, 31 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 8345 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 6891 KB) y publicado en rama media",
     "senamhi_now": "ok (9 de 17 puntos con estación cercana)",
     "senamhi_avisos": "FALLA: IncompleteRead(43016 bytes read, 20984 more expected)"
   },
