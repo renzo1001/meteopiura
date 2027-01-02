@@ -50,3 +50,10 @@ La página `main.php?...p=aviso-meteorologico` redirige desde mediados de diciem
 5. `data/avisos.json` y `data/nino.json` se suben con `[CF-Pages-Skip]`, como los demás JSON.
 6. Si una fuente falla, el `status` debe decirlo; nunca dejar `ok` con datos viejos.
 7. Antes de cambiar código, partir de la última versión de `main`.
+
+### Tarjetas de río y luz de dato reciente (2 ene 2027, segunda entrega)
+- Valor, hora y tendencia salen solo arriba. La fuente va una vez, al pie. No repetirlos en `note`: la web quita las frases que empiezan por «Sobre el umbral».
+- «Datos comprobados» (`riversUpdated`) se muestra una vez, al inicio de Ríos.
+- `luzVivo()` enciende la luz roja según la hora real de la lectura: lluvia hasta 2 h («En vivo»), ríos hasta 3 h («Dato reciente»). Se apaga sola. No se enciende con promedios diarios del GORE.
+- `value` es el dato del informe diario del GORE. La lectura del SENAMHI va en `phisis`. Si `value` es una copia de `phisis.value`, la web no lo atribuye al GORE.
+- En los gráficos, un hueco de más de 12 h se dibuja a trazos. Al cargar lecturas nuevas, añadir a `series` también las horas intermedias si la fuente las publica.
