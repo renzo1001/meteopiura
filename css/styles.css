@@ -2172,3 +2172,37 @@ html[data-theme="dark"] .share-ranking-view button.active { background: var(--ac
 .nino-estado .lv-dot { margin-right: 6px; }
 #tempUdepBlock .meta-details { margin-bottom: 12px; }
 @media (max-width: 400px) { .fc-dia { grid-template-columns: 66px 30px 1fr auto; padding: 10px; } }
+
+/* Luz de dato reciente (2 ene 2027) */
+.vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  padding: 2px 9px 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.81rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.vivo i {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ffb4b4 0%, #ef4444 45%, #b91c1c 100%);
+  animation: vivo-pulso 1.6s ease-in-out infinite;
+}
+@keyframes vivo-pulso {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  50% { opacity: 0.35; box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .vivo i { animation: none; } }
+.flow-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+.flow-nota { margin: 6px 0 8px !important; }
+.chart-readout.is-hint { background: none; color: var(--muted); font-weight: 500; padding: 2px 0; }
+/* Al abrir una tarjeta, la vecina no se estira ni deja un hueco */
+.river-grid:has(.flow-more[open]) { align-items: start; }
