@@ -980,9 +980,12 @@ def fetch_senamhi_avisos():
         req = urllib.request.Request(url, headers={"User-Agent": SENAMHI_UA})
         with urllib.request.urlopen(req, timeout=20) as resp:
             html = resp.read().decode("utf-8", "replace")
+            final_url = resp.geturl()
         m = re.search(r"var\s+AVMET_FILAS\s*=\s*(\[.*?\]);", html, re.S)
         if not m:
-            raise ValueError(f"sin AVMET_FILAS para {dp}")
+            # Desde el 16 dic 2026 esta dirección redirige al Observatorio
+            # del SENAMHI y ya no trae la lista: el error lo dice claro.
+            raise ValueError(f"sin AVMET_FILAS para {dp} (la página lleva a {final_url})")
         rows = json.loads(m.group(1))
         items = []
         for r in rows:
@@ -997,6 +1000,8 @@ def fetch_senamhi_avisos():
                 continue
             aid = str(r[1])
             yr = int(r[2])
+            if str(r[7] or "")[:10] < now_lima().strftime("%Y-%m-%d"):
+                continue  # aviso vencido: nunca se publica como vigente
             title = " ".join(str(r[3] or "").split())
             nro = r[4]
             items.append({
@@ -1022,6 +1027,17 @@ def fetch_senamhi_avisos():
     }
 
 
+def quitar_avisos_vencidos(bloque):
+    """Devuelve el bloque senamhi_avisos sin los avisos cuya fecha final ya
+    pasó. Sirve para no conservar avisos viejos cuando la fuente falla."""
+    if not isinstance(bloque, dict) or not isinstance(bloque.get("by_dept"), dict):
+        return bloque
+    hoy = now_lima().strftime("%Y-%m-%d")
+    by = {d: [a for a in (l or []) if str(a.get("end") or "")[:10] >= hoy]
+          for d, l in bloque["by_dept"].items()}
+    return {**bloque, "by_dept": by, "count": sum(len(v) for v in by.values())}
+
+
 def main():
     now = now_lima()
     now_ms = int(time.time() * 1000)
@@ -1038,7 +1054,7 @@ def main():
         "senamhi": prev.get("senamhi"),
         "senamhi_history": prev.get("senamhi_history", {}),
         "senamhi_now": prev.get("senamhi_now"),
-        "senamhi_avisos": prev.get("senamhi_avisos"),
+        "senamhi_avisos": quitar_avisos_vencidos(prev.get("senamhi_avisos")),
         "forecast": prev.get("forecast", []),
         "forecast_verify": prev.get("forecast_verify"),
         "forecast_verify_history": prev.get("forecast_verify_history", {}),
