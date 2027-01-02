@@ -237,6 +237,7 @@
       <div>
         <h2><svg class="ico ico-h2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg><span>Ríos y presas hoy</span></h2>
         <p class="small" style="margin:2px 0 0">Cada tarjeta dice si el río está en un nivel normal o peligroso. Toca «Ver gráfico y detalles» para saber más.</p>
+        <p class="small" id="riosComprobado" style="margin:4px 0 0"></p>
       </div>
       <select id="riverDept" class="legacy-select-hidden" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select>
       <a class="rmap-jump-btn" href="#piuraRivers" onclick="scrollToRiverCards(event)">Ver los ríos ↓</a>
@@ -253,6 +254,7 @@
       <li><span class="lv-dot lv-o"></span><b>Naranja:</b> peligro, prepárate</li>
       <li><span class="lv-dot lv-r"></span><b>Rojo:</b> aléjate del río</li>
     </ul>
+    <p class="small"><span class="vivo"><i aria-hidden="true"></i>Dato reciente</span> La luz parpadea cuando la lectura tiene 3 horas o menos. No indica peligro: para eso mira el color del nivel.</p>
     <p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p>
     <div class="share-row">
       <button type="button" class="share-btn png" onclick="irAInfo('que-hacer')">Qué hacer</button>
@@ -281,8 +283,8 @@
   <div class="card" data-dept="piura" data-basin="piura">
     <h2>Río Piura — caudal en m³/s</h2>
     <p class="small">Van en el orden en que baja el agua: de la sierra a la ciudad de Piura. 1 m³/s son 1.000 litros de agua por segundo.</p>
-    <p class="small" id="goreReportDate">Dato del informe del jueves 10 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
     <div class="river-grid" id="piuraRivers"></div>
+    <p class="source" id="goreReportDate">Informe diario del jueves 10 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
     <p class="source">Fuentes: SENAMHI, PECHP (vía COER Piura) y GORE Piura (datosh). Los puentes Sánchez Cerro y Eguiguren son puntos distintos y los miden entidades distintas.</p>
   </div>
 
@@ -391,7 +393,7 @@
   <div class="card">
     <h2>Cómo leer los gráficos</h2>
     <p>Las líneas de color marcan desde dónde empieza cada nivel: <span class="chip y">Amarillo</span> vigilancia, <span class="chip o">Naranja</span> peligro y <span class="chip r">Rojo</span> alerta alta. <span class="chip d">Gris oscuro</span> es el desborde de 2017.</p>
-    <p class="small"><span class="cyan-dot-sample" aria-hidden="true"></span> <b>Bolita celeste:</b> cada bolita es una medición real (una por hora en los caudales); la línea azul une esas mediciones. Desliza sobre el gráfico para leer la hora y valor exactos.</p>
+    <p class="small"><span class="cyan-dot-sample" aria-hidden="true"></span> <b>Bolita celeste:</b> cada bolita es una medición real (una por hora en los caudales); la línea azul une esas mediciones. Donde va a trazos, faltaron lecturas. Toca el gráfico para ver la hora y el valor.</p>
     <p class="small">La línea gris oscura marca el último desborde grande: 27 de marzo de 2017, 3.468 m³/s en Sánchez Cerro.</p>
     <p class="station-map-cta">¿Quieres explorar toda la red de sensores? <button type="button" onclick="openStationMap()">Ver mapa completo de estaciones SENAMHI y UDEP →</button></p>
     <p class="source">Fuente: Mesa Técnica COER Piura. Umbrales Sánchez Cerro: amarillo 900, naranja 1.300, rojo 1.900 m³/s.</p>
