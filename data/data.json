@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2027-01-01 21:40",
-  "updated": "1 ene 2027, 21:40 en Perú",
+  "generated_at_peru": "2027-01-01 22:10",
+  "updated": "1 ene 2027, 22:10 en Perú",
   "rain": {
     "piura": {
       "d30": 550.6,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 1007.4,
-      "d7": 470.8,
-      "h24": 26.0,
-      "h6": 25.4,
+      "d30": 1019.2,
+      "d7": 477.8,
+      "h24": 37.4,
+      "h6": 37.2,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -28,18 +28,18 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 756.8,
-      "d7": 616.0,
-      "h24": 55.4,
-      "h6": 54.2,
+      "d30": 760.2,
+      "d7": 610.0,
+      "h24": 58.2,
+      "h6": 57.6,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 416.8,
-      "d7": 81.0,
-      "h24": 0.0,
-      "h6": 0.0,
+      "d30": 417.6,
+      "d7": 81.8,
+      "h24": 0.8,
+      "h6": 0.8,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -64,52 +64,52 @@
     "piura": {
       "name": "UDEP Piura",
       "loc": "Piura, Piura",
-      "t": 27.87,
-      "hum": 92.93,
-      "dew": 26.66,
-      "wind": 1.2,
+      "t": 27.62,
+      "hum": 95.43,
+      "dew": 26.86,
+      "wind": 0.0,
       "rain": null,
-      "time": "21:10"
+      "time": "21:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 24.29,
-      "hum": 98.6,
-      "dew": 24.09,
-      "wind": 3.61,
-      "rain": 2.2,
-      "time": "21:30"
+      "t": 24.32,
+      "hum": 98.9,
+      "dew": 24.16,
+      "wind": 0.0,
+      "rain": 12.8,
+      "time": "22:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 29.44,
-      "hum": 87.7,
-      "dew": 27.22,
+      "t": 29.59,
+      "hum": 87.0,
+      "dew": 27.23,
       "wind": null,
       "rain": null,
-      "time": "21:10"
+      "time": "21:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 24.46,
-      "hum": 97.8,
-      "dew": 24.12,
+      "t": 24.07,
+      "hum": 98.0,
+      "dew": 23.77,
       "wind": 3.61,
-      "rain": 7.6,
-      "time": "21:30"
+      "rain": 5.2,
+      "time": "22:00"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 29.14,
-      "hum": 84.46,
-      "dew": 26.28,
-      "wind": 12.02,
-      "rain": 0.0,
-      "time": "21:30"
+      "t": 28.6,
+      "hum": 86.83,
+      "dew": 26.23,
+      "wind": 9.62,
+      "rain": 0.8,
+      "time": "22:00"
     }
   },
   "metar": [
@@ -118,11 +118,11 @@
       "code": "SPUR",
       "emoji": "☁️",
       "label": "Nublado · Sin lluvia",
-      "t": 28,
+      "t": 27,
       "dew": 26,
-      "obs": "2027-01-02T02:00:00.000Z",
-      "wind": "220° a 5 kt",
-      "q": "Q1010"
+      "obs": "2027-01-02T03:00:00.000Z",
+      "wind": "210° a 5 kt",
+      "q": "Q1011"
     },
     {
       "city": "Tumbes",
@@ -131,19 +131,19 @@
       "label": "Parcialmente nublado · Sin lluvia",
       "t": 27,
       "dew": 26,
-      "obs": "2027-01-02T02:00:00.000Z",
-      "wind": "210° a 3 kt",
-      "q": "Q1010"
+      "obs": "2027-01-02T03:00:00.000Z",
+      "wind": "180° a 4 kt",
+      "q": "Q1011"
     },
     {
       "city": "Talara",
       "code": "SPYL",
       "emoji": "🌧️",
-      "label": "Lluvia · RA",
+      "label": "Lluvia · -RA",
       "t": 27,
-      "dew": 22,
-      "obs": "2027-01-02T02:33:00.000Z",
-      "wind": "30° a 5 kt",
+      "dew": 25,
+      "obs": "2027-01-02T03:00:00.000Z",
+      "wind": "350° a 7 kt",
       "q": "Q1011"
     },
     {
@@ -151,11 +151,11 @@
       "code": "SPHI",
       "emoji": "🌧️",
       "label": "Lluvia · -RA",
-      "t": 28,
+      "t": 27,
       "dew": 26,
-      "obs": "2027-01-02T02:00:00.000Z",
-      "wind": "90° a 4 kt",
-      "q": "Q1010"
+      "obs": "2027-01-02T03:00:00.000Z",
+      "wind": "20° a 4 kt",
+      "q": "Q1011"
     }
   ],
   "senamhi": {
@@ -3217,16 +3217,16 @@
         "zone": "huancabamba",
         "name": "Huancabamba",
         "dept": "Piura",
-        "station": "Huancabamba",
-        "distance_km": 20.7,
+        "station": "San Ignacio",
+        "distance_km": 65.1,
         "near": false,
         "mm_h": null,
-        "temp_c": 18.6,
-        "tmax_c": 25.6,
-        "tmin_c": 15.0,
-        "humidity_pct": 95.0,
-        "wind_kmh": 2.2,
-        "wind_dir": "SE",
+        "temp_c": 22.3,
+        "tmax_c": 28.1,
+        "tmin_c": 19.9,
+        "humidity_pct": 84.0,
+        "wind_kmh": 5.8,
+        "wind_dir": "NO",
         "time": "21:00",
         "date": "1 ene 2027",
         "date_iso": "2027-01-01"
@@ -3607,9 +3607,9 @@
       "gfs_24h": 60.5
     }
   },
-  "radar_gif_updated": "2027-01-02T02:35:55+00:00",
-  "radar_png_updated": "2027-01-02T02:40:16+00:00",
-  "radar_mp4_updated": "2027-01-02T02:35:55+00:00",
+  "radar_gif_updated": "2027-01-02T03:06:35+00:00",
+  "radar_png_updated": "2027-01-02T03:10:16+00:00",
+  "radar_mp4_updated": "2027-01-02T03:06:35+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3620,7 +3620,7 @@
     "senamhi": "ok (54 estaciones, 31 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 9322 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 10330 KB) y publicado en rama media",
     "senamhi_now": "ok (9 de 17 puntos con estación cercana)",
     "senamhi_avisos": "FALLA: IncompleteRead(43016 bytes read, 20984 more expected)"
   },
