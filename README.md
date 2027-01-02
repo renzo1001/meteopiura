@@ -11,27 +11,24 @@ los avisos oficiales.
 - **GitHub Pages (espejo):** `https://renzo1001.github.io/meteopiura/`
 - **Dominio propio (opcional, futuro):** `meteopiura.pe`
 
-## Las 7 pestañas
+## Las 6 pestañas
 
-1. **Lluvia** — semáforo ciudadano con avisos oficiales SENAMHI, lluvia
-   en vivo (intensidad mm/h + Top 5 horas más intensas), totales diarios
-   (UDEP y SENAMHI), aeropuertos (METAR), radar UDEP (foto + animación
-   rápida MP4), satélite GOES-19 Costa Norte (foto + animación 3 h) y
-   satélite Windy.
-2. **Temp.** — temperatura actual de las estaciones UDEP, estaciones
-   SENAMHI con dato en vivo (deduplicadas) y aeropuertos METAR.
-3. **Ríos** — mapa departamental interactivo (Leaflet + Esri Topo +
-   cauces reales de OpenStreetMap) y tarjetas con el dato más fresco
-   siempre en grande para los ríos Piura, Chira, Tumbes, La Leche y
-   Chancay-Lambayeque (25 puntos entre PHISIS, PECHP y GORE), canales
-   desplegables y presas Poechos, San Lorenzo y Tinajones.
-4. **Dengue** — casos acumulados por departamento (CDC-MINSA, Sala
-   Situacional Diaria), tabla nacional y mapa del Perú siempre visibles.
-5. **Pronóstico** — tablas directas de lluvia y temperatura por ciudad
-   (modelos ECMWF y GFS vía Open-Meteo) y verificación móvil de 30 días
-   «¿Quién acertó más?» para Piura ciudad.
-6. **Fuentes** — fuentes y método de cada dato.
-7. **Legal** — aviso legal.
+La portada dice primero lo urgente: alerta de ríos y lluvia, aviso oficial
+del SENAMHI, qué hacer, teléfonos de emergencia y el pronóstico de mañana.
+
+1. **Lluvia** — lluvia en vivo, radar UDEP con su clave de colores,
+   satélite GOES-19, Windy, lluvia acumulada y aeropuertos.
+2. **Temperatura** — estaciones UDEP y SENAMHI, y aeropuertos.
+3. **Ríos** — resumen de alertas, mapa y una tarjeta por punto con una
+   frase, el dato más reciente y su hora. El gráfico y las fuentes están en
+   «Ver gráfico y detalles». Presas Poechos, San Lorenzo y Tinajones.
+4. **Pronóstico** — cinco días en palabras; la comparación de los modelos
+   europeo y de EE. UU. queda plegada.
+5. **Dengue** — casos por departamento (CDC-MINSA), tabla y mapa.
+6. **Info** — qué es El Niño y cómo está ahora (ENFEN), qué hacer según el
+   color de la alerta, fuentes, método, glosario y aviso legal.
+
+Reglas de alerta y esquemas de datos: `docs/arquitectura.md`.
 
 ## Actualización automática y estructura
 
@@ -57,7 +54,9 @@ los avisos oficiales.
 
 ## Archivos principales
 
-- `index.html` — aplicación completa (HTML + JS + `SNAPSHOT` offline).
+- `index.html` — estructura de la página. `css/styles.css`, `js/*.js` — estilo y lógica.
+- `data/avisos.json` (avisos SENAMHI) y `data/nino.json` (estado ENFEN).
+- `sw.js` — abre la web sin señal con la última versión guardada.
 - `css/styles.css` — estilos y capa visual `#skin`.
 - `data/data.json`, `data/rivers.json`, `data/intensity.json`, `data/goes.json` — datos vivos.
 - `data/rios_geo.json`, `data/peru_departamentos.geojson` — geometrías de mapas (carga diferida).
