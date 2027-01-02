@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2027-01-01 19:38",
-  "updated": "1 ene 2027, 19:38 en Perú",
+  "generated_at_peru": "2027-01-01 19:47",
+  "updated": "1 ene 2027, 19:47 en Perú",
   "rain": {
     "piura": {
       "d30": 550.6,
@@ -13,7 +13,7 @@
     "chavez": {
       "d30": 985.8,
       "d7": 479.0,
-      "h24": 49.2,
+      "h24": 36.6,
       "h6": 3.8,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
@@ -28,10 +28,10 @@
       "nodata": true
     },
     "morropon": {
-      "d30": 703.0,
-      "d7": 617.6,
-      "h24": 43.2,
-      "h6": 0.4,
+      "d30": 713.0,
+      "d7": 627.6,
+      "h24": 47.0,
+      "h6": 10.4,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
@@ -94,12 +94,12 @@
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 26.4,
-      "hum": 88.6,
-      "dew": 24.4,
+      "t": 25.38,
+      "hum": 90.7,
+      "dew": 23.78,
       "wind": 4.81,
-      "rain": 0.4,
-      "time": "19:10"
+      "rain": 10.4,
+      "time": "19:40"
     },
     "negritos": {
       "name": "Negritos",
@@ -3416,144 +3416,11 @@
   "senamhi_avisos": {
     "source": "SENAMHI — Avisos Meteorológicos oficiales",
     "by_dept": {
-      "Piura": [
-        {
-          "status": "vigente",
-          "num": 519,
-          "title": "PRECIPITACIONES EN LA COSTA Y SIERRA NORTE Y CENTRO (ACTUALIZACIÓN DEL AVISO 515)",
-          "start": "2026-12-15",
-          "end": "2026-12-17",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29462&c=00&d=SENA&dp=piura"
-        },
-        {
-          "status": "vigente",
-          "num": 517,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-15",
-          "end": "2026-12-18",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29448&c=00&d=SENA&dp=piura"
-        },
-        {
-          "status": "vigente",
-          "num": 516,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-15",
-          "end": "2026-12-18",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29447&c=00&d=SENA&dp=piura"
-        },
-        {
-          "status": "emitido",
-          "num": 522,
-          "title": "PRECIPITACIONES EN LA COSTA NORTE Y CENTRO; Y SIERRA",
-          "start": "2026-12-18",
-          "end": "2026-12-20",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29465&c=00&d=SENA&dp=piura"
-        }
-      ],
-      "Tumbes": [
-        {
-          "status": "vigente",
-          "num": 519,
-          "title": "PRECIPITACIONES EN LA COSTA Y SIERRA NORTE Y CENTRO (ACTUALIZACIÓN DEL AVISO 515)",
-          "start": "2026-12-15",
-          "end": "2026-12-17",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29462&c=00&d=SENA&dp=tumbes"
-        },
-        {
-          "status": "vigente",
-          "num": 517,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-15",
-          "end": "2026-12-18",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29448&c=00&d=SENA&dp=tumbes"
-        },
-        {
-          "status": "vigente",
-          "num": 516,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-15",
-          "end": "2026-12-18",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29447&c=00&d=SENA&dp=tumbes"
-        },
-        {
-          "status": "emitido",
-          "num": 522,
-          "title": "PRECIPITACIONES EN LA COSTA NORTE Y CENTRO; Y SIERRA",
-          "start": "2026-12-18",
-          "end": "2026-12-20",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29465&c=00&d=SENA&dp=tumbes"
-        }
-      ],
-      "Lambayeque": [
-        {
-          "status": "vigente",
-          "num": 519,
-          "title": "PRECIPITACIONES EN LA COSTA Y SIERRA NORTE Y CENTRO (ACTUALIZACIÓN DEL AVISO 515)",
-          "start": "2026-12-15",
-          "end": "2026-12-17",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29462&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "vigente",
-          "num": 517,
-          "title": "INCREMENTO DE TEMPERATURA NOCTURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-15",
-          "end": "2026-12-18",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29448&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "vigente",
-          "num": 516,
-          "title": "INCREMENTO DE TEMPERATURA DIURNA EN LA COSTA Y SIERRA",
-          "start": "2026-12-15",
-          "end": "2026-12-18",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29447&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "emitido",
-          "num": 522,
-          "title": "PRECIPITACIONES EN LA COSTA NORTE Y CENTRO; Y SIERRA",
-          "start": "2026-12-18",
-          "end": "2026-12-20",
-          "level": "r",
-          "level_label": "Rojo",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29465&c=00&d=SENA&dp=lambayeque"
-        },
-        {
-          "status": "vigente",
-          "num": 518,
-          "title": "INCREMENTO DE VIENTO EN LA COSTA (EXTENSIÓN DEL AVISO 512)",
-          "start": "2026-12-15",
-          "end": "2026-12-17",
-          "level": "o",
-          "level_label": "Naranja",
-          "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29461&c=00&d=SENA&dp=lambayeque"
-        }
-      ]
+      "Piura": [],
+      "Tumbes": [],
+      "Lambayeque": []
     },
-    "count": 13
+    "count": 0
   },
   "forecast": [
     {
@@ -3741,7 +3608,7 @@
     }
   },
   "radar_gif_updated": "2027-01-02T00:34:11+00:00",
-  "radar_png_updated": "2027-01-02T00:37:14+00:00",
+  "radar_png_updated": "2027-01-02T00:47:44+00:00",
   "radar_mp4_updated": "2027-01-02T00:34:11+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
@@ -3753,7 +3620,7 @@
     "senamhi": "ok (54 estaciones, 31 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 5411 KB) y publicado en rama media",
+    "radar_fast_mp4": "sin cambios",
     "senamhi_now": "ok (9 de 17 puntos con estación cercana)",
     "senamhi_avisos": "ok (13 avisos en norte)"
   },
