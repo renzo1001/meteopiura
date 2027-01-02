@@ -1,6 +1,6 @@
 {
-  "generated_at_peru": "2027-01-02 01:40",
-  "updated": "2 ene 2027, 01:40 en Perú",
+  "generated_at_peru": "2027-01-02 02:10",
+  "updated": "2 ene 2027, 02:10 en Perú",
   "rain": {
     "piura": {
       "d30": 550.6,
@@ -11,10 +11,10 @@
       "name": "UDEP Piura"
     },
     "chavez": {
-      "d30": 1051.0,
-      "d7": 499.8,
-      "h24": 69.0,
-      "h6": 65.0,
+      "d30": 1052.0,
+      "d7": 496.4,
+      "h24": 70.0,
+      "h6": 55.0,
       "loc": "Chulucanas, Morropón",
       "name": "Chávez"
     },
@@ -29,17 +29,17 @@
     },
     "morropon": {
       "d30": 765.2,
-      "d7": 611.4,
+      "d7": 611.0,
       "h24": 62.6,
-      "h6": 52.2,
+      "h6": 30.0,
       "loc": "Morropón, Morropón",
       "name": "Morropón"
     },
     "negritos": {
-      "d30": 420.2,
+      "d30": 420.8,
       "d7": 71.0,
-      "h24": 3.4,
-      "h6": 3.4,
+      "h24": 4.0,
+      "h6": 4.0,
       "loc": "La Brea, Talara",
       "name": "Negritos"
     },
@@ -67,49 +67,49 @@
       "t": 24.85,
       "hum": 100.0,
       "dew": 24.89,
-      "wind": 3.61,
+      "wind": 2.4,
       "rain": null,
-      "time": "01:10"
+      "time": "01:40"
     },
     "chavez": {
       "name": "Chávez",
       "loc": "Chulucanas, Morropón",
-      "t": 23.69,
-      "hum": 99.7,
-      "dew": 23.67,
+      "t": 23.62,
+      "hum": 99.9,
+      "dew": 23.63,
       "wind": 0.0,
-      "rain": 3.6,
-      "time": "01:30"
+      "rain": 2.6,
+      "time": "02:00"
     },
     "paita": {
       "name": "Paita",
       "loc": "Paita, Paita",
-      "t": 26.6,
-      "hum": 97.9,
-      "dew": 26.27,
+      "t": 26.52,
+      "hum": 97.3,
+      "dew": 26.1,
       "wind": null,
       "rain": null,
-      "time": "01:10"
+      "time": "01:40"
     },
     "morropon": {
       "name": "Morropón",
       "loc": "Morropón, Morropón",
-      "t": 23.86,
+      "t": 23.95,
       "hum": 98.7,
-      "dew": 23.67,
+      "dew": 23.77,
       "wind": 0.0,
       "rain": 0.0,
-      "time": "01:20"
+      "time": "01:50"
     },
     "negritos": {
       "name": "Negritos",
       "loc": "La Brea, Talara",
-      "t": 26.03,
-      "hum": 92.86,
-      "dew": 24.82,
-      "wind": 6.01,
+      "t": 25.94,
+      "hum": 94.46,
+      "dew": 25.02,
+      "wind": 18.03,
       "rain": 0.8,
-      "time": "01:30"
+      "time": "02:00"
     }
   },
   "metar": [
@@ -118,11 +118,11 @@
       "code": "SPUR",
       "emoji": "🌧️",
       "label": "Lluvia · -RA",
-      "t": 25,
+      "t": 26,
       "dew": 25,
-      "obs": "2027-01-02T06:00:00.000Z",
-      "wind": "30° a 6 kt",
-      "q": "Q1011"
+      "obs": "2027-01-02T07:00:00.000Z",
+      "wind": "10° a 13 kt",
+      "q": "Q1010"
     },
     {
       "city": "Tumbes",
@@ -153,9 +153,9 @@
       "label": "Nublado · Sin lluvia",
       "t": 27,
       "dew": 25,
-      "obs": "2027-01-02T06:00:00.000Z",
+      "obs": "2027-01-02T07:00:00.000Z",
       "wind": "10° a 2 kt",
-      "q": "Q1010"
+      "q": "Q1009"
     }
   ],
   "senamhi": {
@@ -3612,9 +3612,9 @@
       "gfs_24h": 4.1
     }
   },
-  "radar_gif_updated": "2027-01-02T06:40:55+00:00",
-  "radar_png_updated": "2027-01-02T06:40:19+00:00",
-  "radar_mp4_updated": "2027-01-02T06:40:55+00:00",
+  "radar_gif_updated": "2027-01-02T06:56:10+00:00",
+  "radar_png_updated": "2027-01-02T07:10:20+00:00",
+  "radar_mp4_updated": "2027-01-02T06:56:10+00:00",
   "rivers_note": "Ríos: informe diario GORE Piura datosh, hora no publicada. El sincronizador no inventa caudales: los ríos solo se actualizan cuando hay un informe nuevo verificado.",
   "status": {
     "udep_latest": "ok",
@@ -3625,7 +3625,7 @@
     "senamhi": "ok (54 estaciones, 31 dic 2026; historial 30 días)",
     "radar_gif": "ok",
     "radar_png": "ok",
-    "radar_fast_mp4": "codificado (46 cuadros, 11462 KB) y publicado en rama media",
+    "radar_fast_mp4": "codificado (46 cuadros, 10885 KB) y publicado en rama media",
     "senamhi_now": "ok (8 de 17 puntos con estación cercana)",
     "senamhi_avisos": "FALLA: sin AVMET_FILAS para piura (la página lleva a https://observatorio.senamhi.gob.pe/gestion-riesgo-desastres/avisos-meteorologicos)"
   },
