@@ -103,54 +103,30 @@ function pickHeroLiveSnapshot(){
     if(kProv) udepMatch = DATA.temp[kProv];
   }
 
-  // Preferir SENAMHI de la provincia si existe, si no UDEP de la provincia, si no METAR del departamento
-  if(senMatch && provOfZone(senMatch) === prov){
-    const mm = senMatch.mm_h;
-    const dew = dewPoint(senMatch.temp_c, senMatch.humidity_pct);
-    const cond = (mm!==null && mm!==undefined && mm>0)
-      ? (mm>=10 ? "Lluvia fuerte ahora" : (mm>=2.5 ? "Lluvia moderada" : "Lluvia ligera"))
-      : "Sin lluvia ahora";
+  // Preferir SENAMHI de la provincia si existe, si no UDEP de la provincia, si no METAR del departamento.
+  // La lectura lleva siempre su hora: el dato es horario y puede no ser "ahora".
+  const condLluvia = (mm, ms, horaTxt) => {
+    const t = ms ? (isoLima(ms)===todayIsoLima() ? "a las " + cuandoTxt(ms).split(", ")[1] : "el " + cuandoTxt(ms)) : (horaTxt ? "a las " + fmtTime12h(horaTxt) : "en la última lectura");
+    if(mm===null || mm===undefined) return "Lectura " + t.replace(/^a las/,"de las");
+    return (mm>0 ? (mm>=10 ? "Lluvia fuerte " : (mm>=2.5 ? "Lluvia moderada " : "Lluvia ligera ")) : "Sin lluvia ") + t;
+  };
+  const icono = mm => mm>0 ? (mm>=10 ? "cloudLightning" : "cloudRain") : "seco";
+  const deSenamhi = p => {
+    const ms = parseEsDateTime(`${p.date||""}, ${p.time||""}`);
     return {
-      place: senMatch.name,
-      src: `SENAMHI (${senMatch.station}) · ${senMatch.time}`,
-      temp: senMatch.temp_c,
-      mm_h: mm,
-      hum: senMatch.humidity_pct,
-      dew,
-      cond,
-      icon: (mm > 0) ? (mm >= 10 ? "cloudLightning" : "cloudRain") : "cloudSun"
+      place: p.name, src: `SENAMHI${p.station && p.station!==p.name ? ` (${p.station})` : ""}`,
+      temp: p.temp_c, mm_h: p.mm_h, hum: p.humidity_pct, dew: dewPoint(p.temp_c, p.humidity_pct),
+      cond: condLluvia(p.mm_h, ms, p.time), icon: icono(p.mm_h)
     };
-  }
+  };
+  if(senMatch && provOfZone(senMatch) === prov) return deSenamhi(senMatch);
   if(udepMatch){
-    const mm = udepMatch.rain;
-    const cond = (mm!==null && mm!==undefined && mm>0)
-      ? (mm>=10 ? "Lluvia fuerte ahora" : (mm>=2.5 ? "Lluvia moderada" : "Lluvia ligera"))
-      : (mm===0 ? "Sin lluvia ahora" : "Tiempo actual");
     return {
-      place: udepMatch.name,
-      src: `UDEP · ${udepMatch.time}`,
-      temp: udepMatch.t,
-      mm_h: mm,
-      hum: udepMatch.hum,
-      dew: udepMatch.dew,
-      cond,
-      icon: (mm > 0) ? "cloudRain" : "cloudSun"
+      place: udepMatch.name, src: "UDEP", temp: udepMatch.t, mm_h: udepMatch.rain, hum: udepMatch.hum, dew: udepMatch.dew,
+      cond: condLluvia(udepMatch.rain, null, udepMatch.time), icon: icono(udepMatch.rain)
     };
   }
-  if(senMatch){
-    const mm = senMatch.mm_h;
-    const dew = dewPoint(senMatch.temp_c, senMatch.humidity_pct);
-    return {
-      place: senMatch.name,
-      src: `SENAMHI (${senMatch.station}) · ${senMatch.time}`,
-      temp: senMatch.temp_c,
-      mm_h: mm,
-      hum: senMatch.humidity_pct,
-      dew,
-      cond: (mm!==null && mm!==undefined && mm>0) ? "Llueve ahora" : "Sin lluvia ahora",
-      icon: (mm > 0) ? "cloudRain" : "cloudSun"
-    };
-  }
+  if(senMatch) return deSenamhi(senMatch);
   const metarCode = D==="Tumbes" ? "SPME" : (D==="Lambayeque" ? "SPHI" : "SPUR");
   const met = (DATA.metar||[]).find(m=>m.code===metarCode);
   if(met && Number.isFinite(met.t)){
@@ -179,6 +155,9 @@ function heroWeatherEmoji(iconName){
     cloudFog: "🌫️",
     cloud: "☁️"
   };
+  const h = Number(new Intl.DateTimeFormat("en-GB",{timeZone:"America/Lima",hour:"2-digit",hour12:false}).format(new Date()));
+  const noche = h < 6 || h >= 18;
+  if(iconName==="seco" || (noche && (iconName==="sun" || iconName==="cloudSun"))) return noche ? "🌙" : "🌤️";
   return map[iconName] || "🌤️";
 }
 
@@ -195,18 +174,39 @@ function renderHero(){
     return;
   }
   const parts = [];
-  if(s.mm_h !== null && s.mm_h !== undefined) parts.push(`${fmtH(s.mm_h)} mm/h`);
+  if(s.mm_h > 0) parts.push(`${fmtH(s.mm_h)} mm por hora`);
   if(s.hum !== null && s.hum !== undefined) parts.push(`Humedad ${fmtES(s.hum, 0)} %`);
-  if(s.dew !== null && s.dew !== undefined) parts.push(`Rocío ${fmtES(s.dew, 1)} °C${dewComfort(s.dew)}`);
+  if(s.dew !== null && s.dew !== undefined && dewComfort(s.dew)) parts.push(`Ambiente${dewComfort(s.dew).replace(/[()]/g,"")}`);
+  const nivel = semaforo(GLOBAL_DEPT||"Piura").k;
+  const emo = (nivel==="r" || nivel==="o") && !(s.mm_h > 0) ? "⚠️" : heroWeatherEmoji(s.icon);
+  renderHeroNext();
   snapEl.innerHTML = `<div class="hero-live-left">
-    <div class="hero-kicker">Ahora en ${s.place} · ${s.src}</div>
+    <div class="hero-kicker">Última lectura en ${s.place} · ${s.src}</div>
     <div class="hero-temp-row">
       <span class="hero-temp tnum">${fmtES(s.temp, 1)}°</span>
       <span class="hero-cond">${s.cond}</span>
     </div>
     ${parts.length ? `<div class="hero-meta tnum">${parts.join(" · ")}</div>` : ""}
   </div>
-  <div class="hero-wx-badge" aria-hidden="true"><span class="hero-wx-emoji">${heroWeatherEmoji(s.icon)}</span></div>`;
+  <div class="hero-wx-badge" aria-hidden="true"><span class="hero-wx-emoji">${emo}</span></div>`;
+}
+
+/* Línea "Mañana" de la portada: mismo pronóstico que la pestaña Pronóstico */
+function renderHeroNext(){
+  const el = document.getElementById("heroNext"); if(!el) return;
+  const z = zonaPortada();
+  const man = isoLima(Date.now()+86400000);
+  const f = ((DATA.forecasts||{})[z]||[]).find(x=>x.day===man);
+  if(!f){ el.style.display = "none"; return; }
+  const l = fcLectura(f);
+  el.style.display = "";
+  el.innerHTML = `<button type="button" class="hero-next-btn" onclick="showView('pronostico')"><span class="hero-next-emo" aria-hidden="true">${l.emoji}</span><span><b>Mañana en ${FORECAST_ZONES[z].name}:</b> ${l.txt.toLowerCase()}${l.mm ? `, ${l.mm}` : ""}${l.tmax!==null ? ` · máx. ${l.tmax}°` : ""}</span><span class="hero-next-go">Ver →</span></button>`;
+}
+
+/* Ir a un bloque de la pestaña Info (El Niño, qué hacer) */
+function irAInfo(id){
+  showView("fuentes");
+  setTimeout(()=>{ const el = document.getElementById(id); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
 }
 
 function tlJumpToAlert(kind, name, loc){
@@ -219,6 +219,7 @@ function tlJumpToAlert(kind, name, loc){
     showView("rios");
     setTimeout(()=>{
       const card = [...document.querySelectorAll("#view-rios .flow-card")].find(c=>c.dataset.river===name);
+      abrirDetalleRio(card);
       flash(card);
     }, 80);
     return;
@@ -241,35 +242,25 @@ function tlAlertItem(a){
   const dot = `<span class="lv-dot lv-${a.k}" aria-hidden="true"></span>`;
   if(a.kind==="river"){
     const lbl = a.k==="r" ? "Río en alerta alta" : (a.k==="o" ? "Río en peligro" : "Río en vigilancia");
-    return `<li><button type="button" class="tl-jump" onclick="${click}">${dot}<span><b>${lbl}:</b> ${displayRiverName(a.name)} (${a.loc}) — ${fmtFlow(a.v)} ${a.u} · ${a.when} (${a.src})</span><span class="tl-go">Ver →</span></button></li>`;
+    return `<li><button type="button" class="tl-jump" onclick="${click}">${dot}<span><b>${lbl}:</b> ${displayRiverName(a.name)} (${a.loc}) — ${fmtFlow(a.v)} ${a.u} · ${cuandoTxt(a.ms)}${esLecturaVieja(a.ms) ? ` (${haceTxt(a.ms)})` : ""}</span><span class="tl-go">Ver →</span></button></li>`;
   }
   const lbl = a.k==="o" ? "Lluvia intensa" : "Lluvia fuerte";
-  return `<li><button type="button" class="tl-jump" onclick="${click}">${dot}<span><b>${lbl} (orientativa):</b> ${a.name} (${a.loc}) — ${fmt(a.mm)} en 24 h · ${a.when} (${a.src})</span><span class="tl-go">Ver →</span></button></li>`;
+  return `<li><button type="button" class="tl-jump" onclick="${click}">${dot}<span><b>${lbl}:</b> ${a.name} (${a.loc}) — ${fmt(a.mm)} en 24 h · ${a.when} (${a.src})</span><span class="tl-go">Ver →</span></button></li>`;
 }
 
 function renderTrafficLight(){
   const el = document.getElementById("trafficLight"); if(!el) return;
   const hero = document.getElementById("mpHero");
   const D = GLOBAL_DEPT;
-  const rivers = deptRiverAlerts(D);
-  const rains = deptRainAlerts(D);
-  let worstRiver = null, worstRain = null;
-  rivers.forEach(a=>{ if(!worstRiver || TL_RANK[a.k] > TL_RANK[worstRiver.k]) worstRiver = a; });
-  rains.forEach(a=>{ if(!worstRain || TL_RANK[a.k] > TL_RANK[worstRain.k]) worstRain = a; });
-  const groups = D==="Piura" ? ["piura","chira"] : (D==="Tumbes" ? ["tumb"] : ["lamb"]);
-  const anyRiver = DATA.rivers.some(r=>groups.includes(r.group) && riverLevel(r)!==null);
-  const anyRain = deptHasRain(D);
-  let k = "g";
-  if(worstRiver) k = worstRiver.k;
-  if(worstRain && TL_RANK[worstRain.k] > TL_RANK[k]) k = worstRain.k;
-  if(!anyRiver && !anyRain) k = "n";
+  const sem = semaforo(D);
+  const rivers = sem.rios, rains = sem.lluvias, k = sem.k, worstRiver = sem.wr;
 
   if(hero){
     hero.classList.remove("lv-r","lv-o","lv-y","lv-g","lv-n");
     hero.classList.add("lv-"+k);
   }
 
-  const c = tlContent(k, worstRiver, worstRain, D);
+  const c = sem.c;
   const alerts = [...rivers, ...rains].sort((a,b)=> (TL_RANK[b.k]-TL_RANK[a.k]) || ((a.kind==="river"?0:1)-(b.kind==="river"?0:1)) || ((b.mm||b.v||0)-(a.mm||a.v||0)) || a.name.localeCompare(b.name,"es"));
   let detailBody = "";
   if(k!=="n"){
@@ -277,15 +268,13 @@ function renderTrafficLight(){
       detailBody = `<p class="small">Todas las estaciones monitoreadas en ${D} se encuentran en nivel normal.</p>`;
     } else {
       const shown = alerts.slice(0,5), rest = alerts.slice(5);
-      detailBody = `<p class="small"><b>Estaciones con alerta activa (toca una para ir):</b></p><ul class="tl-list">${shown.map(tlAlertItem).join("")}</ul>` +
+      detailBody = `<p class="small"><b>Ríos y lluvias en alerta (toca para ver):</b></p><ul class="tl-list">${shown.map(tlAlertItem).join("")}</ul>` +
         (rest.length ? `<details class="meta-details"><summary>Ver ${rest.length} ${rest.length>1?"estaciones":"estación"} más en alerta</summary><ul class="tl-list">${rest.map(tlAlertItem).join("")}</ul></details>` : "");
     }
   }
 
-  const previewNames = alerts.slice(0,2).map(a=>displayRiverName(a.name)).join(", ") + (alerts.length>2 ? "…" : "");
-  const avisos = (DATA.senamhi_avisos && DATA.senamhi_avisos.by_dept && DATA.senamhi_avisos.by_dept[D]) || [];
-  const dpSlug = D.toLowerCase();
-  const senMetUrl = `https://www.senamhi.gob.pe/main.php?dp=${dpSlug}&p=aviso-meteorologico`;
+  const avisos = avisosVigentes(D);
+  const senMetUrl = "https://observatorio.senamhi.gob.pe/gestion-riesgo-desastres/avisos-meteorologicos";
   const senHidUrl = "https://www.senamhi.gob.pe/servicios/?p=aviso-hidrologico";
   let officialStrip = "";
   let officialList = "";
@@ -293,14 +282,16 @@ function renderTrafficLight(){
     const top = avisos[0];
     const dot = `<span class="lv-dot lv-${top.level||"y"}" aria-hidden="true"></span>`;
     const extra = avisos.length > 1 ? ` (+${avisos.length-1})` : "";
-    officialStrip = `<div class="hero-senamhi"><span class="hero-senamhi-txt">${dot}<span class="hero-senamhi-label"><b>SENAMHI oficial:</b> Aviso ${top.num} — ${top.title}${extra}</span></span><a href="${top.url}" target="_blank" rel="noopener">Ver →</a></div>`;
-    officialList = `<p class="small"><b>Avisos meteorológicos oficiales vigentes (SENAMHI):</b></p><ul class="tl-list">${avisos.map(a=>`<li class="tl-off-item"><span class="lv-dot lv-${a.level||"y"}"></span><span><a href="${a.url}" target="_blank" rel="noopener">Aviso N.º ${a.num}: ${a.title}</a> (${a.level_label} · vigencia ${fmtDay(a.start)}–${fmtDay(a.end)})</span></li>`).join("")}</ul>`;
+    officialStrip = `<div class="hero-senamhi"><span class="hero-senamhi-txt">${dot}<span class="hero-senamhi-label"><b>Aviso ${top.level_label ? top.level_label.toLowerCase() : "oficial"} del SENAMHI:</b> ${avisoTitulo(top.title).replace(/^./,c=>c.toLowerCase())}, ${avisoFechas(top)}${extra}</span></span><a href="${top.url||senMetUrl}" target="_blank" rel="noopener">Ver →</a></div>`;
+    officialList = `<p class="small"><b>Avisos meteorológicos oficiales vigentes (SENAMHI):</b></p><ul class="tl-list">${avisos.map(a=>`<li class="tl-off-item"><span class="lv-dot lv-${a.level||"y"}"></span><span><a href="${a.url||senMetUrl}" target="_blank" rel="noopener">Aviso N.º ${a.num}: ${avisoTitulo(a.title)}</a> (${a.level_label} · ${avisoFechas(a)})</span></li>`).join("")}</ul>`;
+  } else {
+    officialStrip = `<div class="hero-senamhi"><span class="hero-senamhi-txt"><span class="lv-dot lv-n" aria-hidden="true"></span><span class="hero-senamhi-label">Consulta los avisos oficiales de hoy en el SENAMHI</span></span><a href="${senMetUrl}" target="_blank" rel="noopener">Ver →</a></div>`;
   }
 
   const riverShortcut = worstRiver ? `<button type="button" class="hero-cta-link" onclick="showView('rios')">Ver ríos →</button>` : "";
   const summaryLabel = alerts.length
-    ? `${alerts.length} ${alerts.length>1?"estaciones":"estación"} en alerta (${previewNames}) · Cálculo`
-    : `Cómo se calcula este semáforo · Avisos oficiales`;
+    ? (alerts.length>1 ? `Ver los ${alerts.length} puntos en alerta` : `Ver el punto en alerta`)
+    : `Cómo se calcula esta alerta`;
 
   el.innerHTML = `<div class="hero-alert lv-${k}">
     <div class="hero-alert-top">
@@ -308,18 +299,19 @@ function renderTrafficLight(){
         <span class="lv-dot lv-${k} pulse" aria-hidden="true"></span>
         <span class="hero-alert-title">${c.title}</span>
       </div>
-      ${riverShortcut}
     </div>
-    <p class="hero-alert-desc">${c.sentence} ${c.a1}</p>
+    <p class="hero-alert-desc">${c.sentence} <b>${c.a1}</b></p>
+    <div class="hero-alert-acts">${riverShortcut}<button type="button" class="hero-cta-link" onclick="irAInfo('que-hacer')">Qué hacer →</button></div>
     ${officialStrip}
-    <details class="hero-alert-more">
+    ${(k==="r"||k==="o") ? `<p class="hero-tel">Emergencias: <a href="tel:116">116 Bomberos</a> · <a href="tel:106">106 SAMU</a> · <a href="tel:105">105 Policía</a> · <a href="tel:115">115 Defensa Civil</a></p>` : ""}
+    <details class="hero-alert-more"${document.querySelector("#trafficLight .hero-alert-more[open]") ? " open" : ""}>
       <summary><span>${summaryLabel}</span></summary>
       <div class="hero-alert-panel">
         <p class="small">${svgIcon("check","ico-inline")} ${c.a2}</p>
         ${detailBody}
         ${officialList}
         <p class="small">Las alertas oficiales son de <a href="${senMetUrl}" target="_blank" rel="noopener">SENAMHI (meteorológicos)</a>, <a href="${senHidUrl}" target="_blank" rel="noopener">SENAMHI (hidrológicos)</a>, INDECI y COER; esta web es solo para consulta.</p>
-        <p class="small"><b>Cómo se calcula:</b> El nivel es el máximo entre los ríos con umbral oficial del departamento y la lluvia diaria. Solo un río que supere su umbral rojo puede llevar el semáforo a rojo; la lluvia es orientativa y está topada en naranja (&gt; 60 mm: peligro; 30–60 mm: vigilancia; &lt; 30 mm: normal) y nunca genera alarma de desborde. Umbrales oficiales PHISIS / SENAMHI: Tambogrande 760 / 1.100 / 1.600 m³/s y Ñácara 647 / 830 / 1.100 m³/s; los demás, los publicados por PHISIS. Los datos de PHISIS llegan con 6–7 h de retraso; el informe diario del GORE es del día anterior. Poechos, San Lorenzo y Tinajones miden agua guardada (abastecimiento), no desborde.</p>
+        <p class="small"><b>Cómo se calcula:</b> El nivel es el máximo entre los ríos con umbral oficial del departamento y la lluvia diaria. Solo un río que supere su umbral rojo puede llevar el semáforo a rojo; la lluvia es orientativa y está topada en naranja (&gt; 60 mm: peligro; 30–60 mm: vigilancia; &lt; 30 mm: normal) y nunca genera alarma de desborde. Umbrales oficiales del SENAMHI (sistema PHISIS): Tambogrande 760 / 1.100 / 1.600 m³/s y Ñácara 647 / 830 / 1.100 m³/s; los demás, los publicados allí mismo. Esos datos llegan con 6–7 h de retraso; el informe diario del GORE es del día anterior. Si la última lectura de un río tiene más de 24 h, lo decimos y no lo damos por normal. Poechos, San Lorenzo y Tinajones miden agua guardada (abastecimiento), no desborde.</p>
       </div>
     </details>
   </div>`;
@@ -341,8 +333,9 @@ function updateRainMetaLine(){
 }
 
 function rainSubBoxes(h6, d7, d30, d7n, d30n){
-  const lbl7 = (d7n!==null && d7n!==undefined && d7n<7) ? `última semana (${d7n} de 7 días)` : "última semana (7 d)";
-  const lbl30 = (d30n!==null && d30n!==undefined && d30n<30) ? `último mes (${d30n} de 30 días)` : "último mes (30 d)";
+  const faltan = (n, tot) => (n!==null && n!==undefined && n<tot) ? `<em>${tot-n===1 ? "falta 1 día" : `faltan ${tot-n} días`} de datos</em>` : "";
+  const lbl7 = "última semana" + faltan(d7n, 7);
+  const lbl30 = "último mes" + faltan(d30n, 30);
   return `<div class="rainrow">
     <div><b class="tnum">${fmtSub(h6)}</b><span>últimas 6 h</span></div>
     <div><b class="tnum">${fmtSub(d7)}</b><span>${lbl7}</span></div>
@@ -360,7 +353,7 @@ function top5Html(station){
   if(!top.length) return `<p class="small top5-empty">Sin picos de lluvia registrados desde el ${desde}.</p>`;
   const pico = top[0];
   const filas = top.map(r=>`<tr><td>${diaCorto(r[0])}</td><td class="tnum">${String(r[0]).slice(11,16)}</td><td class="tnum" style="text-align:right"><b>${fmtH(r[1])} mm/h</b></td></tr>`).join("");
-  return `<details class="top5-details"><summary><span>${svgIcon("barChart","ico-inline")} Pico desde ${desde}: <b class="tnum">${fmtH(pico[1])} mm/h</b> (${diaCorto(pico[0])})</span></summary><table><tbody>${filas}</tbody></table></details>`;
+  return `<details class="top5-details"><summary><span>${svgIcon("barChart","ico-inline")} Lluvia más fuerte desde el ${desde}: <b class="tnum">${fmtH(pico[1])} mm/h</b> (${diaCorto(pico[0])})</span></summary><table><tbody>${filas}</tbody></table></details>`;
 }
 
 function renderRain(){
@@ -395,7 +388,6 @@ function renderNow(){
       const raining = udep.rain > 0;
       const temp = (udep.t!==null && udep.t!==undefined) ? `${fmtH(udep.t)} °C · ` : "";
       const stLbl = udep.name===p.name ? "Estación UDEP" : `Estación UDEP ${udep.name}`;
-      const when = udep.time ? ` · ${udep.time} Perú` : "";
       const top5 = top5Html(udep.name.startsWith("UDEP ") ? udep.name : `UDEP ${udep.name}`);
       const sub = rainSubBoxes((DATA.rain[p.zone]||{}).h6,(DATA.rain[p.zone]||{}).d7,(DATA.rain[p.zone]||{}).d30);
       const sBtn = `<div class="st-card-foot">${miniShareBtn(`openShareRainCard('now','${escJsStr(p.zone || p.name)}')`, "Compartir", `Compartir lluvia en vivo de ${p.name}`)}</div>`;
@@ -403,14 +395,14 @@ function renderNow(){
         return `<div class="card station" data-station="${p.name}">
           <div class="st-head"><h3>${p.name}</h3><span class="st-pill dry">Sin lluvia</span></div>
           <p class="loc">${pinIco} ${loc}</p>
-          <p class="st-live-dry tnum"><b>0,0 mm/h</b> · No llueve ahora</p>
-          <p class="small">${temp}${stLbl}${when}</p>${sub}${top5}${sBtn}</div>`;
+          <p class="st-live-dry tnum"><b>No llovía</b>${udep.time ? ` a las ${fmtTime12h(udep.time)}` : " en la última lectura"}</p>
+          <p class="small">${temp}${stLbl}</p>${sub}${top5}${sBtn}</div>`;
       }
       return `<div class="card station wet" data-station="${p.name}">
-        <div class="st-head"><h3>${p.name}</h3><span class="st-pill wet">Llueve ahora</span></div>
+        <div class="st-head"><h3>${p.name}</h3><span class="st-pill wet">Con lluvia</span></div>
         <p class="loc">${pinIco} ${loc}</p>
-        <p><span class="big tnum">${fmtH(udep.rain)} <small>mm/h</small></span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
-        <p class="small">${temp}${stLbl}${when}</p>${sub}${top5}${sBtn}</div>`;
+        <p><span class="big tnum">${fmtH(udep.rain)} <small>mm/h</small></span><br><span class="small">fuerza de la lluvia${udep.time ? ` a las ${fmtTime12h(udep.time)}` : ""}</span></p>
+        <p class="small">${temp}${stLbl}</p>${sub}${top5}${sBtn}</div>`;
     }
     usedSen = true;
     if(!p.near){
@@ -425,7 +417,7 @@ function renderNow(){
       return `<div class="card station" data-station="${p.name}">
         <div class="st-head"><h3>${p.name}</h3><span class="st-pill muted">Sin dato</span></div>
         <p class="loc">${pinIco} ${loc}</p>
-        <p class="small">Estación ${p.station}, ${distTxt} · lectura ${p.time}, ${p.date}.</p>${sub}${top5Html(p.station)}</div>`;
+        <p class="small">Estación ${p.station}, ${distTxt} · lectura de las ${fmtTime12h(p.time)}, ${p.date}.</p>${sub}${top5Html(p.station)}</div>`;
     }
     const raining = p.mm_h > 0;
     const temp = (p.temp_c!==null && p.temp_c!==undefined) ? `${fmtH(p.temp_c)} °C · ` : "";
@@ -434,14 +426,14 @@ function renderNow(){
       return `<div class="card station" data-station="${p.name}">
         <div class="st-head"><h3>${p.name}</h3><span class="st-pill dry">Sin lluvia</span></div>
         <p class="loc">${pinIco} ${loc}</p>
-        <p class="st-live-dry tnum"><b>0,0 mm/h</b> · No llueve ahora</p>
-        <p class="small">${temp}Estación ${p.station}, ${distTxt} · ${p.time}, ${p.date}</p>${sub}${top5Html(p.station)}${sBtn}</div>`;
+        <p class="st-live-dry tnum"><b>No llovía</b> a las ${fmtTime12h(p.time)}</p>
+        <p class="small">${temp}Estación ${p.station}${distTxt==="en la estación" ? "" : `, ${distTxt}`} · ${p.date}</p>${sub}${top5Html(p.station)}${sBtn}</div>`;
     }
     return `<div class="card station wet" data-station="${p.name}">
-      <div class="st-head"><h3>${p.name}</h3><span class="st-pill wet">Llueve ahora</span></div>
+      <div class="st-head"><h3>${p.name}</h3><span class="st-pill wet">Con lluvia</span></div>
       <p class="loc">${pinIco} ${loc}</p>
-      <p><span class="big tnum">${fmtH(p.mm_h)} <small>mm/h</small></span><br><span class="small">intensidad de lluvia ahora mismo</span></p>
-      <p class="small">${temp}Estación ${p.station}, ${distTxt} · ${p.time}, ${p.date}</p>${sub}${top5Html(p.station)}${sBtn}</div>`;
+      <p><span class="big tnum">${fmtH(p.mm_h)} <small>mm/h</small></span><br><span class="small">fuerza de la lluvia a las ${fmtTime12h(p.time)}</span></p>
+      <p class="small">${temp}Estación ${p.station}${distTxt==="en la estación" ? "" : `, ${distTxt}`} · ${p.date}</p>${sub}${top5Html(p.station)}${sBtn}</div>`;
   }).join("");
   if(ns){
     ns.style.display = "";
@@ -477,8 +469,8 @@ function renderDaily(){
           : `<p><span class="big tnum">${fmt(s.h6)}</span><br><span class="small">últimas 6 h · UDEP</span></p>
              <div class="rainrow">
                <div><b class="tnum">${fmtSub(s.h24)}</b><span>últimas 24 h</span>${meter("h24")}</div>
-               <div><b class="tnum">${fmtSub(s.d7)}</b><span>última semana (7 d)</span>${meter("d7")}</div>
-               <div><b class="tnum">${fmtSub(s.d30)}</b><span>último mes (30 d)</span>${meter("d30")}</div>
+               <div><b class="tnum">${fmtSub(s.d7)}</b><span>última semana</span>${meter("d7")}</div>
+               <div><b class="tnum">${fmtSub(s.d30)}</b><span>último mes</span>${meter("d30")}</div>
              </div>
              <div class="st-card-foot">${miniShareBtn(`openShareRainCard('udep','${escJsStr(key)}')`, "Compartir", `Compartir lluvia acumulada de ${s.name}`)}</div>`}
       </div>`});
@@ -558,10 +550,10 @@ function renderMetar(){
           <h3>${m.city}</h3>
           ${locLine(m.code)}
           <p class="metar-main"><b>${ml.human}</b></p>
-          <p class="small tnum">${fmtES(m.t, 1)} °C · Rocío ${fmtES(m.dew, 1)} °C${dewComfort(m.dew)} · ${metarWindText(m.wind)}${m.obs ? `<br>Actualizado: ${fmtPeru(m.obs)} (hora local)` : ""}</p>
+          <p class="small tnum">${fmtES(m.t, 1)} °C${dewComfort(m.dew) ? ` · Ambiente${dewComfort(m.dew).replace(/[()]/g,"")}` : ""} · ${metarWindText(m.wind)}${m.obs ? `<br>Lectura: ${fmtTime12h(fmtPeru(m.obs))}` : ""}</p>
         </div>
       </div>
-      <details class="meta-details"><summary>ⓘ Código técnico y presión</summary><p class="small">Aeropuerto OACI: ${m.code}${ml.code ? ` · Tiempo METAR: ${ml.code}` : ""} · Presión: ${m.q||"sin dato"}</p></details>
+      <details class="meta-details"><summary>Datos técnicos</summary><p class="small">Punto de rocío: ${fmtES(m.dew, 1)} °C · Aeropuerto OACI: ${m.code}${ml.code ? ` · Tiempo METAR: ${ml.code}` : ""} · Presión: ${m.q||"sin dato"}</p></details>
       <div class="st-card-foot">${miniShareBtn(`openShareTempCard('metar','${escJsStr(m.code)}')`, "Compartir", `Compartir tiempo en aeropuerto ${m.city}`)}</div>
     </div>`;
   }).join("");
@@ -578,10 +570,10 @@ function flowCard(r){
 
   const renderSourceBlock = (item, isMain) => {
     if(item.src === "PHISIS"){
-      const sub = `${item.time} · PHISIS / SENAMHI${item.station ? ` (${item.station})` : ""}`;
+      const sub = `${fmtTime12h(item.time.replace(/,?\s*PHISIS.*$/i,""))} · SENAMHI${item.station ? ` (${item.station})` : ""}`;
       return isMain
-        ? `<div class="flow-sub"><p class="flow-big tnum">${fmtFlow(item.v)} <small>${u}</small></p><p class="small">Última hora · ${sub}</p></div>`
-        : `<p class="flow-ref">Otra referencia (PHISIS): <b class="tnum">${fmtFlow(item.v)} ${u}</b> · ${item.time}</p>`;
+        ? `<p class="flow-ref">Fuente: <b class="tnum">${fmtFlow(item.v)} ${u}</b> · ${sub}</p>`
+        : `<p class="flow-ref">Otra referencia (SENAMHI): <b class="tnum">${fmtFlow(item.v)} ${u}</b> · ${fmtTime12h(item.time)}</p>`;
     }
     if(item.src === "PECHP"){
       const pechpAgeH = item.ms ? (Date.now()-item.ms)/3600000 : 0;
@@ -590,16 +582,16 @@ function flowCard(r){
       const tr = item.trend==="up" ? "↑ subiendo" : item.trend==="down" ? "↓ bajando" : "→ igual";
       const dot = item.coerLevel ? `<span class="lv-dot lv-${item.coerLevel}" aria-hidden="true"></span> ${TL_LEVELS[item.coerLevel] ? TL_LEVELS[item.coerLevel][1].toLowerCase() : ""} (COER)` : "";
       const meta = `${tr}${dot ? ` · ${dot}` : ""}`;
-      const sub = `${item.time} · PECHP / COER Piura`;
+      const sub = `${fmtTime12h(item.time)} · PECHP / COER Piura`;
       return isMain
-        ? `<div class="flow-sub"><p class="flow-big tnum">${fmtFlow(item.v)} <small>${u}</small></p><p class="small"><b>${meta}</b> · ${sub}</p>${staleNote}${item.note ? `<p class="small">${item.note}</p>` : ""}</div>`
+        ? `<p class="flow-ref">Fuente: <b class="tnum">${fmtFlow(item.v)} ${u}</b> · ${meta} · ${sub}</p>${staleNote}${item.note ? `<p class="small">${item.note}</p>` : ""}`
         : `<p class="flow-ref">Otra referencia (PECHP): <b class="tnum">${fmtFlow(item.v)} ${u}</b> · ${meta} · ${item.time}</p>`;
     }
     const d = (item.prev!==null && item.prev!==undefined) ? item.v - item.prev : null;
     const tr = d===null ? "" : (d===0 ? " · → igual que ayer" : ` · ${d>0?"↑":"↓"} ${fmtFlow(Math.abs(d))} ${u} vs ayer`);
     const dateLine = gd ? `informe del ${gd}` : "informe diario GORE";
     return isMain
-      ? `<div class="flow-sub"><p class="flow-big tnum">${fmtFlow(item.v)} <small>${u}</small></p><p class="small">Informe diario (GORE) · ${dateLine}${tr}</p></div>`
+      ? `<p class="flow-ref">Fuente: <b class="tnum">${fmtFlow(item.v)} ${u}</b> · informe diario del GORE Piura · ${dateLine}${tr}</p>`
       : `<p class="flow-ref">Otra referencia (GORE diario): <b class="tnum">${fmtFlow(item.v)} ${u}</b>${tr}${gd ? ` · ${gd}` : ""}</p>`;
   };
 
@@ -610,11 +602,10 @@ function flowCard(r){
 
   const blocksHTML = visibleSrc.length
     ? visibleSrc.map((item, idx) => renderSourceBlock(item, idx === 0)).join("")
-    : `<div class="flow-sub"><p class="small">Sin dato publicado en el informe vigente.</p></div>`;
+    : "";
 
   const lv = riverLevel(r);
-  const status = (yellow && lv==="g") ? `<p class="flow-ok-note">${svgIcon("check","ico-inline")} Muy por debajo del umbral amarillo.</p>` : "";
-
+  const frase = fraseRio(r, primary, lv);
   let dynamic = "";
   if(r.refLines && r.refLines.length){
     const hoyPeru = new Date(Date.now() - 5*3600000).toISOString().slice(0,10);
@@ -633,12 +624,14 @@ function flowCard(r){
     gaugeHTML = `<div class="gauge" role="img" aria-label="Posición del valor actual frente a los umbrales">${bars}<i style="left:${Math.min(99, Math.max(1, curV/top*100)).toFixed(2)}%"></i></div>`;
   }
 
-  const badge = lv ? `<span class="tl-badge tl-${lv}"><i class="lv-dot lv-${lv}"></i>${TL_LEVELS[lv][1]}</span>` : "";
-  const stale = (primary && primary.ms && primary.src!=="GORE" && (Date.now()-primary.ms)/3600000 > 24)
-    ? `<p class="small tl-stale">${svgIcon("alert","ico-inline")} Última lectura de hace más de 24 h.</p>` : "";
+  const vieja = !!(primary && esLecturaVieja(primary.ms));
+  const badge = lv ? `<span class="tl-badge tl-${vieja && lv==="g" ? "n" : lv}"><i class="lv-dot lv-${vieja && lv==="g" ? "n" : lv}"></i>${vieja && lv==="g" ? "Sin dato de hoy" : TL_LEVELS[lv][1]}</span>` : "";
   const streak = frozenPhisisStreak(r);
   const frozen = streak >= 6
-    ? `<p class="small tl-stale">${svgIcon("alert","ico-inline")} Lectura repetida durante ${streak} h seguidas en PHISIS (posible sensor congelado)${r.pechp ? "; contrastar con PECHP / COER" : ""}.</p>` : "";
+    ? `<p class="small tl-stale">${svgIcon("alert","ico-inline")} El sensor repite el mismo valor desde hace ${streak} h: puede estar fallando${r.pechp ? "; compáralo con el dato del PECHP / COER" : ""}.</p>` : "";
+  // Si el COER lo clasifica más grave que el umbral que usa la web, se dice a la vista
+  const coerPeor = primary && primary.coerLevel && lv && TL_RANK[primary.coerLevel] > TL_RANK[lv]
+    ? `<p class="small tl-stale">${svgIcon("alert","ico-inline")} El COER lo clasifica más grave: ${TL_LEVELS[primary.coerLevel][1].toLowerCase()}.</p>` : "";
   const ch = chartHTML(r);
   const chartOrNote = ch || (r.pechp && Number.isFinite(r.pechp.value) ? `<p class="small flow-nochart">Sin gráfico todavía: solo se cuenta con la última lectura del PECHP.</p>` : "");
   const safeName = r.name.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
@@ -649,18 +642,58 @@ function flowCard(r){
   const verifHTML = DATA.riversUpdated ? `<p class="small flow-verif">Verificado: ${DATA.riversUpdated}${/per[uú]/i.test(DATA.riversUpdated) ? "" : " (hora Perú)"}</p>` : "";
   const footHTML = (verifHTML || shareBtn) ? `<div class="flow-card-foot">${verifHTML}${shareBtn}</div>` : "";
 
-  return `<div class="flow-card${lv ? " s-"+lv : ""}" data-river="${r.name}">
+  const valorHTML = primary
+    ? `<p class="flow-big tnum">${fmtFlow(primary.v)} <small>${u}</small></p><p class="flow-when">${primary.src==="GORE" ? `promedio del informe del ${gd || "día"}` : cuandoTxt(primary.ms)}${primary.src!=="GORE" && vieja ? ` <b>(${haceTxt(primary.ms)})</b>` : ""}</p>`
+    : `<p class="small">Sin dato publicado en el informe vigente.</p>`;
+  return `<div class="flow-card${lv ? " s-"+(vieja && lv==="g" ? "n" : lv) : ""}" data-river="${r.name}">
     <div class="flow-card-head">
       <div><h3>${displayRiverName(r.name)}</h3>${locLine(r.name)}</div>
       ${badge}
     </div>
-    ${stale}${frozen}
-    ${blocksHTML}
-    ${legend}${gaugeHTML}${status}
-    ${chartOrNote}
-    <p class="flow-explain">${r.explain}${dynamic}</p>
-    ${footHTML}
+    ${frase ? `<p class="flow-frase f-${lv||"n"}">${frase}</p>` : ""}
+    ${valorHTML}
+    ${gaugeHTML}${coerPeor}${frozen}
+    ${detalleRio(r.name, `
+      ${blocksHTML}
+      ${legend}
+      ${chartOrNote}
+      <p class="flow-explain">${r.explain}${dynamic}</p>
+      ${footHTML}`)}
   </div>`;
+}
+
+/* Frase principal de la tarjeta: nivel + tendencia, en pasado si la lectura es vieja */
+function fraseRio(r, primary, lv){
+  if(!primary) return "";
+  const vieja = esLecturaVieja(primary.ms);
+  const tr = riverTrend(r);
+  let mov = {up:"subiendo", down:"bajando", flat:"estable"}[tr.dir] || "";
+  if(mov && tr.delta!==null && tr.delta!==undefined && primary.v && Math.abs(tr.delta)/Math.abs(primary.v) < 0.01) mov = "estable";
+  let niv = "";
+  if(lv==="r") niv = "Sobre el nivel rojo";
+  else if(lv==="o") niv = "Sobre el nivel naranja";
+  else if(lv==="y") niv = "Sobre el nivel amarillo";
+  else if(lv==="g"){
+    const c = cercaDelAmarillo(r, primary.v);
+    niv = !c ? "Nivel normal" : (c.ratio >= 0.9 ? `Muy cerca del nivel amarillo (le falta ${fmtFlow(c.falta)} ${c.u})` : (c.ratio >= 0.7 ? "Por debajo del nivel amarillo" : "Muy por debajo del nivel amarillo"));
+  }
+  if(!niv) return mov && !vieja ? mov.charAt(0).toUpperCase()+mov.slice(1) : "";
+  if(vieja) return "Última lectura: " + niv.charAt(0).toLowerCase() + niv.slice(1);
+  return niv + (mov ? ", " + mov : "");
+}
+
+/* Detalle plegado que recuerda si el usuario lo abrió (las tarjetas se redibujan al llegar datos) */
+const DETALLES_ABIERTOS = new Set();
+function detalleRio(clave, html, titulo){
+  return `<details class="flow-more" data-clave="${clave}"${DETALLES_ABIERTOS.has(clave) ? " open" : ""} ontoggle="recordarDetalle(this)"><summary>${titulo || "Ver gráfico y detalles"}</summary><div class="flow-more-in">${html}</div></details>`;
+}
+function recordarDetalle(el){
+  const k = el.dataset.clave; if(!k) return;
+  if(el.open) DETALLES_ABIERTOS.add(k); else DETALLES_ABIERTOS.delete(k);
+}
+function abrirDetalleRio(card){
+  const d = card ? card.querySelector(".flow-more") : null;
+  if(d) d.open = true;
 }
 
 function renderRivers(){
@@ -669,7 +702,7 @@ function renderRivers(){
   set("piuraRivers", g("piura"));
   set("chiraRivers", DATA.rivers.filter(r=>r.group==="chira").map(r=>
     flowCard(r) + (r.name==="Entrada a Poechos"
-      ? `<div class="flow-card release-card"><h3>Salida de Poechos — agua liberada por la presa</h3><p id="poechosReleaseNow2"></p><div id="poechosRelease2"></div><p class="small" id="poechosReleaseNote2"></p><div class="flow-card-foot"><p class="small flow-verif">Ref. histórica abr 2023: 2.945 m³/s</p>${miniShareBtn("openShareReservoir('poechos-release')", "Compartir", "Compartir agua liberada por Poechos")}</div></div>`
+      ? `<div class="flow-card release-card"><h3>Salida de Poechos — agua liberada por la presa</h3><p id="poechosReleaseNow2"></p>${detalleRio("Salida de Poechos", `<div id="poechosRelease2"></div><p class="small" id="poechosReleaseNote2"></p><div class="flow-card-foot"><p class="small flow-verif">Ref. histórica abr 2023: 2.945 m³/s</p>${miniShareBtn("openShareReservoir('poechos-release')", "Compartir", "Compartir agua liberada por Poechos")}</div>`)}</div>`
       : "")
   ).join(""));
   set("canalRivers", g("canal"));
@@ -715,13 +748,14 @@ function syncRiverAlertsSummary(){
         const safe = r.name.replace(/'/g,"\\'");
         const u = r.unit||"m³/s";
         const val = u==="m" ? fmtES(d.v,2)+" m" : fmtES(d.v, d.v>=100?0:1)+" "+u;
-        return `<button type="button" class="ralert-chip lv-${d.k}" onclick="jumpFromMapToRiver('${safe}')"><span class="lv-dot lv-${d.k}"></span>${shortStationLabel(r.name)} · <span class="tnum">${val}</span></button>`;
+        return `<button type="button" class="ralert-chip lv-${d.k}" onclick="jumpFromMapToRiver('${safe}')"><span class="lv-dot lv-${d.k}"></span>${shortStationLabel(r.name)} · <span class="tnum">${val}</span>${esLecturaVieja(d.ms) ? `<span class="chip-viejo">${haceTxt(d.ms)}</span>` : ""}</button>`;
       }).join("");
-      p.innerHTML = `<b>${active.length} ${active.length>1?"estaciones en alerta":"estación en alerta"} en ríos de ${label} (toca para ir al gráfico):</b><div class="river-alert-chips">${chips}</div>`;
+      p.innerHTML = `<b>${active.length} ${active.length>1?"puntos en alerta":"punto en alerta"} en ríos de ${label} (toca para ver):</b><div class="river-alert-chips">${chips}</div>`;
     } else {
       const parts = list.slice(0,3).map(({r,d})=>`${displayRiverName(r.name).replace(/\s*\([^)]*\)/,"")} (${fmtFlow(d.v)} ${r.unit||"m³/s"}, ${d.whenShort})`);
-      p.dataset.shareText = `En ${label}, los ríos monitoreados están por debajo del umbral amarillo: ${parts.join(" · ")}.`;
-      p.innerHTML = `<b><span class="lv-dot lv-g"></span> En ${label}, los ríos monitoreados están en nivel normal: ${parts.join(" · ")}.</b>`;
+      const calma = riosEnCalmaTxt(label), sinRec = resumenRios(label).sinReciente;
+      p.dataset.shareText = `${label}: ${calma} ${parts.join(" · ")}.`;
+      p.innerHTML = `<b><span class="lv-dot lv-${sinRec ? "n" : "g"}"></span> ${label}: ${calma.charAt(0).toLowerCase()+calma.slice(1)}</b><span class="small" style="display:block;margin-top:4px">${parts.join(" · ")}</span>`;
     }
   });
   const sel = document.getElementById("riverDept");
@@ -734,8 +768,10 @@ function applyRiverAlertBoxColor(code){
   const groups = code==="piura" ? ["piura","chira"] : [code];
   const ks = DATA.rivers.filter(r=>groups.includes(r.group)).map(riverLevel).filter(Boolean);
   const worst = ["r","o","y"].find(x=>ks.includes(x));
-  box.classList.remove("lv-y","lv-o","lv-r");
+  box.classList.remove("lv-y","lv-o","lv-r","lv-n");
+  const nombre = {piura:"Piura", tumb:"Tumbes", lamb:"Lambayeque"}[code] || code;
   if(worst) box.classList.add("lv-"+worst);
+  else if(resumenRios(nombre).sinReciente) box.classList.add("lv-n");
 }
 
 function updateReservoirSources(){
@@ -745,7 +781,7 @@ function updateReservoirSources(){
     const dateTxt = last[0] + " 2026";
     const ms = parseEsDateTime(dateTxt + ", 08:00");
     const stale = ms !== null && (Date.now()-ms)/3600000 > 72;
-    el.textContent = "Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), " + dateTxt + ". Capacidad útil máxima " + fmtES(cap, 1) + " MMC (SENAMHI)." + (stale ? " Datos de hace más de 3 días." : "");
+    el.textContent = "Fuente: SENAMHI, volúmenes de represas (sector Norte), " + dateTxt + ". Capacidad útil máxima " + fmtES(cap, 1) + " millones de m³ (SENAMHI)." + (stale ? " Datos de hace más de 3 días." : "");
   };
   apply("sanLorenzoSource", DATA.sanLorenzoDaily, 195.6);
   apply("tinajonesSource", DATA.tinajonesDaily, 331.6);
@@ -753,7 +789,7 @@ function updateReservoirSources(){
   const pEl = document.getElementById("poechosGoreSource");
   const pDaily = DATA.poechosDaily;
   const pp = DATA.poechosPechp;
-  const caps = " Capacidades: diseño 1.025 MMC total y 885 MMC útiles (Gencel, 2011); útil actual 426,3 MMC (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.";
+  const caps = " Capacidades: diseño 1.025 millones de m³ en total y 885 útiles (Gencel, 2011); útil actual 426,3 millones de m³ (SENAMHI, mapa de reservorios, datos ANA–SNIRH, dic 2026). Volumen de hace un año: SENAMHI, mapa de reservorios.";
   if(pEl && pp && pDaily && pDaily.length){
     const lastP = pDaily[pDaily.length-1];
     const ppDate = String(pp.time||"").split(",")[0].trim();
@@ -774,7 +810,7 @@ function updateReservoirSources(){
     const pStale = pMs !== null && (Date.now()-pMs)/3600000 > 72;
     const rel = fromSenamhi && DATA.goreReportDate ? " Salidas diarias: GORE Piura, datosh, " + DATA.goreReportDate + "." : "";
     pEl.textContent = fromSenamhi
-      ? "Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte), " + pDate + "." + caps + rel + (pStale ? " Datos de hace más de 3 días." : "")
+      ? "Fuente: SENAMHI, volúmenes de represas (sector Norte), " + pDate + "." + caps + rel + (pStale ? " Datos de hace más de 3 días." : "")
       : "Fuente: GORE Piura, datosh, " + (DATA.goreReportDate || pDate) + "." + caps + (pStale ? " Datos de hace más de 3 días." : "");
   }
 }
@@ -787,21 +823,21 @@ function updateReservoirBigs(){
   const changeHTML = (d, suffix, when)=>{
     if(d===null||d===undefined||!isFinite(d)) return null;
     const suf = suffix ? " "+suffix : "";
-    if(d===0) return "<b>Cambio: 0,00 MMC"+suf+".</b> La presa guarda lo mismo que "+when+".";
+    if(d===0) return "<b>Cambio: 0 millones de m³"+suf+".</b> La presa guarda lo mismo que "+when+".";
     const a = Math.abs(d), s = d>0 ? "+" : "−", w = d>0 ? "más" : "menos";
-    return "<b>Cambio: "+s+fmtES(a,2)+" MMC"+suf+".</b> La presa tiene "+fmtES(a,2)+" millones de metros cúbicos "+w+" que "+when+".";
+    return "<b>Cambio: "+s+fmtES(a,1)+" millones de m³"+suf+".</b> La presa tiene "+fmtES(a,1)+" millones de m³ "+w+" que "+when+".";
   };
 
   const [pPrev, pLast] = lastTwo(DATA.poechosDaily);
   if(pLast!==null && pLast!==undefined){
     const pct = pLast / 426.3 * 100;
-    set("poechosBig", fmtES(pLast,2)+" MMC");
-    set("poechosPct", "volumen guardado · "+fmtES(pct,1)+" % de su capacidad útil (426,3 MMC)");
+    setHTML("poechosBig", fmtES(pLast,1)+" <small>millones de m³</small>");
+    set("poechosPct", "de agua guardada · "+fmtES(pct,0)+" % de su capacidad útil (426,3 millones de m³)");
     setTank("poechosTank", pct);
-    const c = changeHTML(pPrev===null ? null : pLast-pPrev, "vs ayer", "ayer");
+    const c = changeHTML(pPrev===null ? null : pLast-pPrev, "frente a ayer", "ayer");
     if(c) setHTML("poechosChange", c);
     const pLastDay = DATA.poechosDaily[DATA.poechosDaily.length-1][0];
-    if(pLast>0) set("poechosYearAgo", "Hace un año, el 3 dic 2025, Poechos guardaba 353,2 MMC: unas "+fmtES(353.2/pLast,1)+" veces más que el último dato ("+fmtES(pLast,2)+" MMC, "+pLastDay+").");
+    if(pLast>0) set("poechosYearAgo", "Hace un año, el 3 dic 2025, Poechos guardaba 353,2 millones de m³: unas "+fmtES(353.2/pLast,1)+" veces más que el último dato ("+fmtES(pLast,1)+" millones de m³, "+pLastDay+").");
   }
   const pp = DATA.poechosPechp;
   const ppMs2 = pp ? parseEsDateTime(pp.time) : null;
@@ -820,10 +856,10 @@ function updateReservoirBigs(){
     const [pr, la] = lastTwo(daily);
     if(la===null || la===undefined) return;
     const pct = la / cap * 100;
-    set(bigId, fmtES(la,2)+" MMC");
-    set(pctId, "volumen guardado · "+fmtES(pct,1)+" % de su capacidad útil ("+fmtES(cap,1)+" MMC)");
+    setHTML(bigId, fmtES(la,1)+" <small>millones de m³</small>");
+    set(pctId, "de agua guardada · "+fmtES(pct,0)+" % de su capacidad útil ("+fmtES(cap,1)+" millones de m³)");
     setTank(tankId, pct);
-    const c = changeHTML(pr===null ? null : la-pr, "vs ayer", "ayer");
+    const c = changeHTML(pr===null ? null : la-pr, "frente a ayer", "ayer");
     if(c) setHTML(chId, c);
   };
   res("sanLorenzoBig", "sanLorenzoPct", "sanLorenzoChange", "sanLorenzoTank", DATA.sanLorenzoDaily, 195.6);
@@ -837,7 +873,7 @@ function syncPhisisSourceLines(){
     return String(r.date).replace(/,\s*PHISIS.*$/i,"").replace(/\.$/,"");
   };
   const set = (id, txt)=>{ const el=document.getElementById(id); if(el && txt) el.textContent = txt; };
-  const base = "Fuente: SENAMHI, PHISIS — monitoreo hidrológico. ";
+  const base = "Fuente: SENAMHI — monitoreo de ríos. ";
   const cir = when("E.H. Cirato (Chancay)"), puc = when("E.H. Puchaca (La Leche)");
   const tig = when("E.H. El Tigre (río Tumbes)"), cab = when("E.H. Cabo Inga (río Tumbes)");
   if(cir) set("chancayPhisisSource", base+"Cirato: "+cir+".");
@@ -874,23 +910,14 @@ function fcIntensityTag(mm){
   return ` <span class="fc-lvl l-i">intensa</span>`;
 }
 
-function fcSummaryLine(rows){
-  if(!rows || !rows.length) return "";
-  const f = rows[1] || rows[0];
-  const cuando = rows[1] ? `Mañana (${fmtDay(f.day)})` : `Hoy (${fmtDay(f.day)})`;
-  const rVals = [f.ecmwf, f.gfs].filter(v=>v!==null&&v!==undefined&&isFinite(v));
-  const tVals = [f.emax, f.gmax].filter(v=>v!==null&&v!==undefined&&isFinite(v));
-  if(!rVals.length) return "";
-  const rMin = Math.min(...rVals), rMax = Math.max(...rVals);
-  let rainTxt;
-  if(rMax < 1) rainTxt = "sin lluvia significativa";
-  else if(rMax <= 5) rainTxt = `lluvia muy leve (hasta ${fmtES(rMax,1)} mm)`;
-  else if(rMax <= 15) rainTxt = `posible lluvia leve (${fmtES(rMin,1)}–${fmtES(rMax,1)} mm según modelo)`;
-  else if(rMax <= 30) rainTxt = `lluvia moderada posible (${fmtES(rMin,1)}–${fmtES(rMax,1)} mm)`;
-  else if(rMax <= 60) rainTxt = `lluvia fuerte posible (${fmtES(rMin,1)}–${fmtES(rMax,1)} mm)`;
-  else rainTxt = `lluvia intensa posible (${fmtES(rMin,1)}–${fmtES(rMax,1)} mm)`;
-  const tTxt = tVals.length ? ` · máx. ~${fmtES(Math.max(...tVals),0)} °C` : "";
-  return `<p class="fc-summary"><b>${cuando}:</b> ${rainTxt}${tTxt}.</p>`;
+/* Cinco días en palabras; la comparación de modelos queda plegada debajo */
+function fcDiasHtml(rows){
+  if(!rows || !rows.length) return `<p class="empty-msg"><b>Sin pronóstico guardado para esta zona todavía.</b></p>`;
+  const hoy = todayIsoLima();
+  return `<ul class="fc-dias">${rows.filter(f=>f.day>=hoy).map(f=>{
+    const l = fcLectura(f), rel = fcDia(f.day);
+    return `<li class="fc-dia ${l.lvl}"><span class="fc-dia-n"><b>${rel || fmtDay(f.day).split(" ")[0]}</b><small>${rel ? fmtDay(f.day) : fmtDay(f.day).split(" ").slice(1).join(" ")}</small></span><span class="fc-dia-e" aria-hidden="true">${l.emoji}</span><span class="fc-dia-t"><b>${l.txt.replace(" posible","")}</b>${l.mm ? `<span class="tnum">${l.mm}</span>` : ""}${l.duda ? `<small>Los dos modelos no coinciden</small>` : ""}</span><span class="fc-dia-c tnum">${l.tmax!==null ? `${l.tmax}°` : ""}${l.tmin!==null ? `<small>${l.tmin}°</small>` : ""}</span></li>`;
+  }).join("")}</ul>`;
 }
 
 function renderForecast(){
@@ -907,9 +934,9 @@ function renderForecast(){
     const sen = !now ? ((DATA.senamhi_now||{}).points||[]).find(p=>p.zone===key && p.near && p.temp_c!==null && p.temp_c!==undefined) : null;
     const met = !now && !sen && z.metar ? (DATA.metar||[]).find(m=>m.code===z.metar) : null;
     const t = now ? fmtES(now.t, 1)+" °C" : (sen ? fmtES(sen.temp_c, 1)+" °C" : (met && met.t!==null && met.t!==undefined ? fmtES(met.t, 1)+" °C" : "sin dato"));
-    const when = now && now.time ? now.time + " en Perú" : (sen ? sen.time + ", " + sen.date : (met && met.obs ? fmtPeru(met.obs) : "sin hora"));
+    const when = now && now.time ? now.time + " en Perú" : (sen ? fmtTime12h(sen.time) + ", " + sen.date : (met && met.obs ? fmtPeru(met.obs) : "sin hora"));
     const src = sen ? "SENAMHI (" + sen.station + ")" : (met ? "Aeropuerto" : "UDEP");
-    return `<li><b>${z.name}</b> ahora: <b class="tnum">${t}</b> <span class="small">· ${src}, ${when}</span></li>`;
+    return `<li><b>${z.name}:</b> <b class="tnum">${t}</b> <span class="small">· ${src}, ${when}</span></li>`;
   };
 
   const rowsHTML = key => {
@@ -946,17 +973,16 @@ function renderForecast(){
     const names = grp.keys.map(k=>FORECAST_ZONES[k].name);
     const title = names.length > 1 ? names.join(" y ") : names[0];
     const locs = [...new Set(grp.keys.map(k=>FORECAST_ZONES[k].loc))];
-    const sharedNote = grp.keys.length > 1 ? `<p class="small fc-same-cell">${svgIcon("info","ico-inline")} Comparten la misma celda de pronóstico (~9 km); se muestran ambas lecturas en vivo arriba y una sola tabla.</p>` : "";
-    const sumHtml = fcSummaryLine(DATA.forecasts[primaryKey]);
+    const sharedNote = grp.keys.length > 1 ? `<p class="small fc-same-cell">${svgIcon("info","ico-inline")} Están muy cerca: el pronóstico es el mismo para ambos lugares.</p>` : "";
     return `<div class="fc-city-block">
       <h3>${title}</h3>
       <p class="loc">${pinIco} ${locs.join(" · ")}</p>
       <ul class="fc-now-list">${grp.keys.map(nowLine).join("")}</ul>
-      ${sharedNote}${sumHtml}
-      <div class="table-wrap"><table class="stack">
+      ${sharedNote}${fcDiasHtml(DATA.forecasts[primaryKey])}
+      <details class="flow-more" data-clave="fc-${primaryKey}"${DETALLES_ABIERTOS.has("fc-"+primaryKey) ? " open" : ""} ontoggle="recordarDetalle(this)"><summary>Comparar los dos modelos (europeo y de EE. UU.)</summary><div class="flow-more-in"><div class="table-wrap"><table class="stack">
         <thead><tr><th>Día</th><th>Europeo (ECMWF)</th><th>EE. UU. (GFS)</th><th>Temp. Europeo</th><th>Temp. EE. UU.</th></tr></thead>
         <tbody class="forecastBody" data-zone="${primaryKey}">${rowsHTML(primaryKey)}</tbody>
-      </table></div>
+      </table></div></div></details>
     </div>`;
   }).join("");
 
@@ -973,9 +999,9 @@ function tempCardHtml(s){
   const pinIco = svgIcon("pin", "ico-inline");
   const tiles = [
     `<span>Humedad <b>${s.hum===null||s.hum===undefined ? "sin dato" : fmtES(s.hum, 0)+" %"}</b></span>`,
-    `<span>Rocío <b>${s.dew===null||s.dew===undefined ? "sin dato" : fmtES(s.dew, 1)+" °C"+dewComfort(s.dew)}</b></span>`,
+    `<span>Se siente <b>${s.dew===null||s.dew===undefined ? "sin dato" : dewComfort(s.dew).replace(/[()]/g,"").trim()}</b></span>`,
     `<span>Viento <b>${s.wind===null||s.wind===undefined ? "sin dato" : fmtES(s.wind, 0)+" km/h"}</b></span>`,
-    `<span>Lluvia actual <b>${s.rain===null||s.rain===undefined ? "sin dato" : fmtES(s.rain, 1)+" mm/h"}</b></span>`
+    `<span>Lluvia a esa hora <b>${s.rain===null||s.rain===undefined ? "sin dato" : fmtES(s.rain, 1)+" mm/h"}</b></span>`
   ];
   if(s.note) tiles.push(`<span class="wide">${s.note}</span>`);
   const tKind = s.sen ? "senamhi" : "udep";
@@ -983,7 +1009,7 @@ function tempCardHtml(s){
   return `<div class="card station temp-card" style="--t:${col}"${s.sen ? ` data-senamhi="1" data-t="${s.t}"` : ""}>
     <h3>${s.name}</h3>
     <p class="loc">${pinIco} ${s.loc}</p>
-    <p><span class="big tnum">${fmtES(s.t, 1)} <small>°C</small></span><br><span class="small">último dato: ${s.time} en Perú</span></p>
+    <p><span class="big tnum">${fmtES(s.t, 1)} <small>°C</small></span><br><span class="small">último dato: ${fmtTime12h(s.time)}</span></p>
     <div class="thermo" aria-hidden="true"><i style="left:${pct}%"></i></div>
     <div class="tiles tnum">${tiles.join("")}</div>
     <div class="st-card-foot">${miniShareBtn(`openShareTempCard('${tKind}','${escJsStr(tId)}')`, "Compartir", `Compartir temperatura de ${s.name}`)}</div>
@@ -1039,19 +1065,29 @@ function renderAirportTemp(dept){
     const col = t>=32 ? "#ef4444" : t>=28 ? "#f97316" : t>=23 ? "#eab308" : t>=18 ? "#22c55e" : "#38bdf8";
     const pct = Number.isFinite(t) ? Math.max(2, Math.min(98, (t-10)/30*100)).toFixed(1) : 50;
     return `<div class="card station temp-card" style="--t:${col}">
-      <h3>${m.city} (${m.code}) — Aeropuerto (METAR)</h3>
+      <h3>${m.city} — Aeropuerto</h3>
       ${locLine(m.code)}
-      <p><span class="big tnum">${fmtES(m.t, 1)} <small>°C</small></span><br><span class="small">último dato: ${m.obs ? fmtPeru(m.obs) : "sin dato"} en Perú</span></p>
+      <p><span class="big tnum">${fmtES(m.t, 1)} <small>°C</small></span><br><span class="small">último dato: ${m.obs ? fmtTime12h(fmtPeru(m.obs)) : "sin dato"}</span></p>
       <div class="thermo" aria-hidden="true"><i style="left:${pct}%"></i></div>
       <div class="tiles tnum">
         <span>Humedad <b>${hum===null ? "sin dato" : fmtES(hum, 0)+" %"}</b></span>
-        <span>Rocío <b>${m.dew===null||m.dew===undefined ? "sin dato" : fmtES(m.dew, 1)+" °C"+dewComfort(m.dew)}</b></span>
+        <span>Se siente <b>${m.dew===null||m.dew===undefined ? "sin dato" : dewComfort(m.dew).replace(/[()]/g,"").trim()}</b></span>
         <span>Viento <b>${wind===null ? "sin dato" : fmtES(wind, 0)+" km/h"}</b></span>
-        <span>Lluvia actual <b>${metarRaining(m) ? "llueve ahora" : "sin lluvia"}</b></span>
+        <span>Lluvia a esa hora <b>${metarRaining(m) ? "con lluvia" : "sin lluvia"}</b></span>
       </div>
       <div class="st-card-foot">${miniShareBtn(`openShareTempCard('metar','${escJsStr(m.code)}')`, "Compartir", `Compartir temperatura del aeropuerto ${m.city}`)}</div>
     </div>`;
   }).join("") + sen.map(tempCardHtml).join("");
+}
+
+/* ===== El Niño en la pestaña Info: estado oficial del ENFEN desde data/nino.json ===== */
+function renderNino(){
+  const el = document.getElementById("ninoEstado"); if(!el || !NINO) return;
+  const li = a => (a||[]).map(t=>`<li>${t}</li>`).join("");
+  const vencido = NINO.proximo_iso && todayIsoLima() > NINO.proximo_iso;
+  el.innerHTML = `<p class="nino-estado"><span class="lv-dot lv-${NINO.nivel||"r"}" aria-hidden="true"></span> <b>${NINO.estado}</b></p>
+    <ul class="nino-list">${li(NINO.puntos)}</ul>
+    <p class="source">Fuente: ENFEN, comunicado oficial ${NINO.comunicado}, ${NINO.fecha}. ${vencido ? "Puede haber un comunicado más nuevo." : (NINO.proximo ? `Próximo comunicado: ${NINO.proximo}.` : "")} <a href="${vencido ? "https://enfen.imarpe.gob.pe/comunicados/" : NINO.url}" target="_blank" rel="noopener">Leer el comunicado →</a></p>`;
 }
 
 /* ===== Pestaña 5: DENGUE (desacoplado en data/dengue.json) ===== */
@@ -1325,7 +1361,7 @@ function showRadar(which){
   }
   const iso = which==="fast" ? (DATA.radar_mp4_updated || DATA.radar_gif_updated) : DATA.radar_png_updated;
   const upd = document.getElementById("radarUpdated");
-  if(upd) upd.textContent = (which==="fast" ? "Animación actualizada: " : "Foto actualizada: ") + (iso ? fmtPeru(iso) + " (hora local)" : "sin dato");
+  if(upd) upd.textContent = which==="fast" ? ("Animación actualizada: " + (iso ? fmtTime12h(fmtPeru(iso)) + " (hora de Perú)" : "sin dato")) : "La hora exacta de la foto está escrita arriba, en la propia imagen (la que dice LT es la hora de Perú).";
 }
 
 function showGoes(which){
@@ -1660,7 +1696,7 @@ function showView(v){
   document.querySelectorAll(".view").forEach(s=>s.classList.remove("active"));
   const sec = document.getElementById("view-"+target);
   if(sec) sec.classList.add("active");
-  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===target));
+  document.querySelectorAll("nav.tabs button").forEach(b=>{ b.classList.toggle("active", b.dataset.view===target); if(b.dataset.view===target) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   const hero = document.getElementById("mpHero");
   if(hero) hero.classList.toggle("is-compact", target !== "lluvia");
   syncLocBar(target);
@@ -1846,6 +1882,7 @@ function initApp(){
   if(GOES && GOES.image_utc) applyGoes(GOES);
   tickClock();
   setInterval(tickClock, 30000);
+  setInterval(()=>{ if(!document.hidden) renderTrafficLight(); }, 600000);
 
   renderAll();
   showRadar("still");
@@ -1864,9 +1901,14 @@ function initApp(){
   fetchIntensity();
   fetchGoes();
   fetchDengueJSON();
+  fetchAvisos();
+  fetchNino();
   fetchUdepLive();
   fetchForecastZone(FORECAST_ZONE || "piura");
 }
+
+/* Funcionamiento sin señal: guarda la web en el dispositivo (sw.js) */
+if("serviceWorker" in navigator && location.protocol==="https:") window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
 
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", initApp);
 else initApp();
