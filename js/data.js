@@ -329,9 +329,10 @@ function fmtES(n, dec){
 const fmt = v => (v===null||v===undefined) ? "sin dato" : fmtES(v, 1) + " mm";
 const fmtSen = v => (v===null||v===undefined) ? "sin reportar" : fmt(v);
 const fmtH = v => fmtES(v, 1);
-const fmtFlow = v => fmtES(v, 2);
+/* Caudales sin decimales innecesarios: 1.999 · 65,3 · 2,70 */
+const fmtFlow = v => (v===null||v===undefined||!isFinite(v)) ? "sin dato" : (v===0 ? "0" : fmtES(v, Math.abs(v)>=100 ? 0 : (Math.abs(v)>=10 ? 1 : 2)));
 const fmtInt = v => (v===null||v===undefined) ? "sin dato" : fmtES(v, 0);
-const fmtSub = v => (v===null||v===undefined) ? "no disponible" : fmt(v);
+const fmtSub = v => (v===null||v===undefined) ? "sin dato" : fmt(v);
 const fmtVal = (v, unit) => (v===null||v===undefined) ? "sin dato" : fmtES(v, 1) + " " + unit;
 
 function locText(name){
@@ -765,7 +766,7 @@ function deptRiverAlerts(dept){
     const info = riverLevelInfo(r);
     if(!info || info.k==="g") return;
     const w = riverWhenShort(r);
-    out.push({kind:"river", k:info.k, name:r.name, loc:locText(r.name), v:info.v, u:info.u, when:w.when, src:w.src, trend:riverTrend(r)});
+    out.push({kind:"river", k:info.k, name:r.name, loc:locText(r.name), v:info.v, u:info.u, when:w.when, src:w.src, ms:(riverDriving(r)||{}).ms||0, trend:riverTrend(r)});
   });
   return out;
 }
@@ -778,18 +779,141 @@ function tlRiverLabel(name){
   const clean = displayRiverName(name).replace(/\s*\([^)]*\)/,"").trim();
   return rio ? `El ${rio.replace(/^Río /,"río ")} en ${clean}` : `La estación ${displayRiverName(name)}`;
 }
+/* ----- Lecturas con hora: nunca se dice "ahora" ni "normal" con un dato viejo ----- */
+const LECTURA_VIEJA_H = 24;
+function edadHoras(ms){ return ms ? (Date.now()-ms)/3600000 : null; }
+function esLecturaVieja(ms){ const h = edadHoras(ms); return h===null || h > LECTURA_VIEJA_H; }
+function isoLima(ms){ return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Lima",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms)); }
+/* "hoy, 6:00 p. m." · "ayer, 8:00 a. m." · "31 dic, 6:00 a. m." */
+function cuandoTxt(ms){
+  if(!ms) return "sin hora";
+  const dia = isoLima(ms), hoy = todayIsoLima(), ayer = isoLima(Date.now()-86400000);
+  const hora = fmtTime12h(new Intl.DateTimeFormat("es-PE",{timeZone:"America/Lima",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ms)));
+  if(dia===hoy) return "hoy, " + hora;
+  if(dia===ayer) return "ayer, " + hora;
+  return new Intl.DateTimeFormat("es-PE",{timeZone:"America/Lima",day:"numeric",month:"short"}).format(new Date(ms)).replace(".","") + ", " + hora;
+}
+function haceTxt(ms){
+  const h = edadHoras(ms); if(h===null) return "";
+  if(h < 48) return "hace " + Math.max(1, Math.round(h)) + " h";
+  return "hace " + Math.round(h/24) + " días";
+}
+/* Peor alerta primero; a igual nivel, la lectura más reciente */
+function peorAlerta(list){
+  return [...(list||[])].sort((a,b)=>(TL_RANK[b.k]-TL_RANK[a.k]) || ((b.ms||0)-(a.ms||0)) || ((b.mm||0)-(a.mm||0)))[0] || null;
+}
+/* Cercanía al nivel amarillo de un río que está en verde */
+function cercaDelAmarillo(r, v){
+  const y = (r.lines||[]).find(l=>l.k==="y");
+  if(!y || !Number.isFinite(v)) return null;
+  return {ratio: v/y.v, falta: y.v - v, u: r.unit||"m³/s"};
+}
+function resumenRios(dept){
+  const groups = dept==="Piura" ? ["piura","chira"] : (dept==="Tumbes" ? ["tumb"] : ["lamb"]);
+  const list = DATA.rivers.filter(r=>groups.includes(r.group)).map(r=>({r, d:riverDriving(r)})).filter(x=>x.d);
+  const viejas = list.filter(x=>esLecturaVieja(x.d.ms));
+  const cerca = list.filter(x=>x.d.k==="g" && (cercaDelAmarillo(x.r, x.d.v)||{}).ratio >= 0.9);
+  const ultima = list.reduce((m,x)=>Math.max(m, x.d.ms||0), 0);
+  return {list, viejas, cerca, ultima, sinReciente: list.length>0 && viejas.length===list.length};
+}
+/* Frase sobre los ríos cuando ninguno pasa su nivel amarillo */
+function riosEnCalmaTxt(dept){
+  const s = resumenRios(dept);
+  if(!s.list.length) return "No hay lecturas de ríos para esta zona.";
+  const cer = s.cerca.map(x=>{
+    const c = cercaDelAmarillo(x.r, x.d.v);
+    return `${tlRiverLabel(x.r.name).replace(/^El /,"el ")} ${esLecturaVieja(x.d.ms) ? "estaba" : "está"} muy cerca del nivel amarillo (${fmtFlow(x.d.v)} de ${fmtFlow(x.d.v+c.falta)} ${c.u})`;
+  }).join("; ");
+  if(s.sinReciente) return `No hay lectura reciente de los ríos: la última es de ${haceTxt(s.ultima)} (${cuandoTxt(s.ultima)})` + (cer ? ` y ${cer}.` : " y estaban en nivel normal.");
+  const base = s.viejas.length ? "Los ríos con lectura reciente están en nivel normal" : "Los ríos están en nivel normal";
+  return base + (cer ? `, pero ${cer}.` : ".");
+}
+/* Nivel y texto del semáforo de un departamento: lo usan la portada y la imagen para compartir */
+function semaforo(D){
+  const rios = deptRiverAlerts(D), lluvias = deptRainAlerts(D);
+  const wr = peorAlerta(rios), wn = peorAlerta(lluvias);
+  const res = resumenRios(D);
+  let k = "g";
+  if(wr) k = wr.k;
+  if(wn && TL_RANK[wn.k] > TL_RANK[k]) k = wn.k;
+  if(!res.list.length && !deptHasRain(D)) k = "n";
+  if(k==="g" && res.sinReciente) k = "n";
+  return {k, wr, wn, rios, lluvias, res, c: tlContent(k, wr, wn, D)};
+}
 function tlContent(k, wr, wn, D){
-  if(k==="n") return {title:`Sin datos suficientes en ${D}`, sentence:"No hay lecturas vigentes de ríos ni de lluvia para esta zona.", a1:"Consulta el pronóstico y las fuentes oficiales antes de salir.", a2:"Si ves el río crecer o el agua subir, aléjate y avisa a las autoridades."};
-  if(k==="g") return {title:`Sin alertas activas en ${D}`, sentence:"Los ríos están dentro de lo normal y no llovió fuerte hoy.", a1:"Sigue tu día con normalidad, pero revisa el pronóstico si vas a salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
-  if(wr && wr.k==="r") return {title:`Alerta alta en ríos de ${D}`, sentence:`${tlRiverLabel(wr.name)} superó el umbral rojo (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Aléjate de las riberas y de las quebradas; no intentes cruzar el agua.", a2:"Sigue las indicaciones oficiales de SENAMHI, INDECI y COER y, si te lo indican, evacúa."};
-  if(wr && wr.k==="o" && wn && wn.k==="o") return {title:`Peligro en ríos de ${D} y lluvia intensa`, sentence:`${tlRiverLabel(wr.name)} está en peligro (${fmtFlow(wr.v)} ${wr.u}) y además llovió de forma intensa en ${wn.name}.`, a1:"No cruces ríos ni zonas inundadas; busca rutas altas.", a2:"Prepara una mochila de emergencia y sigue los avisos de SENAMHI, INDECI y COER."};
-  if(wr && wr.k==="o") return {title:`Peligro en ríos de ${D}`, sentence:`${tlRiverLabel(wr.name)} está en peligro (${fmtFlow(wr.v)} ${wr.u}).` + (wn ? ` Además llovió fuerte en ${wn.name}.` : ""), a1:"Vigila el río si vives cerca de la ribera y no cruces badenes ni zonas inundadas.", a2:"Prepara tu mochila de emergencia y tu plan familiar, y sigue los avisos de SENAMHI, INDECI y COER."};
-  if(wn && wn.k==="o" && wr && wr.k==="y") return {title:`Lluvia intensa en ${provOf(wn.loc) || wn.loc || D} y ${tlRiverShortName(wr.name)} en vigilancia`, sentence:`En ${wn.name} cayeron ${fmt(wn.mm)} en 24 h y el ${tlRiverShortName(wr.name)} va en ${fmtFlow(wr.v)} ${wr.u}. Son dos fenómenos distintos.`, a1:`En ${wn.name}, revisa techos y canaletas y evita las calles bajas que se anegan.`, a2:`Sigue los avisos de SENAMHI y COER sobre el ${tlRiverShortName(wr.name)}, que está en vigilancia.`};
-  if(wn && wn.k==="o") return {title:`Precaución localizada en ${D}`, sentence:`Lluvia intensa (orientativa) en ${wn.name}: ${fmt(wn.mm)} en 24 h. Los ríos están normales.`, a1:"Revisa techos y canaletas y evita las calles bajas que se anegan.", a2:"No cruces badenes con agua; espera a que baje el nivel."};
-  if(wr && wr.k==="y" && wn && wn.k==="y") return {title:`Vigilancia en ${D}: río y lluvia`, sentence:`${tlRiverLabel(wr.name)} está en vigilancia y llovió fuerte en ${wn.name}.`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"Evita cruzar badenes y revisa el pronóstico antes de salir."};
-  if(wr && wr.k==="y") return {title:`Río en vigilancia en ${D}`, sentence:`${tlRiverLabel(wr.name)} está en vigilancia (${fmtFlow(wr.v)} ${wr.u}).`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"No cruces badenes ni zonas que se inundan."};
-  if(wn && wn.k==="y") return {title:`Vigilancia por lluvia en ${D}`, sentence:`Lluvia fuerte (orientativa) en ${wn.name}: ${fmt(wn.mm)} en 24 h. Los ríos están normales.`, a1:"Evita cruzar badenes y revisa el pronóstico antes de salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
-  return {title:`Sin alertas activas en ${D}`, sentence:"Los ríos están dentro de lo normal y no llovió fuerte hoy.", a1:"Sigue tu día con normalidad, pero revisa el pronóstico si vas a salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
+  const NIV = {r:"rojo", o:"naranja", y:"amarillo"};
+  const rioTxt = a => esLecturaVieja(a.ms)
+    ? `${tlRiverLabel(a.name)} estaba sobre el nivel ${NIV[a.k]} en su última lectura, de ${haceTxt(a.ms)}: ${fmtFlow(a.v)} ${a.u} (${cuandoTxt(a.ms)}). No hay un dato más nuevo.`
+    : `${tlRiverLabel(a.name)} está sobre el nivel ${NIV[a.k]}: ${fmtFlow(a.v)} ${a.u} (${cuandoTxt(a.ms)}).`;
+  const lluviaTxt = a => `En ${a.name} cayeron ${fmt(a.mm)} de lluvia en 24 h.`;
+  if(k==="n"){
+    const res = resumenRios(D);
+    return {title:`Sin lectura reciente de ríos en ${D}`, sentence: res.list.length ? riosEnCalmaTxt(D) : "No hay lecturas vigentes de ríos ni de lluvia para esta zona.", a1:"Consulta los avisos oficiales antes de salir.", a2:"Si ves el río crecer o el agua subir, aléjate y avisa a las autoridades."};
+  }
+  if(wr && wr.k==="r") return {title:`Alerta alta en ríos de ${D}`, sentence:rioTxt(wr), a1:"Aléjate de las riberas y de las quebradas; no intentes cruzar el agua.", a2:"Sigue las indicaciones oficiales de SENAMHI, INDECI y COER y, si te lo indican, evacúa."};
+  if(wr && wr.k==="o" && wn && wn.k==="o") return {title:`Peligro en ríos de ${D} y lluvia intensa`, sentence:`${rioTxt(wr)} ${lluviaTxt(wn)}`, a1:"No cruces ríos ni zonas inundadas; busca rutas altas.", a2:"Prepara una mochila de emergencia y sigue los avisos de SENAMHI, INDECI y COER."};
+  if(wr && wr.k==="o") return {title:`Peligro en ríos de ${D}`, sentence:rioTxt(wr) + (wn ? " " + lluviaTxt(wn) : ""), a1:"Vigila el río si vives cerca de la ribera y no cruces badenes ni zonas inundadas.", a2:"Prepara tu mochila de emergencia y tu plan familiar, y sigue los avisos de SENAMHI, INDECI y COER."};
+  if(wn && wn.k==="o" && wr && wr.k==="y") return {title:`Lluvia intensa en ${provOf(wn.loc) || wn.loc || D} y ${tlRiverShortName(wr.name)} en vigilancia`, sentence:`${lluviaTxt(wn)} ${rioTxt(wr)}`, a1:`En ${wn.name}, revisa techos y canaletas y evita las calles bajas que se anegan.`, a2:`Sigue los avisos de SENAMHI y COER sobre el ${tlRiverShortName(wr.name)}, que está en vigilancia.`};
+  if(wn && wn.k==="o") return {title:`Lluvia intensa en ${provOf(wn.loc) || D}`, sentence:`${lluviaTxt(wn)} ${riosEnCalmaTxt(D)}`, a1:"Revisa techos y canaletas y evita las calles bajas que se anegan.", a2:"No cruces badenes con agua; espera a que baje el nivel."};
+  if(wr && wr.k==="y" && wn && wn.k==="y") return {title:`Vigilancia en ${D}: río y lluvia`, sentence:`${rioTxt(wr)} ${lluviaTxt(wn)}`, a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"Evita cruzar badenes y revisa el pronóstico antes de salir."};
+  if(wr && wr.k==="y") return {title:`Río en vigilancia en ${D}`, sentence:rioTxt(wr), a1:"Si vives cerca de la ribera, mantente atento a los avisos oficiales.", a2:"No cruces badenes ni zonas que se inundan."};
+  if(wn && wn.k==="y") return {title:`Vigilancia por lluvia en ${D}`, sentence:`${lluviaTxt(wn)} ${riosEnCalmaTxt(D)}`, a1:"Evita cruzar badenes y revisa el pronóstico antes de salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
+  return {title:`Sin alertas activas en ${D}`, sentence:`${riosEnCalmaTxt(D)} No hubo lluvia fuerte en la última medición de 24 h.`, a1:"Sigue tu día con normalidad, pero revisa el pronóstico si vas a salir.", a2:"Mantén despejados los desagües y cunetas de tu casa."};
+}
+
+/* ----- Avisos oficiales del SENAMHI: solo los que no han vencido -----
+   Fuentes: data/avisos.json (carga manual o de respaldo) y data.json > senamhi_avisos. */
+let AVISOS_EXTRA = null;
+function avisosVigentes(D){
+  const hoy = todayIsoLima();
+  const a1 = (AVISOS_EXTRA && AVISOS_EXTRA.avisos || []).filter(a=>a && (a.depts||[]).includes(D));
+  const a2 = (DATA.senamhi_avisos && DATA.senamhi_avisos.by_dept && DATA.senamhi_avisos.by_dept[D]) || [];
+  const vistos = new Set();
+  return [...a1, ...a2].filter(a=>{
+    if(!a || !/^\d{4}-\d{2}-\d{2}/.test(String(a.end||""))) return false;
+    if(String(a.end).slice(0,10) < hoy) return false;
+    const id = String(a.start||"").slice(0,4) + "-" + a.num;
+    if(vistos.has(id)) return false;
+    vistos.add(id); return true;
+  }).sort((a,b)=>({r:3,o:2,y:1}[b.level]||0)-({r:3,o:2,y:1}[a.level]||0) || String(a.start).localeCompare(String(b.start)) || (b.num-a.num));
+}
+/* Título oficial en mayúsculas -> frase corta y legible */
+function avisoTitulo(t){
+  let x = String(t||"").replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+/g," ").trim();
+  if(x === x.toUpperCase()) x = x.toLowerCase();
+  x = x.replace(/precipitaciones/i,"lluvias").replace(/incremento de temperatura nocturna/i,"noches más calurosas").replace(/incremento de temperatura diurna/i,"días más calurosos").replace(/incremento de viento/i,"vientos más fuertes");
+  return x.charAt(0).toUpperCase() + x.slice(1);
+}
+function avisoFechas(a){
+  const f = d => new Intl.DateTimeFormat("es-PE",{day:"numeric",month:"short"}).format(new Date(d+"T12:00:00")).replace(".","");
+  const i = String(a.start||"").slice(0,10), e = String(a.end||"").slice(0,10);
+  return (i && i!==e) ? `del ${f(i)} al ${f(e)}` : `${f(e)}`;
+}
+
+/* ----- Pronóstico en palabras ----- */
+function fcLectura(f){
+  const v = [f.ecmwf, f.gfs].filter(x=>x!==null&&x!==undefined&&isFinite(x));
+  const tx = [f.emax, f.gmax].filter(x=>x!==null&&x!==undefined&&isFinite(x));
+  const tn = [f.emin, f.gmin].filter(x=>x!==null&&x!==undefined&&isFinite(x));
+  const out = {tmax: tx.length ? Math.round(Math.max(...tx)) : null, tmin: tn.length ? Math.round(Math.min(...tn)) : null};
+  if(!v.length) return Object.assign(out, {txt:"Sin dato de lluvia", mm:"", emoji:"❔", lvl:"n"});
+  const a = Math.round(Math.min(...v)), b = Math.round(Math.max(...v)), m = Math.max(...v);
+  const [txt, emoji, lvl] = m < 1 ? ["Sin lluvia importante","🌤️","l-0"]
+    : m <= 5 ? ["Llovizna posible","🌦️","l-vl"]
+    : m <= 15 ? ["Lluvia leve posible","🌦️","l-l"]
+    : m <= 30 ? ["Lluvia moderada posible","🌧️","l-m"]
+    : m <= 60 ? ["Lluvia fuerte posible","🌧️","l-f"]
+    : ["Lluvia muy fuerte posible","⛈️","l-i"];
+  const mm = m < 1 ? "" : (a===b ? `${b} mm` : `${a} a ${b} mm`);
+  return Object.assign(out, {txt, emoji, lvl, mm, duda: v.length>1 && Math.min(...v)<1 && m>5});
+}
+function fcDia(day){
+  const hoy = todayIsoLima(), man = isoLima(Date.now()+86400000);
+  return day===hoy ? "Hoy" : (day===man ? "Mañana" : "");
+}
+function zonaPortada(){
+  const ks = Object.keys(FORECAST_ZONES).filter(k=>FORECAST_ZONES[k].dept===(GLOBAL_DEPT||"Piura"));
+  return ks.find(k=>normProv(provOf(FORECAST_ZONES[k].loc))===RAIN_PROV) || ks[0] || "piura";
 }
 function dengueCasesFor(name, w){
   const dg = DATA.dengue;
@@ -1017,6 +1141,20 @@ function fetchGoes(){
     }).catch(()=>{});
 }
 
+/* Avisos oficiales cargados aparte y estado de El Niño según el ENFEN */
+let NINO = null;
+function fetchPequeno(archivo, clave, aplicar){
+  try{ const c = localStorage.getItem(clave); if(c) aplicar(JSON.parse(c)); }catch(e){}
+  const a = IS_LOCAL_HOST ? "data/"+archivo : RAW_DATA_BASE+archivo, b = IS_LOCAL_HOST ? RAW_DATA_BASE+archivo : "data/"+archivo;
+  fetchJsonTimeout(a, 8000).catch(()=>fetchJsonTimeout(b, 8000)).then(j=>{
+    if(!j) return;
+    aplicar(j);
+    try{ localStorage.setItem(clave, JSON.stringify(j)); }catch(e){}
+  }).catch(()=>{});
+}
+function fetchAvisos(){ fetchPequeno("avisos.json", "meteopiura_avisos_v1", j=>{ if(Array.isArray(j.avisos)){ AVISOS_EXTRA = j; if(typeof renderTrafficLight==="function") renderTrafficLight(); } }); }
+function fetchNino(){ fetchPequeno("nino.json", "meteopiura_nino_v1", j=>{ if(j.estado){ NINO = j; if(typeof renderNino==="function") renderNino(); } }); }
+
 /* Dengue desacoplado (data/dengue.json): lee raw.githubusercontent en producción
    (o data/dengue.json local en desarrollo) con respaldo automático en localStorage y SNAPSHOT. */
 function fetchDengueJSON(){
@@ -1068,6 +1206,7 @@ function fetchForecastZone(zone){
       gmin:j.daily.temperature_2m_min_gfs_seamless?.[i]
     }));
     if(zone==="piura") DATA.forecast = DATA.forecasts[zone];
+    if(typeof renderHeroNext === "function") renderHeroNext();
     const z2 = FORECAST_ZONES[zone];
     const inProv = z2 && z2.dept===FORECAST_DEPT && normProv(provOf(z2.loc))===FORECAST_PROV;
     if(inProv){

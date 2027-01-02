@@ -171,11 +171,11 @@ function chartHTML(r){
   const srcTxt = chartSrc === "GORE+PECHP"
     ? "Promedio diario GORE · último punto PECHP"
     : chartSrc === "PECHP"
-    ? `PECHP / COER · ${spanH > 48 ? "partes de diciembre" : "últimas 48 h"}`
+    ? `PECHP / COER · ${spanH > 48 ? "partes recientes" : "últimas 48 h"}`
     : chartSrc === "GORE"
       ? "Promedio diario GORE · 7 días"
       : chartSrc === "PHISIS"
-        ? `PHISIS / SENAMHI · ${isDaily ? "7 días" : (spanH > 36 ? "serie disponible" : "24 h")}`
+        ? `SENAMHI · ${isDaily ? "7 días" : (spanH > 36 ? "serie disponible" : "24 h")}`
         : "Evolución";
   const what = u === "MMC" ? "del volumen guardado" : (isM ? "del nivel" : "del caudal");
   const defaultReadout = lastPt ? `${lastPt.t ? lastPt.t + " · " : ""}${fmtFlow(lastPt.v)} ${u}` : "";
@@ -211,18 +211,19 @@ function poechosVolumeChart(){
   let xticks = "";
   s.forEach((p,i)=>{
     const anchor = (i === s.length - 1) ? "end" : "middle";
-    xticks += `<line class="ch-vgrid" x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}"/><text class="ch-axis" x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}">${p[0]}</text>`;
+    const verFecha = s.length < 6 || (s.length - 1 - i) % 2 === 0;
+    xticks += `<line class="ch-vgrid" x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}"/><text class="ch-axis" x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}">${verFecha ? p[0] : ""}</text>`;
   });
 
   const cid = "ch" + (++CHART_UID);
   const plotted = s.map((p,i)=>({x:+X(i).toFixed(1), y:+Y(SED+p[1]).toFixed(1), t:p[0], v:p[1], u:"MMC"}));
   CHART_REGISTRY.set(cid, {pts: plotted, yTop: MT, yBot: MT + PH, W});
 
-  const sed = `<rect x="${ML}" y="${Y(SED).toFixed(1)}" width="${PW}" height="${(Y(0)-Y(SED)).toFixed(1)}" fill="var(--ch-sed)"/><text x="${ML+4}" y="${(Y(SED)+15).toFixed(1)}" font-size="9.5" font-weight="600" fill="var(--ch-sed-ink)">Sedimento acumulado (~459 MMC)</text>`;
+  const sed = `<rect x="${ML}" y="${Y(SED).toFixed(1)}" width="${PW}" height="${(Y(0)-Y(SED)).toFixed(1)}" fill="var(--ch-sed)"/><text x="${ML+4}" y="${(Y(SED)+15).toFixed(1)}" font-size="9.5" font-weight="600" fill="var(--ch-sed-ink)">Sedimento acumulado (~459 millones de m³)</text>`;
   const surf = s.map((p,i)=>X(i).toFixed(1) + "," + Y(SED+p[1]).toFixed(1)).join(" ");
   const water = `<polygon points="${X(0).toFixed(1)},${Y(SED).toFixed(1)} ${surf} ${X(s.length-1).toFixed(1)},${Y(SED).toFixed(1)}" fill="url(#${cid}g)"/><polyline points="${surf}" fill="none" stroke="var(--ch-line)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>`
     + s.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(SED+p[1]).toFixed(1)}" r="1.6" fill="#7DD3FC" stroke="var(--ch-line)" stroke-width="1"/>`).join("");
-  const lines = [[CAP_U,"Capacidad útil de diseño 885 MMC"],[CAP_T,"Capacidad total de diseño 1.025 MMC"]].map(([v,label])=>
+  const lines = [[CAP_U,"Capacidad útil de diseño 885 millones de m³"],[CAP_T,"Capacidad total de diseño 1.025 millones de m³"]].map(([v,label])=>
     `<line x1="${ML}" y1="${Y(v).toFixed(1)}" x2="${W-MR}" y2="${Y(v).toFixed(1)}" stroke="var(--ch-cap)" stroke-width="1.4" stroke-dasharray="5,3"/><text class="ch-axis" x="${ML+2}" y="${(Y(v)-4).toFixed(1)}" text-anchor="start" font-weight="600">${label}</text>`).join("");
   const last = s[s.length-1];
   const lastPt = plotted[plotted.length-1];
@@ -230,7 +231,7 @@ function poechosVolumeChart(){
   return `<div class="chart-wrap">
     <div class="chart-head">
       <span class="chart-src">Volumen guardado · últimos 7 días</span>
-      <span class="chart-readout" data-for="${cid}">${last[0]} · ${fmtES(last[1],2)} MMC</span>
+      <span class="chart-readout" data-for="${cid}">${last[0]} · ${fmtES(last[1],1)} millones de m³</span>
     </div>
     <svg class="ch-svg" data-cid="${cid}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Agua guardada y sedimento en la presa Poechos">
       <defs><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--ch-line)" stop-opacity="0.34"/><stop offset="100%" stop-color="var(--ch-line)" stop-opacity="0.06"/></linearGradient></defs>
@@ -255,7 +256,8 @@ function reservoirChart(daily, cap, name){
   let xticks = "";
   daily.forEach((p,i)=>{
     const anchor = (i === daily.length - 1) ? "end" : "middle";
-    xticks += `<line class="ch-vgrid" x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}"/><text class="ch-axis" x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}">${p[0]}</text>`;
+    const verFecha = daily.length < 6 || (daily.length - 1 - i) % 2 === 0;
+    xticks += `<line class="ch-vgrid" x1="${X(i).toFixed(1)}" y1="${MT}" x2="${X(i).toFixed(1)}" y2="${MT+PH}"/><text class="ch-axis" x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${anchor}">${verFecha ? p[0] : ""}</text>`;
   });
 
   const cid = "ch" + (++CHART_UID);
@@ -265,14 +267,14 @@ function reservoirChart(daily, cap, name){
   const surf = daily.map((p,i)=>X(i).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ");
   const water = `<polygon points="${X(0).toFixed(1)},${Y(0).toFixed(1)} ${surf} ${X(daily.length-1).toFixed(1)},${Y(0).toFixed(1)}" fill="url(#${cid}g)"/><polyline points="${surf}" fill="none" stroke="var(--ch-line)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>`
     + daily.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="1.6" fill="#7DD3FC" stroke="var(--ch-line)" stroke-width="1"/>`).join("");
-  const capLine = `<line x1="${ML}" y1="${Y(cap).toFixed(1)}" x2="${W-MR}" y2="${Y(cap).toFixed(1)}" stroke="var(--ch-cap)" stroke-width="1.4" stroke-dasharray="5,3"/><text class="ch-axis" x="${ML+2}" y="${(Y(cap)-4).toFixed(1)}" text-anchor="start" font-weight="600">Capacidad útil ${fmtES(cap,1)} MMC</text>`;
+  const capLine = `<line x1="${ML}" y1="${Y(cap).toFixed(1)}" x2="${W-MR}" y2="${Y(cap).toFixed(1)}" stroke="var(--ch-cap)" stroke-width="1.4" stroke-dasharray="5,3"/><text class="ch-axis" x="${ML+2}" y="${(Y(cap)-4).toFixed(1)}" text-anchor="start" font-weight="600">Capacidad útil ${fmtES(cap,1)} millones de m³</text>`;
   const last = daily[daily.length-1];
   const lastPt = plotted[plotted.length-1];
   const guide = `<line class="ch-guide" x1="${lastPt.x}" y1="${MT}" x2="${lastPt.x}" y2="${MT+PH}" opacity="0"/><circle class="ch-active-dot" cx="${lastPt.x}" cy="${lastPt.y}" r="4.5" opacity="0"/>`;
   return `<div class="chart-wrap">
     <div class="chart-head">
       <span class="chart-src">Volumen guardado · 7 días</span>
-      <span class="chart-readout" data-for="${cid}">${last[0]} · ${fmtES(last[1],2)} MMC</span>
+      <span class="chart-readout" data-for="${cid}">${last[0]} · ${fmtES(last[1],1)} millones de m³</span>
     </div>
     <svg class="ch-svg" data-cid="${cid}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Agua guardada en ${name} en los últimos 7 días">
       <defs><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--ch-line)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--ch-line)" stop-opacity="0.02"/></linearGradient></defs>
@@ -298,7 +300,7 @@ function updatePoechosRelease(){
     if(Number.isFinite(pp.spillway)) parts.push("aliviadero " + fmtFlow(pp.spillway));
     if(Number.isFinite(pp.riverOut)) parts.push("río Chira " + fmtFlow(pp.riverOut));
     if(Number.isFinite(pp.canals)) parts.push("canales " + fmtES(pp.canals, 2));
-    nows.forEach(now=>{ now.innerHTML = `<span class="big">${fmtFlow(pp.outflow)} <small>m³/s</small></span><br><span class="small">salida total del momento · boletín PECHP, ${pp.time}${parts.length ? " (" + parts.join(" + ") + " m³/s)" : ""}</span>`; });
+    nows.forEach(now=>{ now.innerHTML = `<span class="big">${fmtFlow(pp.outflow)} <small>m³/s</small></span><br><span class="small">salida total del momento · boletín PECHP, ${fmtTime12h(pp.time)}${parts.length ? " (" + parts.join(" + ") + " m³/s)" : ""}</span>`; });
     prs.forEach(pr=>{ pr.innerHTML = chartHTML({unit:"m³/s", lines:[], refLines:ref2023, pechp:{value:pp.outflow, time:pp.time, series:pp.series||null}}); });
     notes.forEach(note=>{ note.innerHTML = base + "El gráfico sigue la fuente más reciente, el boletín PECHP del " + pp.time + " (salida del momento, no promedio diario); el promedio diario del GORE" + (lastRel ? " va hasta el " + lastRel[0] : "") + "."; });
   } else if(lastRel){
@@ -365,7 +367,7 @@ function bindInteractiveCharts(){
     if(ro){
       const dec = best.u === "m" ? 2 : (best.v < 10 ? 2 : (best.v < 100 ? 1 : 0));
       const vFmt = best.u === "MMC" ? fmtES(best.v, 2) : fmtES(best.v, dec);
-      ro.textContent = `${best.t ? best.t + " · " : ""}${vFmt} ${best.u}`;
+      ro.textContent = `${best.t ? best.t + " · " : ""}${vFmt} ${best.u==="MMC" ? "millones de m³" : best.u}`;
       ro.classList.add("is-scrubbing");
     }
   };
@@ -380,7 +382,7 @@ function bindInteractiveCharts(){
     const ro = document.querySelector(`.chart-readout[data-for="${svg.dataset.cid}"]`);
     if(ro && info && info.pts.length){
       const last = info.pts[info.pts.length - 1];
-      ro.textContent = `${last.t ? last.t + " · " : ""}${fmtFlow(last.v)} ${last.u}`;
+      ro.textContent = `${last.t ? last.t + " · " : ""}${fmtFlow(last.v)} ${last.u==="MMC" ? "millones de m³" : last.u}`;
       ro.classList.remove("is-scrubbing");
     }
   };

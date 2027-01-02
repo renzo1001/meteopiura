@@ -23,3 +23,30 @@ Esquema: `{updated, checked, t, t1, t2, departamentos[], weekly{departamento:[..
 2. Dengue (10:00 y 18:00 Perú): si hay reporte nuevo CDC-MINSA, leer fresco `data/dengue.json`, rotar t->t1->t2, actualizar departamentos/weekly/windows/updated/checked/sourceNote, validar JSON, subir siempre con `[CF-Pages-Skip]`.
 3. Foto de respaldo diaria 12:00 Perú: desactivada el 30 dic 2026 (localStorage + JSON en vivo la hacen innecesaria).
 4. Resto sin cambios, solo JSON/media con `[CF-Pages-Skip]`: sync.py, VM SENAMHI 30 min, PHISIS, PECHP/COER, GORE, Reservorios (solo `data/rivers.json`).
+
+## Cambios de claridad — 2 ene 2027
+Mismas 6 pestañas y mismo orden. Cambia la presentación, las reglas de alerta y se añaden dos JSON.
+
+### Archivos nuevos
+- `data/avisos.json`: avisos meteorológicos oficiales del SENAMHI cargados a mano o por respaldo. Esquema: `{updated, nota, avisos[{num, title, start, end, level, level_label, depts[], url}]}`. `level`: `r`, `o` o `y`. `start` y `end` en `AAAA-MM-DD`. La web junta este archivo con `senamhi_avisos` de `data.json`, quita repetidos por número y **oculta los vencidos** (`end` anterior a hoy en Lima).
+- `data/nino.json`: estado de El Niño según el ENFEN. Esquema: `{updated, estado, nivel, comunicado, fecha, proximo, proximo_iso, url, puntos[]}`. Se actualiza con cada comunicado.
+- `sw.js`: abre la web sin señal. Con conexión siempre usa la versión de internet. No guarda `data/*.json` (eso lo hace localStorage).
+
+### Reglas de alerta (js/data.js)
+- `semaforo(depto)` decide nivel y texto. Lo usan la portada y la imagen para compartir: no duplicar ese cálculo.
+- Manda la alerta más grave (`peorAlerta`); a igual nivel, la lectura más reciente.
+- Una lectura de más de 24 h (`LECTURA_VIEJA_H`) nunca se muestra como "ahora" ni como "normal". Un rojo viejo se mantiene, con su antigüedad.
+- Entre el 90 % y el 100 % del nivel amarillo se avisa «muy cerca del nivel amarillo».
+- `fmtFlow`: 1.999 · 65,3 · 2,70 (sin decimales innecesarios).
+- Si el COER clasifica un río más grave que el umbral de la web (`pechp.level`), la tarjeta lo dice.
+
+### Tarjetas de río
+Cada tarjeta muestra lugar, color, frase, número, hora y barra. El gráfico, las fuentes y «Compartir» van dentro de `<details class="flow-more">`, que recuerda si estaba abierto. Las horas salen de `phisis.time`, `pechp.time` y `date`: **si falta la hora o está mal escrita, la lectura cuenta como vieja**. Formato: `1 ene, 18:00` o `1 ene 2027, 18:00`.
+
+### Avisos del SENAMHI
+La página `main.php?...p=aviso-meteorologico` redirige desde mediados de diciembre al Observatorio y ya no trae `AVMET_FILAS`. Mientras no haya una fuente automática nueva, los avisos se cargan en `data/avisos.json`.
+
+### Reglas añadidas para tareas automáticas
+5. `data/avisos.json` y `data/nino.json` se suben con `[CF-Pages-Skip]`, como los demás JSON.
+6. Si una fuente falla, el `status` debe decirlo; nunca dejar `ok` con datos viejos.
+7. Antes de cambiar código, partir de la última versión de `main`.

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MeteoPiura — Tumbes, Piura y Lambayeque: lluvia, ríos y alertas hoy</title>
-<meta name="description" content="Lluvia, temperatura, ríos y pronóstico en Tumbes, Piura y Lambayeque, con datos de la UDEP, SENAMHI, GORE Piura, METAR y Open-Meteo.">
+<meta name="description" content="El Niño en Tumbes, Piura y Lambayeque: lluvia, ríos, pronóstico y qué hacer, con datos de la UDEP, SENAMHI, GORE Piura y otras fuentes oficiales.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MeteoPiura — Tumbes, Piura y Lambayeque: lluvia, ríos y alertas hoy">
-<meta property="og:description" content="Lluvia, temperatura, ríos y pronóstico en Tumbes, Piura y Lambayeque, con datos de la UDEP, SENAMHI, GORE Piura, METAR y Open-Meteo.">
+<meta property="og:description" content="El Niño en Tumbes, Piura y Lambayeque: lluvia, ríos, pronóstico y qué hacer, con datos de la UDEP, SENAMHI, GORE Piura y otras fuentes oficiales.">
 <meta property="og:url" content="https://meteopiura.pages.dev/">
 <meta property="og:image" content="https://meteopiura.pages.dev/assets/og-meteopiura.png">
 <meta property="og:image:alt" content="MeteoPiura — lluvia, ríos y pronóstico en Tumbes, Piura y Lambayeque">
@@ -80,6 +80,7 @@
         </div>
       </div>
       <div id="trafficLight" aria-live="polite"></div>
+      <div id="heroNext" class="hero-next" style="display:none"></div>
     </div>
   </div>
 </header>
@@ -141,8 +142,8 @@
       <p class="small" id="rainDataUdep">Datos UDEP: se intenta actualizar en vivo al abrir la página.</p>
       <p class="small" id="rainDataSenamhi">Datos SENAMHI: lluvia diaria acumulada.</p>
       <p class="small">1 mm de lluvia = 1 litro de agua por cada metro cuadrado.</p>
-      <p class="small"><b>Lluvia ahora (en vivo):</b> intensidad instantánea en milímetros por hora (mm/h), medida por la estación automática más cercana.</p>
-      <p class="small"><b>Lluvia acumulada:</b> las tarjetas UDEP muestran ventanas móviles hasta ahora (6 h, 24 h, 7 d y 30 d); las del SENAMHI muestran la lluvia en 24 h del día publicado (7:00 a. m. a 7:00 a. m. del día siguiente), más acumulados de 7 y 30 días.</p>
+      <p class="small"><b>Lluvia ahora (en vivo):</b> la fuerza de la lluvia en milímetros por hora (mm/h), medida por la estación automática más cercana. Llega una lectura por hora.</p>
+      <p class="small"><b>Lluvia acumulada:</b> las tarjetas UDEP suman hasta este momento (6 horas, 24 horas, una semana y un mes); las del SENAMHI muestran la lluvia en 24 h del día publicado (7:00 a. m. a 7:00 a. m. del día siguiente), más los totales de 7 y 30 días. Si falta algún día, lo decimos.</p>
       <p class="small"><b>Escala orientativa diaria:</b> 0 mm sin lluvia · 0,1–5 mm muy leve · 5–15 mm leve · 15–30 mm moderada · 30–60 mm fuerte · &gt; 60 mm intensa.</p>
     </details>
   </div>
@@ -151,7 +152,6 @@
   <div class="card radar" id="radarSatHub">
     <div class="card-head">
       <h2><svg class="ico ico-h2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg><span>Radar y satélite en vivo</span></h2>
-      <span class="meta-chip">Resolución original</span>
     </div>
     <div class="media-tabs" role="tablist" aria-label="Mapas de lluvia y nubes">
       <button type="button" class="media-tab active" id="tabMediaRadar" onclick="showMediaTab('radar')">Radar UDEP</button>
@@ -160,7 +160,14 @@
     </div>
 
     <div class="media-panel active" id="radarCard">
-      <p class="small">Lluvia estimada por radar (~70 km alrededor de Piura; no llega a la sierra).</p>
+      <p class="small">Dónde está lloviendo ahora, hasta unos 70 km alrededor de Piura. No llega a la sierra.</p>
+      <ul class="radar-key" aria-label="Qué significa cada color del radar">
+        <li><i style="background:#87CEFA"></i><i style="background:#0000FF"></i>Ligera</li>
+        <li><i style="background:#00E600"></i>Moderada</li>
+        <li><i style="background:#FFF200"></i>Fuerte</li>
+        <li><i style="background:#FFA500"></i>Muy fuerte</li>
+        <li><i style="background:#FF0000"></i><i style="background:#800080"></i>Extrema</li>
+      </ul>
       <div class="radar-btns">
         <button type="button" id="btnRadarStill" class="active" onclick="showRadar('still')">Foto actual</button>
         <button type="button" id="btnRadarFast" onclick="showRadar('fast')">Animación 3 h</button>
@@ -178,7 +185,7 @@
     </div>
 
     <div class="media-panel" id="goesCard">
-      <p class="small">Infrarrojo sobre la costa norte: rojo y morado son nubes altas de tormenta (lluvia probable); gris es cielo despejado o nube baja.</p>
+      <p class="small">Nubes vistas desde el espacio. <b>Rojo y morado:</b> nubes de tormenta, lluvia probable. <b>Gris:</b> cielo despejado o nube baja.</p>
       <div class="radar-btns">
         <button type="button" id="btnGoesStill" class="active" onclick="showGoes('still')">Foto actual</button>
         <button type="button" id="btnGoesAnim" onclick="showGoes('anim')">Animación 3 h</button>
@@ -196,7 +203,7 @@
     </div>
 
     <div class="media-panel" id="windyPanel">
-      <p class="small">Movimiento de nubes de las últimas 24 h en Windy. Toca <b>INF</b> (abajo a la izquierda) para infrarrojo. Su reloj usa la hora de tu dispositivo.</p>
+      <p class="small">Cómo se han movido las nubes en las últimas 24 horas. La hora que muestra es la de tu teléfono.</p>
       <iframe id="windyFrame" class="windy-frame" title="Satélite Windy sobre Piura" data-src="https://embed.windy.com/embed2.html?lat=-5.800&amp;lon=-79.900&amp;detailLat=-5.194&amp;detailLon=-80.633&amp;width=1000&amp;height=500&amp;zoom=7&amp;level=surface&amp;overlay=satellite&amp;product=ecmwf&amp;menu=&amp;message=&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;metricWind=default&amp;metricTemp=default&amp;radarRange=-1" loading="lazy"></iframe>
       <p class="source">Fuente: Windy.com, satélite ECMWF. <a href="https://www.windy.com/-5.194/-80.633" target="_blank" rel="noopener">Abrir en Windy →</a></p>
     </div>
@@ -206,7 +213,7 @@
     <div class="card-head">
       <h2><svg class="ico ico-h2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Lluvia acumulada — últimos días</span></h2>
     </div>
-    <p class="small">Las estaciones UDEP muestran ventanas móviles (6 h, 24 h, 7 d y 30 d); el SENAMHI publica la lluvia en 24 h del día cerrado (7:00 a. m. a 7:00 a. m. del día siguiente). Donde aún no hay datos suficientes se indica «no disponible», sin inventar totales parciales.</p>
+    <p class="small">Cuánta agua cayó en cada lugar. 1 mm es 1 litro por metro cuadrado. El día del SENAMHI va de 7:00 a. m. a 7:00 a. m. del día siguiente.</p>
     <div class="grid" id="rainGrid"></div>
     <p class="station-map-cta">¿Buscas otra estación? <button type="button" onclick="openStationMap()">Ver mapa completo de estaciones SENAMHI y UDEP →</button></p>
     <p class="source" id="rainSourceSenamhi">Fuente SENAMHI: SENAMHI Perú.</p>
@@ -216,10 +223,10 @@
     <div class="card-head">
       <h2><svg class="ico ico-h2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>Aeropuertos (tiempo actual)</span></h2>
     </div>
-    <p class="small">Indica si llueve en este momento en el aeropuerto (no mide milímetros como un pluviómetro).</p>
+    <p class="small">Dice si llovía en el aeropuerto a esa hora. No mide cuánta agua cae.</p>
     <div class="metar-grid" id="metarGrid"></div>
     <p class="small" style="margin-top:8px">☀️ soleado · 🌤️ parc. nublado · ☁️ nublado · 🌧️ lluvia · 🌦️ garúa · ⛈️ tormenta · 🌫️ neblina</p>
-    <p class="source">Fuente: NOAA Aviation Weather Center (observaciones horarias METAR, hora local de Perú).</p>
+    <p class="source">Fuente: NOAA Aviation Weather Center (observaciones cada hora, hora de Perú).</p>
   </div>
 </section>
 
@@ -229,10 +236,10 @@
     <div class="rmap-top-row">
       <div>
         <h2><svg class="ico ico-h2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg><span>Ríos y presas hoy</span></h2>
-        <p class="small" style="margin:2px 0 0">Caudales y niveles ordenados de cuenca alta a cuenca baja. Desliza sobre cualquier gráfico para inspeccionar cada hora.</p>
+        <p class="small" style="margin:2px 0 0">Cada tarjeta dice si el río está en un nivel normal o peligroso. Toca «Ver gráfico y detalles» para saber más.</p>
       </div>
       <select id="riverDept" class="legacy-select-hidden" onchange="setGlobalDept(this.value)"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select>
-      <a class="rmap-jump-btn" href="#piuraRivers" onclick="scrollToRiverCards(event)">Ver gráficos ↓</a>
+      <a class="rmap-jump-btn" href="#piuraRivers" onclick="scrollToRiverCards(event)">Ver los ríos ↓</a>
     </div>
   </div>
 
@@ -240,15 +247,22 @@
     <p class="alert-dept" data-dept="piura"><b>Cargando resumen de ríos de Piura…</b></p>
     <p class="alert-dept" data-dept="lamb" style="display:none">Cargando resumen de ríos de Lambayeque…</p>
     <p class="alert-dept" data-dept="tumb" style="display:none">Cargando resumen de ríos de Tumbes…</p>
+    <ul class="niveles" aria-label="Qué significan los colores">
+      <li><span class="lv-dot lv-g"></span><b>Verde:</b> normal</li>
+      <li><span class="lv-dot lv-y"></span><b>Amarillo:</b> mantente atento</li>
+      <li><span class="lv-dot lv-o"></span><b>Naranja:</b> peligro, prepárate</li>
+      <li><span class="lv-dot lv-r"></span><b>Rojo:</b> aléjate del río</li>
+    </ul>
     <p class="small">Las alertas oficiales son de SENAMHI, INDECI y COER; esta web es solo para consulta.</p>
     <div class="share-row">
+      <button type="button" class="share-btn png" onclick="irAInfo('que-hacer')">Qué hacer</button>
       <button type="button" class="share-btn share-primary" onclick="openShareCard('rios')"><svg class="share-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir resumen</button>
     </div>
   </div>
 
   <div class="card" id="riverMapCard">
     <h2 id="riverMapTitle"><svg class="ico ico-h2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg><span>Mapa de ríos y canales — Piura</span></h2>
-    <p class="small" id="riverMapSubtitle" style="margin:0 0 8px">Filtra por río o presa para ver el mapa y los gráficos de esa cuenca. Toca cualquier punto para ver fecha, hora, tendencia e ir directo a su gráfico.</p>
+    <p class="small" id="riverMapSubtitle" style="margin:0 0 8px">Elige un río o una presa, o toca un punto del mapa para ver su último dato.</p>
     <div class="rmap-filters" id="riverMapFilters"></div>
     <div id="riverMap" class="rmap-canvas"><div class="rmap-loading">Cargando mapa interactivo…</div></div>
     <div class="rmap-legend">
@@ -258,17 +272,18 @@
       <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#ea580c"></span>Naranja</span>
       <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#d97706"></span>Amarillo</span>
       <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#16a34a"></span>Normal</span>
+      <span class="rmap-lg-item"><span class="rmap-lg-dot" style="background:#64748b"></span>Sin dato de hoy</span>
       <span class="rmap-lg-item"><b>▲</b> subió · <b>▼</b> bajó · <b>►</b> igual</span>
     </div>
-    <p class="source">Mapa base: Esri World Topo · Cauces: OpenStreetMap · Estaciones: PHISIS (SENAMHI), PECHP / COER y GORE Piura.</p>
+    <p class="source">Mapa base: Esri World Topo · Cauces: OpenStreetMap · Estaciones: SENAMHI, PECHP / COER y GORE Piura.</p>
   </div>
 
   <div class="card" data-dept="piura" data-basin="piura">
     <h2>Río Piura — caudal en m³/s</h2>
-    <p class="small">1 m³/s = 1.000 litros por segundo. Ordenado de cuenca alta (sierra) a cuenca baja (Piura ciudad). Cada tarjeta destaca la lectura más reciente (PHISIS, PECHP o GORE) y deja la segunda fuente solo como referencia.</p>
+    <p class="small">Van en el orden en que baja el agua: de la sierra a la ciudad de Piura. 1 m³/s son 1.000 litros de agua por segundo.</p>
     <p class="small" id="goreReportDate">Dato del informe del jueves 10 dic 2026 (GORE Piura, datosh). Hora no publicada por el GORE.</p>
     <div class="river-grid" id="piuraRivers"></div>
-    <p class="source">Fuente: PHISIS / SENAMHI, PECHP (vía COER Piura) y GORE Piura (datosh). Puente Sánchez Cerro (PECHP) y puente Eguiguren (PHISIS) son puntos distintos y tienen tarjetas separadas.</p>
+    <p class="source">Fuentes: SENAMHI, PECHP (vía COER Piura) y GORE Piura (datosh). Los puentes Sánchez Cerro y Eguiguren son puntos distintos y los miden entidades distintas.</p>
   </div>
 
   <div class="card" data-dept="piura" data-basin="chira">
@@ -289,38 +304,39 @@
 
   <div class="card" data-dept="lamb" style="display:none">
     <h2>Río Chancay-Lambayeque — caudal en m³/s</h2>
-    <p class="small">Datos por hora de PHISIS (SENAMHI). Cirato mide el caudal en su cuenca alta (Cajamarca), aguas arriba de Lambayeque.</p>
+    <p class="small">Datos por hora del SENAMHI. Cirato mide el caudal en su cuenca alta (Cajamarca), aguas arriba de Lambayeque.</p>
     <div class="river-grid" id="chancayRivers"></div>
-    <p class="source" id="chancayPhisisSource">Fuente: SENAMHI, PHISIS — monitoreo hidrológico.</p>
+    <p class="source" id="chancayPhisisSource">Fuente: SENAMHI — monitoreo de ríos.</p>
   </div>
 
   <div class="card" data-dept="lamb" style="display:none">
     <h2>Río La Leche — nivel en metros</h2>
-    <p class="small">El río La Leche en Puchaca, con datos de PHISIS (SENAMHI). Mide el NIVEL del río en metros, no el caudal.</p>
+    <p class="small">El río La Leche en Puchaca, con datos del SENAMHI. Mide la altura del agua en metros, no cuánta agua pasa.</p>
     <div class="river-grid" id="lecheRivers"></div>
-    <p class="source" id="lechePhisisSource">Fuente: SENAMHI, PHISIS — monitoreo hidrológico.</p>
+    <p class="source" id="lechePhisisSource">Fuente: SENAMHI — monitoreo de ríos.</p>
   </div>
 
   <div class="card" data-dept="tumb" style="display:none">
     <h2>Río Tumbes — caudal en m³/s</h2>
-    <p class="small">Ordenado de cuenca alta a cuenca baja, con datos por hora de PHISIS (SENAMHI). El río Zarumilla no tiene estación pública en PHISIS.</p>
+    <p class="small">Van en el orden en que baja el agua, con datos del SENAMHI. El río Zarumilla no tiene estación pública.</p>
     <div class="river-grid" id="tumbRivers"></div>
-    <p class="source" id="tumbesPhisisSource">Fuente: SENAMHI, PHISIS — monitoreo hidrológico.</p>
+    <p class="source" id="tumbesPhisisSource">Fuente: SENAMHI — monitoreo de ríos.</p>
   </div>
 
   <div class="card" data-dept="piura" data-basin="presas">
     <h2>Presa Poechos — agua guardada</h2>
     <p class="loc">Lancones, Sullana · Río Chira</p>
-    <p><span class="big tnum" id="poechosBig">69,50 MMC</span><br><span class="small" id="poechosPct">volumen guardado · 16,3 % de su capacidad útil (426,3 MMC)</span></p>
+    <p><span class="big tnum" id="poechosBig">69,50 <small>millones de m³</small></span><br><span class="small" id="poechosPct">de agua guardada · 16,3 % de su capacidad útil (426,3 millones de m³)</span></p>
     <div class="tank" role="img" aria-label="Nivel de llenado de Poechos frente a la capacidad útil"><i id="poechosTank" style="width:16.3%"></i></div>
-    <p id="poechosChange"><b>Cambio: +1,70 MMC vs ayer.</b></p>
+    <p id="poechosChange"><b>Cambio: +1,70 millones de m³ vs ayer.</b></p>
     <p class="small" id="poechosDetail"></p>
-    <p class="small">MMC = millones de metros cúbicos (agua guardada en el embalse; distinto del caudal que circula por un río).</p>
+    <details class="flow-more"><summary>Ver gráficos y detalles</summary><div class="flow-more-in">
+    <p class="small">1 millón de m³ son 1.000 millones de litros. Es el agua guardada en la presa, no la que pasa por el río.</p>
     <div class="river-grid">
       <div class="sub-panel">
         <h3>Agua guardada y sedimento</h3>
         <div id="poechosChart"></div>
-        <p class="small">El sedimento ocupa el fondo y el agua guardada va encima: la capacidad útil actual (426,3 MMC) es el espacio entre el sedimento y la línea de 885 MMC.</p>
+        <p class="small">El sedimento ocupa el fondo y el agua guardada va encima: la capacidad útil actual (426,3 millones de m³) es el espacio entre el sedimento y la línea de 885 millones de m³.</p>
       </div>
       <div class="sub-panel">
         <h3>Agua liberada por la presa</h3>
@@ -336,40 +352,45 @@
       <button type="button" class="flow-share-btn res-both-btn" onclick="openShareReservoir('piura-both')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir ambas presas (Piura)</button>
     </div>
     <p class="source" id="poechosGoreSource">Fuente: PECHP / SENAMHI / GORE Piura.</p>
+    </div></details>
   </div>
 
   <div class="card" data-dept="piura" data-basin="presas">
     <h2>Presa San Lorenzo — agua guardada</h2>
     <p class="loc">Las Lomas, Piura · Río Chipillico</p>
-    <p><span class="big tnum" id="sanLorenzoBig">144,50 MMC</span><br><span class="small" id="sanLorenzoPct">volumen guardado · 73,9 % de su capacidad útil (195,6 MMC)</span></p>
+    <p><span class="big tnum" id="sanLorenzoBig">144,50 <small>millones de m³</small></span><br><span class="small" id="sanLorenzoPct">de agua guardada · 73,9 % de su capacidad útil (195,6 millones de m³)</span></p>
     <div class="tank" role="img" aria-label="Nivel de llenado de San Lorenzo frente a la capacidad útil"><i id="sanLorenzoTank" style="width:73.9%"></i></div>
-    <p id="sanLorenzoChange"><b>Cambio: −1,93 MMC vs ayer.</b></p>
-    <p class="small">En el río Chipillico, afluente del Chira. Volumen guardado en MMC.</p>
+    <p id="sanLorenzoChange"><b>Cambio: −1,93 millones de m³ vs ayer.</b></p>
+    <details class="flow-more"><summary>Ver gráfico y detalles</summary><div class="flow-more-in">
+    <p class="small">En el río Chipillico, afluente del Chira.</p>
     <div id="sanLorenzoChart"></div>
     <div class="res-share-row">
       <button type="button" class="flow-share-btn" onclick="openShareReservoir('sanlorenzo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir San Lorenzo</button>
       <button type="button" class="flow-share-btn res-both-btn" onclick="openShareReservoir('piura-both')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir ambas presas (Piura)</button>
     </div>
-    <p class="source" id="sanLorenzoSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte). Capacidad útil máxima 195,6 MMC.</p>
+    <p class="source" id="sanLorenzoSource">Fuente: SENAMHI, volúmenes de represas (sector Norte). Capacidad útil máxima 195,6 millones de m³.</p>
+    </div></details>
   </div>
 
   <div class="card" data-dept="lamb" style="display:none">
     <h2>Presa Tinajones — agua guardada</h2>
     <p class="loc">Chongoyape, Chiclayo · Río Chancay-Lambayeque</p>
-    <p><span class="big tnum" id="tinajonesBig">195,30 MMC</span><br><span class="small" id="tinajonesPct">volumen guardado · 58,9 % de su capacidad útil (331,6 MMC)</span></p>
+    <p><span class="big tnum" id="tinajonesBig">195,30 <small>millones de m³</small></span><br><span class="small" id="tinajonesPct">de agua guardada · 58,9 % de su capacidad útil (331,6 millones de m³)</span></p>
     <div class="tank" role="img" aria-label="Nivel de llenado de Tinajones frente a la capacidad útil"><i id="tinajonesTank" style="width:58.9%"></i></div>
-    <p id="tinajonesChange"><b>Cambio: +1,54 MMC vs ayer.</b></p>
+    <p id="tinajonesChange"><b>Cambio: +1,54 millones de m³ vs ayer.</b></p>
+    <details class="flow-more"><summary>Ver gráfico y detalles</summary><div class="flow-more-in">
     <p class="small">En el río Chancay-Lambayeque (Chongoyape), gestionada por el PEOT.</p>
     <div id="tinajonesChart"></div>
     <div class="res-share-row">
       <button type="button" class="flow-share-btn" onclick="openShareReservoir('tinajones')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir Tinajones</button>
     </div>
-    <p class="source" id="tinajonesSource">Fuente: SENAMHI, PHISIS, volúmenes de represas (sector Norte). Capacidad útil máxima 331,6 MMC.</p>
+    <p class="source" id="tinajonesSource">Fuente: SENAMHI, volúmenes de represas (sector Norte). Capacidad útil máxima 331,6 millones de m³.</p>
+    </div></details>
   </div>
 
   <div class="card">
-    <h2>¿Qué significan los colores?</h2>
-    <p><span class="chip y">Amarillo</span> vigilancia. <span class="chip o">Naranja</span> peligro, prepárate. <span class="chip r">Rojo</span> alerta alta, sigue las indicaciones oficiales. <span class="chip d">Gris oscuro</span> desborde de 2017.</p>
+    <h2>Cómo leer los gráficos</h2>
+    <p>Las líneas de color marcan desde dónde empieza cada nivel: <span class="chip y">Amarillo</span> vigilancia, <span class="chip o">Naranja</span> peligro y <span class="chip r">Rojo</span> alerta alta. <span class="chip d">Gris oscuro</span> es el desborde de 2017.</p>
     <p class="small"><span class="cyan-dot-sample" aria-hidden="true"></span> <b>Bolita celeste:</b> cada bolita es una medición real (una por hora en los caudales); la línea azul une esas mediciones. Desliza sobre el gráfico para leer la hora y valor exactos.</p>
     <p class="small">La línea gris oscura marca el último desborde grande: 27 de marzo de 2017, 3.468 m³/s en Sánchez Cerro.</p>
     <p class="station-map-cta">¿Quieres explorar toda la red de sensores? <button type="button" onclick="openStationMap()">Ver mapa completo de estaciones SENAMHI y UDEP →</button></p>
@@ -387,7 +408,7 @@
       <select id="forecastDept" onchange="setGlobalDept(this.value)" aria-label="Departamento del pronóstico"><option value="Piura" selected>Piura</option><option value="Tumbes">Tumbes</option><option value="Lambayeque">Lambayeque</option></select>
       <select id="forecastProv" onchange="changeForecastProv(this.value)" aria-label="Provincia del pronóstico"><option value="piura" selected>Piura</option></select>
     </div>
-    <p class="small">Comparamos los dos modelos globales más usados (<b>Europeo / ECMWF</b> y <b>EE. UU. / GFS</b>). Cuando no coinciden en la lluvia, mostramos ambos sin ocultar la diferencia.</p>
+    <p class="small">Lo que prevén los dos modelos del tiempo más usados, el europeo y el de EE. UU. Si dan cantidades distintas, verás la menor y la mayor.</p>
     <div id="forecastCities"></div>
     <p class="zone-status" id="forecastStatus"></p>
     <div class="share-row">
@@ -499,6 +520,39 @@
 
 <!-- ============ 6. INFO, FUENTES, MÉTODO Y AVISO LEGAL ============ -->
 <section class="view" id="view-fuentes">
+  <div class="card" id="el-nino">
+    <h2>🌊 ¿Qué es El Niño?</h2>
+    <p>El mar frente al Perú se calienta más de lo normal durante varios meses. El mar caliente evapora más agua, y esa humedad cae como lluvia fuerte en Tumbes, Piura y Lambayeque. Por eso llueve en zonas que casi siempre son secas y crecen los ríos.</p>
+    <h3>Cómo está ahora</h3>
+    <div id="ninoEstado">
+      <p class="nino-estado"><span class="lv-dot lv-r" aria-hidden="true"></span> <b>Alerta de El Niño Costero</b></p>
+      <p class="source">Fuente: ENFEN. <a href="https://enfen.imarpe.gob.pe/comunicados/" target="_blank" rel="noopener">Leer los comunicados →</a></p>
+    </div>
+  </div>
+
+  <div class="card" id="que-hacer">
+    <h2>🆘 Qué hacer</h2>
+    <div class="pasos">
+      <div class="paso p-r"><b><span class="lv-dot lv-r"></span> Rojo: alerta alta</b>
+        <ul><li>Si vives junto al río o en una zona que se inunda, ve a un lugar alto. No esperes a ver el agua.</li><li>No cruces ríos, quebradas ni calles inundadas, ni a pie ni en carro.</li><li>Si el agua puede entrar a tu casa y el piso sigue seco, corta la luz antes de salir. Aléjate de postes y cables.</li><li>No te acerques a grabar.</li></ul></div>
+      <div class="paso p-o"><b><span class="lv-dot lv-o"></span> Naranja: peligro</b>
+        <ul><li>Deja lista la mochila de emergencia: agua, comida, linterna, medicinas y el DNI en una bolsa plástica.</li><li>Acuerda con tu familia a qué lugar alto irán y por qué ruta.</li><li>Ayuda a salir primero a niños, adultos mayores y personas con discapacidad.</li></ul></div>
+      <div class="paso p-y"><b><span class="lv-dot lv-y"></span> Amarillo: mantente atento</b>
+        <ul><li>Revisa los avisos del SENAMHI y del COER varias veces al día.</li><li>Carga el celular y evita pasar por badenes con agua.</li></ul></div>
+      <div class="paso p-g"><b><span class="lv-dot lv-g"></span> Verde: prepárate con calma</b>
+        <ul><li>Limpia techos, canaletas y desagües. Vacía baldes y llantas con agua para evitar el dengue.</li></ul></div>
+    </div>
+    <p><b>Alerta</b> quiere decir que puede haber una inundación. <b>Alarma</b> quiere decir que va a ocurrir: sal de inmediato.</p>
+    <h3>Teléfonos de emergencia</h3>
+    <div class="tel-grid">
+      <a href="tel:116"><b>116</b><span>Bomberos</span></a>
+      <a href="tel:106"><b>106</b><span>SAMU, ambulancias</span></a>
+      <a href="tel:105"><b>105</b><span>Policía</span></a>
+      <a href="tel:115"><b>115</b><span>Defensa Civil</span></a>
+    </div>
+    <p class="source">Basado en recomendaciones del INDECI y del Estado peruano: <a href="https://www.gob.pe/117923-servicios-y-recomendaciones-ante-las-inundaciones" target="_blank" rel="noopener">servicios y recomendaciones ante inundaciones</a> · <a href="https://www.gob.pe/37568-recomendaciones-ante-inundaciones" target="_blank" rel="noopener">recomendaciones del INDECI</a> · <a href="https://www.gob.pe/547" target="_blank" rel="noopener">teléfonos de emergencia</a>. Las indicaciones de las autoridades van siempre primero.</p>
+  </div>
+
   <div class="card">
     <div class="card-head">
       <h2>📚 Fuentes, método y aviso legal</h2>
@@ -512,6 +566,8 @@
     </div>
     <p class="small">Todo dato de esta web tiene fecha, hora y fuente verificable. Cuando una estación no reporta, se indica «sin reportar»; nada se inventa.</p>
     <div class="info-anchors">
+      <a href="#el-nino">🌊 Qué es El Niño</a>
+      <a href="#que-hacer">🆘 Qué hacer</a>
       <a href="#aviso-legal">⚖️ Aviso legal</a>
       <a href="#sec-metodo">⚙️ Cómo se calculan</a>
       <a href="#stationMapCard">🗺️ Mapa de estaciones</a>
@@ -534,7 +590,7 @@
       </details>
       <details class="meta-details">
         <summary>🌊 Ríos, umbrales, gráficos y presas</summary>
-        <p class="small"><b>Siempre el dato más fresco:</b> cada estación puede tener hasta tres fuentes (PHISIS por hora, PECHP cada pocas horas e informe diario del GORE). El valor grande, la insignia, el gráfico interactivo y el pin del mapa usan siempre la lectura más reciente.</p>
+        <p class="small"><b>Siempre el dato más fresco:</b> cada estación puede tener hasta tres fuentes (PHISIS por hora, PECHP cada pocas horas e informe diario del GORE). El valor grande, la insignia, el gráfico interactivo y el pin del mapa usan siempre la lectura más reciente. Si esa lectura tiene más de 24 horas, la tarjeta lo dice y no la damos por normal.</p>
         <p class="small"><b>Orden y gráficos:</b> las estaciones van siempre de cuenca alta a cuenca baja. Las presas Poechos, San Lorenzo y Tinajones muestran su volumen guardado en millones de metros cúbicos (MMC) frente a su capacidad útil.</p>
       </details>
       <details class="meta-details">
@@ -543,7 +599,8 @@
       </details>
       <details class="meta-details">
         <summary>📖 Glosario rápido y ubicaciones UDEP</summary>
-        <p class="small"><b>1 mm de lluvia</b> = 1 litro de agua por m². · <b>1 m³/s</b> = 1.000 litros por segundo. · <b>msnm</b> = metros sobre el nivel del mar. · <b>MMC</b> = millones de metros cúbicos. · <b>SE</b> = semana epidemiológica del MINSA.</p>
+        <p class="small"><b>1 mm de lluvia</b> = 1 litro de agua por m². · <b>1 m³/s</b> = 1.000 litros por segundo. · <b>msnm</b> = metros sobre el nivel del mar. · <b>MMC</b> = millones de metros cúbicos (millones de m³). · <b>SE</b> = semana epidemiológica del MINSA.</p>
+        <p class="small"><b>SENAMHI</b> = servicio del tiempo y de los ríos del Perú; <b>PHISIS</b> es su sistema de ríos. · <b>ENFEN</b> = comisión oficial que vigila El Niño. · <b>INDECI</b> = Defensa Civil. · <b>COER</b> = centro de emergencias de la región. · <b>PECHP</b> = Proyecto Especial Chira Piura, que opera las presas. · <b>ECMWF</b> y <b>GFS</b> = modelos del tiempo europeo y de EE. UU. · <b>METAR</b> = reporte del tiempo de los aeropuertos. · <b>Punto de rocío</b> = mide lo bochornoso que está el aire.</p>
         <p class="small"><b>Estaciones UDEP:</b> Chávez (Chulucanas, Morropón, km 35 carretera Piura–Chulucanas) · Paita · Morropón · Negritos (La Brea, Talara) · Huancabamba · Bayóvar (Sechura).</p>
       </details>
     </div>

@@ -84,6 +84,8 @@ function riverMapReading(r){
   const prevTxt = trend.prevTxt || "";
   const sym = dir==="up" ? "▲" : (dir==="down" ? "▼" : "►");
   const dirTxt = dir==="up" ? "Subió" : (dir==="down" ? "Bajó" : "Sin cambio");
+  // Verde solo con lectura de las últimas 24 h; si es más vieja, gris (sin dato de hoy)
+  if(k==="g" && primary && esLecturaVieja(primary.ms)) k = "n";
   return {k, v, u, whenShort, src, dir, sym, dirTxt, prevTxt, others: all.slice(1)};
 }
 
@@ -119,6 +121,7 @@ function jumpFromMapToRiver(name){
   }
   const det = card.closest("details");
   if(det && !det.open) det.open = true;
+  if(typeof abrirDetalleRio==="function") abrirDetalleRio(card);
   card.scrollIntoView({behavior:"smooth", block:"center"});
   card.classList.remove("jump-flash");
   void card.offsetWidth;
@@ -302,15 +305,15 @@ function drawRiverMapMarkers(dept, activeGroups){
       const diff = (v!==null && prev) ? (v - prev[1]) : null;
       const dir = diff===null ? "flat" : (diff > 0.005 ? "up" : (diff < -0.005 ? "down" : "flat"));
       const sym = dir==="up" ? "▲" : (dir==="down" ? "▼" : "►");
-      const diffTxt = diff===null ? "" : (diff===0 ? "Sin cambio vs ayer" : `${diff>0?"+":"−"}${fmtES(Math.abs(diff),2)} MMC vs ayer`);
-      const valStr = v!==null ? `${fmtES(v,1)} MMC` : "Sin dato";
+      const diffTxt = diff===null ? "" : (diff===0 ? "Sin cambio vs ayer" : `${diff>0?"+":"−"}${fmtES(Math.abs(diff),1)} millones de m³ vs ayer`);
+      const valStr = v!==null ? `${fmtES(v,1)} millones de m³` : "Sin dato";
       const pctStr = pct!==null ? `${fmtES(pct,1)} % útil` : "";
       const popupHTML = `<div class="rmap-pop">
         <div class="rmap-pop-title">${d.name}</div>
         <div class="rmap-pop-loc">${d.loc}</div>
         <div class="rmap-pop-val" style="color:#0284c7">${valStr} ${pctStr?`<span style="font-size:12px;font-weight:700">(${pctStr})</span>`:""}</div>
         ${diffTxt ? `<div class="rmap-pop-meta">${sym} ${diffTxt}</div>` : ""}
-        <div class="rmap-pop-meta">Capacidad útil: ${fmtES(d.cap,1)} MMC${last?` · último dato: ${last[0]}`:""}</div>
+        <div class="rmap-pop-meta">Capacidad útil: ${fmtES(d.cap,1)} millones de m³${last?` · último dato: ${last[0]}`:""}</div>
         <button type="button" class="rmap-pop-btn" onclick="jumpFromMapToDam('${d.cardAnchorId}')">Ver gráfico de esta presa ↓</button>
       </div>`;
       L.circleMarker(d.pos, { radius: 8, color: "#ffffff", weight: 2.5, fillColor: "#0284c7", fillOpacity: 1 })
@@ -368,7 +371,7 @@ function drawRiverMapMarkers(dept, activeGroups){
 
     let extraSrc = "";
     if(r.phisis && Number.isFinite(r.phisis.value) && info.src !== "PHISIS"){
-      extraSrc += `<div class="rmap-pop-meta">PHISIS${r.phisis.station?" ("+r.phisis.station+")":""}: <b>${fmtFlow(r.phisis.value)} ${info.u}</b> · ${shortDateTime(r.phisis.time)}</div>`;
+      extraSrc += `<div class="rmap-pop-meta">SENAMHI${r.phisis.station?" ("+r.phisis.station+")":""}: <b>${fmtFlow(r.phisis.value)} ${info.u}</b> · ${shortDateTime(r.phisis.time)}</div>`;
     }
     if(r.pechp && Number.isFinite(r.pechp.value) && info.src !== "PECHP" && !(parseEsDateTime(r.pechp.time) && (Date.now()-parseEsDateTime(r.pechp.time))/3600000 > 72)){
       extraSrc += `<div class="rmap-pop-meta">PECHP / COER: <b>${fmtFlow(r.pechp.value)} ${info.u}</b> · ${shortDateTime(r.pechp.time)}</div>`;
@@ -379,7 +382,7 @@ function drawRiverMapMarkers(dept, activeGroups){
       ${locStr ? `<div class="rmap-pop-loc">${locStr}</div>` : ""}
       <div><span class="tl-badge tl-${info.k}"><i class="lv-dot"></i>${isPoechosOut ? "Desfogue de la presa" : badgeTxt[info.k]}</span></div>
       <div class="rmap-pop-val" style="color:${pinColor}">${valStr} <span class="rmap-tr ${info.dir}">${info.sym} ${info.dirTxt}</span></div>
-      <div class="rmap-pop-meta">${info.whenShort} · <b>${info.src}</b></div>
+      <div class="rmap-pop-meta">${fmtTime12h(info.whenShort)} · <b>${info.src==="PHISIS" ? "SENAMHI" : info.src}</b></div>
       ${info.prevTxt ? `<div class="rmap-pop-meta">Dato anterior: ${info.prevTxt}</div>` : ""}
       ${extraSrc}
       <button type="button" class="rmap-pop-btn" onclick="${isPoechosOut ? "jumpFromMapToDam('poechosRelease2')" : `jumpFromMapToRiver('${safeName}')`}">Ver gráfico de esta estación ↓</button>
@@ -437,7 +440,7 @@ function drawRiverMapMarkers(dept, activeGroups){
       htmlBox = `<div class="rmap-box lv-${info.k}">
         <div class="rmap-name">${shortStationLabel(r.name)}</div>
         <div class="rmap-row"><span class="rmap-val">${valStr}</span><span class="rmap-tr ${info.dir}">${info.sym}</span></div>
-        <div class="rmap-time">${info.whenShort} · ${info.src}</div>
+        <div class="rmap-time">${fmtTime12h(info.whenShort)} · ${info.src==="PHISIS" ? "SENAMHI" : info.src}</div>
       </div>`;
     }
     const icon = L.divIcon({ className:"rmap-pin-wrap", iconSize:[0,0], iconAnchor:anchor, html:htmlBox });

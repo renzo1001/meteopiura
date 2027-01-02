@@ -1,0 +1,16 @@
+{
+  "updated": "2 ene 2027",
+  "nota": "Avisos meteorológicos oficiales del SENAMHI para Piura, Tumbes y Lambayeque. La web solo muestra los que no han vencido (end >= hoy). level: r rojo, o naranja, y amarillo.",
+  "avisos": [
+    {
+      "num": 549,
+      "title": "Precipitaciones en la costa norte y centro y en la sierra",
+      "start": "2027-01-02",
+      "end": "2027-01-03",
+      "level": "r",
+      "level_label": "Rojo",
+      "depts": ["Piura", "Tumbes", "Lambayeque"],
+      "url": "https://observatorio.senamhi.gob.pe/gestion-riesgo-desastres/avisos-meteorologicos"
+    }
+  ]
+}

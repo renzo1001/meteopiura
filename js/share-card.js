@@ -251,7 +251,9 @@ function buildShareCardData(mode){
       return p && p.k && p.k !== "g";
     }).length;
 
-    const worst = alerts[0] ? alerts[0].k : "g";
+    // Sin alertas y sin lectura de las últimas 24 h: no se afirma que esté "normal"
+    const sinReciente = !alerts.length && resumenRios(D).sinReciente;
+    const worst = alerts[0] ? alerts[0].k : (sinReciente ? "n" : "g");
     const scopeName = (D === "Piura" && basin === "piura") ? "el río Piura"
       : (D === "Piura" && basin === "chira") ? "el río Chira"
       : `ríos de ${D}`;
@@ -262,11 +264,12 @@ function buildShareCardData(mode){
     const headline = worst === "r" ? `Alerta alta en ${scopeName}`
       : worst === "o" ? `Peligro en ${scopeName}`
       : worst === "y" ? `Vigilancia en ${scopeName}`
+      : sinReciente ? `Ríos de ${D}: sin lectura reciente`
       : `${(D === "Piura" && basin !== "all") ? (basin === "piura" ? "Río Piura" : "Río Chira") : "Ríos de " + D} en nivel normal`;
 
     const subtitle = rawAlertCount
       ? `${rawAlertCount} ${rawAlertCount > 1 ? "estaciones sobre umbral oficial" : "estación sobre umbral oficial"} · Aléjate de riberas y quebradas.`
-      : `Todas las estaciones monitoreadas en ${scopeName} siguen bajo umbral amarillo.`;
+      : riosEnCalmaTxt(D);
 
     const showRiverTag = !(D === "Piura" && (basin === "piura" || basin === "chira"));
     const prioritized = [...alerts, ...normals];
@@ -380,11 +383,10 @@ function buildShareCardData(mode){
   }
 
   // Default: lluvia + resumen departamental
-  const rAlerts = deptRiverAlerts(D), nAlerts = deptRainAlerts(D);
-  let worst = "g";
-  rAlerts.forEach(a=>{ if(TL_RANK[a.k] > TL_RANK[worst]) worst = a.k; });
-  nAlerts.forEach(a=>{ if(TL_RANK[a.k] > TL_RANK[worst]) worst = a.k; });
-  const c = tlContent(worst, rAlerts[0]||null, nAlerts[0]||null, D);
+  // Mismo cálculo que la portada (semaforo): el título sale de la alerta MÁS GRAVE, no de la primera de la lista
+  const sem = semaforo(D);
+  const rAlerts = sem.rios, nAlerts = sem.lluvias;
+  const worst = sem.k, c = sem.c;
   const cleanTitle = c.title.replace(/^[^\wÁÉÍÓÚÑáéíóúñ]+/,"").trim();
   const kpis = [];
   const pts = ((DATA.senamhi_now||{}).points||[]).filter(p=>p.dept===D && p.near);

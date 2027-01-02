@@ -662,9 +662,11 @@ def main():
     # queda en null en data.json; desde aquí sí responde. Misma función
     # que main() de sync.py (AVMET_FILAS); aviso.json da 404 (9 dic 2026).
     avisos = None
+    avisos_error = ""
     try:
         avisos = sync.fetch_senamhi_avisos()
     except Exception as e:
+        avisos_error = str(e)[:160]
         log_line(f"ERROR: los avisos del SENAMHI fallaron desde esta VM: {e}; "
                  "se sigue sin avisos.")
     if sen is None and now_data is None and avisos is None:
@@ -729,6 +731,14 @@ def main():
                                         "norte)")
             merged["status"] = status
             wrote_avisos = True
+        elif avisos is None:
+            # La fuente falló: se dice en el status (antes seguía "ok" con
+            # avisos viejos) y se retiran los que ya vencieron.
+            merged["senamhi_avisos"] = sync.quitar_avisos_vencidos(
+                merged.get("senamhi_avisos"))
+            status = merged.get("status") or {}
+            status["senamhi_avisos"] = f"FALLA: {avisos_error}"
+            merged["status"] = status
         if not wrote_daily and not wrote_now and not wrote_avisos:
             msg = ("sin cambio: día obtenido "
                    f"{sen.get('date_iso') if sen else '—'} no es más reciente que "
