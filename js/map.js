@@ -98,7 +98,7 @@ function poechosReleaseStation(){
   const pp = DATA.poechosPechp;
   const lastRel = rel.length ? rel[rel.length-1] : null;
   const ppMs = (pp && Number.isFinite(pp.outflow)) ? parseEsDateTime(pp.time) : null;
-  const relMs = lastRel ? parseEsDateTime(lastRel[0] + " 2026, 23:59") : null;
+  const relMs = lastRel ? parseEsDateTime(conAnio(lastRel[0]) + ", 23:59") : null;
   const r = {group:"chira", name:"Salida de Poechos", value:lastRel?lastRel[1]:null,
              prev:rel.length>1?rel[rel.length-2][1]:null, daily:rel, lines:[]};
   if(ppMs !== null && (relMs === null || ppMs > relMs)){

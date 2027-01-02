@@ -778,7 +778,7 @@ function updateReservoirSources(){
   const apply = (id, daily, cap) => {
     const el = document.getElementById(id); if(!el || !daily || !daily.length) return;
     const last = daily[daily.length-1];
-    const dateTxt = last[0] + " 2026";
+    const dateTxt = conAnio(last[0]);
     const ms = parseEsDateTime(dateTxt + ", 08:00");
     const stale = ms !== null && (Date.now()-ms)/3600000 > 72;
     el.textContent = "Fuente: SENAMHI, volúmenes de represas (sector Norte), " + dateTxt + ". Capacidad útil máxima " + fmtES(cap, 1) + " millones de m³ (SENAMHI)." + (stale ? " Datos de hace más de 3 días." : "");
@@ -803,7 +803,7 @@ function updateReservoirSources(){
   }
   if(pEl && pDaily && pDaily.length){
     const pLast = pDaily[pDaily.length-1];
-    const pDate = pLast[0] + " 2026";
+    const pDate = conAnio(pLast[0]);
     const pMs = parseEsDateTime(pDate + ", 08:00");
     const gMs = DATA.goreReportDate ? parseEsDateTime(DATA.goreReportDate + ", 08:00") : null;
     const fromSenamhi = pMs !== null && (gMs === null || pMs > gMs);

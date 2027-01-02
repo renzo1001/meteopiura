@@ -449,6 +449,12 @@ function parseEsDateTime(s){
   if(!m[3] && ms - Date.now() > 2*24*3600*1000) ms = Date.UTC(y-1, mo, parseInt(m[1],10), parseInt(m[4],10)+5, parseInt(m[5],10));
   return ms;
 }
+/* "31 dic" -> "31 dic 2026"; "2 ene" -> "2 ene 2027". Nunca escribir el año a mano. */
+function conAnio(dm){
+  if(/\d{4}/.test(String(dm||""))) return dm;
+  const ms = parseEsDateTime(dm + ", 12:00");
+  return ms ? dm + " " + isoLima(ms).slice(0,4) : dm;
+}
 function normalize24(s){
   if(typeof s!=="string") return s;
   const meses=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];

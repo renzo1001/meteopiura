@@ -291,7 +291,7 @@ function updatePoechosRelease(){
   const pp = DATA.poechosPechp;
   const lastRel = rel.length ? rel[rel.length-1] : null;
   const ppMs = (pp && Number.isFinite(pp.outflow)) ? parseEsDateTime(pp.time) : null;
-  const relMs = lastRel ? parseEsDateTime(lastRel[0] + " 2026, 23:59") : null;
+  const relMs = lastRel ? parseEsDateTime(conAnio(lastRel[0]) + ", 23:59") : null;
   const ppNewer = ppMs !== null && (relMs === null || ppMs > relMs);
   const base = "El agua que sale de Poechos va al río Chira (aliviadero y túnel) y a los canales de riego (Derivación, Norte, Miguel Checa y Huaypirá). Ojo: <mark class='hl-warn'>en abril de 2023, una descarga de 2.945 m³/s desde el aliviadero de Poechos desbordó el río en distritos aguas abajo</mark> (COEN/INDECI). ";
   const ref2023 = [{v:2945, l:"Abril 2023: 2.945 — descarga del aliviadero que desbordó el río aguas abajo (referencia histórica, no umbral)", short:"Ref. histórica abr 2023: 2.945"}];

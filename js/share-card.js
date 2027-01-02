@@ -2243,7 +2243,7 @@ function buildPoechosReleaseStation(){
   const pp = DATA.poechosPechp;
   const lastRel = rel.length ? rel[rel.length - 1] : null;
   const ppMs = (pp && Number.isFinite(pp.outflow)) ? parseEsDateTime(pp.time) : null;
-  const relMs = lastRel ? parseEsDateTime(lastRel[0] + " 2026, 23:59") : null;
+  const relMs = lastRel ? parseEsDateTime(conAnio(lastRel[0]) + ", 23:59") : null;
   const ppNewer = ppMs !== null && (relMs === null || ppMs > relMs);
   const ref2023 = [{ v: 2945, short: "Ref. abr 2023: 2.945 m³/s" }];
 
