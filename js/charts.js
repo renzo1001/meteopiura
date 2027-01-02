@@ -97,12 +97,13 @@ function chartHTML(r){
   const spanMs = (!isDaily && s.length > 1) ? ((parseEsDateTime(s[s.length-1][0])||0) - (parseEsDateTime(s[0][0])||0)) : 0;
   if(!isDaily && s.length <= 6) ticks = s.map((_,i)=>i);
   const sparse = !isDaily && s.length <= 6;
-  let lastLabelX = -Infinity;
+  const minEt = sparse ? 66 : (isDaily ? 52 : 44);
+  let lastLabelX = -Infinity, ultimaEtiqueta = null;
   ticks.forEach((i,ti)=>{
     const lx = X(i);
     const isLast = ti === ticks.length - 1;
-    if(!isLast && lx - lastLabelX < (sparse ? 62 : 44)) return;
-    if(!isLast && X(ticks[ticks.length-1]) - lx < (sparse ? 62 : 44)) return;
+    if(!isLast && lx - lastLabelX < minEt) return;
+    if(!isLast && X(ticks[ticks.length-1]) - lx < minEt) return;
     lastLabelX = lx;
     const parts = String(s[i][0]).replace(/\s*PECHP$/,"").split(", ");
     const hour = sparse && parts.length > 1 ? parts[0] + " " + parts[1]
@@ -110,7 +111,9 @@ function chartHTML(r){
       ? (parts[1] || parts[0])
       : (/PECHP$/.test(s[i][0]) ? parts[0] : (spanMs > 36*3600*1000 ? parts[0] : (parts[1] || parts[0])));
     const anchor = isLast ? "end" : (ti === 0 ? "start" : "middle");
-    xticks += `<line class="ch-vgrid" x1="${lx.toFixed(1)}" y1="${MT}" x2="${lx.toFixed(1)}" y2="${MT+PH}"/><text class="ch-axis" x="${lx.toFixed(1)}" y="${H-7}" text-anchor="${anchor}">${hour}</text>`;
+    let etiqueta = fmtTime12h(hour).replace(/:00(?= [ap])/,"");
+    if(etiqueta === ultimaEtiqueta) etiqueta = ""; else ultimaEtiqueta = etiqueta;
+    xticks += `<line class="ch-vgrid" x1="${lx.toFixed(1)}" y1="${MT}" x2="${lx.toFixed(1)}" y2="${MT+PH}"/><text class="ch-axis" x="${lx.toFixed(1)}" y="${H-7}" text-anchor="${anchor}">${etiqueta}</text>`;
   });
 
   const cid = "ch" + (++CHART_UID);
@@ -129,9 +132,20 @@ function chartHTML(r){
     const idx = validIdx[0];
     shapes = `<circle cx="${X(idx).toFixed(1)}" cy="${Y(s[idx][1]).toFixed(1)}" r="4.5" fill="${chartSrc==="PECHP" ? "#F97316" : "#0284C7"}" stroke="#fff" stroke-width="1.5"/>`;
   } else if(validIdx.length > 1){
-    const line = validIdx.map(i=>X(i).toFixed(1) + "," + Y(s[i][1]).toFixed(1)).join(" ");
-    const area = X(validIdx[0]).toFixed(1) + "," + (MT + PH) + " " + line + " " + X(validIdx[validIdx.length-1]).toFixed(1) + "," + (MT + PH);
-    shapes = `<polygon points="${area}" fill="url(#${cid}g)"/><polyline points="${line}" fill="none" stroke="var(--ch-line)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>`
+    // Si faltan más de 12 h de lecturas, el tramo va a trazos: ahí no hubo medición
+    const tramos = [[validIdx[0]]]; let huecos = "";
+    for(let n=1;n<validIdx.length;n++){
+      const a = validIdx[n-1], b = validIdx[n];
+      if(timeScaled && times[b]-times[a] > 12*3600*1000){
+        huecos += `<line x1="${X(a).toFixed(1)}" y1="${Y(s[a][1]).toFixed(1)}" x2="${X(b).toFixed(1)}" y2="${Y(s[b][1]).toFixed(1)}" stroke="var(--ch-line)" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.6"/>`;
+        tramos.push([b]);
+      } else tramos[tramos.length-1].push(b);
+    }
+    const base = (MT + PH);
+    shapes = huecos + tramos.filter(t=>t.length>1).map(t=>{
+      const line = t.map(i=>X(i).toFixed(1) + "," + Y(s[i][1]).toFixed(1)).join(" ");
+      return `<polygon points="${X(t[0]).toFixed(1)},${base} ${line} ${X(t[t.length-1]).toFixed(1)},${base}" fill="url(#${cid}g)"/><polyline points="${line}" fill="none" stroke="var(--ch-line)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }).join("")
       + validIdx.map(i=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(s[i][1]).toFixed(1)}" r="1.6" fill="#7DD3FC" stroke="var(--ch-line)" stroke-width="1"/>`).join("");
   }
 
@@ -168,22 +182,17 @@ function chartHTML(r){
   const guide = lastPt ? `<line class="ch-guide" x1="${lastPt.x}" y1="${MT}" x2="${lastPt.x}" y2="${MT+PH}" opacity="0"/><circle class="ch-active-dot" cx="${lastPt.x}" cy="${lastPt.y}" r="4.5" opacity="0"/>` : "";
 
   const spanH = spanMs / 3600000;
-  const srcTxt = chartSrc === "GORE+PECHP"
-    ? "Promedio diario GORE · último punto PECHP"
-    : chartSrc === "PECHP"
-    ? `PECHP / COER · ${spanH > 48 ? "partes recientes" : "últimas 48 h"}`
-    : chartSrc === "GORE"
-      ? "Promedio diario GORE · 7 días"
-      : chartSrc === "PHISIS"
-        ? `SENAMHI · ${isDaily ? "7 días" : (spanH > 36 ? "serie disponible" : "24 h")}`
-        : "Evolución";
+  const periodo = spanH <= 18 ? `Últimas ${Math.max(1,Math.round(spanH))} horas` : (spanH <= 30 ? "Últimas 24 horas" : (spanH <= 50 ? "Últimas 48 horas" : `Últimos ${Math.round(spanH/24)} días`));
+  const srcTxt = chartSrc === "GORE+PECHP" ? "Promedio por día y último parte"
+    : isDaily ? (chartSrc === "GORE" ? "Promedio por día, 7 días" : "Una lectura por día, 7 días")
+    : (validIdx.length > 1 ? periodo : "Última lectura");
   const what = u === "MMC" ? "del volumen guardado" : (isM ? "del nivel" : "del caudal");
-  const defaultReadout = lastPt ? `${lastPt.t ? lastPt.t + " · " : ""}${fmtFlow(lastPt.v)} ${u}` : "";
+  const defaultReadout = plotted.length > 1 ? PISTA_GRAFICO : "";
 
   return `<div class="chart-wrap">
     <div class="chart-head">
       <span class="chart-src">${srcTxt}</span>
-      <span class="chart-readout" data-for="${cid}">${defaultReadout}</span>
+      <span class="chart-readout is-hint" data-for="${cid}">${defaultReadout}</span>
     </div>
     <svg class="ch-svg" data-cid="${cid}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución ${what} según ${chartSrc || "la fuente más reciente"}">
       <defs><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--ch-line)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--ch-line)" stop-opacity="0.02"/></linearGradient></defs>
@@ -231,7 +240,7 @@ function poechosVolumeChart(){
   return `<div class="chart-wrap">
     <div class="chart-head">
       <span class="chart-src">Volumen guardado · últimos 7 días</span>
-      <span class="chart-readout" data-for="${cid}">${last[0]} · ${fmtES(last[1],1)} millones de m³</span>
+      <span class="chart-readout is-hint" data-for="${cid}">${PISTA_GRAFICO}</span>
     </div>
     <svg class="ch-svg" data-cid="${cid}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Agua guardada y sedimento en la presa Poechos">
       <defs><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--ch-line)" stop-opacity="0.34"/><stop offset="100%" stop-color="var(--ch-line)" stop-opacity="0.06"/></linearGradient></defs>
@@ -274,7 +283,7 @@ function reservoirChart(daily, cap, name){
   return `<div class="chart-wrap">
     <div class="chart-head">
       <span class="chart-src">Volumen guardado · 7 días</span>
-      <span class="chart-readout" data-for="${cid}">${last[0]} · ${fmtES(last[1],1)} millones de m³</span>
+      <span class="chart-readout is-hint" data-for="${cid}">${PISTA_GRAFICO}</span>
     </div>
     <svg class="ch-svg" data-cid="${cid}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Agua guardada en ${name} en los últimos 7 días">
       <defs><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--ch-line)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--ch-line)" stop-opacity="0.02"/></linearGradient></defs>
@@ -339,8 +348,10 @@ function refDynamicText(r, gd, todayPeru, primary){
   if(Math.abs(dif) < 0.005) cmp = "prácticamente igual que " + refTxt + ".";
   else if(dif < 0) cmp = fmtFlow(Math.abs(dif)) + " m³/s (" + fmtES(pct,1) + " %) por debajo de " + refTxt + ".";
   else cmp = fmtFlow(dif) + " m³/s (" + fmtES(pct,1) + " %) por encima de " + refTxt + ". Superar esa referencia no declara por sí solo una alerta: eso lo declara el COER.";
-  return " Ahora: " + fmtFlow(val) + " m³/s (" + fecha + "), " + cmp + linea;
+  return " Está " + cmp + linea;
 }
+
+const PISTA_GRAFICO = "Toca el gráfico para ver cada dato";
 
 /* Interacción táctil y con cursor sobre cualquier gráfico SVG (delegada). */
 function bindInteractiveCharts(){
@@ -367,7 +378,8 @@ function bindInteractiveCharts(){
     if(ro){
       const dec = best.u === "m" ? 2 : (best.v < 10 ? 2 : (best.v < 100 ? 1 : 0));
       const vFmt = best.u === "MMC" ? fmtES(best.v, 2) : fmtES(best.v, dec);
-      ro.textContent = `${best.t ? best.t + " · " : ""}${vFmt} ${best.u==="MMC" ? "millones de m³" : best.u}`;
+      ro.classList.remove("is-hint");
+      ro.textContent = `${best.t ? fmtTime12h(best.t) + " · " : ""}${vFmt} ${best.u==="MMC" ? "millones de m³" : best.u}`;
       ro.classList.add("is-scrubbing");
     }
   };
@@ -381,9 +393,9 @@ function bindInteractiveCharts(){
     if(dot) dot.setAttribute("opacity", "0");
     const ro = document.querySelector(`.chart-readout[data-for="${svg.dataset.cid}"]`);
     if(ro && info && info.pts.length){
-      const last = info.pts[info.pts.length - 1];
-      ro.textContent = `${last.t ? last.t + " · " : ""}${fmtFlow(last.v)} ${last.u==="MMC" ? "millones de m³" : last.u}`;
+      ro.textContent = info.pts.length > 1 ? PISTA_GRAFICO : "";
       ro.classList.remove("is-scrubbing");
+      ro.classList.add("is-hint");
     }
   };
   document.addEventListener("pointermove", updateFromEvent, {passive:true});

@@ -657,7 +657,12 @@ function riverFreshest(r){
   const gdMs=parseEsDateTime((gd||"")+", 07:00") || 0;
   const cands=[];
   if(r.phisis && Number.isFinite(r.phisis.value)){
-    cands.push({src:"PHISIS", v:r.phisis.value, k:lvl(r.phisis.value), time:r.phisis.time, station:r.phisis.station||"", when:r.phisis.time+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.phisis.time), ms:parseEsDateTime(r.phisis.time)||0, series:r.series||null, isDaily:false});
+    // Sin serie por hora (p. ej. Salitral, Puchaca): la diaria más el punto de la última lectura
+    const conHoras = !!(r.series && r.series.length);
+    const dia = String(r.phisis.time||"").split(",")[0].trim();
+    const diaria = !conHoras && r.src==="phisis" && r.daily && r.daily.length && dia
+      ? [...r.daily.filter(p=>p[0]!==dia), [dia, r.phisis.value]] : null;
+    cands.push({src:"PHISIS", v:r.phisis.value, k:lvl(r.phisis.value), time:r.phisis.time, station:r.phisis.station||"", when:r.phisis.time+" · PHISIS / SENAMHI", whenShort:shortDateTime(r.phisis.time), ms:parseEsDateTime(r.phisis.time)||0, series:conHoras ? r.series : diaria, isDaily:!!diaria});
   } else if(r.src==="phisis" && Number.isFinite(r.value)){
     const hasHourly = !!(r.series && r.series.length);
     cands.push({src:"PHISIS", v:r.value, k:lvl(r.value), time:r.date||"", station:"", when:(r.date||"") + (/PHISIS/.test(r.date||"") ? "" : " · PHISIS / SENAMHI"), whenShort:shortDateTime(r.date), ms:parseEsDateTime(r.date)||0, series:hasHourly?r.series:(r.daily||null), isDaily:!hasHourly});
@@ -665,8 +670,13 @@ function riverFreshest(r){
   if(r.pechp && Number.isFinite(r.pechp.value)){
     cands.push({src:"PECHP", v:r.pechp.value, k:lvl(r.pechp.value), time:r.pechp.time, trend:r.pechp.trend||"", coerLevel:r.pechp.level||"", note:r.pechp.note||"", when:r.pechp.time+" · PECHP / COER Piura", whenShort:shortDateTime(r.pechp.time), ms:parseEsDateTime(r.pechp.time)||0, series:r.pechp.series||null, isDaily:false});
   }
-  if(r.src!=="phisis" && Number.isFinite(r.value)){
-    cands.push({src:"GORE", v:r.value, prev:r.prev, k:lvl(r.value), time:gd, when:"informe diario GORE del "+gd, whenShort:gdShort, ms:gdMs, series:r.daily||null, isDaily:true});
+  // "value" es del GORE solo si no es una copia de la lectura del SENAMHI; si lo es, se usa su serie diaria
+  const copia = !!(r.phisis && Number.isFinite(r.phisis.value) && r.phisis.value === r.value);
+  const dg = copia ? (r.daily||[]).filter(p=>p && Number.isFinite(p[1])) : null;
+  const gV = copia ? (dg.length && dg[dg.length-1][0]===gdShort ? dg[dg.length-1][1] : null) : r.value;
+  const gPrev = copia ? (dg.length>1 ? dg[dg.length-2][1] : null) : r.prev;
+  if(r.src!=="phisis" && Number.isFinite(gV)){
+    cands.push({src:"GORE", v:gV, prev:gPrev, k:lvl(gV), time:gd, when:"informe diario GORE del "+gd, whenShort:gdShort, ms:gdMs, series:r.daily||null, isDaily:true});
   }
   const phFrozen = frozenPhisisStreak(r) >= 6;
   cands.sort((a,b)=>{
@@ -706,7 +716,7 @@ function riverTrend(r){
     const pair = lastTwo(r.pechp.series);
     if(pair) return fromPair(pair, shortDateTime(pair[0][0]));
   } else if(primary.src==="PHISIS"){
-    const pair = lastTwo(r.series) || lastTwo(r.daily);
+    const pair = lastTwo(primary.series) || lastTwo(r.daily);
     if(pair) return fromPair(pair, shortDateTime(pair[0][0]));
   } else if(primary.src==="GORE" && Number.isFinite(primary.v)){
     const pair = lastTwo(r.daily);
@@ -803,6 +813,19 @@ function haceTxt(ms){
   const h = edadHoras(ms); if(h===null) return "";
   if(h < 48) return "hace " + Math.max(1, Math.round(h)) + " h";
   return "hace " + Math.round(h/24) + " días";
+}
+/* Luz roja parpadeante: solo con lecturas recientes y siempre junto a la hora.
+   Lluvia (sensor automático, una lectura por hora): hasta 2 h -> "En vivo".
+   Ríos (partes cada 1-4 h, con retraso): hasta 3 h -> "Dato reciente". Se apaga sola. */
+const VIVO_LLUVIA_H = 2, VIVO_RIO_H = 3;
+function luzVivo(ms, limiteH, texto){
+  const h = edadHoras(ms);
+  if(h===null || h < -0.25 || h > limiteH) return "";
+  return `<span class="vivo" data-hasta="${Math.round(ms + limiteH*3600000)}"><i aria-hidden="true"></i>${texto}</span>`;
+}
+function apagarLuces(){
+  const t = Date.now();
+  document.querySelectorAll(".vivo[data-hasta]").forEach(e=>{ if(Number(e.dataset.hasta) < t) e.remove(); });
 }
 /* Peor alerta primero; a igual nivel, la lectura más reciente */
 function peorAlerta(list){
@@ -1185,6 +1208,7 @@ function fetchUdepLive(){
       DATA.temp[key].t = s.temperatura; DATA.temp[key].hum = s.humedad; DATA.temp[key].dew = s.puntoRocio;
       if(s.viento!==undefined) DATA.temp[key].wind = s.viento;
       if(s.lluvia!==undefined) DATA.temp[key].rain = s.lluvia;
+      if(s.ts) DATA.temp[key].ms = new Date(s.ts).getTime() || 0;
       if(s.ts) DATA.temp[key].time = new Intl.DateTimeFormat("es-PE",{timeZone:"America/Lima",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(s.ts));
     });
     if(typeof renderHero === "function") renderHero();
